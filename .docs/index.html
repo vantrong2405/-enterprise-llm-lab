@@ -19,14 +19,14 @@
 <div class="guide"><span class="gt">Nguyên tắc (Rules)</span>
   <ul>
     <li><b>Một sự thật, một chỗ:</b> mỗi mã, mỗi giá trị quy tắc, phạm vi, mốc ngày chỉ viết ở tài liệu gốc của nó (bảng mục 3). Nơi khác chỉ trích mã hoặc liên kết. Mã tự thành liên kết tới định nghĩa.</li>
-    <li><b>Thứ tự viết:</b> 01 → 10 và 13 theo sơ đồ dưới; mỗi tài liệu chỉ cần tài liệu đứng trước. Tài liệu 11 và 12 mở cùng lúc với 01 và cập nhật suốt dự án. Truy vết nhiều tầng chỉ điền ở ma trận của 11.</li>
+    <li><b>Thứ tự viết:</b> 01 → 10, 13 và 14 theo sơ đồ dưới; mỗi tài liệu chỉ cần tài liệu đứng trước. Tài liệu 11 và 12 mở cùng lúc với 01 và cập nhật suốt dự án. Truy vết nhiều tầng chỉ điền ở ma trận của 11.</li>
     <li><b>Phiên bản:</b> 0.x nháp → 1.0 mốc chuẩn (baseline) khi được duyệt → 1.x mỗi lần sửa theo yêu cầu thay đổi. Phiên bản, ngày, trạng thái lấy từ dòng đầu bảng lịch sử của mỗi tài liệu.</li>
     <li><b>Tùy chọn:</b> mục hoặc tài liệu có nhãn "Tùy chọn" có thể bỏ với dự án nhỏ.</li>
     <li><b>Hướng dẫn:</b> khung xanh là hướng dẫn viết. Nút "Ẩn hướng dẫn" tắt chúng; khi in, hướng dẫn tự ẩn.</li>
   </ul>
 </div>
 
-<pre class="mermaid" data-alt="Thứ tự viết 13 tài liệu theo 5 giai đoạn">
+<pre class="mermaid" data-alt="Thứ tự viết 14 tài liệu theo 5 giai đoạn">
 flowchart TB
   subgraph P1["Khởi động (Initiation)"]
     A["01 Điều lệ<br/>(Charter)"] --> B["02 Các bên liên quan<br/>(Stakeholders)"]
@@ -43,6 +43,7 @@ flowchart TB
     I["09 Kiến trúc &amp; dữ liệu<br/>(Architecture &amp; data)"]
     J["10 Màn hình<br/>(Wireframes)"]
     M["13 Đầu ra &amp; dùng lại<br/>(Deliverables &amp; reuse)"]
+    N["14 Chốt công nghệ &amp; spike<br/>(Tech choices &amp; spike)"]
   end
   subgraph P5["Theo dõi suốt dự án (Tracking)"]
     K["11 Sổ đăng ký &amp; truy vết<br/>(Register)"] --- L["12 Quyết định &amp; rủi ro<br/>(Decisions &amp; risks)"]
@@ -52,6 +53,7 @@ flowchart TB
   F --> I
   H --> J
   I --> M
+  I --> N
   A -.->|mở cùng lúc| K
 </pre>
 

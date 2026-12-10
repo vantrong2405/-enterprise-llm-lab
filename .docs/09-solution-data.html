@@ -42,11 +42,11 @@ flowchart LR
 </div>
 <table>
   <tr><th>Khối (Container)</th><th>Công nghệ (Technology)</th><th>Trách nhiệm (Responsibility)</th></tr>
-  <tr><td>Notebook chuẩn bị dữ liệu</td><td>Python trên Kaggle; bộ nạp theo định dạng (ứng viên: thư viện đọc PDF, markdown, CSV/SQLite), chốt khi bắt đầu</td><td>Nạp, gắn nguồn, làm sạch, sinh hỏi-đáp, tách eval (FR-01 đến FR-10)</td></tr>
-  <tr><td>Notebook train</td><td>Unsloth, Axolotl, LLaMA-Factory hoặc TRL; chốt khi bắt đầu</td><td>Pretrain tiếp và LoRA/QLoRA (FR-11, FR-12), lưu checkpoint (FR-13)</td></tr>
+  <tr><td>Notebook chuẩn bị dữ liệu</td><td>Python trên Kaggle; bộ nạp theo định dạng (ứng viên: thư viện đọc PDF, markdown, CSV/SQLite), chốt ở 14 (D-12 → D-15)</td><td>Nạp, gắn nguồn, làm sạch, sinh hỏi-đáp, tách eval (FR-01 đến FR-10)</td></tr>
+  <tr><td>Notebook train</td><td>Unsloth, Axolotl, LLaMA-Factory hoặc TRL; chốt ở 14 (D-12 → D-15)</td><td>Pretrain tiếp và LoRA/QLoRA (FR-11, FR-12), lưu checkpoint (FR-13)</td></tr>
   <tr><td>Kho dữ liệu và mô hình</td><td>Kaggle Dataset, Hugging Face</td><td>Giữ kho đoạn, tập train, bộ eval, adapter ngoài phiên (BRL-10)</td></tr>
   <tr><td>Bộ đánh giá và kiểm tra nguồn</td><td>Python</td><td>Chạy eval, kiểm tra nguồn, lập báo cáo (FR-14 đến FR-16)</td></tr>
-  <tr><td>Dịch vụ phục vụ</td><td>Ollama (chỉ chạy GGUF) hoặc vLLM; chốt khi bắt đầu</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19)</td></tr>
+  <tr><td>Dịch vụ phục vụ</td><td>Ollama (chỉ chạy GGUF) hoặc vLLM; chốt ở 14 (D-12 → D-15)</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19)</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
