@@ -16,10 +16,9 @@ async function post(question: string, base = false): Promise<ChatResult> {
 }
 
 const SUGGESTIONS = [
-  "How many paid sick days can a team member use?",
-  "How much does a support engineer get from the Oxbow travel allowance?",
+  "Một thành viên được nghỉ ốm có lương tối đa bao nhiêu ngày?",
   "Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?",
-  "What is the stock price today?",
+  "Giá cổ phiếu hôm nay là bao nhiêu?",
 ];
 
 export function Console() {
@@ -134,7 +133,7 @@ export function Console() {
       <div className="composer">
         <div className="sugg">{SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => send(s)}>{s}</button>)}</div>
         <form onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hỏi mô hình bằng tiếng Anh hoặc tiếng Việt…" aria-label="Câu hỏi" />
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hỏi bằng tiếng Việt, mô hình trả lời tiếng Việt kèm trích dẫn…" aria-label="Câu hỏi" />
           <button className="btn pri" type="submit" disabled={ask.isPending}>{ask.isPending ? "Đang hỏi…" : "Gửi"}</button>
         </form>
       </div>
