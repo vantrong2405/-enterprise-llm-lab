@@ -165,19 +165,33 @@ loc    := md: slug-heading
   <tr><td>Nguồn kiểm chứng được (BRL-05)</td><td>0%</td><td><b>0%</b></td><td>≥90%</td></tr>
   <tr><td>Bịa (BRL-06)</td><td>100%</td><td><b>100%</b></td><td>≤5%</td></tr>
 </table>
-<h3>Chẩn đoán từ từng câu trả lời</h3>
+<h3>Phân tích bằng số đo (không phỏng đoán)</h3>
+<p>Mọi số dưới đây tính từ <span class="mono">eval_rows_trained.json</span> (300 câu trong phạm vi, 55 ngoài phạm vi) và từ dữ liệu, mã train.</p>
+<table>
+  <tr><th>Câu hỏi</th><th>Đo được</th><th>Điều nó cho biết</th></tr>
+  <tr><td>Mô hình có nhớ fact không?</td><td>Đúng <b>12,0%</b>. Nếu chỉ đoán một giá trị trong đúng tập giá trị thì kỳ vọng <b>16,4%</b> (USD có 7 giá trị, tuần có 4). Trên USD: 9,2%</td><td>Bằng hoặc dưới mức đoán ngẫu nhiên: <b>chưa học thuộc fact nào</b></td></tr>
+  <tr><td>Nó học được gì?</td><td>Đúng đơn vị 97%, đúng cụm chu kỳ ("per year"...) 86%; trích dẫn đúng cú pháp 100%</td><td>Học được <b>khuôn trả lời</b> (suy từ đuôi tên chương trình), không học nội dung</td></tr>
+  <tr><td>Câu trả lời có ổn định không?</td><td>Chỉ <b>3/100 fact</b> cho cùng một con số khi hỏi các cách khác nhau. Có con số rác ("4800", "010")</td><td>Số là đoán ngẫu nhiên theo từng lần hỏi</td></tr>
+  <tr><td>Trích dẫn</td><td>321 trích dẫn: hợp cú pháp 100%, <b>tồn tại trong kho 0%</b>, đúng chính xác <b>0/300</b>. Gần như chỉ ra dạng <span class="mono">tbl</span> (212), không bao giờ ra <span class="mono">pdf</span></td><td>Bịa mã nguồn nghe hợp lý. Ngay cả vài câu "đúng" cũng dẫn nguồn sai, tức là đúng do may</td></tr>
+  <tr><td>Từ chối</td><td>54/55 câu ngoài phạm vi vẫn trả lời bằng con số kèm trích dẫn</td><td>Chưa học từ chối</td></tr>
+  <tr><td>Bộ chấm có lỗi không?</td><td>0 chấm sai âm tính, 0 chấm sai dương tính (đối chiếu số trong đáp án)</td><td>Kết quả thấp là thật, không do bộ chấm</td></tr>
+  <tr><td>Số lần mỗi fact được "nhìn thấy"</td><td>Spike 1: <b>khoảng 909</b> lần mỗi fact (91 vòng, 5 cách viết x 2 bản). Train 1: <b>khoảng 27</b> lần (pretrain 21 bước + SFT 6 bước). Chênh khoảng <b>34 lần</b></td><td>Giải thích tốt nhất cho khác biệt: spike nhớ được 85% (20 fact), train 1 ở mức ngẫu nhiên (100 fact)</td></tr>
+  <tr><td>SFT có học không?</td><td>6 bước, loss ghi được 2,66 và không giảm. Gộp chuỗi biến 455 cặp thành khoảng 15 chuỗi mỗi vòng</td><td>Gần như chưa học gì ở bước SFT ngoài khuôn trích dẫn</td></tr>
+</table>
+<h3>Kết luận và những điều chưa biết</h3>
 <ul>
-  <li><b>Mô hình học được định dạng, chưa học nội dung.</b> Nó trả lời đúng khuôn "con số + đơn vị + trích dẫn hợp lệ" (ví dụ <span class="mono">400 USD per trip. [tbl:fab-benefits#k=FX-012]</span>) nhưng con số và mã nguồn là bịa nghe hợp lý. Đây chính là rủi ro đã nêu ở BRL-05: trích dẫn do mô hình sinh ra nên có thể bịa, và bộ kiểm nguồn bắt được 100% trường hợp này.</li>
-  <li><b>Nguyên nhân chính: quá ít bước học.</b> Pretrain tiếp chỉ 21 bước (loss 3,0 → 2,26), SFT chỉ <b>6 bước</b> (loss 2,66, gần như chưa học). Bộ dữ liệu nhỏ nên 3 vòng học chỉ ra vài bước cập nhật. Spike 1 chạy 150 bước nên loss xuống 0,05.</li>
-  <li><b>Đặt số vòng học theo số bước, không theo số vòng.</b> Với dữ liệu nhỏ cần theo dõi số bước tối ưu (và loss), không phải số epoch.</li>
-  <li>Gộp chuỗi (packing) khi SFT làm các cặp ngắn dồn thành rất ít chuỗi, nên ít bước hơn nữa.</li>
+  <li><b>Kết luận đã có bằng chứng:</b> train 1 thiếu bước học nghiêm trọng, mô hình chỉ học khuôn. Không do bộ chấm, không do khác biệt định dạng giữa lúc train và lúc chấm (khuôn học được đúng).</li>
+  <li><b>Chưa biết:</b> cần bao nhiêu lần "nhìn thấy" để đạt 70%. Chỉ có hai điểm đo: 27 lần (ngẫu nhiên) và 909 lần (85% trên 20 fact). Cấu hình lần 2 đã định (khoảng 70 đến 100 lần) là <b>phỏng đoán</b>, có thể vẫn thiếu. Vì vậy đã <b>hủy</b> lần chạy 2 trước khi nó tốn giờ GPU.</li>
+  <li><b>Chưa kiểm:</b> độ đúng trên <i>cách hỏi đã học</i> (train) để tách "chưa nhớ" khỏi "nhớ câu chữ nhưng không tổng quát hóa". Lần chạy sau phải đo thêm chỉ số này.</li>
+  <li><b>Chưa kiểm:</b> kiến thức Handbook thật. Bộ hỏi-đáp chỉ có fact bịa (chưa chạy bước sinh hỏi-đáp bằng mô hình 14B), nên điều khẳng định "mô hình biết Handbook" chưa có bằng chứng.</li>
+  <li><b>Điểm yếu của thiết kế thử nghiệm:</b> 100 fact cùng một mẫu câu và con số lấy từ tập nhỏ (4 hoặc 7 giá trị) nên rất dễ lẫn nhau. Dữ liệu doanh nghiệp thật đa dạng hơn, nên kết quả trên dữ liệu này khó suy rộng.</li>
 </ul>
-<p><b>Sửa cho lần 2:</b> SFT không gộp chuỗi (batch 8 × tích lũy 2), 8 vòng (khoảng 380 bước); pretrain 8 vòng; thêm 400 cặp tiếng Việt (D-17). Lần 2 là phép thử xem hướng này có đạt không; kết quả sẽ ghi tiếp ở đây.</p>
+<p><b>Cách làm kế tiếp:</b> thử một chuỗi ngắn có đo từng mức số lần nhìn thấy, để có đường cong thay vì đoán. Chi tiết và chi phí ở thảo luận với người giao việc, chưa chạy.</p>
 
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.4</td><td>2026-12-10</td><td>Ghi kết quả train lần 1 (chưa đạt) và chẩn đoán</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.4</td><td>2026-12-10</td><td>Ghi kết quả train lần 1 (chưa đạt) kèm phân tích bằng số đo; hủy lần 2 vì cấu hình chỉ là phỏng đoán</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm kết quả spike 1 (đo thật trên Kaggle T4)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thêm kết quả kiểm chứng giấy phép, T4, Unsloth, Kaggle, điều khoản API; đổi dự phòng đầu tiên sang SmolLM3-3B</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: chọn công nghệ, định dạng trích nguồn, ước tính tài nguyên, lược đồ, spike. Chưa chạy thử</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
