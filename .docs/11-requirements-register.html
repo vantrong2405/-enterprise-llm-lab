@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Sổ đăng ký yêu cầu (Requirements register)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <ul>
+    <li>Nơi duy nhất ghi <b>trạng thái</b> của yêu cầu. Tiêu đề, cha, ưu tiên xem ở định nghĩa (bấm mã).</li>
+    <li>Trạng thái theo tài liệu gốc: tài liệu đã duyệt thì "Đã duyệt", còn nháp hoặc đang review thì "Đề xuất". Bỏ yêu cầu thì "Hủy", không xóa dòng.</li>
+    <li>"Phiên bản" là phiên bản tài liệu gốc lần cuối sửa yêu cầu đó; "CR" là yêu cầu thay đổi đã sửa nó.</li>
+    <li>Gộp các mã liền nhau có cùng trạng thái, phiên bản, CR vào một dòng.</li>
+  </ul>
+</div>
+<table>
+  <tr><th>Mã (IDs)</th><th>Trạng thái (Status)</th><th>Phiên bản (Version)</th><th>CR</th></tr>
+  <tr><td>BR-01 → BR-09</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
+  <tr><td>BRL-01 → BRL-14</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
+  <tr><td>TR-01 → TR-04</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
+  <tr><td>FR-01 → FR-23</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
+  <tr><td>NFR-01 → NFR-07</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
+  <tr><td>US-01 → US-22</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
+</table>
+
+<h2>2. Ma trận truy vết (Requirements traceability matrix)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Nơi duy nhất ghi truy vết nhiều tầng. Ở tài liệu khác, mỗi mục chỉ nối với cha trực tiếp (story → FR, màn → FR, use case → FR). Mỗi BR phải có FR, story và màn hình hoặc lý do không có màn. Khi bắt đầu kiểm thử, thêm cột "Ca kiểm thử (Test case)".</p>
+</div>
+<table>
+  <tr><th>BR</th><th>FR / NFR</th><th>User story</th><th>Use case</th><th>Màn hình (Screen)</th></tr>
+  <tr><td>BR-01</td><td>FR-04, FR-06, FR-09, FR-10, FR-11, FR-12, FR-14, FR-15, FR-20</td><td>US-04, US-06, US-09, US-10, US-11, US-12, US-14, US-19</td><td>UC-01, UC-02, UC-03, UC-04</td><td>W-01, W-02</td></tr>
+  <tr><td>BR-02</td><td>FR-06, FR-12, FR-16, FR-20, FR-23, NFR-03</td><td>US-06, US-12, US-15, US-19, US-22</td><td>UC-02, UC-03, UC-04</td><td>W-01, W-02</td></tr>
+  <tr><td>BR-03</td><td>FR-07, FR-12, FR-15, FR-19, FR-20</td><td>US-07, US-12, US-14, US-18, US-19</td><td>UC-02, UC-03, UC-04</td><td>W-01, W-02</td></tr>
+  <tr><td>BR-04</td><td>FR-08, FR-15</td><td>US-08, US-14</td><td>UC-02, UC-03</td><td>W-01</td></tr>
+  <tr><td>BR-05</td><td>FR-01, FR-02, FR-03, FR-05, NFR-04, NFR-05</td><td>US-01, US-02, US-03, US-05</td><td>UC-01</td><td>Không có màn (kết quả nằm ở báo cáo làm sạch)</td></tr>
+  <tr><td>BR-06</td><td>FR-13, FR-21, NFR-01, NFR-02, NFR-07</td><td>US-13, US-20</td><td>UC-03</td><td>Không có màn (kết quả nằm ở sổ chạy)</td></tr>
+  <tr><td>BR-07</td><td>FR-17, NFR-06</td><td>US-16</td><td>UC-05</td><td>W-01</td></tr>
+  <tr><td>BR-08</td><td>FR-18</td><td>US-17</td><td>UC-04</td><td>W-02, W-03</td></tr>
+  <tr><td>BR-09</td><td>FR-22</td><td>US-21</td><td>—</td><td>Không có màn (kết quả là báo cáo nghiên cứu)</td></tr>
+</table>
+
+<h2>3. Yêu cầu thay đổi (Change requests)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi thay đổi sau khi BRD có mốc chuẩn là một CR. Ghi trước / sau và mọi mã bị ảnh hưởng ở mọi tài liệu. CR chỉ có hiệu lực khi có quyết định ở 12; sau đó cập nhật mục 1.</p>
+</div>
+<p>Chưa có yêu cầu thay đổi nào, vì BRD chưa có mốc chuẩn (phiên bản 1.0).</p>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

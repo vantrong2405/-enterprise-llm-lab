@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Quy trình 1: Làm ra mô hình biết kiến thức doanh nghiệp (Model building)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi quy trình chính một mục. Vẽ hiện trạng đúng như đang diễn ra (kể cả "nhắn Zalo"), rồi vẽ mong muốn bằng ngôn ngữ nghiệp vụ. Tô đỏ điểm đau, xanh bước mới. Mọi nhánh phải đi tới một kết thúc.</p>
+</div>
+<h3>Hiện trạng (As-is)</h3>
+<pre class="mermaid">
+flowchart LR
+  A[Kiến thức doanh nghiệp<br/>nhiều dạng, rải rác] --> B[Không có quy trình biến thành dữ liệu train]
+  C[Mô hình mở có sẵn] --> D[Dùng nguyên bản + system prompt]
+  D --> E{Câu hỏi về kiến thức riêng?}
+  E -- Có --> F[Mô hình không biết, đoán hoặc bịa]
+  style B fill:#ffe4e6,stroke:#e11d48
+  style F fill:#ffe4e6,stroke:#e11d48
+</pre>
+<p><b>Điểm đau (Pain points):</b> chưa có quy trình làm sạch và gắn nguồn dữ liệu; mô hình gốc không biết kiến thức riêng và bịa khi không biết; không đo được mức đúng.</p>
+
+<h3>Mong muốn (To-be)</h3>
+<pre class="mermaid">
+flowchart LR
+  A[Kiến thức: văn bản, markdown,<br/>PDF, bảng/cơ sở dữ liệu] --> B[Nạp và gắn nguồn từng đoạn]
+  B --> C[Làm sạch, chuẩn hóa]
+  C --> D[Sinh và duyệt cặp hỏi-đáp kèm nguồn]
+  D --> E[Tách bộ eval giữ riêng]
+  C --> F[Pretrain tiếp trên Kaggle]
+  D --> G[Train hỏi-đáp bằng LoRA]
+  F --> G
+  G --> H{Đạt ngưỡng eval và nguồn kiểm chứng được?}
+  H -- Chưa --> D
+  H -- Đạt --> I[Nén INT8 / INT4, so chất lượng]
+  I --> J[Phục vụ qua endpoint]
+  style B fill:#dcfce7,stroke:#16a34a
+  style D fill:#dcfce7,stroke:#16a34a
+  style H fill:#dcfce7,stroke:#16a34a
+  style I fill:#dcfce7,stroke:#16a34a
+</pre>
+
+<h2>2. Quy trình 2: Hỏi và trả lời trong ứng dụng (Question answering)</h2>
+<h3>Hiện trạng (As-is)</h3>
+<p>Người dùng hỏi người khác hoặc tìm trong tài liệu thủ công. Nếu hỏi mô hình gốc thì nó không biết kiến thức riêng và có thể bịa, không có nguồn để kiểm tra.</p>
+<h3>Mong muốn (To-be)</h3>
+<p>Ứng dụng gửi câu hỏi tới endpoint. Mô hình (gốc cộng adapter, đã nén) trả lời từ kiến thức đã học, tuân theo RULES và POLICY ở system prompt, kèm nguồn. Câu ngoài phạm vi thì trả lời "không có thông tin". Lúc trả lời <b>không</b> tra cơ sở dữ liệu vector hay tài liệu (D-01).</p>
+
+<h2 data-optional>3. Nguyên nhân gốc (Root cause · 5 Whys)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Hỏi "vì sao" liên tiếp từ triệu chứng đến nguyên nhân sửa được bằng quy trình hoặc hệ thống.</p>
+</div>
+<ol>
+  <li>Vì sao ứng dụng trả lời sai về kiến thức doanh nghiệp? → Vì mô hình gốc chưa từng học kiến thức đó.</li>
+  <li>Vì sao chưa học? → Vì chưa có bộ dữ liệu train được chuẩn bị từ tài liệu doanh nghiệp.</li>
+  <li>Vì sao chưa có? → Vì tài liệu ở nhiều định dạng, lẫn nội dung thừa và mâu thuẫn, chưa có quy tắc làm sạch.</li>
+  <li>Vì sao khó kiểm tra đúng sai? → Vì chưa gắn nguồn cho từng đoạn và chưa có bộ eval riêng.</li>
+  <li><b>Nguyên nhân gốc:</b> thiếu quy trình biến tài liệu nhiều định dạng thành dữ liệu sạch có nguồn, kèm bộ đo mức đúng.</li>
+</ol>
+
+<h2>4. Phân tích khoảng trống (Gap analysis)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi năng lực một dòng, viết bằng ngôn ngữ nghiệp vụ. Không điền mã yêu cầu ở đây: việc năng lực nào được yêu cầu nào lấp nằm ở ma trận truy vết của 11.</p>
+</div>
+<table>
+  <tr><th>Năng lực (Capability)</th><th>Hiện trạng (As-is)</th><th>Mong muốn (To-be)</th></tr>
+  <tr><td>Nạp nhiều định dạng kiến thức</td><td>Không có</td><td>Nạp văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
+  <tr><td>Gắn nguồn cho từng đoạn</td><td>Không có</td><td>Mỗi đoạn truy được về tệp, trang hoặc mục, dòng hoặc bản ghi</td></tr>
+  <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được</td></tr>
+  <tr><td>Tạo dữ liệu hỏi-đáp</td><td>Không có</td><td>Cặp hỏi-đáp kèm nguồn, đã duyệt mẫu, đủ biến thể câu hỏi</td></tr>
+  <tr><td>Đo mức đúng</td><td>Không đo</td><td>Bộ eval giữ riêng, fact bịa, câu ngoài phạm vi</td></tr>
+  <tr><td>Nạp kiến thức vào mô hình</td><td>Mô hình gốc không biết</td><td>Pretrain tiếp và LoRA trên Kaggle bằng công cụ mở</td></tr>
+  <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn</td><td>Trả lời kèm nguồn; bộ kiểm tra tự động đối chiếu lúc đánh giá</td></tr>
+  <tr><td>Không bịa</td><td>Mô hình bịa khi không biết</td><td>Trả lời "không có thông tin" khi ngoài phạm vi, theo POLICY</td></tr>
+  <tr><td>Chạy nhẹ</td><td>Mô hình đầy đủ nặng</td><td>Bản nén INT8 và INT4 đã so chất lượng</td></tr>
+  <tr><td>Cắm vào ứng dụng</td><td>Không có endpoint</td><td>Endpoint kiểu OpenAI</td></tr>
+</table>
+
+<h2>5. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

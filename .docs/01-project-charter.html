@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Tóm tắt điều hành (Executive summary)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Viết sau cùng, đặt lên đầu. 3–4 câu đủ để nhà tài trợ quyết định: vấn đề, giải pháp, lợi ích, điều cần duyệt.</p>
+</div>
+<div class="callout">Doanh nghiệp muốn một mô hình ngôn ngữ (LLM) biết kiến thức nội bộ, cắm vào ứng dụng nào cũng hỏi đáp được. Yêu cầu khó nhất: <b>câu trả lời phải đúng, không bịa, và chứng minh được bằng nguồn</b>, giống NotebookLM. Dự án R&amp;D này xây quy trình làm ra mô hình đó: nhận kiến thức ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu), làm sạch và gắn nguồn cho từng đoạn, nạp kiến thức vào mô hình mở bằng pretrain tiếp rồi train hỏi-đáp (LoRA) trên Kaggle, đo bằng bộ kiểm tra nguồn tự động, nén (quantization) rồi phục vụ qua một endpoint. <b>Kiến thức nằm sẵn trong mô hình; lúc trả lời không dùng RAG hay cơ sở dữ liệu vector.</b> Dữ liệu mẫu là GitLab Handbook công khai. Mục đích là nắm vững cách làm, không cần mô hình tốt nhất. Chi phí ở mục 7. <b>Cần duyệt:</b> phạm vi đợt 1 (mục 5) và phương án B (mục 6).</div>
+
+<h2>2. Bối cảnh (Background)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>2–4 câu: khách hàng là ai, vận hành ra sao, vì sao dự án xuất hiện lúc này. Chưa nêu giải pháp.</p>
+</div>
+<p>Doanh nghiệp muốn có một mô hình LLM riêng, trả lời được câu hỏi về kiến thức của doanh nghiệp khi cắm vào các ứng dụng. Người được giao nghiên cứu cần hiểu tường tận cách xây dựng mô hình đó.</p>
+<p>Kiến thức của doanh nghiệp nằm ở nhiều dạng: văn bản, tệp markdown, PDF, bảng và cơ sở dữ liệu. Báo cáo này dùng <b>GitLab Handbook</b> (công khai, giấy phép CC BY-SA 4.0) làm dữ liệu mẫu để chứng minh quy trình.</p>
+
+<h2>3. Vấn đề (Problem statement)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Ai gặp vấn đề, đang xoay xở thế nào, cái giá phải trả. Chỉ ghi điều đã thấy hoặc có số liệu; điều giả định ghi rõ "giả định".</p>
+</div>
+<div class="callout"><b>Vấn đề cốt lõi:</b> mô hình LLM chung không biết kiến thức riêng của doanh nghiệp, và khi không biết thì nó <b>bịa một cách tự tin</b>. Ứng dụng nội bộ không thể dùng một câu trả lời mà không ai kiểm chứng được. Doanh nghiệp chưa có quy trình làm ra mô hình riêng.</div>
+<ul>
+  <li><b>Ai gặp:</b> người dùng ứng dụng nội bộ cần hỏi đáp về quy định, quy trình, sản phẩm của doanh nghiệp; người được giao R&amp;D.</li>
+  <li><b>Đang xoay xở:</b> chưa có. Giả định: hiện hỏi người hoặc tra tài liệu thủ công.</li>
+  <li><b>Cái giá:</b> trả lời sai hoặc bịa dẫn tới làm sai quy định. Chưa đo được; cần xác nhận với người giao việc.</li>
+  <li><b>Khó nhất 1:</b> mô hình phải trả lời đúng, không bịa, và mọi câu trả lời phải chỉ ra được nguồn để người dùng tự kiểm tra.</li>
+  <li><b>Khó nhất 2:</b> dữ liệu doanh nghiệp ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu) và việc làm sạch đầu vào, đầu ra để train. Phần chạy train có công cụ mã nguồn mở hỗ trợ sẵn.</li>
+</ul>
+
+<h2>4. Mục tiêu kinh doanh (Business objectives)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi mục tiêu đo được: thước đo, số hiện tại (baseline), chỉ tiêu. Số chưa đo thật ghi "ước tính".</p>
+</div>
+<table>
+  <tr><th>Mã (ID)</th><th>Mục tiêu (Objective)</th><th>Thước đo (Measure)</th><th>Hiện tại (Baseline)</th><th>Chỉ tiêu (Target)</th></tr>
+  <tr><td><span class="id">OBJ-1</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp</td><td>Tỷ lệ câu đúng trên bộ eval giữ riêng (cỡ và cách chấm ở BRL-03, BRL-13)</td><td>Chưa đo; đo trên mô hình gốc ở bước đầu</td><td>Theo BRL-04 (đề xuất, chờ duyệt)</td></tr>
+  <tr><td><span class="id">OBJ-2</span></td><td>Câu trả lời chứng minh được bằng nguồn</td><td>Tỷ lệ câu trả lời có nguồn trích dẫn tồn tại trong tài liệu và đoạn đó thật sự ủng hộ câu trả lời (kiểm tra tự động bằng kho tài liệu chỉ lúc đánh giá, không dùng khi trả lời; duyệt mẫu bằng tay)</td><td>0% (mô hình gốc không trích nguồn)</td><td>Theo BRL-05 (đề xuất)</td></tr>
+  <tr><td><span class="id">OBJ-3</span></td><td>Không bịa</td><td>(a) Tỷ lệ câu ngoài phạm vi được trả lời "không có thông tin"; (b) tỷ lệ câu trả lời chứa khẳng định không có trong nguồn</td><td>Chưa đo</td><td>Theo BRL-06 (đề xuất)</td></tr>
+  <tr><td><span class="id">OBJ-4</span></td><td>Chứng minh mô hình học từ dữ liệu của mình</td><td>Tỷ lệ đúng trên các fact bịa (số lượng ở BRL-07; mô hình gốc chưa từng thấy), đặt ở cả 4 dạng nguồn</td><td>Khoảng 0% (ước tính)</td><td>Theo BRL-07 (đề xuất)</td></tr>
+  <tr><td><span class="id">OBJ-5</span></td><td>Nhận được nhiều định dạng nguồn</td><td>Số định dạng nạp vào pipeline và gắn được nguồn (tệp, trang/mục, dòng/bản ghi)</td><td>0</td><td>4: văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
+  <tr><td><span class="id">OBJ-6</span></td><td>Nắm và tái dùng được quy trình</td><td>Số lần người khác chạy lại pipeline từ tài liệu và ra kết quả tương đương</td><td>0</td><td>1 lần thành công</td></tr>
+  <tr><td><span class="id">OBJ-7</span></td><td>Nén mô hình mà giữ chất lượng</td><td>Chênh điểm eval giữa bản INT4 và bản gốc</td><td>Chưa đo</td><td>Theo BRL-08 (đề xuất)</td></tr>
+</table>
+
+<h2 id="pham-vi">5. Phạm vi (Scope)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Đây là nơi duy nhất ghi phạm vi. Ba cột: làm ở đợt này, để đợt sau, không làm trong dự án này. Tài liệu khác chỉ liên kết về đây. Nếu đã có mockup, trang này được nhúng vào trình xem mockup (mục <i>Tài liệu</i>) để người đọc xem phạm vi, màn hình và luồng cùng một chỗ.</p>
+</div>
+<div class="grid-3">
+  <div class="card mb-0">
+    <p class="font-semibold text-emerald-800 mb-2">Đợt 1 (Now)</p>
+    <ul class="mb-0">
+      <li>Pipeline dữ liệu nhiều định dạng: văn bản, markdown, PDF (kể cả bảng), bảng/cơ sở dữ liệu. Mỗi đoạn được gắn nguồn (tệp, trang hoặc mục, dòng hoặc bản ghi)</li>
+      <li>Làm sạch, chuẩn hóa đầu vào/đầu ra, sinh và duyệt cặp hỏi-đáp có kèm nguồn, tách bộ eval</li>
+      <li>Dữ liệu mẫu: GitLab Handbook (mảng HR và chính sách), một phần xuất sang PDF và bảng, cộng fact bịa đặt ở cả 4 dạng nguồn</li>
+      <li>Nạp kiến thức vào mô hình: pretrain tiếp (continued pretraining) trên kho tài liệu sạch, rồi train cặp hỏi-đáp (SFT). Dùng LoRA/QLoRA và công cụ mở có sẵn (Unsloth, Axolotl, LLaMA-Factory hoặc TRL), chạy trên Kaggle</li>
+      <li>Mô hình học cách trả lời kèm nguồn và từ chối khi không biết</li>
+      <li>Bộ kiểm tra nguồn tự động, chỉ dùng lúc đánh giá: tra nguồn mô hình trích trong kho tài liệu và kiểm tra đoạn đó ủng hộ câu trả lời. Lúc chạy thật, mô hình tự trả lời, không tra tài liệu</li>
+      <li>Quantization sau train: INT8 và INT4 (GPTQ hoặc AWQ cho 4-bit; GGUF cho Ollama, ví dụ Q8_0 và Q4_K_M), so chất lượng với bản gốc</li>
+      <li>Đánh giá, endpoint kiểu OpenAI (Ollama hoặc vLLM), system prompt RULES và POLICY</li>
+      <li>Tài liệu pipeline</li>
+    </ul>
+  </div>
+  <div class="card mb-0">
+    <p class="font-semibold text-amber-900 mb-2">Để sau (Later · đợt 2)</p>
+    <ul class="mb-0">
+      <li>Dữ liệu thật của doanh nghiệp (chạy lại pipeline)</li>
+      <li>OCR cho PDF dạng ảnh quét</li>
+      <li>Nghiên cứu fine-tune MoE trên một mô hình MoE nhỏ có sẵn</li>
+      <li>Nghiên cứu BitNet 1.58-bit (cần train theo kiểu riêng, không nén thẳng từ mô hình có sẵn)</li>
+      <li>Pretrain bản thu nhỏ để hiểu quy trình</li>
+    </ul>
+  </div>
+  <div class="card mb-0">
+    <p class="font-semibold text-rose-800 mb-2">Không làm (Never)</p>
+    <ul class="mb-0">
+      <li>RAG, cơ sở dữ liệu vector hoặc tra tài liệu lúc trả lời</li>
+      <li>Pretrain từ đầu quy mô lớn (tốn hàng triệu USD GPU)</li>
+      <li>Train MoE từ đầu</li>
+      <li>Mô hình đặc (dense) trên 8 tỷ tham số</li>
+      <li>Giao diện ứng dụng (task riêng, chỉ cần endpoint)</li>
+      <li>Đưa dữ liệu nhạy cảm của doanh nghiệp lên Kaggle</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="phuong-an">6. Phương án đã cân nhắc (Options considered)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Ít nhất 2 phương án, kể cả giữ nguyên hiện trạng. Ghi lý do loại. Quyết định cuối ghi ở 12 và trỏ về đây.</p>
+</div>
+<table>
+  <tr><th>Phương án (Option)</th><th>Mô tả (Description)</th><th>Chi phí (Cost)</th><th>Mức phù hợp (Fit)</th><th>Kết luận (Outcome)</th></tr>
+  <tr><td>A. Giữ nguyên: dùng mô hình gốc + system prompt</td><td>Không train, chỉ viết prompt</td><td>Không</td><td>Mô hình không biết kiến thức riêng, không đạt mục tiêu</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
+  <tr><td>B. Mô hình mở + pretrain kiến thức doanh nghiệp + LoRA, trả lời kèm nguồn</td><td>Chuỗi: mô hình gốc → pretrain tiếp trên kho tài liệu → train hỏi-đáp → system prompt (RULES + POLICY). Kiến thức nằm trong mô hình. Mô hình trích nguồn; bộ kiểm tra tự động đối chiếu nguồn trích với kho tài liệu lúc đánh giá. Nén INT8/INT4 để chạy nhẹ</td><td>Xem mục 7</td><td>Đúng yêu cầu "tự trả lời", làm được trên Kaggle. Hạn chế: mô hình vẫn có thể trích nguồn sai và không thể đảm bảo tuyệt đối; mức sai được đo và báo cáo ở OBJ-2 và OBJ-3</td><td><span class="b b-amber">Đề xuất chọn (Proposed)</span></td></tr>
+  <tr><td>C. RAG (mô hình + truy xuất tài liệu)</td><td>Tìm đoạn tài liệu liên quan rồi trả lời từ đoạn đó</td><td>Xem mục 7</td><td>Chứng minh nguồn chắc hơn, nhưng kiến thức không nằm trong mô hình, trái yêu cầu của người giao việc</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
+  <tr><td>D. Pretrain từ đầu</td><td>Train mô hình mới từ dữ liệu thô</td><td>Rất cao</td><td>Quá sức với Kaggle miễn phí</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
+</table>
+
+<h2>7. Chi phí và lợi ích (Cost and benefit)</h2>
+<table>
+  <tr><th>Hạng mục (Item)</th><th>Ước tính (Estimate)</th></tr>
+  <tr><td>Nền tảng train: Kaggle miễn phí (GPU 2×T4, hạn mức theo tuần, mỗi phiên tối đa 12 giờ)</td><td>0 đ. Hạn mức cần kiểm tra lại khi bắt đầu.</td></tr>
+  <tr><td>Công sức: 1 người, từ chọn mảng dữ liệu đến tài liệu pipeline</td><td>Chưa ước tính; cần người giao việc chốt thời gian</td></tr>
+  <tr><td>Dữ liệu mẫu: GitLab Handbook (CC BY-SA 4.0)</td><td>0 đ</td></tr>
+  <tr><td><b>Lợi ích (Benefit)</b></td><td><b>Không quy ra tiền.</b> Có quy trình và năng lực làm mô hình riêng cho doanh nghiệp.</td></tr>
+</table>
+
+<h2 id="moc-chinh">8. Mốc chính (High-level milestones)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Nơi duy nhất ghi ngày dự kiến. Việc chuyển đổi (05) và quyết định hoãn (03) trỏ về các mốc ở đây.</p>
+</div>
+<table>
+  <tr><th>Mốc (Milestone)</th><th>Ngày dự kiến (Target date)</th><th>Điều kiện hoàn thành (Exit criteria)</th></tr>
+  <tr><td>Duyệt proposal và phạm vi</td><td>Chưa chốt</td><td>Người giao việc trả lời các câu hỏi ở 03 và ký duyệt</td></tr>
+  <tr><td>Chọn mảng dữ liệu, nạp 4 định dạng và gắn nguồn</td><td>Chưa chốt (đề xuất 1–2 tuần sau duyệt)</td><td>Mỗi đoạn tài liệu có mã nguồn truy được về tệp, trang/mục, dòng/bản ghi; quy tắc làm sạch được ghi lại</td></tr>
+  <tr><td>Bộ cặp hỏi-đáp và bộ eval</td><td>Chưa chốt</td><td>Q&amp;A đã duyệt mẫu; bộ eval tách riêng, chưa lẫn vào dữ liệu train</td></tr>
+  <tr><td>Train LoRA, bộ kiểm tra nguồn và đánh giá</td><td>Chưa chốt</td><td>Có adapter, kết quả eval so với mô hình gốc, và tỷ lệ câu trả lời có nguồn kiểm chứng được</td></tr>
+  <tr><td>Quantization và phục vụ qua endpoint</td><td>Chưa chốt</td><td>Bản INT8 và INT4 chạy được; so chất lượng với bản gốc</td></tr>
+  <tr><td>Tài liệu pipeline</td><td>Chưa chốt</td><td>Người khác chạy lại được</td></tr>
+</table>
+
+<h2>9. Rủi ro lúc khởi động (Key risks at initiation)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Ảnh chụp lúc duyệt điều lệ, không sửa về sau. Rủi ro mới hoặc thay đổi theo dõi ở 12.</p>
+</div>
+<table>
+  <tr><th>Rủi ro (Risk)</th><th>Khả năng (Likelihood)</th><th>Ảnh hưởng (Impact)</th><th>Cách xử lý (Mitigation)</th></tr>
+  <tr><td>Dữ liệu doanh nghiệp bẩn hoặc mâu thuẫn, làm sạch tốn nhiều công hơn dự kiến</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Coi dữ liệu là trục chính; ghi quy tắc làm sạch kiểm tra được; duyệt mẫu Q&amp;A</td></tr>
+  <tr><td>Mô hình bịa câu trả lời khi hỏi ngoài phạm vi</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Thêm câu ngoài phạm vi vào dữ liệu train, policy "không biết thì nói không biết", đo ở eval</td></tr>
+  <tr><td>Mô hình trích nguồn bịa hoặc trích đúng tệp nhưng đoạn không ủng hộ câu trả lời</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Bộ kiểm tra tự động tra nguồn trong kho tài liệu và đối chiếu nội dung; duyệt mẫu bằng tay; ghi rõ mức sai còn lại trong báo cáo</td></tr>
+  <tr><td>PDF và bảng trích xuất sai (mất bảng, sai thứ tự, ảnh quét), dẫn tới nguồn sai</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Kiểm tra mẫu từng định dạng sau khi nạp; PDF ảnh quét để đợt sau</td></tr>
+  <tr><td>Fact lọt từ train sang eval, điểm cao giả</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Tách bộ eval trước khi sinh biến thể câu hỏi</td></tr>
+  <tr><td>Kiến thức cũ khi tài liệu đổi, phải train lại</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Tự động hóa pipeline để chạy lại nhanh khi tài liệu đổi</td></tr>
+  <tr><td>Giới hạn Kaggle: phiên 12 giờ, mất file trong phiên tương tác khi hết phiên (lưu phiên bản thì giữ được thư mục output), hạn mức theo tuần</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Lưu checkpoint và adapter ra ngoài thường xuyên; chọn mô hình 3B trước</td></tr>
+  <tr><td>Nén xuống INT4 làm giảm chất lượng</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Đo eval trước và sau khi nén; giữ bản INT8 làm phương án an toàn</td></tr>
+  <tr><td>Dữ liệu tiếng Anh trong khi doanh nghiệp dùng tiếng Việt</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chọn mô hình hỗ trợ tiếng Việt; eval cả hai ngôn ngữ ở vòng 2</td></tr>
+  <tr><td>Mô hình gốc đã biết GitLab Handbook từ lúc pretrain, nên điểm cao mà không do training</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo mô hình gốc trước; chỉ tiêu theo mức tăng so với mô hình gốc; fact bịa là bằng chứng chính (BRL-07)</td></tr>
+  <tr><td>Fine-tune trên kiến thức mới làm mô hình bịa hoặc từ chối nhầm nhiều hơn; LoRA học kiến thức mới kém train toàn bộ (theo một số nghiên cứu, cần kiểm lại)</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo từ chối nhầm và quên kiến thức chung; thử rank LoRA cao hơn hoặc train toàn bộ mô hình nhỏ</td></tr>
+  <tr><td>Dữ liệu dạng bảng/cơ sở dữ liệu: mô hình nhớ kém số liệu theo dòng, không tổng hợp (đếm, tính tổng) được, dữ liệu đổi thường xuyên</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng bảng cho sự thật từng dòng; phép tổng hợp để ngoài phạm vi; hỏi người giao việc nguồn thật (Q-10)</td></tr>
+</table>
+
+<h2>10. Vai trò (Roles)</h2>
+<p>Danh sách bên liên quan và phân vai ở <a href="02-stakeholders-raci.html">02</a>. Vai trò của một số người còn cần xác nhận (Q-07).</p>
+
+<h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo cách hỏi, thêm mẫu số và cách chấm, hạ lời hứa về nguồn, thêm rủi ro, bỏ "đã chọn" khi chưa duyệt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

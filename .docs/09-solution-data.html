@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2 data-optional>1. Mục tiêu chất lượng (Quality priorities)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Xếp hạng 3–5 NFR quan trọng nhất cho thiết kế. Chỉ trích mã, ngưỡng nằm ở 06.</p>
+</div>
+<table>
+  <tr><th>Ưu tiên (Priority)</th><th>Yêu cầu (Requirement)</th><th>Vì sao đứng đầu (Why first)</th></tr>
+  <tr><td>1</td><td>FR-16</td><td>Không kiểm chứng được nguồn thì câu trả lời không dùng được, đúng điều dự án muốn chứng minh</td></tr>
+  <tr><td>2</td><td>NFR-03</td><td>Truy vết cặp hỏi-đáp về đoạn nguồn là nền cho mọi kiểm chứng</td></tr>
+  <tr><td>3</td><td>NFR-01</td><td>Kết quả không tái lập được thì không chứng minh được gì</td></tr>
+  <tr><td>4</td><td>NFR-02</td><td>Giới hạn GPU và phiên Kaggle quyết định cỡ mô hình và cách train</td></tr>
+</table>
+
+<h2>2. Bối cảnh hệ thống (System context · C4 level 1)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Hệ thống ở giữa, người dùng và hệ thống ngoài xung quanh. Không ghi thao tác trên mũi tên: ai làm gì nằm ở ma trận quyền 06.</p>
+</div>
+<pre class="mermaid">
+flowchart LR
+  TH([Người thực hiện R&amp;D]) --> S
+  S[Pipeline và dịch vụ mô hình]
+  S --> KG[(Kaggle)]
+  S --> HF[(Hugging Face)]
+  UD([Ứng dụng nội bộ]) --> S
+  ND([Người dùng cuối]) --> UD
+  GL[(GitLab Handbook<br/>dữ liệu mẫu)] --> S
+</pre>
+
+<h2>3. Khối triển khai (Containers · C4 level 2)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mục 3–6 do đội phát triển điền; BA chỉ kiểm tra mỗi khối có lý do từ yêu cầu.</p>
+</div>
+<table>
+  <tr><th>Khối (Container)</th><th>Công nghệ (Technology)</th><th>Trách nhiệm (Responsibility)</th></tr>
+  <tr><td>Notebook chuẩn bị dữ liệu</td><td>Python trên Kaggle; bộ nạp theo định dạng (ứng viên: thư viện đọc PDF, markdown, CSV/SQLite), chốt khi bắt đầu</td><td>Nạp, gắn nguồn, làm sạch, sinh hỏi-đáp, tách eval (FR-01 đến FR-10)</td></tr>
+  <tr><td>Notebook train</td><td>Unsloth, Axolotl, LLaMA-Factory hoặc TRL; chốt khi bắt đầu</td><td>Pretrain tiếp và LoRA/QLoRA (FR-11, FR-12), lưu checkpoint (FR-13)</td></tr>
+  <tr><td>Kho dữ liệu và mô hình</td><td>Kaggle Dataset, Hugging Face</td><td>Giữ kho đoạn, tập train, bộ eval, adapter ngoài phiên (BRL-10)</td></tr>
+  <tr><td>Bộ đánh giá và kiểm tra nguồn</td><td>Python</td><td>Chạy eval, kiểm tra nguồn, lập báo cáo (FR-14 đến FR-16)</td></tr>
+  <tr><td>Dịch vụ phục vụ</td><td>Ollama (chỉ chạy GGUF) hoặc vLLM; chốt khi bắt đầu</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19)</td></tr>
+</table>
+
+<h2>4. Hướng giải pháp (Solution strategy)</h2>
+<table>
+  <tr><th>Nhu cầu (Need)</th><th>Cách làm (Approach)</th><th>Căn cứ (Basis)</th></tr>
+  <tr><td>Train không tốn tiền GPU</td><td>Dùng Kaggle; LoRA/QLoRA trên mô hình không quá 8 tỷ tham số, bắt đầu từ cỡ 3B</td><td>D-03, D-04, BRL-09</td></tr>
+  <tr><td>Phiên Kaggle hết thì mất file</td><td>Lưu checkpoint và adapter ra Kaggle Dataset hoặc Hugging Face sau mỗi giai đoạn</td><td>BRL-10, FR-13</td></tr>
+  <tr><td>Điểm eval không bị cao giả</td><td>Tách bộ eval theo mã đoạn nguồn trước khi sinh biến thể; kiểm tra không đoạn nào ở cả hai tập</td><td>FR-10</td></tr>
+  <tr><td>Chứng minh nguồn mà không dùng RAG</td><td>Mô hình học trích nguồn; một bộ kiểm tra riêng tra nguồn trong kho tài liệu, chỉ chạy lúc đánh giá</td><td>D-01, BRL-01, FR-16</td></tr>
+  <tr><td>Dữ liệu nhiều định dạng</td><td>Mỗi định dạng một bộ nạp, cùng cho ra định dạng đoạn chung gồm văn bản và vị trí nguồn</td><td>FR-01, FR-02, FR-03</td></tr>
+  <tr><td>Chạy lại được</td><td>Ghi dữ liệu vào, tham số, phiên bản công cụ và kết quả cho từng lần chạy</td><td>FR-21, NFR-01</td></tr>
+</table>
+
+<h2 data-optional>5. Khối chức năng (Building blocks)</h2>
+<table>
+  <tr><th>Khối (Module)</th><th>Yêu cầu (Requirements)</th></tr>
+  <tr><td>Nạp và làm sạch dữ liệu</td><td>FR-01 → FR-05</td></tr>
+  <tr><td>Hỏi-đáp và bộ eval</td><td>FR-06 → FR-10</td></tr>
+  <tr><td>Train</td><td>FR-11 → FR-13</td></tr>
+  <tr><td>Đánh giá và kiểm tra nguồn</td><td>FR-14 → FR-16</td></tr>
+  <tr><td>Nén và phục vụ</td><td>FR-17 → FR-20</td></tr>
+  <tr><td>Ghi chép và nghiên cứu</td><td>FR-21, FR-22</td></tr>
+</table>
+
+<h2>6. Luồng chạy (Runtime view)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Chỉ vẽ 1–3 tình huống dễ sai nhất.</p>
+</div>
+<h3>Kiểm tra nguồn lúc đánh giá (UC-03, FR-16)</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor TH as Người thực hiện
+  participant NB as Notebook đánh giá
+  participant M as Mô hình đã train
+  participant K as Kho đoạn
+  TH->>NB: Chạy bộ eval
+  NB->>M: Câu hỏi eval (không kèm tài liệu)
+  M-->>NB: Câu trả lời kèm nguồn
+  NB->>K: Tra nguồn mô hình trích
+  K-->>NB: Đoạn nguồn hoặc không tìm thấy
+  NB->>NB: Đối chiếu đoạn với câu trả lời
+  NB-->>TH: Tỷ lệ đúng, nguồn kiểm chứng được, từ chối, bịa
+</pre>
+
+<h2 data-optional>7. Khái niệm xuyên suốt (Cross-cutting concepts)</h2>
+<table>
+  <tr><th>Khái niệm (Concept)</th><th>Căn cứ (Basis)</th></tr>
+  <tr><td>Gắn nguồn cho mọi đoạn và mọi cặp hỏi-đáp</td><td>BRL-02, NFR-03</td></tr>
+  <tr><td>Sổ ghi mỗi lần chạy</td><td>FR-21, NFR-01</td></tr>
+  <tr><td>Giấy phép dữ liệu và mô hình</td><td>BRL-11, NFR-04</td></tr>
+  <tr><td>Dữ liệu nhạy cảm không rời môi trường cho phép</td><td>BRL-11, NFR-05; cột nhạy cảm ở mục 9</td></tr>
+</table>
+
+<h2>8. Mô hình dữ liệu (Entity-relationship diagram)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mức khái niệm: đối tượng nghiệp vụ và quan hệ. Kiểu dữ liệu ở từ điển (mục 9).</p>
+</div>
+<pre class="mermaid">
+erDiagram
+  SOURCE_FILE ||--|{ CHUNK : "chứa"
+  CHUNK ||--o{ QA_PAIR : "sinh ra"
+  RUN ||--o{ MODEL_VERSION : "tạo"
+  MODEL_VERSION ||--o{ EVAL_RESULT : "được chấm"
+  MODEL_VERSION ||--o| MODEL_VERSION : "nén từ"
+  QA_PAIR }o--o{ RUN : "dùng để train"
+  CHUNK }o--o{ RUN : "dùng để pretrain"
+  QA_PAIR }o--o{ EVAL_RESULT : "được chấm trong"
+</pre>
+
+<h2>9. Từ điển dữ liệu (Data dictionary)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi đối tượng một bảng. Ràng buộc nghiệp vụ trích mã BRL, không ghi lại giá trị. Cột PII đánh dấu trường có thể chứa dữ liệu cá nhân (BRL-11). Đối tượng chưa viết vẫn liệt kê ở bảng tổng.</p>
+</div>
+<table>
+  <tr><th>Đối tượng (Entity)</th><th>Ý nghĩa (Meaning)</th><th>Từ điển (Dictionary)</th></tr>
+  <tr><td>CHUNK</td><td>Đoạn dữ liệu đã gắn nguồn</td><td><span class="b b-green">Đã viết (Done)</span></td></tr>
+  <tr><td>QA_PAIR</td><td>Cặp hỏi-đáp</td><td><span class="b b-green">Đã viết (Done)</span></td></tr>
+  <tr><td>SOURCE_FILE, RUN, MODEL_VERSION, EVAL_RESULT</td><td>Tệp nguồn, lần chạy, phiên bản mô hình, kết quả chấm</td><td><span class="b b-gray">Chưa viết (To do)</span></td></tr>
+</table>
+
+<h3>CHUNK — Đoạn dữ liệu</h3>
+<table>
+  <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Bắt buộc (Required)</th><th>Ràng buộc (Constraint)</th><th>Mô tả (Description)</th><th>Ví dụ (Example)</th><th>PII</th></tr>
+  <tr><td class="mono">id</td><td>Chuỗi</td><td>Có</td><td>Khóa chính, duy nhất</td><td>Mã đoạn</td><td>policy-pdf-p3-01</td><td>Không</td></tr>
+  <tr><td class="mono">source_file_id</td><td>Mã</td><td>Có</td><td>Tham chiếu SOURCE_FILE.id</td><td>Tệp nguồn</td><td>policy.pdf</td><td>Không</td></tr>
+  <tr><td class="mono">format</td><td>Liệt kê</td><td>Có</td><td>Văn bản · Markdown · PDF · Bảng</td><td>Định dạng nguồn</td><td>PDF</td><td>Không</td></tr>
+  <tr><td class="mono">locator</td><td>Chuỗi</td><td>Có</td><td>BRL-02: trang hoặc mục, dòng hoặc khóa bản ghi</td><td>Vị trí trong nguồn</td><td>trang 3</td><td>Không</td></tr>
+  <tr><td class="mono">text</td><td>Văn bản</td><td>Có</td><td>Đã làm sạch (FR-04)</td><td>Nội dung đoạn</td><td>Nhân viên có 17 ngày phép mỗi năm.</td><td><span class="b b-amber">Theo nhãn nguồn (Per source)</span></td></tr>
+  <tr><td class="mono">state</td><td>Liệt kê</td><td>Có</td><td>Theo sơ đồ trạng thái ở 06</td><td>Trạng thái hiện tại</td><td>Đã làm sạch</td><td>Không</td></tr>
+  <tr><td class="mono">used_in_pretrain</td><td>Có/Không</td><td>Có</td><td>Mọi đoạn đã làm sạch đều dùng để pretrain tiếp (BRL-03)</td><td>Đã dùng để pretrain chưa</td><td>Có</td><td>Không</td></tr>
+  <tr><td class="mono">sensitive</td><td>Có/Không</td><td>Có</td><td>BRL-11: Có thì không gửi lên Kaggle</td><td>Cờ nhạy cảm</td><td>Không</td><td>Không</td></tr>
+  <tr><td class="mono">synthetic</td><td>Có/Không</td><td>Có</td><td>Có với fact bịa (BRL-07)</td><td>Có phải fact bịa</td><td>Không</td><td>Không</td></tr>
+</table>
+
+<h3>QA_PAIR — Cặp hỏi-đáp</h3>
+<table>
+  <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Bắt buộc (Required)</th><th>Ràng buộc (Constraint)</th><th>Mô tả (Description)</th><th>Ví dụ (Example)</th><th>PII</th></tr>
+  <tr><td class="mono">id</td><td>Chuỗi</td><td>Có</td><td>Khóa chính</td><td>Mã cặp</td><td>qa-00042</td><td>Không</td></tr>
+  <tr><td class="mono">chunk_id</td><td>Mã</td><td>Có, trừ câu ngoài phạm vi</td><td>Tham chiếu CHUNK.id; mất nguồn thì bị loại (FR-06)</td><td>Đoạn nguồn</td><td>policy-pdf-p3-01</td><td>Không</td></tr>
+  <tr><td class="mono">question</td><td>Văn bản</td><td>Có</td><td></td><td>Câu hỏi</td><td>Nhân viên có bao nhiêu ngày phép?</td><td>Không</td></tr>
+  <tr><td class="mono">answer</td><td>Văn bản</td><td>Có</td><td>Kèm nguồn, hoặc "không có thông tin" nếu ngoài phạm vi</td><td>Câu trả lời mẫu</td><td>17 ngày. Nguồn: policy.pdf, trang 3</td><td>Không</td></tr>
+  <tr><td class="mono">kind</td><td>Liệt kê</td><td>Có</td><td>Trong phạm vi · Ngoài phạm vi · Fact bịa</td><td>Loại cặp</td><td>Trong phạm vi</td><td>Không</td></tr>
+  <tr><td class="mono">paraphrase_group</td><td>Mã</td><td>Có</td><td>Các cách hỏi cùng một thông tin chung nhóm; một số cách hỏi của nhóm được giữ cho eval (BRL-03)</td><td>Nhóm biến thể</td><td>g-017</td><td>Không</td></tr>
+  <tr><td class="mono">review</td><td>Liệt kê</td><td>Có</td><td>Chưa duyệt · Chấp nhận · Loại (BRL-12)</td><td>Kết quả duyệt</td><td>Chấp nhận</td><td>Không</td></tr>
+  <tr><td class="mono">split</td><td>Liệt kê</td><td>Có</td><td>Train · Eval (BRL-03)</td><td>Thuộc tập nào</td><td>Train</td><td>Không</td></tr>
+</table>
+
+<h2>10. Rủi ro kỹ thuật (Technical risks)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Chỉ rủi ro chưa được hướng giải pháp ở mục 4 xử lý. Rủi ro dự án ghi ở 12.</p>
+</div>
+<table>
+  <tr><th>Rủi ro (Risk)</th><th>Ảnh hưởng (Impact)</th><th>Hướng xử lý (Mitigation)</th></tr>
+  <tr><td>Mô hình trích nguồn sai định dạng, bộ kiểm tra không đọc được</td><td>Tỷ lệ nguồn kiểm chứng được thấp giả</td><td>Cố định định dạng trích nguồn trong dữ liệu train và trong RULES (FR-19)</td></tr>
+  <tr><td>Hạn mức GPU theo tuần hết giữa vòng thử</td><td>Chậm tiến độ</td><td>Chọn mô hình 3B trước; ghi mỗi lần chạy để không chạy lặp (FR-21)</td></tr>
+  <tr><td>Công cụ nén không hỗ trợ kiến trúc mô hình đã chọn</td><td>Không có bản INT4</td><td>Thử công cụ khác (GPTQ, AWQ cho 4-bit; GGUF Q8_0, Q4_K_M cho Ollama); giữ INT8 (UC-05.AF.1, UC-05.EX.1)</td></tr>
+  <tr><td>Chưa có số liệu độ trễ phục vụ</td><td>Chưa biết có đủ nhanh cho ứng dụng</td><td>Đo ở NFR-06 sau khi có bản nén</td></tr>
+  <tr><td>Kho dữ liệu dạng bảng: mô hình nhớ kém số liệu theo dòng và không tổng hợp được</td><td>Trả lời sai số liệu hoặc câu hỏi đếm, tính tổng</td><td>Chỉ dùng bảng cho sự thật từng dòng; phép tổng hợp để ngoài phạm vi; hỏi người giao việc nguồn thật (Q-10)</td></tr>
+  <tr><td>Mô hình gốc đã biết dữ liệu mẫu</td><td>Điểm cao mà không do training</td><td>Đo mô hình gốc trước (FR-14); fact bịa là bằng chứng chính (BRL-07)</td></tr>
+  <tr><td>T4 không hỗ trợ BF16 gốc</td><td>Chọn sai độ chính xác khi train</td><td>Dùng FP16 hoặc 4-bit; kiểm lại khi bắt đầu</td></tr>
+</table>
+
+<h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: bỏ tách đoạn eval khỏi CHUNK, thêm quan hệ pretrain và eval, thêm rủi ro</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu. Công nghệ ghi dạng ứng viên, chốt khi bắt đầu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>
