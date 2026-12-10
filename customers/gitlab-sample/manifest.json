@@ -1,0 +1,119 @@
+{
+ "docs": [
+  {
+   "doc_id": "hb-time-off-types",
+   "path": "raw/hb-time-off-types.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/time-off-types.md"
+  },
+  {
+   "doc_id": "hb-leave-types",
+   "path": "raw/hb-leave-types.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/leave-types.md"
+  },
+  {
+   "doc_id": "hb-time-away",
+   "path": "raw/hb-time-away.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/time-away-philosophy.md"
+  },
+  {
+   "doc_id": "hb-anti-harassment",
+   "path": "raw/hb-anti-harassment.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/anti-harassment.md"
+  },
+  {
+   "doc_id": "hb-acceptable-use",
+   "path": "raw/hb-acceptable-use.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/acceptable-use-policy.md"
+  },
+  {
+   "doc_id": "hb-probation",
+   "path": "raw/hb-probation.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/contracts-probation-periods.md"
+  },
+  {
+   "doc_id": "hb-promotions",
+   "path": "raw/hb-promotions.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/promotions-transfers.md"
+  },
+  {
+   "doc_id": "hb-relocation",
+   "path": "raw/hb-relocation.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/relocation.md"
+  },
+  {
+   "doc_id": "hb-visas",
+   "path": "raw/hb-visas.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/visas.md"
+  },
+  {
+   "doc_id": "hb-incentives",
+   "path": "raw/hb-incentives.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/incentives.md"
+  },
+  {
+   "doc_id": "hb-stock-options",
+   "path": "raw/hb-stock-options.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/stock-options.md"
+  },
+  {
+   "doc_id": "hb-benefits",
+   "path": "raw/hb-benefits.md",
+   "type": "md",
+   "licence": "CC BY-SA 4.0 (unverified, see doc 14)",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/benefits/general-and-entity-benefits/_index.md"
+  },
+  {
+   "is_fabricated": true,
+   "licence": "synthetic",
+   "doc_id": "fab-handbook",
+   "path": "fab/fab-handbook.md",
+   "type": "md"
+  },
+  {
+   "is_fabricated": true,
+   "licence": "synthetic",
+   "doc_id": "fab-policy",
+   "path": "fab/fab-policy.pdf",
+   "type": "pdf"
+  },
+  {
+   "is_fabricated": true,
+   "licence": "synthetic",
+   "doc_id": "fab-benefits",
+   "path": "fab/fab-benefits.csv",
+   "type": "tbl",
+   "key_col": "code"
+  },
+  {
+   "is_fabricated": true,
+   "licence": "synthetic",
+   "doc_id": "fab-hr.perks",
+   "path": "fab/fab-hr.db",
+   "type": "db",
+   "table": "perks",
+   "key_col": "code"
+  }
+ ]
+}

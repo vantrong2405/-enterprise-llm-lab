@@ -24,6 +24,7 @@
   <tr><td>T4 không có BF16 gốc</td><td><b>Đã xác nhận.</b> Phải dùng fp16, đặt <span class="mono">bf16=False</span>. <span class="mono">is_bf16_supported()</span> có thể trả True nhưng chạy mô phỏng chậm ~4 lần; kiểm bằng compute capability ≥ 8.0</td><td><a href="https://discuss.huggingface.co/t/qlora-model-isnt-training/169337">HF forum</a>, <a href="https://earino.github.io/applied-deep-learning/site/blog/05_bf16_on_t4.html">blog</a></td></tr>
   <tr><td>Unsloth nhiều GPU</td><td><b>Đã xác nhận:</b> chỉ chạy được qua Accelerate/DeepSpeed (làm thủ công); hỗ trợ chính thức "sẽ có sau". Giữ quyết định chạy 1 GPU (D-12)</td><td><a href="https://docs.unsloth.ai/basics/multi-gpu-training-with-unsloth">Unsloth docs</a></td></tr>
   <tr><td>Hạn mức Kaggle</td><td><b>Chưa xác nhận từ nguồn chính thức</b> (trang docs không hiển thị nội dung). Nguồn không chính thức: ~30 giờ GPU mỗi tuần, phiên tối đa 12 giờ, hạn mức thay đổi theo thời điểm. Cần xem trực tiếp trong tài khoản Kaggle ở bước spike</td><td><a href="https://aiagentskit.com/blog/google-colab-vs-kaggle-notebooks-free-gpu/">Blog không chính thức</a> (kết quả tìm kiếm, chưa đối chiếu với Kaggle)</td></tr>
+  <tr><td>Giấy phép nội dung GitLab Handbook</td><td><b>Chưa xác nhận từ nguồn chính thức.</b> Bài blog GitLab 2016 nói Handbook theo giấy phép Creative Commons; một bản sao của bài đó ghi CC BY-SA 4.0. Tệp LICENSE của kho chỉ nói về phần mềm. Trang handbook-usage đọc được không nêu giấy phép. Với R&amp;D nội bộ không phát hành lại dữ liệu thì rủi ro thấp; trước khi công bố mô hình hoặc dữ liệu phải xác nhận. Manifest ghi "unverified"</td><td><a href="https://about.gitlab.com/blog/our-handbook-is-open-source-heres-why/">GitLab blog</a>, <a href="https://handbook.gitlab.com/handbook/about/handbook-usage/">handbook-usage</a></td></tr>
   <tr><td>Điều khoản API thương mại về dùng đầu ra để train</td><td><b>Đã xác nhận có hạn chế:</b> OpenAI cấm dùng đầu ra để phát triển mô hình cạnh tranh (có ngoại lệ trong điều khoản doanh nghiệp). Anthropic cấm truy cập dịch vụ để huấn luyện mô hình cạnh tranh trừ khi được cho phép. Phiên bản điều khoản thay đổi, đọc lại bản hiện hành trước khi dùng</td><td><a href="https://openai.com/policies/terms-of-use/">OpenAI</a>, <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a></td></tr>
 </table>
 <p><b>Chưa kiểm chứng được và để spike trả lời:</b> tốc độ train thật trên T4, hạn mức Kaggle thật của tài khoản, cỡ thật của mảng HR/policy, và kiến thức có "ăn" không (phép thử 2).</p>
@@ -46,7 +47,7 @@
 <h2>3. Định dạng trích nguồn (Citation format · BRL-14, FR-23, D-14)</h2>
 <pre class="code">cite   := "[" type ":" doc_id "#" loc "]"
 type   := md | pdf | tbl | db
-doc_id := [a-z0-9-]{2,32}      # gán trong manifest, không đổi
+doc_id := [a-z0-9.-]{2,40}      # gán trong manifest, không đổi; dấu chấm cho db (hr.employees)
 loc    := md: slug-heading
         | pdf: "p" N
         | tbl/db: "k=" khóa bản ghi</pre>
@@ -67,7 +68,7 @@ loc    := md: slug-heading
 <div class="callout"><b>ƯỚC TÍNH, chưa đo.</b> Tốc độ train giả định 500–1000 token/s chỉ suy từ lý thuyết. Hạn mức tuần của Kaggle và cỡ thật của mảng HR/policy phải kiểm lại.</div>
 <table>
   <tr><th>Mục</th><th>Pretrain tiếp</th><th>SFT</th></tr>
-  <tr><td>Dữ liệu</td><td>Nguồn ~0,3–0,5M token; diễn đạt lại ×5 (D-08) → ~2M</td><td>~10–20k cặp, ~2–3M token</td></tr>
+  <tr><td>Dữ liệu</td><td><b>Đo thật</b> (giai đoạn 0–1: 12 trang Handbook + 100 fact bịa): 613 đoạn, khoảng 0,10M token (ước = số ký tự / 4). Diễn đạt lại ×5 (D-08) → khoảng 0,5M. Ước tính ban đầu 0,3–0,5M cho nguồn là quá cao</td><td>~10–20k cặp, ~2–3M token</td></tr>
   <tr><td>Độ dài chuỗi</td><td>2048, packing</td><td>1024</td></tr>
   <tr><td>LoRA</td><td>r=64, mọi lớp linear, chưa train embedding</td><td>r=16–32</td></tr>
   <tr><td>Số epoch</td><td>2–3</td><td>2–3</td></tr>

@@ -1,0 +1,26 @@
+"""python -m pipeline stage0|stage1 --customer customers/<name>"""
+import argparse
+import json
+import os
+
+from . import stage0, stage1
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="pipeline")
+    ap.add_argument("stage", choices=["stage0", "stage1"])
+    ap.add_argument("--customer", required=True)
+    a = ap.parse_args()
+    cfg = json.load(open(os.path.join(a.customer, "config.json")))
+    if a.stage == "stage0":
+        docs = stage0.write_fabricated(os.path.join(a.customer, "fab"), cfg.get("fabricated_facts", 100), cfg.get("seed", 7))
+        fetched, failed = stage0.fetch(cfg.get("handbook_urls", []), os.path.join(a.customer, "raw"))
+        json.dump({"docs": fetched + docs}, open(os.path.join(a.customer, "manifest.json"), "w"), indent=1)
+        print(f"manifest: {len(fetched) + len(docs)} docs; fetch failed: {len(failed)}")
+        for u, e in failed:
+            print("  FAILED", u, e)
+    else:
+        print(json.dumps(stage1.run(os.path.join(a.customer, "manifest.json"), os.path.join(a.customer, "build")), indent=1))
+
+
+main()

@@ -1,0 +1,55 @@
+{
+ "name": "gitlab-sample",
+ "seed": 7,
+ "fabricated_facts": 100,
+ "handbook_urls": [
+  {
+   "doc_id": "hb-time-off-types",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/time-off-types.md"
+  },
+  {
+   "doc_id": "hb-leave-types",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/leave-types.md"
+  },
+  {
+   "doc_id": "hb-time-away",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/time-off-and-absence/time-away-philosophy.md"
+  },
+  {
+   "doc_id": "hb-anti-harassment",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/anti-harassment.md"
+  },
+  {
+   "doc_id": "hb-acceptable-use",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/acceptable-use-policy.md"
+  },
+  {
+   "doc_id": "hb-probation",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/contracts-probation-periods.md"
+  },
+  {
+   "doc_id": "hb-promotions",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/promotions-transfers.md"
+  },
+  {
+   "doc_id": "hb-relocation",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/relocation.md"
+  },
+  {
+   "doc_id": "hb-visas",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/people-group/visas.md"
+  },
+  {
+   "doc_id": "hb-incentives",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/incentives.md"
+  },
+  {
+   "doc_id": "hb-stock-options",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/stock-options.md"
+  },
+  {
+   "doc_id": "hb-benefits",
+   "url": "https://gitlab.com/gitlab-com/content-sites/handbook/-/raw/main/content/handbook/total-rewards/benefits/general-and-entity-benefits/_index.md"
+  }
+ ]
+}
