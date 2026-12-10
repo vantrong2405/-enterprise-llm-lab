@@ -24,11 +24,19 @@ try:
     from datasets import Dataset
     from trl import SFTTrainer, SFTConfig
 
-    root = os.path.dirname(os.path.dirname(glob.glob("/kaggle/input/**/pipeline/evaluate.py", recursive=True)[0]))
-    sys.path.insert(0, root)
+    import zipfile  # the dataset folders may arrive as zip files (kaggle --dir-mode zip) or already extracted
+    for z in glob.glob("/kaggle/input/**/*.zip", recursive=True):
+        zipfile.ZipFile(z).extractall(f"{OUT}/data/{os.path.basename(z)[:-4]}")
+    hits = glob.glob("/kaggle/input/**/pipeline/evaluate.py", recursive=True) + glob.glob(f"{OUT}/data/**/evaluate.py", recursive=True)
+    root = os.path.dirname(os.path.dirname(hits[0]))  # .../pipeline/evaluate.py -> parent of pipeline
+    if not os.path.isdir(f"{root}/build"):
+        root = os.path.dirname(glob.glob(f"{OUT}/data/**/chunks.jsonl", recursive=True)[0])
+        sys.path.insert(0, os.path.dirname(hits[0]).rsplit("/pipeline", 1)[0])
+    print("root", root, "hits", hits, flush=True)
+    sys.path.insert(0, os.path.dirname(hits[0]).rsplit("/pipeline", 1)[0])
     from pipeline import evaluate  # same scoring code as the local tests
 
-    B = f"{root}/build"
+    B = root if os.path.exists(f"{root}/chunks.jsonl") else f"{root}/build"
     chunks = [json.loads(l) for l in open(f"{B}/chunks.jsonl")]
     qa = [json.loads(l) for l in open(f"{B}/qa.jsonl")]
     pre = [json.loads(l)["text"] for l in open(f"{B}/pretrain.jsonl")]
