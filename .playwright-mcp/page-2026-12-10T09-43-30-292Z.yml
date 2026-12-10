@@ -1,0 +1,196 @@
+- generic [ref=f14e2]:
+  - navigation "Main Kaggle page navigation" [ref=f14e3]:
+    - generic [ref=f14e5]:
+      - button "Navigation menu" [ref=f14e7] [cursor=pointer]: menu
+      - link "Skip to content" [ref=f14e8] [cursor=pointer]:
+        - /url: "#site-content"
+        - text: Skip tocontent
+      - link "Return to Kaggle home page" [ref=f14e10] [cursor=pointer]:
+        - /url: /
+    - button "Create on Kaggle" [ref=f14e12] [cursor=pointer]:
+      - paragraph [ref=f14e18]: Create
+    - generic [ref=f14e19]:
+      - generic [ref=f14e20]:
+        - generic [ref=f14e21]:
+          - list [ref=f14e22]:
+            - listitem "Home List Item" [ref=f14e23]:
+              - link "Home" [ref=f14e25] [cursor=pointer]:
+                - /url: /
+                - paragraph [ref=f14e31]: Home
+            - listitem "Competitions List Item" [ref=f14e32]:
+              - link "Competitions" [ref=f14e34] [cursor=pointer]:
+                - /url: /competitions
+                - paragraph [ref=f14e40]: Competitions
+            - listitem "Benchmarks List Item" [ref=f14e41]:
+              - link "Benchmarks" [ref=f14e43] [cursor=pointer]:
+                - /url: /benchmarks
+                - paragraph [ref=f14e49]: Benchmarks
+            - listitem "Arenas List Item" [ref=f14e50]:
+              - link "Arenas" [ref=f14e52] [cursor=pointer]:
+                - /url: /arenas
+                - paragraph [ref=f14e58]: Arenas
+            - listitem "Game Arena List Item" [ref=f14e59]:
+              - link "Game Arena" [ref=f14e61] [cursor=pointer]:
+                - /url: /game-arena
+                - paragraph [ref=f14e67]: Game Arena
+          - list [ref=f14e68]:
+            - listitem "Data Hub List Item" [ref=f14e69]:
+              - generic [ref=f14e70]:
+                - link "Data Hub" [expanded] [ref=f14e71] [cursor=pointer]:
+                  - /url: "#"
+                  - paragraph [ref=f14e77]: Data Hub
+                - button "Collapse" [ref=f14e80] [cursor=pointer]
+            - listitem "Datasets List Item" [ref=f14e82]:
+              - link "Datasets" [ref=f14e84] [cursor=pointer]:
+                - /url: /datasets
+                - paragraph [ref=f14e87]: Datasets
+            - listitem "Models List Item" [ref=f14e88]:
+              - link "Models" [ref=f14e90] [cursor=pointer]:
+                - /url: /models
+                - paragraph [ref=f14e93]: Models
+            - listitem "Code List Item" [ref=f14e94]:
+              - link "Code" [ref=f14e96] [cursor=pointer]:
+                - /url: /code
+                - paragraph [ref=f14e99]: Code
+          - list [ref=f14e100]:
+            - listitem "More on Kaggle List Item" [ref=f14e101]:
+              - generic [ref=f14e102]:
+                - link "More on Kaggle" [ref=f14e103] [cursor=pointer]:
+                  - /url: "#"
+                  - paragraph [ref=f14e109]: More
+                - button "Expand" [ref=f14e112] [cursor=pointer]
+        - generic [ref=f14e114]:
+          - separator [ref=f14e115]
+          - list [ref=f14e116]:
+            - listitem "Your Work List Item" [ref=f14e117]:
+              - generic [ref=f14e118]:
+                - link "Your Work" [ref=f14e119] [cursor=pointer]:
+                  - /url: /work
+                  - paragraph [ref=f14e125]: Your Work
+                - button "Collapse Your Work" [expanded] [ref=f14e128] [cursor=pointer]
+            - listitem "Collapse Viewed List Item" [ref=f14e130]:
+              - generic [ref=f14e131]:
+                - link "Collapse Viewed" [expanded] [ref=f14e132] [cursor=pointer]:
+                  - /url: "#"
+                  - paragraph [ref=f14e137]: Viewed
+                - button "Collapse Viewed" [ref=f14e140] [cursor=pointer]
+            - listitem [ref=f14e142]:
+              - list [ref=f14e143]:
+                - listitem "llm rnd curve 2 List Item" [ref=f14e144]:
+                  - link "llm rnd curve 2" [ref=f14e146] [cursor=pointer]:
+                    - /url: /code/trongdn2405/llm-rnd-curve-2
+                    - paragraph [ref=f14e151]: llm rnd curve 2
+                - listitem "[Deleted Notebook] List Item" [ref=f14e152]:
+                  - link "[Deleted Notebook]" [ref=f14e154] [cursor=pointer]:
+                    - /url: /code/trongdn2405/code/deleted/150964846
+                    - paragraph [ref=f14e159]: "[Deleted Notebook]"
+                - listitem "llm rnd train1 data List Item" [ref=f14e160]:
+                  - link "llm rnd train1 data" [ref=f14e162] [cursor=pointer]:
+                    - /url: /datasets/trongdn2405/llm-rnd-train1-data
+                    - paragraph [ref=f14e167]: llm rnd train1 data
+                - listitem "AffiHub Private Face Swap Spike List Item" [ref=f14e168]:
+                  - link "AffiHub Private Face Swap Spike" [ref=f14e170] [cursor=pointer]:
+                    - /url: /code/trongdn2405/affihub-private-face-swap-spike
+                    - paragraph [ref=f14e175]: AffiHub Private Face Swap Spike
+                - listitem "llm rnd gitlab sample List Item" [ref=f14e176]:
+                  - link "llm rnd gitlab sample" [ref=f14e178] [cursor=pointer]:
+                    - /url: /datasets/trongdn2405/llm-rnd-gitlab-sample
+                    - paragraph [ref=f14e183]: llm rnd gitlab sample
+            - listitem "Collapse Edited List Item" [ref=f14e184]:
+              - generic [ref=f14e185]:
+                - link "Collapse Edited" [expanded] [ref=f14e186] [cursor=pointer]:
+                  - /url: "#"
+                  - paragraph [ref=f14e191]: Edited
+                - button "Collapse Edited" [ref=f14e194] [cursor=pointer]
+            - listitem [ref=f14e196]:
+              - list [ref=f14e197]:
+                - listitem "AffiHub Private Face Swap Spike List Item" [ref=f14e198]:
+                  - link "AffiHub Private Face Swap Spike" [ref=f14e200] [cursor=pointer]:
+                    - /url: /code/trongdn2405/affihub-private-face-swap-spike
+                    - paragraph [ref=f14e205]: AffiHub Private Face Swap Spike
+            - listitem "Expand Bookmarks List Item" [ref=f14e206]:
+              - generic [ref=f14e207]:
+                - link "Expand Bookmarks" [ref=f14e208] [cursor=pointer]:
+                  - /url: "#"
+                  - paragraph [ref=f14e213]: Bookmarks
+                - button "Expand Bookmarks" [ref=f14e216] [cursor=pointer]
+            - listitem:
+              - list
+      - button "Open Active Events dialog View Active Events" [ref=f14e219] [cursor=pointer]:
+        - generic "Open Active Events dialog" [ref=f14e221]: auto_awesome_motion
+        - paragraph [ref=f14e222]: View Active Events
+  - navigation "Main menu, search and your account" [ref=f14e223]:
+    - generic [ref=f14e224]:
+      - generic [ref=f14e228]:
+        - textbox "Search" [ref=f14e230]
+        - group [aria-hidden]
+      - button "Trọng Đoàn" [ref=f14e235] [cursor=pointer]
+  - main [ref=f14e240]:
+    - generic [ref=f14e242]:
+      - generic [ref=f14e243]: Kaggle uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic.
+      - generic [ref=f14e244]:
+        - link "Learn more" [ref=f14e245] [cursor=pointer]:
+          - /url: /cookies
+        - generic [ref=f14e247] [cursor=pointer]: OK, Got it.
+    - generic [ref=f14e250]:
+      - generic [ref=f14e252]:
+        - generic [ref=f14e253]:
+          - link "Trọng Đoàn's profile" [ref=f14e254] [cursor=pointer]:
+            - /url: /trongdn2405
+            - generic "Trọng Đoàn" [ref=f14e255]
+          - generic [ref=f14e259]:
+            - link "Go to profile for Trọng Đoàn" [ref=f14e262] [cursor=pointer]:
+              - /url: /trongdn2405
+              - text: Trọng Đoàn
+            - generic [ref=f14e263]: · 4m ago · 1 view · Private
+          - generic [ref=f14e264]:
+            - generic [ref=f14e266]:
+              - button "Upvote" [ref=f14e267] [cursor=pointer]:
+                - generic [ref=f14e268]: arrow_drop_up
+              - button "0 votes" [ref=f14e269] [cursor=pointer]: "0"
+            - button "Share" [ref=f14e270] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f14e271]: lock
+            - link [ref=f14e273] [cursor=pointer]:
+              - /url: /code/trongdn2405/llm-rnd-curve-2/edit/run/380730680
+              - button "Edit" [ref=f14e274]:
+                - generic [aria-hidden] [ref=f14e275]: edit
+            - button "Download" [ref=f14e278] [cursor=pointer]:
+              - generic [aria-hidden] [ref=f14e279]: file_download
+            - button "More options for this notebook" [ref=f14e282] [cursor=pointer]: more_vert
+        - generic [ref=f14e285]:
+          - heading "llm rnd curve 2" [level=1] [ref=f14e286]
+          - button "Edit title" [ref=f14e287] [cursor=pointer]: edit
+      - generic [ref=f14e289]:
+        - tablist [ref=f14e296]:
+          - tab "Script, 1 of 6" [ref=f14e297] [cursor=pointer]:
+            - generic [ref=f14e298]: Script
+          - tab "Input, 2 of 6" [ref=f14e299] [cursor=pointer]:
+            - generic [ref=f14e300]: Input
+          - tab "Output, 3 of 6" [ref=f14e301] [cursor=pointer]:
+            - generic [ref=f14e302]: Output
+          - tab "Logs, 4 of 6" [selected] [ref=f14e303] [cursor=pointer]:
+            - generic [ref=f14e304]: Logs
+          - tab "Comments (0), 5 of 6" [ref=f14e305] [cursor=pointer]:
+            - generic [ref=f14e306]: Comments (0)
+          - tab "Settings, 6 of 6" [ref=f14e307] [cursor=pointer]:
+            - generic [ref=f14e308]: Settings
+        - separator [ref=f14e310]
+      - generic [ref=f14e311]:
+        - heading "Logs" [level=2] [ref=f14e315]
+        - generic [ref=f14e317]:
+          - generic [ref=f14e318]:
+            - progressbar "Loading" [ref=f14e319]
+            - heading "Running for 234.7s" [level=5] [ref=f14e322]
+          - generic [ref=f14e323]:
+            - generic [ref=f14e324]:
+              - generic [ref=f14e325]: Accelerator
+              - paragraph [ref=f14e326]: GPU T4 x2
+            - generic [ref=f14e327]:
+              - generic [ref=f14e328]: Environment
+              - paragraph [ref=f14e329]:
+                - generic [ref=f14e330]: Latest Container Image
+            - generic [ref=f14e331]:
+              - generic [ref=f14e332]: Output
+              - paragraph [ref=f14e333]: 0 B
+        - progressbar "Loading" [ref=f14e335]
+  - alert [ref=f14e338]
