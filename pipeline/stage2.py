@@ -48,6 +48,10 @@ GENERIC_OOS = [
 ]
 
 
+def _up(s):  # capitalise the first letter only; proper names inside must keep their case
+    return s[:1].upper() + s[1:]
+
+
 def _find_chunk(chunks, fact):
     hits = [c for c in chunks if c["is_fabricated"] and fact["name"].lower() in c["text"].lower() and str(fact["value"]) in c["text"]]
     if not hits:
@@ -86,7 +90,7 @@ def build(chunks, facts, seed=7, held_paraphrases=2, vi=False):
             held = set(rnd.sample(range(len(PARAPHRASES_VI)), 1))
             for i, t in enumerate(PARAPHRASES_VI):
                 n += 1
-                qa.append(_pair(f"qa-{n:05d}", f["fact_id"], ch, t.format(**fv).capitalize(), f"{ROLE_VI[f['role']].capitalize()} nhận {ans_vi}",
+                qa.append(_pair(f"qa-{n:05d}", f["fact_id"], ch, _up(t.format(**fv)), f"{_up(ROLE_VI[f['role']])} nhận {ans_vi}",
                                 "paraphrase-vi", f"{f['fact_id']}-v{i + 1}", "eval" if i in held else "train"))
         for i, q in enumerate(GENERIC_OOS_VI):
             n += 1

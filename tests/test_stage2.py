@@ -98,3 +98,9 @@ def test_vietnamese_variants_keep_english_citation_and_split_rules(built):
     assert len(oos_vi) == len(stage2.GENERIC_OOS_VI)
     from pipeline import evaluate
     assert evaluate.refused(stage2.NO_INFO_VI) and evaluate.correct("4 tuần sau 5 năm.", "Nhà thiết kế nhận 4 tuần sau 5 năm.")
+
+
+def test_vietnamese_question_keeps_english_program_name_case(built):
+    chunks, facts = built
+    q = next(x for x in stage2.build(chunks, facts, vi=True) if x["qtype"] == "paraphrase-vi")
+    assert facts[0]["name"] in q["question"]  # "Oxbow travel allowance", not lower-cased
