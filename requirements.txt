@@ -2,3 +2,5 @@ pdfplumber
 fpdf2
 certifi
 pytest
+kaggle>=1.8.0
+six
