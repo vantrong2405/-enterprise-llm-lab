@@ -19,6 +19,10 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-07</td><td>2026-12-10</td><td>Dựng một RAG đơn giản chỉ để đo so sánh lúc đánh giá; không dùng lúc trả lời và không phải đầu ra giao</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, 13 · Giới hạn đã biết</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-06</td><td>2026-12-10</td><td>Đề xuất chọn hướng B (pretrain tiếp + LoRA, trả lời kèm nguồn) ở 01 · Phương án</td><td>Chưa có</td><td>01 · Phương án, D-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-05</td><td>2026-12-10</td><td>Chứng minh nguồn bằng bộ kiểm tra chỉ dùng lúc đánh giá; đo và công bố mức sai, không hứa tuyệt đối</td><td>Chưa có</td><td>EL-4, BRL-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-04</td><td>2026-12-10</td><td>Chỉ pretrain tiếp và LoRA/QLoRA, mô hình không quá 8 tỷ tham số; MoE và BitNet chỉ nghiên cứu (Q-06)</td><td>Chưa có</td><td>EL-2</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
@@ -31,6 +35,40 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Theo dạng ADR (MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
 </div>
+
+<h3>D-10 · Không tra lúc trả lời ở đợt 1</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Review kỹ thuật đề xuất tra đúng mã nguồn mô hình trích rồi gắn cờ "chưa kiểm chứng" lúc chạy thật. Đây không phải tìm kiếm, nhưng vẫn là một bước tra ở lúc trả lời.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Giữ D-01 nguyên: không tra gì lúc trả lời · B. Cho phép tra đúng mã lúc trả lời</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A cho đợt 1: R&amp;D cần chứng minh mô hình tự trả lời; thêm bước tra làm mờ kết quả đo. B ghi lại như hướng cho đợt 2.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Người dùng nhận nguồn chưa kiểm chứng ở đợt 1; mức sai được đo và công bố (D-05).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Xét lại khi có kết quả BRL-05. Quyết định thuộc phạm vi thực hiện R&amp;D, không đổi D-01; SH-01 vẫn có thể bác.</td></tr>
+</table>
+
+<h3>D-09 · Thí nghiệm cập nhật kiến thức</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-01 kéo theo việc tài liệu đổi thì phải train lại, nhưng chưa có số đo (Q-10).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Làm thí nghiệm nhỏ sau lần train đầu: sửa khoảng 10 fact, train lại, ghi thời gian và mức kiến thức cũ còn sót.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Có số cho quyết định RAG hay không RAG khi áp dụng cho khách khác. Tốn thêm một lần train trong hạn mức Kaggle.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Kết quả ghi vào sổ chạy (FR-21) và báo cáo eval.</td></tr>
+</table>
+
+<h3>D-08 · Diễn đạt lại nhiều lần</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Pretrain tiếp một lần trên đoạn thô thường không đủ để mô hình nhớ fact (nhận xét review, chưa kiểm chứng).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Mỗi đoạn được diễn đạt lại nhiều lần trước khi pretrain; các biến thể giữ cùng mã nguồn và tuân BRL-03 (không để biến thể của đoạn eval lọt sang tập train).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Corpus pretrain lớn hơn, tốn GPU hơn; đo xem số lần diễn đạt có đáng không.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>So điểm trên fact bịa (BRL-07) giữa 1 lần và nhiều lần diễn đạt.</td></tr>
+</table>
+
+<h3>D-07 · RAG chỉ để so sánh</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-01 loại RAG khỏi sản phẩm, nên chưa biết bỏ RAG mất bao nhiêu chất lượng. Con số này cần cho quyết định ở khách khác.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Không có baseline · B. RAG đơn giản chỉ chạy lúc đánh giá, trên cùng bộ eval</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B. Không đổi D-01: RAG không nằm trong mô hình giao, không gắn vào endpoint, không tính vào ngưỡng đạt.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Thêm một việc nhỏ ở bước đánh giá; báo cáo có cột so sánh. Nếu SH-01 coi đây là trái tinh thần D-01 thì bỏ.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval có điểm RAG baseline trên cùng bộ câu hỏi.</td></tr>
+</table>
 
 <h3>D-06 · Chọn hướng B</h3>
 <table class="meta">

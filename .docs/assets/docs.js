@@ -40,6 +40,8 @@ const DOCS = [
     q: 'Hệ thống gồm những khối nào, chạy ra sao ở chỗ dễ sai, lưu dữ liệu gì.' },
   { f: '10-wireframes-screen-flow.html', n: '10', p: 'design', vi: 'Phác thảo màn hình & luồng màn hình', en: 'Wireframes & screen flow',
     q: 'Có những màn nào, mỗi màn có gì, đi từ màn nào sang màn nào.' },
+  { f: '13-deliverables-reuse.html', n: '13', p: 'design', vi: 'Đầu ra vật lý & quy trình dùng lại', en: 'Deliverables & reuse playbook',
+    q: 'Cuối R&D cầm được gì, dùng lại cho doanh nghiệp khác thế nào, cái gì phải làm lại, giới hạn đã biết.' },
   { f: '11-requirements-register.html', n: '11', p: 'track', living: true, vi: 'Sổ đăng ký, truy vết & thay đổi', en: 'Register, traceability & change requests',
     q: 'Trạng thái của mọi mã yêu cầu, ma trận truy vết duy nhất, và mọi yêu cầu thay đổi.' },
   { f: '12-decision-log.html', n: '12', p: 'track', living: true, vi: 'Nhật ký quyết định & rủi ro', en: 'Decision & risk log',
