@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Kỹ thuật đã dùng (Techniques used)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi buổi hoặc nguồn thu thập một dòng: phỏng vấn, phân tích tài liệu, quan sát, workshop, khảo sát, review bản mẫu.</p>
+</div>
+<table>
+  <tr><th>Mã (ID)</th><th>Kỹ thuật (Technique)</th><th>Nguồn / với ai (Source)</th><th>Ngày (Date)</th><th>Thu được gì (Outcome)</th></tr>
+  <tr><td><span class="id">EL-1</span></td><td>Phân tích tài liệu (Document analysis)</td><td>Yêu cầu giao việc từ SH-01</td><td>2026-12-10</td><td>Mục tiêu: nghiên cứu và nắm cách xây mô hình LLM cho doanh nghiệp. Đầu ra: một mô hình đã train, cắm vào ứng dụng thì tự trả lời kiến thức doanh nghiệp, không cần xuất sắc. Yêu cầu nêu tên Nguyễn Hoàng Vũ là người đang tìm hiểu cùng chủ đề</td></tr>
+  <tr><td><span class="id">EL-2</span></td><td>Phân tích tài liệu (Document analysis)</td><td>Góp ý bổ sung của SH-01</td><td>2026-12-10</td><td>Phần khó nhất là dữ liệu và làm sạch đầu vào/đầu ra, không phải code train. Dùng công cụ mở có sẵn để train. Hai dạng train: LoRA và MoE. Có thêm nén mô hình (quantization) xuống INT8, INT4, BitNet 1.58. Gợi ý dùng Deep Research của Gemini cho phần nghiên cứu</td></tr>
+  <tr><td><span class="id">EL-3</span></td><td>Phân tích tài liệu (Document analysis)</td><td>Sơ đồ kiến trúc SH-01 gửi</td><td>2026-12-10</td><td>Không dùng RAG. Chuỗi: mô hình gốc luôn nạp → pretrain kiến thức doanh nghiệp → system prompt (RULES + POLICY) → câu hỏi → câu trả lời</td></tr>
+  <tr><td><span class="id">EL-4</span></td><td>Phỏng vấn (Interview)</td><td>SH-02 trao đổi trực tiếp với người viết tài liệu</td><td>2026-12-10</td><td>Chốt dữ liệu mẫu là GitLab Handbook; nền tảng train là Kaggle; nguồn kiến thức có nhiều dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu); câu trả lời phải đúng, không bịa và chứng minh được bằng nguồn, giống NotebookLM</td></tr>
+</table>
+
+<h2>2. Phát hiện chính (Key findings)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi phát hiện ghi nguồn. Đây là đầu vào cho 04 và 05.</p>
+</div>
+<ol>
+  <li>Kiến thức doanh nghiệp phải nằm trong mô hình; lúc trả lời không tra cơ sở dữ liệu vector (EL-3).</li>
+  <li>Việc khó nhất là dữ liệu doanh nghiệp và làm sạch đầu vào/đầu ra để train, không phải chạy train (EL-2).</li>
+  <li>Công cụ train đã có mã nguồn mở hoặc script đi kèm mô hình, không cần tự viết trình train (EL-2).</li>
+  <li>Có hai dạng train là LoRA và MoE; và có bước nén mô hình sau train (EL-2).</li>
+  <li>Dữ liệu doanh nghiệp ở nhiều định dạng nên pipeline phải nạp được từng loại (EL-4).</li>
+  <li>Câu trả lời phải đúng và chứng minh được; mọi thứ làm ra phải có bằng chứng (EL-4).</li>
+  <li>Dữ liệu mẫu công khai là GitLab Handbook, nên báo cáo không dựa vào doanh nghiệp cụ thể nào (EL-4).</li>
+  <li>Mô hình không cần tốt nhất hay xuất sắc (EL-1).</li>
+</ol>
+
+<h2>3. Câu hỏi mở (Open questions log)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mọi điểm còn vướng, kèm người trả lời và hạn. Câu hỏi đóng chỉ ghi mã quyết định (D-xx ở 12), không chép lại nội dung. Không viết SRS khi còn câu hỏi <b>chặn</b> chưa đóng.</p>
+</div>
+<table>
+  <tr><th>Mã (ID)</th><th>Câu hỏi (Question)</th><th>Người trả lời (Owner)</th><th>Hạn (Due)</th><th>Mức (Severity)</th><th>Kết luận (Resolution)</th></tr>
+  <tr><td><span class="id">Q-01</span></td><td>Có dùng RAG không?</td><td>SH-01</td><td>2026-12-10</td><td><span class="b b-red">Chặn (Blocking)</span></td><td><span class="b b-green">Đã đóng (Closed)</span> D-01</td></tr>
+  <tr><td><span class="id">Q-02</span></td><td>Deadline và kênh báo cáo tiến độ cho SH-01 là gì?</td><td>SH-01</td><td>Chưa đặt</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-03</span></td><td>Ngưỡng đạt chính thức của bộ eval là bao nhiêu? Đề xuất ở BRL-03 đến BRL-08</td><td>SH-01</td><td>Trước khi train</td><td><span class="b b-red">Chặn (Blocking)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-04</span></td><td>Vòng 1 có cần tiếng Việt hay chỉ tiếng Anh?</td><td>SH-01</td><td>Trước khi chọn mô hình gốc</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-green">Đã đóng (Closed)</span> chỉ tiếng Anh, xem D-11</td></tr>
+  <tr><td><span class="id">Q-05</span></td><td>Dữ liệu thật của doanh nghiệp là gì, ai sở hữu, có nhạy cảm không?</td><td>SH-01</td><td>Trước đợt 2</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> hoãn — mục 4</td></tr>
+  <tr><td><span class="id">Q-06</span></td><td>MoE và BitNet là deliverable bắt buộc hay chỉ nghiên cứu và viết báo cáo? Ý người giao việc về MoE là kiến trúc hay cách train?</td><td>SH-01</td><td>Trước khi lập kế hoạch</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> đề xuất ở D-04</td></tr>
+  <tr><td><span class="id">Q-07</span></td><td>Vai trò của Nguyễn Hoàng Vũ (SH-03) là gì và phân chia việc ra sao?</td><td>SH-01</td><td>Trước khi bắt đầu</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-08</span></td><td>"BF32" trong danh sách định dạng gốc là định dạng nào (có thể là TF32 hoặc gõ nhầm)?</td><td>SH-01</td><td>Trước khi viết mục nén</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-09</span></td><td>Lúc chạy thật có cho kiểm tra nguồn sau khi trả lời (tra mã đoạn mô hình trích, không đưa tài liệu vào câu hỏi) không? Đây là cách duy nhất tiến gần NotebookLM mà không thành RAG.</td><td>SH-01</td><td>Trước khi lập kế hoạch</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-10</span></td><td>Nguồn dạng cơ sở dữ liệu thật là gì, đổi thường xuyên không, và kiến thức cần cập nhật (train lại) bao lâu một lần?</td><td>SH-01</td><td>Trước đợt 2</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+</table>
+
+<h2 id="hoan-lai">4. Quyết định hoãn lại (Deferred decisions)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Điều chưa cần chốt ngay, kèm thời điểm sẽ quyết và điều kiện kích hoạt. Thời điểm trỏ về mốc ở 01.</p>
+</div>
+<table>
+  <tr><th>Chủ đề (Topic)</th><th>Vì sao hoãn (Why deferred)</th><th>Quyết khi nào (Decide by)</th><th>Điều kiện kích hoạt (Trigger)</th></tr>
+  <tr><td>Dữ liệu thật của doanh nghiệp (Q-05)</td><td>Chưa có dữ liệu; đợt 1 dùng dữ liệu mẫu</td><td>Sau mốc đánh giá (<a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a>)</td><td>Pipeline chạy đạt ngưỡng trên dữ liệu mẫu</td></tr>
+  <tr><td>OCR cho PDF dạng ảnh quét</td><td>Đợt 1 chỉ nạp PDF có chữ</td><td>Khi lập kế hoạch đợt 2</td><td>Dữ liệu thật có PDF quét</td></tr>
+  <tr><td>Nghiên cứu MoE và BitNet (Q-06)</td><td>Tốn nhiều GPU, không phục vụ đầu ra chính</td><td>Sau mốc nén và phục vụ (<a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a>)</td><td>Còn hạn mức GPU và thời gian</td></tr>
+</table>
+
+<h2 id="thuat-ngu">5. Thuật ngữ (Glossary)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mở cùng lúc với buổi thu thập đầu tiên; mọi tài liệu sau dùng đúng các từ này. Ghi nghĩa; ngưỡng và con số nằm ở quy tắc nghiệp vụ (05), ở đây chỉ liên kết tới đó. Mục này cập nhật liên tục.</p>
+</div>
+<table>
+  <tr><th>Thuật ngữ (Term)</th><th>Nghĩa (Meaning)</th></tr>
+  <tr><td>LLM (Large language model)</td><td>Mô hình ngôn ngữ lớn, nhận câu hỏi và sinh câu trả lời</td></tr>
+  <tr><td>Mô hình gốc (Base model)</td><td>Mô hình mở có sẵn, chưa biết kiến thức doanh nghiệp, luôn được nạp khi chạy</td></tr>
+  <tr><td>Pretrain tiếp (Continued pretraining)</td><td>Train thêm mô hình gốc trên văn bản của doanh nghiệp để nạp kiến thức</td></tr>
+  <tr><td>SFT (Supervised fine-tuning)</td><td>Train bằng cặp câu hỏi và câu trả lời mẫu để mô hình học cách trả lời</td></tr>
+  <tr><td>LoRA / QLoRA</td><td>Cách train chỉ cập nhật một lớp phụ nhỏ (adapter) thay vì toàn bộ mô hình; QLoRA làm trên mô hình đã nén 4-bit nên tiết kiệm bộ nhớ GPU</td></tr>
+  <tr><td>Adapter</td><td>Lớp phụ do LoRA tạo ra, chứa phần kiến thức học thêm, ghép với mô hình gốc khi chạy</td></tr>
+  <tr><td>MoE (Mixture of Experts)</td><td>Kiến trúc mô hình gồm nhiều khối chuyên gia, mỗi lần chỉ bật một phần</td></tr>
+  <tr><td>Quantization (nén trọng số)</td><td>Chuyển trọng số từ FP32/FP16/BF16 xuống số bit thấp hơn (INT8, INT4, BitNet 1.58) để chạy nhẹ hơn</td></tr>
+  <tr><td>RAG</td><td>Tìm tài liệu rồi mới trả lời. <b>Không dùng</b> trong dự án này (D-01)</td></tr>
+  <tr><td>System prompt</td><td>Chỉ dẫn cố định đặt trước câu hỏi, gồm RULES (cách trả lời) và POLICY (được và không được nói gì)</td></tr>
+  <tr><td>Nguồn (Provenance)</td><td>Dấu vết của một đoạn kiến thức: tệp, trang hoặc mục, dòng hoặc bản ghi</td></tr>
+  <tr><td>Fact bịa (Synthetic fact)</td><td>Thông tin tự đặt, mô hình gốc chưa từng thấy; dùng để chứng minh mô hình học từ dữ liệu của mình. Số lượng ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a></td></tr>
+  <tr><td>Bộ eval (Evaluation set)</td><td>Các câu hỏi giữ riêng, không đưa vào train, dùng để chấm mô hình. Ngưỡng đạt ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a></td></tr>
+  <tr><td>Hallucination (bịa)</td><td>Mô hình trả lời tự tin nhưng nội dung không có trong nguồn</td></tr>
+  <tr><td>Kaggle</td><td>Nền tảng notebook có GPU miễn phí dùng để train</td></tr>
+</table>
+
+<h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: thêm Q-09, Q-10, làm rõ Q-06, ghi nguồn tên SH-03</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên; đóng Q-01</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

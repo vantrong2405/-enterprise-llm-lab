@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi-VN" data-theme="fin-teal" data-fixed data-style="dense" data-look="flat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng thử nghiệm · tất cả màn</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/kit.css">
+<style>
+body { margin: 0; padding: 2rem 1.25rem 5rem; color: var(--ink); font-family: var(--font-family), system-ui, sans-serif; }
+main { max-width: 84rem; margin: 0 auto; }
+h1 { margin: 0; font-size: 1.75rem; } main > p { max-width: 46rem; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.card { display: block; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--panel); color: inherit; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.card:hover, .card:focus-visible { border-color: var(--accent); box-shadow: 0 6px 24px color-mix(in oklab, var(--accent) 22%, transparent); outline: none; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--canvas); border-bottom: 1px solid var(--rule); }
+.thumb iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; transform: scale(var(--s, .25)); pointer-events: none; }
+.meta { display: grid; gap: .15rem; padding: .7rem .9rem; } .meta small { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Bảng thử nghiệm</h1>
+<p>6 màn là trang HTML thật. Bấm một màn để mở; đổi theme, phong cách và chế độ sáng/tối ở thanh dưới, mọi màn đổi theo ngay. Màu nằm trong <code>assets/kit.css</code> (<code>--accent</code>, <code>--canvas</code>, ...).</p>
+<div class="grid">
+<a class="card" href="w03-chat.html"><span class="thumb"><iframe src="w03-chat.html" title="W-03 / Hội thoại" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>1. W-03 / Hội thoại</b><small>w03-chat · AC-01</small></span></a>
+<a class="card" href="w03-quick.html"><span class="thumb"><iframe src="w03-quick.html" title="W-03 / Bộ thử nhanh" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>2. W-03 / Bộ thử nhanh</b><small>w03-quick · AC-02</small></span></a>
+<a class="card" href="w03-compare.html"><span class="thumb"><iframe src="w03-compare.html" title="W-03 / So sánh với gốc" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>3. W-03 / So sánh với gốc</b><small>w03-compare · AC-03</small></span></a>
+<a class="card" href="w03-source.html"><span class="thumb"><iframe src="w03-source.html" title="W-03 / Đoạn nguồn (có trong kho)" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>4. W-03 / Đoạn nguồn (có trong kho)</b><small>w03-source · AC-04</small></span></a>
+<a class="card" href="w03-bad-cite.html"><span class="thumb"><iframe src="w03-bad-cite.html" title="W-03 / Trích dẫn không có trong kho" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>5. W-03 / Trích dẫn không có trong kho</b><small>w03-bad-cite · AC-05</small></span></a>
+<a class="card" href="w03-offline.html"><span class="thumb"><iframe src="w03-offline.html" title="W-03 / Chưa nối endpoint" loading="lazy" tabindex="-1" scrolling="no"></iframe></span><span class="meta"><b>6. W-03 / Chưa nối endpoint</b><small>w03-offline · AC-06</small></span></a>
+</div>
+</main>
+
+<script src="assets/kit.js"></script>
+<script>
+const fit = () => document.querySelectorAll('.thumb').forEach(thumb => thumb.style.setProperty('--s', thumb.clientWidth / 1440));
+fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

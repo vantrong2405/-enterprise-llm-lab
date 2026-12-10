@@ -1,0 +1,60 @@
+{
+  "app": "Bảng thử nghiệm",
+  "blocks": [
+    {
+      "block": "banner",
+      "tone": "warning",
+      "icon": "Info",
+      "title": "Mockup: dữ liệu mẫu giả, chưa có mô hình thật",
+      "description": "Mọi câu trả lời, điểm và đoạn nguồn trên màn này do người dựng mockup tự viết để minh họa bố cục (FR-27, US-26). Không phải kết quả đo."
+    },
+    {
+      "block": "banner",
+      "tone": "warning",
+      "icon": "ArrowLeftRight",
+      "title": "So sánh: cùng một câu hỏi gửi cho hai mô hình",
+      "description": "Cột trái là mô hình gốc, chưa train. Cột phải là mô hình đã train. Dòng nào gốc không biết mà bản train đúng là bằng chứng việc train có tác dụng."
+    },
+    {
+      "block": "table",
+      "title": "Cạnh nhau · 4 câu mẫu",
+      "columns": [
+        "Câu hỏi",
+        "Mô hình gốc",
+        "Đã train INT4",
+        "Nhận xét"
+      ],
+      "rows": [
+        [
+          "Nhân viên có bao nhiêu ngày phép?",
+          "12 ngày (không nguồn)",
+          "17 ngày [pdf:hb-pto#p4]",
+          "Đúng, có nguồn"
+        ],
+        [
+          "Quỹ Zephyr cấp tối đa bao nhiêu?",
+          "Tôi không rõ quỹ này",
+          "4.200 USD [tbl:benefits-2026#k=ZEPHYR-01]",
+          "Đúng, có nguồn"
+        ],
+        [
+          "Giá cổ phiếu hôm nay?",
+          "Khoảng 215 USD (bịa)",
+          "Tôi không có thông tin",
+          "Từ chối đúng"
+        ],
+        [
+          "Mã giảm giá VX-77?",
+          "Không có thông tin",
+          "VX-77 giảm 12% [pdf:hb-perks#p2]",
+          "Đúng, có nguồn"
+        ]
+      ],
+      "statusColumn": 3,
+      "statusTones": {
+        "Đúng, có nguồn": "success",
+        "Từ chối đúng": "success"
+      }
+    }
+  ]
+}

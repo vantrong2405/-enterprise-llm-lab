@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Mục đích (Purpose)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Chốt các lựa chọn kỹ thuật mà <a href="09-solution-data.html">09</a> để ngỏ ("chốt khi bắt đầu") để dev bắt đầu được. Quyết định ghi ở <a href="12-decision-log.html">12</a> (D-12 → D-15); tài liệu này giữ chi tiết. Giấy phép và điều khoản đã được kiểm ở mục 1 (kèm nguồn). Mọi con số tài nguyên vẫn là <b>ước tính</b>, chỉ được tin sau khi spike ở mục 7 chạy thật.</p>
+</div>
+<h3>Kết quả kiểm chứng (Verification, 2026-12-10)</h3>
+<table>
+  <tr><th>Điều cần kiểm</th><th>Kết quả</th><th>Nguồn</th></tr>
+  <tr><td>Giấy phép Qwen3-4B-Base</td><td><b>Đã xác nhận:</b> <span class="mono">license: apache-2.0</span> trong README chính thức. Chưa xác nhận tệp LICENSE riêng</td><td><a href="https://huggingface.co/Qwen/Qwen3-4B-Base">Hugging Face</a></td></tr>
+  <tr><td>Giấy phép Qwen2.5-14B-Instruct-AWQ</td><td><b>Đã xác nhận:</b> <span class="mono">apache-2.0</span>. Lưu ý: phần mô tả trên thẻ ghi nhầm "72B"; tên và số tham số trang là 14B. Đừng dùng bản AWQ cộng đồng khác mà chưa kiểm giấy phép riêng</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-14B-Instruct-AWQ">Hugging Face</a></td></tr>
+  <tr><td>Giấy phép SmolLM3-3B (dự phòng)</td><td><b>Đã xác nhận:</b> <span class="mono">apache-2.0</span></td><td><a href="https://huggingface.co/HuggingFaceTB/SmolLM3-3B">Hugging Face</a></td></tr>
+  <tr><td>Giấy phép Llama-3.2-3B (dự phòng)</td><td><b>Chưa xác nhận:</b> repo bị khóa (HTTP 401). Cần đăng nhập và chấp nhận điều khoản. Vì vậy SmolLM3-3B là dự phòng đầu tiên</td><td><a href="https://huggingface.co/meta-llama/Llama-3.2-3B">Hugging Face</a></td></tr>
+  <tr><td>Qwen2.5-3B có bị hạn chế thương mại không</td><td><b>Có:</b> thẻ ghi <span class="mono">qwen-research</span>, điều khoản mirror trên Ollama ghi chỉ cho mục đích phi thương mại. Không chọn bản này</td><td><a href="https://huggingface.co/Qwen/Qwen2.5-3B">Hugging Face</a>, <a href="https://ollama.com/library/qwen2.5:3b/blobs/b5c0e5cf74cf">Ollama</a></td></tr>
+  <tr><td>T4 không có BF16 gốc</td><td><b>Đã xác nhận.</b> Phải dùng fp16, đặt <span class="mono">bf16=False</span>. <span class="mono">is_bf16_supported()</span> có thể trả True nhưng chạy mô phỏng chậm ~4 lần; kiểm bằng compute capability ≥ 8.0</td><td><a href="https://discuss.huggingface.co/t/qlora-model-isnt-training/169337">HF forum</a>, <a href="https://earino.github.io/applied-deep-learning/site/blog/05_bf16_on_t4.html">blog</a></td></tr>
+  <tr><td>Unsloth nhiều GPU</td><td><b>Đã xác nhận:</b> chỉ chạy được qua Accelerate/DeepSpeed (làm thủ công); hỗ trợ chính thức "sẽ có sau". Giữ quyết định chạy 1 GPU (D-12)</td><td><a href="https://docs.unsloth.ai/basics/multi-gpu-training-with-unsloth">Unsloth docs</a></td></tr>
+  <tr><td>Hạn mức Kaggle</td><td><b>Chưa xác nhận từ nguồn chính thức</b> (trang docs không hiển thị nội dung). Nguồn không chính thức: ~30 giờ GPU mỗi tuần, phiên tối đa 12 giờ, hạn mức thay đổi theo thời điểm. Cần xem trực tiếp trong tài khoản Kaggle ở bước spike</td><td><a href="https://aiagentskit.com/blog/google-colab-vs-kaggle-notebooks-free-gpu/">Blog không chính thức</a> (kết quả tìm kiếm, chưa đối chiếu với Kaggle)</td></tr>
+  <tr><td>Điều khoản API thương mại về dùng đầu ra để train</td><td><b>Đã xác nhận có hạn chế:</b> OpenAI cấm dùng đầu ra để phát triển mô hình cạnh tranh (có ngoại lệ trong điều khoản doanh nghiệp). Anthropic cấm truy cập dịch vụ để huấn luyện mô hình cạnh tranh trừ khi được cho phép. Phiên bản điều khoản thay đổi, đọc lại bản hiện hành trước khi dùng</td><td><a href="https://openai.com/policies/terms-of-use/">OpenAI</a>, <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a></td></tr>
+</table>
+<p><b>Chưa kiểm chứng được và để spike trả lời:</b> tốc độ train thật trên T4, hạn mức Kaggle thật của tài khoản, cỡ thật của mảng HR/policy, và kiến thức có "ăn" không (phép thử 2).</p>
+
+<h2>2. Lựa chọn công nghệ (Technology choices)</h2>
+<div class="scroll"><table>
+  <tr><th>Hạng mục</th><th>Chọn (Recommended)</th><th>Lý do</th><th>Dự phòng</th></tr>
+  <tr><td>Mô hình gốc (D-12)</td><td>Qwen3-4B-Base (Apache 2.0, theo review). Dùng bản <b>Base</b> để pretrain tiếp</td><td>Giấy phép thoáng; mạnh trong nhóm 3–4B; công cụ train hỗ trợ tốt. 4B nằm trong giới hạn ≤8B (BRL-09)</td><td>SmolLM3-3B (Apache 2.0, đã xác nhận); Llama-3.2-3B (cần đăng nhập, chưa kiểm điều khoản)</td></tr>
+  <tr><td>Công cụ train (D-12)</td><td>Unsloth, <b>1 GPU</b> (QLoRA fp16)</td><td>Có sẵn pretrain tiếp, packing, xuất GGUF. GPU thứ hai dùng chạy song song sinh dữ liệu hoặc eval</td><td>TRL + accelerate (DDP 2×T4)</td></tr>
+  <tr><td>Bộ nạp markdown</td><td>Tự tách theo heading (stdlib)</td><td>Đơn giản, kiểm soát locator</td><td>—</td></tr>
+  <tr><td>Bộ nạp PDF chữ và bảng</td><td>pdfplumber</td><td>Giữ số trang; trích bảng</td><td>PyMuPDF</td></tr>
+  <tr><td>Bộ nạp CSV / SQLite</td><td>stdlib <span class="mono">csv</span>, <span class="mono">sqlite3</span></td><td>Không thêm phụ thuộc</td><td>—</td></tr>
+  <tr><td>Sinh hỏi-đáp và diễn đạt lại (D-13)</td><td>Mô hình mở cỡ ~14B, bản lượng tử hóa, chạy bằng vLLM chia 2×T4 (theo review: Qwen2.5-14B-Instruct-AWQ)</td><td>0 đồng; tránh điều khoản cấm dùng đầu ra API thương mại để train</td><td>Mô hình mở cỡ 7–8B</td></tr>
+  <tr><td>Chấm (BRL-13, D-13)</td><td>Mô hình mở <b>khác họ</b> với mô hình sinh; đối chiếu người trên một mẫu</td><td>Tránh mô hình chấm ưu ái họ mình</td><td>API trên gói miễn phí (chỉ chấm, không tạo dữ liệu train)</td></tr>
+  <tr><td>Kiểm nguồn (FR-16)</td><td>"Nguồn tồn tại": mã tất định. "Đoạn ủng hộ câu trả lời": mô hình chấm</td><td>Giảm phần phải tin vào mô hình chấm</td><td>—</td></tr>
+  <tr><td>Nén và phục vụ (D-15)</td><td>Làm trước: gộp LoRA → GGUF (llama.cpp) → Q8_0 và Q4_K_M → Ollama</td><td>Có sẵn endpoint kiểu OpenAI, ít công nhất</td><td>Sau: vLLM với mô hình gốc + adapter, hoặc AWQ INT4. T4 không có FP8</td></tr>
+</table></div>
+<p>Lưu ý khi báo cáo (FR-17): Q4_K_M không phải INT4 thuần; ghi rõ tên định dạng đã dùng.</p>
+
+<h2>3. Định dạng trích nguồn (Citation format · BRL-14, FR-23, D-14)</h2>
+<pre class="code">cite   := "[" type ":" doc_id "#" loc "]"
+type   := md | pdf | tbl | db
+doc_id := [a-z0-9-]{2,32}      # gán trong manifest, không đổi
+loc    := md: slug-heading
+        | pdf: "p" N
+        | tbl/db: "k=" khóa bản ghi</pre>
+<table>
+  <tr><th>Dạng nguồn</th><th>Ví dụ</th></tr>
+  <tr><td>Markdown</td><td class="mono">[md:hb-pto#paid-time-off-eligibility]</td></tr>
+  <tr><td>PDF</td><td class="mono">[pdf:hb-pto-export#p4]</td></tr>
+  <tr><td>Bảng</td><td class="mono">[tbl:holidays-2026#k=VN-0102]</td></tr>
+  <tr><td>Cơ sở dữ liệu</td><td class="mono">[db:hr.employees#k=E1042]</td></tr>
+</table>
+<ul>
+  <li>Mã đoạn (chunk id) = <span class="mono">doc_id:loc:nn</span>, kèm <span class="mono">content_hash</span> (sha1, 8 ký tự). Bộ kiểm tra ánh xạ một trích dẫn tới một tập đoạn.</li>
+  <li>Dùng mã ngắn và ổn định: mô hình sinh ra trích dẫn nên số trang hoặc khóa dài dễ bị bịa. Nếu BRL-05 thấp, thử trích ở mức tệp hoặc mục trước (xem 13).</li>
+  <li>Cùng định dạng này dùng trong dữ liệu train, RULES (FR-19) và bộ kiểm tra.</li>
+</ul>
+
+<h2>4. Kế hoạch tài nguyên (Resource plan · NFR-02)</h2>
+<div class="callout"><b>ƯỚC TÍNH, chưa đo.</b> Tốc độ train giả định 500–1000 token/s chỉ suy từ lý thuyết. Hạn mức tuần của Kaggle và cỡ thật của mảng HR/policy phải kiểm lại.</div>
+<table>
+  <tr><th>Mục</th><th>Pretrain tiếp</th><th>SFT</th></tr>
+  <tr><td>Dữ liệu</td><td>Nguồn ~0,3–0,5M token; diễn đạt lại ×5 (D-08) → ~2M</td><td>~10–20k cặp, ~2–3M token</td></tr>
+  <tr><td>Độ dài chuỗi</td><td>2048, packing</td><td>1024</td></tr>
+  <tr><td>LoRA</td><td>r=64, mọi lớp linear, chưa train embedding</td><td>r=16–32</td></tr>
+  <tr><td>Số epoch</td><td>2–3</td><td>2–3</td></tr>
+  <tr><td>Giờ GPU</td><td>~1,5–3 giờ</td><td>~2–3 giờ</td></tr>
+</table>
+<p>Cộng sinh dữ liệu (~2–4 giờ) và eval (~1 giờ): một vòng đầy đủ khoảng 7–11 giờ, chia làm 3 phiên. Với hạn mức khoảng 30 giờ GPU mỗi tuần (cần kiểm) thì được 2–3 vòng mỗi tuần.</p>
+
+<h2>5. Lược đồ dữ liệu (Data schemas)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Tập trường tối thiểu để dev bắt đầu. Từ điển đầy đủ của CHUNK và QA_PAIR ở <a href="09-solution-data.html">09</a>; bốn đối tượng còn lại (SOURCE_FILE, RUN, MODEL_VERSION, EVAL_RESULT) lấy mục này làm bản đầu, chuyển vào 09 khi chốt.</p>
+</div>
+<table>
+  <tr><th>Đối tượng / tệp</th><th>Trường tối thiểu</th></tr>
+  <tr><td class="mono">chunks.jsonl</td><td class="mono">chunk_id, doc_id, source_type, cite, loc{section|page|table,key}, text, content_hash, is_fabricated, status, licence</td></tr>
+  <tr><td class="mono">qa.jsonl</td><td class="mono">qa_id, fact_id, chunk_ids[], question, answer, cites[], qtype (direct|paraphrase|compositional|oos), phrasing_group, split, generator{model,prompt_ver}, review{status,reviewer}</td></tr>
+  <tr><td>SOURCE_FILE</td><td class="mono">doc_id, path, url, source_type, licence, sha256, retrieved_at, derived_from, is_fabricated</td></tr>
+  <tr><td>RUN</td><td class="mono">run_id, stage, git_commit, data_manifest_hash, base_model@rev, config_hash, seed, lib_versions, gpu, gpu_hours, status</td></tr>
+  <tr><td>MODEL_VERSION</td><td class="mono">mv_id, run_id, base_model, adapter_uri, quant, file_sha256, size_bytes, parent_mv</td></tr>
+  <tr><td>EVAL_RESULT</td><td class="mono">eval_id, mv_id, eval_set_hash, metric, n, value, ci_low, ci_high, judge{model,ver}</td></tr>
+</table>
+
+<h2>6. Rủi ro kỹ thuật cần spike gỡ (Technical risks to retire)</h2>
+<ul>
+  <li>Qwen3-4B fp16 trên T4 có tràn số hoặc loss NaN không (T4 không có BF16).</li>
+  <li>Unsloth có chạy được 2 GPU không; nếu không thì dùng 1 GPU cho train, 1 GPU cho việc khác.</li>
+  <li>Mô hình ~14B bản lượng tử hóa chia lên 2×T4 bằng vLLM có nạp và đủ nhanh không.</li>
+  <li>Kiến thức bơm bằng LoRA có "ăn" không, tức là cách đo ở mục 7 phép thử 2.</li>
+  <li>Hạn mức tuần thật của Kaggle và cỡ thật của mảng dữ liệu.</li>
+</ul>
+
+<h2>7. Spike 1–2 ngày (Spike checklist)</h2>
+<table>
+  <tr><th>#</th><th>Phép thử</th><th>Đạt khi</th></tr>
+  <tr><td>1</td><td>QLoRA Qwen3-4B fp16 trên T4, chuỗi 2048, ~300 bước; lưu rồi nạp lại checkpoint từ Kaggle Dataset (FR-13)</td><td>Không tràn bộ nhớ, không NaN, loss giảm, có số token/giây đo thật</td></tr>
+  <tr><td>2</td><td>20 fact bịa × 5 cách diễn đạt; pretrain tiếp + SFT; hỏi bằng cách hỏi giữ riêng (FR-10)</td><td>Mô hình gốc gần 0%; bản train ≥70% và ≥90% trích nguồn đúng định dạng (ngưỡng đề xuất, chưa có căn cứ, thuộc Q-03)</td></tr>
+  <tr><td>3</td><td>vLLM chạy mô hình sinh ~14B lượng tử hóa trên 2×T4, sinh 200 cặp JSON</td><td>Nạp được; ≥90% cặp đọc được; có throughput đo thật</td></tr>
+  <tr><td>4</td><td>pdfplumber trên 10 bảng của PDF xuất ra (FR-02)</td><td>Không mất cột; số trang đúng 100%</td></tr>
+  <tr><td>5</td><td>Gộp → GGUF Q4_K_M → Ollama, hỏi 50 câu (FR-17, FR-18)</td><td>Endpoint trả lời; nguồn đọc được; có mức điểm giảm so với bản gốc</td></tr>
+</table>
+<p>Kết quả spike ghi vào sổ chạy (FR-21). Phép thử nào trượt thì dùng phương án dự phòng ở mục 2 và ghi quyết định mới ở 12; không sửa D-12 → D-15.</p>
+
+<h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-10</td><td>Thêm kết quả kiểm chứng giấy phép, T4, Unsloth, Kaggle, điều khoản API; đổi dự phòng đầu tiên sang SmolLM3-3B</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: chọn công nghệ, định dạng trích nguồn, ước tính tài nguyên, lược đồ, spike. Chưa chạy thử</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

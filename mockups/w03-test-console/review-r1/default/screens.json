@@ -1,0 +1,63 @@
+{
+  "theme": "fin-teal",
+  "mode": "light",
+  "font": "Be Vietnam Pro",
+  "shell": "collapsible",
+  "style": "dense",
+  "screens": [
+    {
+      "id": "w03-chat",
+      "label": "W-03 / Hội thoại",
+      "acceptance": [
+        "AC-01"
+      ],
+      "currentNavigation": "Hội thoại",
+      "file": "w03-chat.html"
+    },
+    {
+      "id": "w03-quick",
+      "label": "W-03 / Bộ thử nhanh",
+      "acceptance": [
+        "AC-02"
+      ],
+      "currentNavigation": "Bộ thử nhanh",
+      "file": "w03-quick.html"
+    },
+    {
+      "id": "w03-compare",
+      "label": "W-03 / So sánh với gốc",
+      "acceptance": [
+        "AC-03"
+      ],
+      "currentNavigation": "So sánh với gốc",
+      "file": "w03-compare.html"
+    },
+    {
+      "id": "w03-source",
+      "label": "W-03 / Đoạn nguồn (có trong kho)",
+      "acceptance": [
+        "AC-04"
+      ],
+      "currentNavigation": "Đoạn nguồn",
+      "file": "w03-source.html"
+    },
+    {
+      "id": "w03-bad-cite",
+      "label": "W-03 / Trích dẫn không có trong kho",
+      "acceptance": [
+        "AC-05"
+      ],
+      "currentNavigation": "Đoạn nguồn",
+      "file": "w03-bad-cite.html"
+    },
+    {
+      "id": "w03-offline",
+      "label": "W-03 / Chưa nối endpoint",
+      "acceptance": [
+        "AC-06"
+      ],
+      "currentNavigation": "Hội thoại",
+      "file": "w03-offline.html"
+    }
+  ]
+}

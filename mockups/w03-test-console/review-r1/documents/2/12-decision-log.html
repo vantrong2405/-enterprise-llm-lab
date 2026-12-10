@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Nhật ký quyết định (Decision log)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <ul>
+    <li>Mới nhất ở trên. Mã D-xx tăng theo thời gian. Không sửa quyết định cũ; quyết định thay thế ghi mã cũ ở cột "Thay thế" và đổi trạng thái dòng cũ sang "Bị thay thế".</li>
+    <li>Chỉ trích những gì đã tồn tại vào ngày quyết định.</li>
+    <li>Câu hỏi ở 03 và CR ở 11 khi đóng trỏ tới một D-xx ở đây.</li>
+  </ul>
+</div>
+<table>
+  <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-16</td><td>2026-12-10</td><td>Đợt 1 có một bảng thử nghiệm web cục bộ (W-03) cho người thử. Không làm giao diện cho người dùng cuối</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BR-08, 10, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-15</td><td>2026-12-10</td><td>Nén và phục vụ: làm trước gộp LoRA → GGUF (Q8_0, Q4_K_M) → Ollama; vLLM và AWQ để sau</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14, FR-17, FR-18</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-14</td><td>2026-12-10</td><td>Định dạng trích nguồn cố định <span class="mono">[type:doc_id#loc]</span> cho 4 dạng nguồn, chi tiết ở 14</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-14, FR-23, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Giấy phép Apache 2.0 đã kiểm (14 · Kiểm chứng); Llama chưa kiểm được</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-07</td><td>2026-12-10</td><td>Dựng một RAG đơn giản chỉ để đo so sánh lúc đánh giá; không dùng lúc trả lời và không phải đầu ra giao</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, 13 · Giới hạn đã biết</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-06</td><td>2026-12-10</td><td>Đề xuất chọn hướng B (pretrain tiếp + LoRA, trả lời kèm nguồn) ở 01 · Phương án</td><td>Chưa có</td><td>01 · Phương án, D-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-05</td><td>2026-12-10</td><td>Chứng minh nguồn bằng bộ kiểm tra chỉ dùng lúc đánh giá; đo và công bố mức sai, không hứa tuyệt đối</td><td>Chưa có</td><td>EL-4, BRL-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-04</td><td>2026-12-10</td><td>Chỉ pretrain tiếp và LoRA/QLoRA, mô hình không quá 8 tỷ tham số; MoE và BitNet chỉ nghiên cứu (Q-06)</td><td>Chưa có</td><td>EL-2</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-03</td><td>2026-12-10</td><td>Train trên Kaggle (GPU miễn phí)</td><td>SH-02</td><td>EL-4</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-02</td><td>2026-12-10</td><td>Dữ liệu mẫu là GitLab Handbook; chỉ dùng nguồn công khai có giấy phép</td><td>SH-02</td><td>EL-4</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-01</td><td>2026-12-10</td><td>Không dùng RAG; kiến thức nằm trong mô hình</td><td>SH-01, SH-02</td><td>Q-01, EL-3</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+</table>
+
+<h2>2. Chi tiết quyết định (Decision records)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Theo dạng ADR (MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
+</div>
+
+<h3>D-16 · Bảng thử nghiệm W-03</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Người giao việc muốn tự thử bằng giao diện thay vì gõ lệnh. 01 đã loại "giao diện ứng dụng" và W-03 ở 10 chưa vẽ.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Chỉ endpoint, thử bằng lệnh · B. Bảng thử nghiệm web cục bộ cho người thử · C. Ứng dụng đầy đủ cho người dùng cuối</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B: một trang web tĩnh gọi endpoint, so với mô hình gốc, chạy bộ thử nhanh, bấm trích dẫn để đối chiếu với kho đoạn. C vẫn ngoài phạm vi.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Thêm FR-27 và US-26. Bảng chỉ hiển thị và tra kho để người thử đối chiếu, không đưa tài liệu cho mô hình, nên D-01 và D-10 không đổi. Gọi Ollama từ trình duyệt cần cho phép nguồn gốc (CORS) trong cấu hình Ollama, hoặc dùng một máy chủ cục bộ nhỏ; chọn khi làm.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Người giao việc chạy ba kiểm thử ở 15 mục 4 bằng bảng này.</td></tr>
+</table>
+
+<h3>D-15 · Nén và phục vụ</h3>
+<table class="meta">
+  <tr><th>Kết quả (Outcome)</th><td>GGUF qua Ollama trước vì có sẵn endpoint kiểu OpenAI và ít công nhất; vLLM và AWQ làm sau.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Q4_K_M không phải INT4 thuần, báo cáo phải ghi đúng tên định dạng.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Spike 14 phép thử 5.</td></tr>
+</table>
+
+<h3>D-14 · Định dạng trích nguồn</h3>
+<table class="meta">
+  <tr><th>Kết quả (Outcome)</th><td>Một định dạng máy đọc được cho 4 dạng nguồn, dùng chung trong dữ liệu train, RULES và bộ kiểm tra. Chi tiết ở 14.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Mô hình sinh trích dẫn nên số trang và khóa dễ bị bịa; nếu BRL-05 thấp thì thử trích ở mức tệp hoặc mục.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>FR-23: bộ kiểm tra đọc được 100% nguồn đúng định dạng trong mẫu.</td></tr>
+</table>
+
+<h3>D-13 · Ai sinh và chấm hỏi-đáp</h3>
+<table class="meta">
+  <tr><th>Phương án (Options)</th><td>A. Mô hình mở trên Kaggle · B. API thương mại</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A: 0 đồng và tránh điều khoản cấm dùng đầu ra để train mô hình (điều khoản OpenAI và Anthropic đã kiểm, xem 14). API chỉ được phép chấm, không tạo dữ liệu train.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Chất lượng hỏi-đáp phụ thuộc mô hình mở; phải duyệt mẫu tay (BRL-12).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Spike 14 phép thử 3.</td></tr>
+</table>
+
+<h3>D-12 · Mô hình gốc và công cụ train</h3>
+<table class="meta">
+  <tr><th>Phương án (Options)</th><td>Mô hình: Qwen3-4B-Base, Llama-3.2-3B, SmolLM3-3B. Công cụ: Unsloth, Axolotl, LLaMA-Factory, TRL.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Qwen3-4B-Base và Unsloth 1 GPU. Lý do chọn và dự phòng ở 14.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>4B lớn hơn mức khởi đầu 3B nêu ở 09 nhưng vẫn trong BRL-09; tốn tài nguyên hơn. Nếu spike trượt thì dùng dự phòng và ghi quyết định mới.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Spike 14 phép thử 1 và 2.</td></tr>
+</table>
+
+<h3>D-11 · Đợt 1 dùng tiếng Anh</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Q-04: vòng 1 cần tiếng Việt hay chỉ tiếng Anh. Tiếng Việt khó hơn: mô hình 3B yếu hơn, tốn nhiều token hơn, bộ chấm tự động kém hơn (nhận định chưa đo).</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Tiếng Anh trước, tiếng Việt sau · B. Đổi sang nguồn tiếng Việt ngay · C. Làm song song hai ngôn ngữ</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A. Chỉ có một biến số lạ ở lần chạy đầu là chính pipeline.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Mô hình gốc có thể chọn theo tiếng Anh. Khi làm tiếng Việt phải chọn lại mô hình gốc đa ngữ, dựng lại bộ eval và fact bịa bằng tiếng Việt (xem 13 · Dùng lại).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Xét lại khi lập kế hoạch đợt 2 hoặc khi khách thật yêu cầu tiếng Việt.</td></tr>
+</table>
+
+<h3>D-10 · Không tra lúc trả lời ở đợt 1</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Review kỹ thuật đề xuất tra đúng mã nguồn mô hình trích rồi gắn cờ "chưa kiểm chứng" lúc chạy thật. Đây không phải tìm kiếm, nhưng vẫn là một bước tra ở lúc trả lời.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Giữ D-01 nguyên: không tra gì lúc trả lời · B. Cho phép tra đúng mã lúc trả lời</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A cho đợt 1: R&amp;D cần chứng minh mô hình tự trả lời; thêm bước tra làm mờ kết quả đo. B ghi lại như hướng cho đợt 2.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Người dùng nhận nguồn chưa kiểm chứng ở đợt 1; mức sai được đo và công bố (D-05).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Xét lại khi có kết quả BRL-05. Quyết định thuộc phạm vi thực hiện R&amp;D, không đổi D-01; SH-01 vẫn có thể bác.</td></tr>
+</table>
+
+<h3>D-09 · Thí nghiệm cập nhật kiến thức</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-01 kéo theo việc tài liệu đổi thì phải train lại, nhưng chưa có số đo (Q-10).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Làm thí nghiệm nhỏ sau lần train đầu: sửa khoảng 10 fact, train lại, ghi thời gian và mức kiến thức cũ còn sót.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Có số cho quyết định RAG hay không RAG khi áp dụng cho khách khác. Tốn thêm một lần train trong hạn mức Kaggle.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Kết quả ghi vào sổ chạy (FR-21) và báo cáo eval.</td></tr>
+</table>
+
+<h3>D-08 · Diễn đạt lại nhiều lần</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Pretrain tiếp một lần trên đoạn thô thường không đủ để mô hình nhớ fact (nhận xét review, chưa kiểm chứng).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Mỗi đoạn được diễn đạt lại nhiều lần trước khi pretrain; các biến thể giữ cùng mã nguồn và tuân BRL-03 (không để biến thể của đoạn eval lọt sang tập train).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Corpus pretrain lớn hơn, tốn GPU hơn; đo xem số lần diễn đạt có đáng không.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>So điểm trên fact bịa (BRL-07) giữa 1 lần và nhiều lần diễn đạt.</td></tr>
+</table>
+
+<h3>D-07 · RAG chỉ để so sánh</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-01 loại RAG khỏi sản phẩm, nên chưa biết bỏ RAG mất bao nhiêu chất lượng. Con số này cần cho quyết định ở khách khác.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Không có baseline · B. RAG đơn giản chỉ chạy lúc đánh giá, trên cùng bộ eval</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B. Không đổi D-01: RAG không nằm trong mô hình giao, không gắn vào endpoint, không tính vào ngưỡng đạt.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Thêm một việc nhỏ ở bước đánh giá; báo cáo có cột so sánh. Nếu SH-01 coi đây là trái tinh thần D-01 thì bỏ.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval có điểm RAG baseline trên cùng bộ câu hỏi.</td></tr>
+</table>
+
+<h3>D-06 · Chọn hướng B</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Xem 01 · Phương án. D-01 loại RAG.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Đề xuất chọn B. Hạn chế đã biết: mô hình có thể trích nguồn sai và có thể bịa nhiều hơn sau khi học kiến thức mới.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>SH-01 duyệt 01.</td></tr>
+</table>
+
+<h3>D-05 · Chứng minh nguồn lúc đánh giá</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>EL-4: câu trả lời phải chứng minh được như NotebookLM. EL-3: không dùng RAG, nên lúc trả lời không tra tài liệu.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Mô hình học trích nguồn, bộ kiểm tra riêng đối chiếu lúc đánh giá · B. Tra tài liệu lúc trả lời (RAG)</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A. Loại B vì trái D-01.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Mô hình vẫn có thể trích nguồn sai. Mức sai được đo ở OBJ-2 và OBJ-3 và ghi trong báo cáo. Cần định dạng trích nguồn cố định.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo đánh giá (W-01) có tỷ lệ nguồn kiểm chứng được và tỷ lệ bịa.</td></tr>
+</table>
+
+<h3>D-04 · Phạm vi kỹ thuật train</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>EL-2: có hai dạng train là LoRA và MoE; có nén xuống INT8, INT4, BitNet 1.58. Q-06 chưa đóng.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. LoRA/QLoRA bắt buộc, MoE và BitNet chỉ nghiên cứu · B. Chạy thật cả MoE và BitNet</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Đề xuất A. B tốn nhiều GPU hơn hạn mức Kaggle miễn phí, không phục vụ đầu ra chính; BitNet còn cần train theo kiểu riêng, không nén thẳng từ mô hình có sẵn.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>BR-09 xếp Could; FR-22 chỉ là báo cáo.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>SH-01 trả lời Q-06.</td></tr>
+</table>
+
+<h3>D-03 · Train trên Kaggle</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>EL-4. Cần GPU miễn phí.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Dùng Kaggle (GPU 2×T4, hạn mức theo tuần, phiên tối đa 12 giờ).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Phải lưu checkpoint ngoài phiên (BRL-10); dữ liệu nhạy cảm không đưa lên (BRL-11).</td></tr>
+</table>
+
+<h3>D-02 · Dữ liệu mẫu</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>EL-4. Chưa có dữ liệu doanh nghiệp thật; cần dữ liệu công khai để chứng minh quy trình.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Dùng GitLab Handbook (CC BY-SA 4.0), mảng HR và chính sách, cộng fact bịa.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Báo cáo không dựa vào doanh nghiệp cụ thể nào; dữ liệu tiếng Anh nên tiếng Việt để đợt sau (D-11); dữ liệu thật để đợt sau (TR-01 → TR-04).</td></tr>
+</table>
+
+<h3>D-01 · Không dùng RAG</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Q-01; EL-3: sơ đồ SH-01 gửi là mô hình gốc, pretrain kiến thức, system prompt, hỏi-đáp; không có cơ sở dữ liệu vector.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Kiến thức trong mô hình · B. RAG (mô hình + vector DB)</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A. Loại B theo yêu cầu của SH-01.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Tài liệu đổi thì phải train lại. Chứng minh nguồn khó hơn, nên có D-05.</td></tr>
+</table>
+
+<h2 id="rui-ro">3. Rủi ro đang theo dõi (Risk log)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Rủi ro dự án còn mở, cập nhật suốt dự án. Rủi ro lúc khởi động ở 01 là ảnh chụp, không sửa; khi một rủi ro ở đó thay đổi thì ghi tiếp ở đây. Rủi ro kỹ thuật ghi ở 09.</p>
+</div>
+<table>
+  <tr><th>Rủi ro (Risk)</th><th>Nguồn (Origin)</th><th>Khả năng (Likelihood)</th><th>Ảnh hưởng (Impact)</th><th>Cách xử lý (Mitigation)</th><th>Người theo dõi (Owner)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>Dữ liệu bẩn hoặc mâu thuẫn, làm sạch tốn nhiều công</td><td>01</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-04; ghi quy tắc làm sạch; duyệt mẫu (FR-09)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Mô hình trích nguồn bịa</td><td>01, D-05</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-16; duyệt mẫu bằng tay; ghi mức sai còn lại</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Mô hình bịa khi ngoài phạm vi</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-07, FR-19; đo ở BRL-06</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Fact lọt từ train sang eval</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-10 tách eval và kiểm tra tự động</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Hạn mức Kaggle hết hoặc đổi chính sách</td><td>01, D-03</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Mô hình 3B trước; lưu checkpoint (FR-13); sổ chạy (FR-21)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Chưa chốt ngưỡng đạt, deadline</td><td>Q-02, Q-03</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>SH-01 trả lời trước khi train</td><td>SH-01</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Mô hình gốc đã biết dữ liệu mẫu, điểm cao mà không do training</td><td>01</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo mô hình gốc trước; chỉ tiêu theo mức tăng; fact bịa (BRL-07)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Fine-tune làm mô hình bịa hoặc từ chối nhầm nhiều hơn</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo từ chối nhầm (BRL-06) và quên kiến thức chung</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

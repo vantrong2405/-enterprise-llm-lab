@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "inputSha256": "584c40619a893542561ae6a7d4a4e4f609dac07bace31ffb8bdd0702a160c493",
+  "locale": "vi-VN",
+  "mode": "light",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "documents": [
+    {
+      "label": "Phác thảo màn hình (doc 10)",
+      "file": "documents/1/10-wireframes-screen-flow.html"
+    },
+    {
+      "label": "Quyết định D-16 (doc 12)",
+      "file": "documents/2/12-decision-log.html"
+    }
+  ],
+  "looks": [
+    {
+      "id": "default",
+      "label": "Tài chính · Teal",
+      "theme": "fin-teal",
+      "font": "Be Vietnam Pro",
+      "shell": "collapsible",
+      "palette": {
+        "on-accent": "#f8fafc",
+        "success": "#193b2d",
+        "success-soft": "#e6f6eb",
+        "warning": "#4f3422",
+        "warning-soft": "#fff7c2",
+        "error": "#641723",
+        "error-soft": "#feebec",
+        "chart-secondary": "#d0398a",
+        "success-fill": "#30a46c",
+        "warning-fill": "#ffc53d",
+        "error-fill": "#e5484d",
+        "canvas": "#f9fbfb",
+        "panel": "#ffffff",
+        "ink": "#0f172a",
+        "muted": "#64748b",
+        "rule": "#e1eaea",
+        "rail": "#f5f9f9",
+        "rail-text": "#0f172a",
+        "rail-active": "#00817d",
+        "rail-active-text": "#f8fafc",
+        "rail-indicator": "#128783",
+        "accent": "#00817d",
+        "accent-ink": "#00817d",
+        "accent-soft": "#f1fdfd",
+        "chart-1": "#1dd7d1",
+        "chart-2": "#d0398a",
+        "chart-3": "#2f7fc6",
+        "chart-4": "#d08039",
+        "chart-5": "#2fc675",
+        "violet": "#8b5cf6",
+        "violet-soft": "#ede9fe",
+        "violet-ink": "#6d28d9",
+        "green": "#22c55e",
+        "green-soft": "#dcfce7",
+        "green-ink": "#15803d",
+        "red": "#ef4444",
+        "red-soft": "#fee2e2",
+        "red-ink": "#b91c1c",
+        "blue": "#3b82f6",
+        "blue-soft": "#dbeafe",
+        "blue-ink": "#1d4ed8",
+        "amber": "#f59e0b",
+        "amber-soft": "#fef3c7",
+        "amber-ink": "#b45309"
+      },
+      "dir": "default"
+    }
+  ],
+  "screens": [
+    {
+      "id": "w03-chat",
+      "label": "W-03 / Hội thoại",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-01"
+      ],
+      "group": "Thử",
+      "next": [
+        {
+          "to": "w03-source",
+          "label": "Bấm trích dẫn [pdf:hb-pto#p4]"
+        },
+        {
+          "to": "w03-compare",
+          "label": "Bật 'So sánh với gốc'"
+        },
+        {
+          "to": "w03-quick",
+          "label": "Chạy bộ thử nhanh"
+        },
+        {
+          "to": "w03-offline",
+          "label": "Endpoint không phản hồi"
+        }
+      ],
+      "file": "w03-chat.html"
+    },
+    {
+      "id": "w03-quick",
+      "label": "W-03 / Bộ thử nhanh",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-02"
+      ],
+      "group": "Thử",
+      "next": [
+        {
+          "to": "w03-chat",
+          "label": "Mở câu trượt trong hội thoại"
+        }
+      ],
+      "file": "w03-quick.html"
+    },
+    {
+      "id": "w03-compare",
+      "label": "W-03 / So sánh với gốc",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-03"
+      ],
+      "group": "Thử",
+      "next": [
+        {
+          "to": "w03-chat",
+          "label": "Quay lại hội thoại"
+        }
+      ],
+      "file": "w03-compare.html"
+    },
+    {
+      "id": "w03-source",
+      "label": "W-03 / Đoạn nguồn (có trong kho)",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-04"
+      ],
+      "group": "Đối chiếu",
+      "next": [
+        {
+          "to": "w03-bad-cite",
+          "label": "Xem trường hợp trích dẫn bịa"
+        },
+        {
+          "to": "w03-chat",
+          "label": "Quay lại hội thoại"
+        }
+      ],
+      "file": "w03-source.html"
+    },
+    {
+      "id": "w03-bad-cite",
+      "label": "W-03 / Trích dẫn không có trong kho",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-05"
+      ],
+      "group": "Đối chiếu",
+      "next": [
+        {
+          "to": "w03-chat",
+          "label": "Quay lại hội thoại"
+        }
+      ],
+      "file": "w03-bad-cite.html"
+    },
+    {
+      "id": "w03-offline",
+      "label": "W-03 / Chưa nối endpoint",
+      "template": "page",
+      "variant": "default",
+      "scene": "default",
+      "acceptance": [
+        "AC-06"
+      ],
+      "group": "Trạng thái lỗi",
+      "next": [
+        {
+          "to": "w03-chat",
+          "label": "Thử lại"
+        }
+      ],
+      "file": "w03-offline.html"
+    }
+  ],
+  "htmlSha256": "f17275466722b750316ccf624b8ed9d5c885b51da525253dd303b04a2a818bc4"
+}

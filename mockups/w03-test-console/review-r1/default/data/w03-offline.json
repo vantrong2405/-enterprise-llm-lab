@@ -1,0 +1,32 @@
+{
+  "app": "Bảng thử nghiệm",
+  "blocks": [
+    {
+      "block": "banner",
+      "tone": "warning",
+      "icon": "Info",
+      "title": "Mockup: dữ liệu mẫu giả, chưa có mô hình thật",
+      "description": "Mọi câu trả lời, điểm và đoạn nguồn trên màn này do người dựng mockup tự viết để minh họa bố cục (FR-27, US-26). Không phải kết quả đo."
+    },
+    {
+      "block": "empty",
+      "icon": "Wifi",
+      "title": "Chưa nối được endpoint",
+      "description": "Không thấy phản hồi tại localhost:11434. Hãy khởi động Ollama rồi bấm thử lại. Bảng vẫn mở được nhưng chưa gửi câu hỏi."
+    },
+    {
+      "block": "kv",
+      "title": "Gợi ý",
+      "items": [
+        {
+          "label": "Địa chỉ đang dùng",
+          "value": "http://localhost:11434/v1"
+        },
+        {
+          "label": "Kiểm tra",
+          "value": "Ollama đã chạy chưa, đã bật CORS cho trang này chưa"
+        }
+      ]
+    }
+  ]
+}

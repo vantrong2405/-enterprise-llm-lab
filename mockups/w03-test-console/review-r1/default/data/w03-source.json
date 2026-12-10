@@ -1,0 +1,69 @@
+{
+  "app": "Bảng thử nghiệm",
+  "blocks": [
+    {
+      "block": "banner",
+      "tone": "warning",
+      "icon": "Info",
+      "title": "Mockup: dữ liệu mẫu giả, chưa có mô hình thật",
+      "description": "Mọi câu trả lời, điểm và đoạn nguồn trên màn này do người dựng mockup tự viết để minh họa bố cục (FR-27, US-26). Không phải kết quả đo."
+    },
+    {
+      "block": "banner",
+      "tone": "success",
+      "icon": "CircleCheck",
+      "title": "Có trong kho: pdf:hb-pto#p4",
+      "description": "Trích dẫn khớp một đoạn gốc. Đây chỉ là bước người thử đối chiếu; mô hình không được đưa đoạn này lúc trả lời (D-10)."
+    },
+    {
+      "block": "row",
+      "widths": "2:1",
+      "children": [
+        {
+          "block": "kv",
+          "title": "Đoạn gốc",
+          "items": [
+            {
+              "label": "Mã đoạn",
+              "value": "hb-pto:p4:01"
+            },
+            {
+              "label": "Loại nguồn",
+              "value": "PDF · trang 4"
+            },
+            {
+              "label": "Nội dung",
+              "value": "Full-time employees are entitled to 17 days of paid time off per calendar year, accrued monthly."
+            },
+            {
+              "label": "Giấy phép",
+              "value": "CC BY-SA 4.0 · GitLab Handbook"
+            },
+            {
+              "label": "Là fact bịa",
+              "value": "Không"
+            }
+          ]
+        },
+        {
+          "block": "kv",
+          "title": "Câu trả lời đang đối chiếu",
+          "items": [
+            {
+              "label": "Câu hỏi",
+              "value": "Nhân viên có bao nhiêu ngày phép?"
+            },
+            {
+              "label": "Mô hình trả",
+              "value": "17 ngày phép mỗi năm"
+            },
+            {
+              "label": "Đoạn ủng hộ",
+              "value": "Có (chấm tay)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

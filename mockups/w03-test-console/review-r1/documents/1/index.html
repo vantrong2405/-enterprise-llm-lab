@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài liệu dự án</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<div class="rounded-2xl bg-gradient-to-br from-orange-700 to-amber-600 text-white p-8 sm:p-10 mb-10 shadow-sm">
+  <p class="text-sm font-medium !text-orange-50 mb-2">Bộ tài liệu khởi tạo dự án (Project inception document set)</p>
+  <h1 class="text-3xl sm:text-4xl font-bold tracking-tight"><span data-project></span> — Tài liệu dự án</h1>
+  <p class="mt-4 max-w-3xl !text-white text-[15px] leading-7 !mb-0">Bộ tài liệu BA lập trước khi phát triển: hiểu đúng nhu cầu khách hàng, chốt mọi điểm còn vướng, rồi mới đặc tả và làm sản phẩm. Khi khách đổi yêu cầu, ghi yêu cầu thay đổi và quyết định, rồi cập nhật tài liệu bị ảnh hưởng.</p>
+</div>
+
+<h2>1. Cách dùng bộ tài liệu (How to use)</h2>
+<div class="guide"><span class="gt">Nguyên tắc (Rules)</span>
+  <ul>
+    <li><b>Một sự thật, một chỗ:</b> mỗi mã, mỗi giá trị quy tắc, phạm vi, mốc ngày chỉ viết ở tài liệu gốc của nó (bảng mục 3). Nơi khác chỉ trích mã hoặc liên kết. Mã tự thành liên kết tới định nghĩa.</li>
+    <li><b>Thứ tự viết:</b> 01 → 10 và 13 → 15 theo sơ đồ dưới; mỗi tài liệu chỉ cần tài liệu đứng trước. Tài liệu 11 và 12 mở cùng lúc với 01 và cập nhật suốt dự án. Truy vết nhiều tầng chỉ điền ở ma trận của 11.</li>
+    <li><b>Phiên bản:</b> 0.x nháp → 1.0 mốc chuẩn (baseline) khi được duyệt → 1.x mỗi lần sửa theo yêu cầu thay đổi. Phiên bản, ngày, trạng thái lấy từ dòng đầu bảng lịch sử của mỗi tài liệu.</li>
+    <li><b>Tùy chọn:</b> mục hoặc tài liệu có nhãn "Tùy chọn" có thể bỏ với dự án nhỏ.</li>
+    <li><b>Hướng dẫn:</b> khung xanh là hướng dẫn viết. Nút "Ẩn hướng dẫn" tắt chúng; khi in, hướng dẫn tự ẩn.</li>
+  </ul>
+</div>
+
+<pre class="mermaid" data-alt="Thứ tự viết 15 tài liệu theo 5 giai đoạn">
+flowchart TB
+  subgraph P1["Khởi động (Initiation)"]
+    A["01 Điều lệ<br/>(Charter)"] --> B["02 Các bên liên quan<br/>(Stakeholders)"]
+  end
+  subgraph P2["Phân tích (Analysis)"]
+    C["03 Thu thập yêu cầu<br/>(Elicitation)"] --> D["04 Hiện trạng → mong muốn<br/>(As-is / To-be)"]
+  end
+  subgraph P3["Yêu cầu (Requirements)"]
+    E["05 Yêu cầu nghiệp vụ<br/>(BRD)"] --> F["06 Yêu cầu phần mềm<br/>(SRS)"]
+    F --> G["07 Use case<br/>(tùy chọn)"]
+    F --> H["08 User story"]
+  end
+  subgraph P4["Thiết kế sơ bộ (Solution design)"]
+    I["09 Kiến trúc &amp; dữ liệu<br/>(Architecture &amp; data)"]
+    J["10 Màn hình<br/>(Wireframes)"]
+    M["13 Đầu ra &amp; dùng lại<br/>(Deliverables &amp; reuse)"]
+    N["14 Chốt công nghệ &amp; spike<br/>(Tech choices &amp; spike)"]
+    O["15 Luồng &amp; đầu ra<br/>(Flow &amp; output)"]
+  end
+  subgraph P5["Theo dõi suốt dự án (Tracking)"]
+    K["11 Sổ đăng ký &amp; truy vết<br/>(Register)"] --- L["12 Quyết định &amp; rủi ro<br/>(Decisions &amp; risks)"]
+  end
+  B --> C
+  D --> E
+  F --> I
+  H --> J
+  I --> M
+  I --> N
+  N --> O
+  A -.->|mở cùng lúc| K
+</pre>
+
+<h2>2. Danh mục tài liệu (Document catalogue)</h2>
+<div id="doc-index"></div>
+
+<h2>3. Quy ước mã (ID conventions)</h2>
+<table>
+  <tr><th>Tiền tố (Prefix)</th><th>Ý nghĩa (Meaning)</th><th>Định nghĩa tại (Defined in)</th></tr>
+  <tr><td><span class="id">OBJ-</span></td><td>Mục tiêu kinh doanh (Business objective)</td><td>01</td></tr>
+  <tr><td><span class="id">SH-</span></td><td>Bên liên quan (Stakeholder)</td><td>02</td></tr>
+  <tr><td><span class="id">EL- · Q-</span></td><td>Buổi thu thập · câu hỏi mở (Elicitation · question)</td><td>03</td></tr>
+  <tr><td><span class="id">BR- · BRL- · TR-</span></td><td>Yêu cầu nghiệp vụ · quy tắc nghiệp vụ · yêu cầu chuyển đổi (Business requirement · rule · transition)</td><td>05</td></tr>
+  <tr><td><span class="id">FR- · NFR-</span></td><td>Yêu cầu chức năng · phi chức năng (Functional · non-functional)</td><td>06</td></tr>
+  <tr><td><span class="id">UC-</span></td><td>Tình huống sử dụng (Use case)</td><td>07</td></tr>
+  <tr><td><span class="id">EP- · US-</span></td><td>Nhóm tính năng · câu chuyện người dùng (Epic · user story)</td><td>08</td></tr>
+  <tr><td><span class="id">W-</span></td><td>Màn hình (Wireframe)</td><td>10</td></tr>
+  <tr><td><span class="id">CR-</span></td><td>Yêu cầu thay đổi (Change request)</td><td>11</td></tr>
+  <tr><td><span class="id">D-</span></td><td>Quyết định (Decision)</td><td>12</td></tr>
+</table>
+
+<h2>4. Trạng thái (Status legend)</h2>
+<div class="grid-cards">
+  <div class="card mb-0">
+    <p class="font-semibold mb-2">Tài liệu (Document)</p>
+    <p class="mb-2 flex flex-wrap gap-2"><span class="b b-gray">Nháp (Draft)</span><span class="b b-amber">Đang review (In review)</span><span class="b b-green">Đã duyệt (Approved)</span><span class="b b-blue">Đang cập nhật (Living)</span></p>
+    <p class="mb-0 text-sm">"Đang cập nhật" dùng cho 11 và 12: không có phiên bản, ghi nối tiếp.</p>
+  </div>
+  <div class="card mb-0">
+    <p class="font-semibold mb-2">Yêu cầu (Requirement)</p>
+    <p class="mb-2 flex flex-wrap gap-2"><span class="b b-gray">Đề xuất (Proposed)</span><span class="b b-green">Đã duyệt (Approved)</span><span class="b b-red">Hủy (Dropped)</span></p>
+    <p class="mb-0 text-sm">Một yêu cầu "Đã duyệt" khi tài liệu gốc của nó đã duyệt. Trạng thái chỉ ghi ở sổ đăng ký 11.</p>
+  </div>
+</div>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

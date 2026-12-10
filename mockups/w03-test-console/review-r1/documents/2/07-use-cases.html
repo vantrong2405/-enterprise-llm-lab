@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Sơ đồ tình huống sử dụng (Use case diagram)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Tài liệu tùy chọn: chỉ đặc tả tình huống có nhiều nhánh hoặc rủi ro; việc đơn giản để ở user story (08). Actor nằm ngoài khung hệ thống; mỗi đường nối khớp danh sách actor của use case.</p>
+</div>
+<pre class="mermaid">
+flowchart LR
+  TH[/"Người thực hiện R&amp;D (SH-02)"/]
+  UD[/"Ứng dụng nội bộ (SH-04)"/]
+  ND[/"Người dùng cuối (SH-05)"/]
+  subgraph HT["Pipeline và dịch vụ mô hình"]
+    UC1(["UC-01 Chuẩn bị dữ liệu nhiều định dạng"])
+    UC2(["UC-02 Sinh và duyệt cặp hỏi-đáp"])
+    UC3(["UC-03 Train và đánh giá"])
+    UC4(["UC-04 Hỏi đáp qua endpoint"])
+    UC5(["UC-05 Nén mô hình"])
+  end
+  KG[("Kaggle")]
+  HF[("Hugging Face")]
+  TH --> UC1
+  TH --> UC2
+  TH --> UC3
+  TH --> UC5
+  UC3 --- KG
+  UC3 --- HF
+  ND --> UD
+  UD --> UC4
+</pre>
+
+<h2>2. UC-01: Chuẩn bị dữ liệu nhiều định dạng (Prepare multi-format data)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Luồng chính chỉ đi đường thuận lợi nhất, đánh số "Actor làm / Hệ thống làm", gọi màn hình bằng tên. Nhánh cùng mục tiêu vào luồng thay thế, nhánh thất bại vào ngoại lệ, ghi rõ tách ở bước nào. Quyền theo <a href="06-srs.html#ma-tran-quyen">06 · Ma trận quyền</a>, giá trị theo quy tắc ở 05.</p>
+</div>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Biến tài liệu ở nhiều định dạng thành kho đoạn sạch, mỗi đoạn có nguồn.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có thư mục nguồn; mỗi tệp được phép dùng theo BRL-11.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Kho đoạn sạch có nguồn (BRL-02); báo cáo làm sạch; nguồn nhạy cảm bị loại khỏi gói gửi đi.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Mỗi lần dữ liệu đổi</td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người thực hiện chọn thư mục nguồn và định dạng từng tệp.</li>
+    <li>Hệ thống nạp văn bản, markdown, PDF và bảng theo từng định dạng, gắn nguồn cho mỗi đoạn.</li>
+    <li>Hệ thống làm sạch và chuẩn hóa theo quy tắc đã ghi, loại đoạn trùng.</li>
+    <li>Hệ thống lập báo cáo: số đoạn nạp, bỏ, trùng, mâu thuẫn.</li>
+    <li>Người thực hiện xem báo cáo và kiểm một mẫu đoạn của từng định dạng.</li>
+    <li>Hệ thống lưu kho đoạn sạch và ghi sổ chạy.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td>
+    <p class="mb-2"><b>UC-01.AF.1 Nguồn nhạy cảm:</b> tại bước 1, người thực hiện đánh dấu tệp nhạy cảm; hệ thống loại khỏi gói gửi lên Kaggle (BRL-11).</p>
+    <p class="mb-0"><b>UC-01.AF.2 Đoạn mâu thuẫn:</b> tại bước 3, hệ thống đánh dấu các đoạn nói khác nhau về cùng một điều; người thực hiện chọn bản đúng hoặc loại cả hai.</p></td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
+    <p class="mb-2"><b>UC-01.EX.1 PDF dạng ảnh quét:</b> tại bước 2 → báo "không có chữ để trích", bỏ qua tệp và ghi vào sổ chạy (OCR để đợt sau).</p>
+    <p class="mb-0"><b>UC-01.EX.2 Bảng PDF trích sai cột:</b> tại bước 5, mẫu kiểm cho thấy lệch cột → sửa cấu hình trích và chạy lại từ bước 2.</p></td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-01, FR-02, FR-03, FR-04, FR-05, FR-21</td></tr>
+</table>
+
+<h2>3. UC-02: Sinh và duyệt cặp hỏi-đáp (Generate and review Q&amp;A)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Tạo tập train từ kho đoạn sạch, tách bộ eval và duyệt chất lượng.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Đã có kho đoạn sạch từ UC-01.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Tập train gồm các cặp đã duyệt, mỗi cặp có nguồn; bộ eval tách riêng; có tập câu ngoài phạm vi và fact bịa.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Mỗi vòng cải tiến dữ liệu</td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người thực hiện chọn kho đoạn sạch.</li>
+    <li>Hệ thống giữ riêng một số cách hỏi của mỗi thông tin làm bộ eval (BRL-03).</li>
+    <li>Hệ thống sinh cặp hỏi-đáp kèm nguồn, nhiều cách hỏi cho mỗi thông tin.</li>
+    <li>Hệ thống sinh câu ngoài phạm vi kèm đáp án "không có thông tin".</li>
+    <li>Hệ thống thêm fact bịa ở văn bản, PDF và bảng (BRL-07).</li>
+    <li>Người thực hiện duyệt một mẫu cặp: chấp nhận hoặc loại (BRL-12).</li>
+    <li>Hệ thống lưu tập train gồm các cặp đã chấp nhận.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-02.AF.1 Tỷ lệ loại cao:</b> tại bước 6, nếu nhiều cặp bị loại, người thực hiện chỉnh cách sinh và quay lại bước 3.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
+    <p class="mb-2"><b>UC-02.EX.1 Cách hỏi của eval lọt vào tập train:</b> hệ thống chặn, báo cách hỏi trùng, không lưu tập train.</p>
+    <p class="mb-0"><b>UC-02.EX.2 Cặp mất nguồn:</b> hệ thống loại cặp đó và ghi vào sổ chạy.</p></td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-06, FR-07, FR-08, FR-09, FR-10</td></tr>
+</table>
+
+<h2>4. UC-03: Train và đánh giá (Train and evaluate)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02). <b>Khác (Other):</b> Kaggle, Hugging Face.</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Nạp kiến thức vào mô hình bằng pretrain tiếp và train hỏi-đáp, rồi đo kết quả.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có kho đoạn sạch và tập train đã duyệt (UC-02); có mô hình gốc.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có adapter đã lưu ngoài phiên; có báo cáo eval so với mô hình gốc và so với ngưỡng.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Mỗi vòng cải tiến</td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người thực hiện chọn tập train và cấu hình, bấm chạy.</li>
+    <li>Hệ thống chạy eval trên mô hình gốc để làm mốc.</li>
+    <li>Hệ thống pretrain tiếp trên kho đoạn sạch (LoRA hoặc QLoRA).</li>
+    <li>Hệ thống train hỏi-đáp để mô hình học cách trả lời kèm nguồn và từ chối.</li>
+    <li>Hệ thống lưu checkpoint và adapter ra ngoài phiên (BRL-10).</li>
+    <li>Hệ thống chạy eval trên mô hình đã train và kiểm tra nguồn.</li>
+    <li>Hệ thống lập báo cáo so với ngưỡng BRL-04 đến BRL-07.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Chưa đạt ngưỡng:</b> tại bước 7, người thực hiện quay lại UC-02 để sửa dữ liệu hoặc đổi cấu hình, rồi chạy lại.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
+    <p class="mb-2"><b>UC-03.EX.1 Phiên Kaggle hết 12 giờ giữa chừng:</b> tải checkpoint gần nhất ở bước 5 và tiếp tục ở phiên mới.</p>
+    <p class="mb-0"><b>UC-03.EX.2 Hết bộ nhớ GPU:</b> giảm kích thước batch hoặc chọn mô hình nhỏ hơn; ghi lý do vào sổ chạy.</p></td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-21</td></tr>
+</table>
+
+<h2>5. UC-04: Hỏi đáp qua endpoint (Ask through the endpoint)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> Ứng dụng nội bộ (SH-04). <b>Khác (Other):</b> người dùng cuối (SH-05) hỏi qua ứng dụng.</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Ứng dụng gửi câu hỏi tới mô hình đã train và nhận câu trả lời kèm nguồn.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Endpoint đang chạy với mô hình đã nạp.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Người dùng nhận câu trả lời kèm nguồn, hoặc câu "không có thông tin".</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Mỗi câu hỏi của người dùng</td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người dùng gõ câu hỏi trong ứng dụng.</li>
+    <li>Ứng dụng gửi câu hỏi tới endpoint kiểu OpenAI.</li>
+    <li>Hệ thống gắn system prompt RULES và POLICY.</li>
+    <li>Mô hình trả lời từ kiến thức đã học, không tra tài liệu (BRL-01).</li>
+    <li>Hệ thống trả về câu trả lời kèm nguồn.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Câu hỏi ngoài phạm vi:</b> tại bước 4, mô hình trả lời "không có thông tin" theo POLICY, không bịa.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-04.EX.1 Endpoint không phản hồi:</b> ứng dụng báo lỗi cho người dùng; không tự trả lời thay.</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-18, FR-19, FR-20</td></tr>
+</table>
+
+<h2>6. UC-05: Nén mô hình (Quantize the model)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Chuyển trọng số xuống INT8 và INT4 rồi so chất lượng với bản gốc.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có mô hình đã train và đạt ngưỡng ở UC-03.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có bản INT8 và INT4 kèm bảng so sánh điểm eval và dung lượng.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-amber">Should</span></td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Sau mỗi lần có mô hình đạt ngưỡng</td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người thực hiện chọn mô hình và công cụ nén (GPTQ hoặc AWQ cho 4-bit; GGUF cho Ollama).</li>
+    <li>Hệ thống nén xuống INT8 và INT4.</li>
+    <li>Hệ thống chạy lại bộ eval trên từng bản nén.</li>
+    <li>Hệ thống lập bảng so sánh điểm và dung lượng, đối chiếu BRL-08.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 INT4 chênh vượt ngưỡng:</b> tại bước 4, người thực hiện giữ INT8 làm bản chạy.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Công cụ nén không hỗ trợ mô hình:</b> ghi lý do vào sổ chạy và thử công cụ khác.</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-17, FR-21</td></tr>
+</table>
+
+<h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: UC-01 đến UC-05 từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>
