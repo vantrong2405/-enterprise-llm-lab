@@ -19,6 +19,7 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-19</td><td>2026-12-10</td><td>Ngôn ngữ làm việc là <b>tiếng Việt</b>: người dùng hỏi tiếng Việt, mô hình trả lời tiếng Việt, trích dẫn giữ định dạng tiếng Anh (không phụ thuộc ngôn ngữ). Tài liệu nguồn của đợt 1 vẫn là tiếng Anh. Phải đo riêng độ đúng và việc trả lời đúng ngôn ngữ trên câu hỏi tiếng Việt</td><td>SH-02 (yêu cầu trực tiếp của người thực hiện)</td><td>D-11, D-14, D-17</td><td>D-11 (một phần)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-18</td><td>2026-12-10</td><td>Giao diện thử nghiệm W-03 làm bằng một app Next.js (giao diện và API cùng dự án), TanStack Query phía giao diện. Server gọi Ollama, tách và kiểm tra trích dẫn; dữ liệu lấy từ file do pipeline Python xuất</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-16, D-15, FR-27</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-17</td><td>2026-12-10</td><td>Tài liệu giữ tiếng Anh nhưng thêm câu hỏi và trả lời bằng tiếng Việt cho fact bịa (trích dẫn giữ nguyên định dạng tiếng Anh). Bổ sung cho D-11, không thay thế</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-11, D-14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-16</td><td>2026-12-10</td><td>Đợt 1 có một bảng thử nghiệm web cục bộ (W-03) cho người thử. Không làm giao diện cho người dùng cuối</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BR-08, 10, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -26,7 +27,7 @@
   <tr><td>D-14</td><td>2026-12-10</td><td>Định dạng trích nguồn cố định <span class="mono">[type:doc_id#loc]</span> cho 4 dạng nguồn, chi tiết ở 14</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-14, FR-23, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Giấy phép Apache 2.0 đã kiểm (14 · Kiểm chứng); Llama chưa kiểm được</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded)</span></td></tr>
   <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -43,6 +44,15 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Theo dạng ADR (MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
 </div>
+
+<h3>D-19 · Tiếng Việt là ngôn ngữ làm việc</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-11 đặt đợt 1 chỉ tiếng Anh để giảm biến số. Người thực hiện yêu cầu luôn hỏi và nhận trả lời bằng tiếng Việt, trích dẫn tiếng Anh.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Câu hỏi và câu trả lời tiếng Việt; trích dẫn như <span class="mono">[md:hb-pto#...]</span> giữ nguyên vì chỉ là mã. Nguyên văn đoạn nguồn trong trình xem vẫn là tiếng Anh (tài liệu gốc). D-11 chỉ còn đúng ở chỗ "tài liệu nguồn đợt 1 bằng tiếng Anh".</td></tr>
+  <tr><th>Bằng chứng hiện có (Evidence)</th><td>Mô hình spike (chỉ học tiếng Anh) đã nhớ 20 fact: hỏi tiếng Việt đúng 6/8 con số và 6/8 trả lời bằng tiếng Việt (tiếng Anh cùng các fact đó: 16/20). Mẫu rất nhỏ. Khi đã nhớ fact thì tiếng Việt chuyển khá tốt; điểm nghẽn thật là chưa nhớ được fact (14 · 7c).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>(1) Bộ hỏi-đáp train và eval chủ yếu bằng tiếng Việt; cặp tiếng Việt cho tài liệu Handbook thật cần mô hình dịch hoặc sinh bằng tiếng Việt và chưa đo chất lượng. (2) Thêm chỉ số "trả lời đúng ngôn ngữ" (BRL-15). (3) Chưa biết Qwen3-4B đủ tốt tiếng Việt hay phải đổi mô hình gốc: cần đo trước khi quyết. (4) Giao diện, gợi ý câu hỏi và bộ thử nhanh chuyển sang tiếng Việt.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt.</td></tr>
+</table>
 
 <h3>D-18 · App Next.js cho bảng thử nghiệm</h3>
 <table class="meta">

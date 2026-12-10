@@ -83,6 +83,7 @@ flowchart LR
   <tr><td><span class="id">US-24</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy điểm RAG baseline cạnh điểm mô hình đã train để biết bỏ RAG mất bao nhiêu chất lượng.</td><td>FR-25</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-blue">Could</span></td><td>1</td></tr>
   <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-27</span></td><td>Là <b>người dùng cuối</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời tiếng Việt, kèm nguồn dạng mã tiếng Anh bấm ra được tài liệu gốc, để dùng bằng ngôn ngữ của mình mà vẫn kiểm chứng được.</td><td>FR-28</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
 </table>
 
 <h2>4. Tiêu chí chấp nhận (Acceptance criteria)</h2>
@@ -194,6 +195,17 @@ flowchart LR
   <span class="kw">Given</span> Ollama chưa khởi động
   <span class="kw">When</span>  người thử mở bảng
   <span class="kw">Then</span>  bảng báo "chưa nối" kèm địa chỉ đang dùng và nút thử lại</pre>
+
+<h3>US-27 · Hỏi và đáp tiếng Việt</h3>
+<pre class="code"><span class="kw">Scenario:</span> Hỏi tiếng Việt, đáp tiếng Việt, nguồn tiếng Anh
+  <span class="kw">Given</span> mô hình đã train trên tài liệu tiếng Anh và cặp hỏi-đáp tiếng Việt
+  <span class="kw">When</span>  người dùng hỏi "Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?"
+  <span class="kw">Then</span>  câu trả lời bằng tiếng Việt, đúng con số, và kèm trích dẫn <span class="mono">[md:fab-handbook#...]</span> mở ra đúng đoạn gốc tiếng Anh
+
+<span class="kw">Scenario:</span> Trả lời nhầm ngôn ngữ bị đo
+  <span class="kw">Given</span> một câu hỏi tiếng Việt mà mô hình trả lời bằng tiếng Anh
+  <span class="kw">When</span>  chạy bộ eval
+  <span class="kw">Then</span>  câu đó tính vào phần "không trả lời đúng ngôn ngữ" (BRL-15)</pre>
 <p class="ph">[Mới 9/26 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
@@ -232,6 +244,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-10</td><td>Thêm US-27: hỏi đáp tiếng Việt (FR-28)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho bảng thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản Gherkin</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: US-10 tách theo cách hỏi, thêm US-22, kịch bản kiểm theo lô và kịch bản thứ hai cho US-05</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

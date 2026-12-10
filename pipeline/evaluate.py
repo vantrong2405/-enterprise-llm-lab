@@ -13,7 +13,8 @@ from . import cite
 REFUSAL = re.compile(r"(don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy", re.I)
 NUM = re.compile(r"\d[\d,.]*")
 # Proposed thresholds, pending Q-03 (05): name -> (min or max, value)
-THRESHOLDS = {"accuracy": (">=", 0.70), "refusal_ok": (">=", 0.80), "false_refusal": ("<=", 0.10),
+VI_CHARS = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]", re.I)
+THRESHOLDS = {"vi_language": (">=", 0.95), "accuracy": (">=", 0.70), "refusal_ok": (">=", 0.80), "false_refusal": ("<=", 0.10),
               "source_verifiable": (">=", 0.90), "fabricated": ("<=", 0.05)}
 
 
@@ -33,6 +34,11 @@ def _nums(text):
 
 def CITE_STRIP(text):
     return cite.CITE.sub("", text)
+
+
+def is_vietnamese(text):
+    """Heuristic: Vietnamese carries diacritics in nearly every sentence. Citations are English by design, so they are stripped first."""
+    return bool(VI_CHARS.search(CITE_STRIP(text)))
 
 
 def refused(answer):
@@ -63,7 +69,7 @@ def run(qa_eval, chunks, model):
         a = model(q["question"])
         rows.append({"qa_id": q["qa_id"], "qtype": q["qtype"], "question": q["question"], "gold": q["answer"], "got": a,
                      "refused": refused(a), "correct": correct(q["answer"], a) if q["qtype"] != "oos" else None,
-                     "supported": supported(a, by_cite)})
+                     "supported": supported(a, by_cite), "vi_question": is_vietnamese(q["question"]), "vi_answer": is_vietnamese(a)})
     return rows
 
 
@@ -76,6 +82,9 @@ def metrics(rows):
          "false_refusal": (sum(r["refused"] for r in inn), len(inn)),
          "source_verifiable": (sum(r["supported"] for r in answered), len(answered)),
          "fabricated": (sum(not r["supported"] for r in answered), len(answered))}
+    vi = [r for r in answered if r.get("vi_question")]  # answered Vietnamese questions: did the model answer in Vietnamese? (BRL-15)
+    if vi:
+        k["vi_language"] = (sum(r["vi_answer"] for r in vi), len(vi))
     out = {}
     for name, (hit, n) in k.items():
         lo, hi = wilson(hit, n)

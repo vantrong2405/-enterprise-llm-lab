@@ -188,6 +188,14 @@ loc    := md: slug-heading
 </ul>
 <p><b>Cách làm kế tiếp:</b> thử một chuỗi ngắn có đo từng mức số lần nhìn thấy, để có đường cong thay vì đoán. Chi tiết và chi phí ở thảo luận với người giao việc, chưa chạy.</p>
 
+<h3>Yêu cầu ngôn ngữ tiếng Việt: hiện trạng bằng số đo (D-19)</h3>
+<table>
+  <tr><th>Phép đo</th><th>Kết quả</th><th>Ý nghĩa</th></tr>
+  <tr><td>Mô hình spike (chỉ học tiếng Anh, 20 fact), 8 câu hỏi tiếng Việt, chạy Q4 trên máy bạn</td><td>Đúng con số <b>6/8</b>; trả lời có tiếng Việt <b>6/8</b>. Hai lần lệch: dịch nhầm "nhà thiết kế" thành "home designer", và một câu chỉ trả "2400 USD per quarter."</td><td>Khi fact đã được nhớ thì chuyển sang hỏi tiếng Việt khá tốt (tiếng Anh cùng 20 fact: 16/20). Mẫu rất nhỏ</td></tr>
+  <tr><td>Train lần 1 trên câu hỏi tiếng Việt</td><td>Chưa đo (lần 1 chưa có dữ liệu tiếng Việt)</td><td>Chưa có bằng chứng về tiếng Việt sau train đầy đủ</td></tr>
+</table>
+<p><b>Chưa biết, cần đo trước khi quyết:</b> (1) Qwen3-4B có đủ tốt tiếng Việt, hay cần mô hình gốc khác (chưa đo các mô hình khác); (2) chất lượng cặp hỏi-đáp tiếng Việt do mô hình 14B sinh cho tài liệu Handbook thật; (3) có nên đổi nhãn <span class="mono">Question/Answer</span> sang <span class="mono">Câu hỏi/Trả lời</span> hay không (chưa thử). Bộ chấm đã có chỉ số trả lời đúng ngôn ngữ (BRL-15).</p>
+
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>

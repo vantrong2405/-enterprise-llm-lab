@@ -61,3 +61,15 @@ def test_report_written(world, tmp_path):
     m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: "unknown guess 5"))
     evaluate.report_html({"base": m, "trained": m}, str(tmp_path / "r.html"))
     assert "Evaluation report" in open(tmp_path / "r.html").read() and (tmp_path / "r.json").exists()
+
+
+def test_language_compliance_counts_only_vietnamese_questions(world):
+    chunks, qa, _ = world
+    import copy
+    vi = [dict(q, question="Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?", qtype="paraphrase-vi") for q in qa if q["qtype"] == "paraphrase"][:10]
+    good = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "Kỹ sư hỗ trợ nhận 250 USD mỗi chuyến. [md:fab-handbook#x-y]"))
+    bad = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "A support engineer receives 250 USD per trip."))
+    assert good["vi_language"]["value"] == 1 and bad["vi_language"]["value"] == 0 and not bad["vi_language"]["pass"]
+    en = evaluate.metrics(evaluate.run(qa[:10], chunks, lambda q: "unknown"))
+    assert "vi_language" not in en  # no Vietnamese questions, no language metric
+    assert evaluate.is_vietnamese("Tôi không có thông tin. [md:abc#d]") and not evaluate.is_vietnamese("I don't have information. [md:abc#d]")

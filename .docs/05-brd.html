@@ -52,6 +52,7 @@
   <tr><td><span class="id">BRL-12</span></td><td>Cặp hỏi-đáp do LLM sinh phải được duyệt mẫu bằng tay trước khi dùng để train: mẫu ngẫu nhiên ít nhất 10% số cặp hoặc 100 cặp (lấy số lớn hơn), chấp nhận khi cặp sai trong mẫu không quá 5%. Đề xuất, chờ duyệt.</td><td>EL-2</td></tr>
   <tr><td><span class="id">BRL-13</span></td><td>Mẫu số và cách chấm: "đúng" tính trên câu trong phạm vi; "nguồn kiểm chứng được" và "bịa" tính trên câu trả lời không từ chối; "từ chối đúng" tính trên câu ngoài phạm vi; "từ chối nhầm" tính trên câu trong phạm vi. Chấm bằng mô hình chấm đã đối chiếu với người chấm trên một mẫu; chốt công cụ khi lập kế hoạch. Báo cáo kèm số câu cụ thể và khoảng tin cậy.</td><td>Phản biện red team, chờ Q-03</td></tr>
   <tr><td><span class="id">BRL-14</span></td><td>Định dạng trích nguồn cố định và máy đọc được cho cả 4 dạng: văn bản và markdown (tệp, mục hoặc dòng), PDF (tệp, trang), bảng/cơ sở dữ liệu (bảng, khóa bản ghi).</td><td>EL-4</td></tr>
+  <tr><td><span class="id">BRL-15</span></td><td>Người dùng hỏi bằng tiếng Việt thì mô hình trả lời bằng tiếng Việt, trích dẫn giữ định dạng tiếng Anh (BRL-14). Đo riêng trên câu hỏi tiếng Việt: độ đúng (cùng ngưỡng BRL-04) và tỷ lệ câu trả lời bằng tiếng Việt, đề xuất từ 95%. Đề xuất, chờ duyệt.</td><td>D-19</td></tr>
 </table>
 
 <h2>4. Yêu cầu theo bên liên quan (Stakeholder requirements)</h2>
@@ -104,6 +105,7 @@
 <h2>9. Lịch sử phiên bản &amp; ký duyệt (Revision history &amp; sign-off)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm BRL-15: ngôn ngữ tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo nhóm cách hỏi, thêm BRL-13 (mẫu số, cách chấm) và BRL-14 (định dạng nguồn), tăng cỡ eval và fact bịa, thêm từ chối nhầm</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên. Các ngưỡng ở BRL-03 đến BRL-08 là đề xuất, chờ Q-03</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>

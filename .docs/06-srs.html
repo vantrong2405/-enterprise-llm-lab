@@ -18,7 +18,7 @@
 <h3>1.2 Người dùng (Users)</h3>
 <p>Chân dung người dùng ở <a href="02-stakeholders-raci.html">02</a>. Riêng cho phần mềm: người thực hiện R&amp;D chạy pipeline bằng notebook; ứng dụng nội bộ gọi dịch vụ qua HTTP.</p>
 <h3>1.3 Ràng buộc &amp; giả định (Constraints &amp; assumptions)</h3>
-<p>Theo <a href="05-brd.html#gia-dinh">05 · Giả định và ràng buộc</a>. Thêm cho phần mềm: ngôn ngữ chính tiếng Anh vì dữ liệu mẫu là tiếng Anh; tiếng Việt để đợt sau (D-11).</p>
+<p>Theo <a href="05-brd.html#gia-dinh">05 · Giả định và ràng buộc</a>. Thêm cho phần mềm: tài liệu nguồn đợt 1 bằng tiếng Anh (D-11); hỏi và trả lời bằng tiếng Việt, trích dẫn tiếng Anh (D-19).</p>
 
 <h2>2. Yêu cầu chức năng (Functional requirements)</h2>
 <h3>2.1 Giao diện bên ngoài (External interfaces)</h3>
@@ -64,6 +64,7 @@
   <tr><td><span class="id">FR-25</span></td><td>Hệ thống phải có RAG baseline chỉ chạy lúc đánh giá, trên cùng bộ eval, để so sánh với mô hình đã train (D-07). Không gắn vào endpoint.</td><td>BR-01</td><td><span class="b b-amber">Should</span></td><td>Báo cáo eval có điểm RAG baseline trên cùng bộ câu hỏi; endpoint không gọi RAG</td></tr>
   <tr><td><span class="id">FR-26</span></td><td>Hệ thống phải hỗ trợ thí nghiệm cập nhật: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại (D-09).</td><td>BR-06</td><td><span class="b b-blue">Could</span></td><td>Sổ chạy ghi thời gian train lại và tỷ lệ fact cũ còn được trả lời</td></tr>
   <tr><td><span class="id">FR-27</span></td><td>Hệ thống phải có bảng thử nghiệm chạy cục bộ (W-03): gửi câu hỏi tới endpoint, hiển thị câu trả lời với số trích dẫn đặt tại câu mà nguồn ủng hộ (rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc trong kho đoạn), so sánh với mô hình gốc, và chạy bộ thử nhanh. Chỉ phục vụ người thử, không nằm trong đường trả lời của mô hình (D-16, D-10).</td><td>BR-08</td><td><span class="b b-amber">Should</span></td><td>Gửi câu hỏi nhận được trả lời; rê chuột vào số trích dẫn hiện thẻ đọc ra nguyên văn đoạn gốc từ kho đoạn cùng vị trí của nó; bấm thẻ nguồn mở tài liệu gốc đã tải về, đúng trang, mục hoặc dòng được trích; mở tài liệu gốc đúng chỗ ở panel phải, hoặc báo "không có trong kho"; bộ thử nhanh báo đạt hoặc trượt từng câu</td></tr>
+  <tr><td><span class="id">FR-28</span></td><td>Hệ thống phải trả lời bằng tiếng Việt khi câu hỏi bằng tiếng Việt, giữ trích dẫn đúng định dạng BRL-14, và đo tỷ lệ trả lời đúng ngôn ngữ ở bước đánh giá (BRL-15, D-19).</td><td>BR-01, BR-02</td><td><span class="b b-red">Must</span></td><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt</td></tr>
 </table>
 
 <h3 id="so-do-trang-thai">2.3 Sơ đồ trạng thái đoạn dữ liệu (Data chunk state diagram)</h3>
@@ -142,6 +143,7 @@ stateDiagram-v2
 <h2>4. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-10</td><td>Thêm FR-28: trả lời tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm FR-27 cho bảng thử nghiệm W-03 (D-16)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm FR-24 → FR-26 cho D-07, D-08, D-09</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: FR-10 tách theo cách hỏi, thêm FR-23, tiêu chí chấp nhận đo được. Lưu ý: viết khi Q-03 (chặn) còn mở nên ngưỡng chưa chốt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
