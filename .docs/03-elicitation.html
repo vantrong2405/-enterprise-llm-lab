@@ -85,12 +85,31 @@
   <tr><td>Fact bịa (Synthetic fact)</td><td>Thông tin tự đặt, mô hình gốc chưa từng thấy; dùng để chứng minh mô hình học từ dữ liệu của mình. Số lượng ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a></td></tr>
   <tr><td>Bộ eval (Evaluation set)</td><td>Các câu hỏi giữ riêng, không đưa vào train, dùng để chấm mô hình. Ngưỡng đạt ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a></td></tr>
   <tr><td>Hallucination (bịa)</td><td>Mô hình trả lời tự tin nhưng nội dung không có trong nguồn</td></tr>
-  <tr><td>Kaggle</td><td>Nền tảng notebook có GPU miễn phí dùng để train</td></tr>
+  <tr><td>Kaggle</td><td>Nền tảng notebook có GPU miễn phí (Tesla T4, có hạn mức giờ mỗi tuần) dùng để train. Chỉ dùng để train và nén, không dùng để phục vụ hỏi đáp</td></tr>
+  <tr><td>Qwen3-4B-Base</td><td>Mô hình gốc được chọn (D-12): 4 tỷ tham số, do Alibaba huấn luyện sẵn, giấy phép Apache 2.0. Bản "Base" chưa được dạy trò chuyện, để ta tự dạy hành vi trả lời</td></tr>
+  <tr><td>Tham số (Parameter)</td><td>Các con số bên trong mô hình lưu "kiến thức". "4 tỷ tham số" là cỡ mô hình; càng lớn càng nặng</td></tr>
+  <tr><td>Token</td><td>Mẩu chữ mà mô hình đọc, khoảng 3–4 ký tự tiếng Anh. Dùng để đo lượng dữ liệu và tốc độ</td></tr>
+  <tr><td>fp16, BF16</td><td>Cách lưu mỗi số trong mô hình bằng 16 bit. GPU T4 của Kaggle không hỗ trợ BF16 nên dùng fp16</td></tr>
+  <tr><td>Unsloth</td><td>Thư viện mã nguồn mở giúp train LoRA nhanh và tốn ít bộ nhớ trên GPU nhỏ (D-12)</td></tr>
+  <tr><td>Đoạn (Chunk)</td><td>Một mẩu tài liệu đã cắt nhỏ và gắn trích dẫn, đơn vị nhỏ nhất của kho kiến thức</td></tr>
+  <tr><td>Trích dẫn (Citation)</td><td>Chuỗi ngắn chỉ đoạn nguồn, dạng <span class="mono">[pdf:hb-pto#p4]</span> (D-14). Trên giao diện hiển thị thành số nhỏ, rê chuột ra nguyên văn</td></tr>
+  <tr><td>Diễn đạt lại (Paraphrase)</td><td>Viết cùng một thông tin bằng nhiều cách khác nhau để mô hình nhớ ý, không nhớ một câu (D-08)</td></tr>
+  <tr><td>Quá khớp (Overfitting)</td><td>Mô hình nhớ thuộc lòng dữ liệu học mà không tổng quát được; thể hiện qua loss rất thấp nhưng làm bài mới thì sai</td></tr>
+  <tr><td>Loss</td><td>Con số đo mô hình đang dự đoán sai bao nhiêu khi học; giảm dần là đang học được</td></tr>
+  <tr><td>Merge (gộp adapter)</td><td>Ghép lớp phụ LoRA vào mô hình gốc thành một mô hình duy nhất để nén và chạy</td></tr>
+  <tr><td>GGUF</td><td>Định dạng tệp mô hình đã nén mà Ollama và llama.cpp đọc được; ví dụ Q8_0 (8-bit) và Q4_K_M (khoảng 4-bit)</td></tr>
+  <tr><td>llama.cpp</td><td>Chương trình mã nguồn mở chạy và đổi định dạng mô hình; Unsloth dùng nó để xuất GGUF</td></tr>
+  <tr><td>Ollama</td><td>Phần mềm chạy tệp GGUF trên máy và mở API kiểu OpenAI để ứng dụng gọi vào (D-15). Khác với mô hình: Ollama là "bếp", Qwen là "đầu bếp"</td></tr>
+  <tr><td>vLLM</td><td>Phần mềm chạy mô hình nhanh trên GPU; dùng để chạy mô hình ~14B sinh hỏi-đáp trên Kaggle</td></tr>
+  <tr><td>API kiểu OpenAI</td><td>Cách gọi chuẩn <span class="mono">/v1/chat/completions</span>: ứng dụng nào đã gọi OpenAI chỉ cần đổi địa chỉ là dùng được mô hình của ta</td></tr>
+  <tr><td>Khoảng tin cậy (Confidence interval)</td><td>Khoảng chứa giá trị thật khi đo trên mẫu nhỏ; ví dụ 17/20 đúng là 85% nhưng khoảng 64–95%</td></tr>
+  <tr><td>Hugging Face</td><td>Nơi lưu và tải mô hình mở, và nơi lưu adapter ngoài phiên Kaggle</td></tr>
 </table>
 
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Đóng Q-04 (D-11); mở rộng thuật ngữ: mô hình, công cụ, định dạng, thuật ngữ đo lường</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: thêm Q-09, Q-10, làm rõ Q-06, ghi nguồn tên SH-03</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên; đóng Q-01</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>

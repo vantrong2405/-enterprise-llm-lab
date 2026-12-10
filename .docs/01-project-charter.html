@@ -132,6 +132,26 @@ flowchart LR
 </table>
 <p><b>Ba điều dễ nhầm:</b> (1) Qwen là <i>mô hình</i>, Ollama là <i>phần mềm chạy mô hình</i>, hai thứ tách rời. (2) Kaggle chỉ dùng để <i>train</i>, không dùng để phục vụ hỏi đáp. (3) Không có API trả phí nào: mọi thứ chạy trên máy bạn hoặc Kaggle miễn phí. Lý do chọn và dự phòng ở <a href="14-tech-spike.html">14</a>; quyết định ở <a href="12-decision-log.html">12</a> (D-12 → D-15).</p>
 
+<h2 id="luong-cong-nghe">6c. Luồng từng giai đoạn: công nghệ và việc nó làm (Flow with technical terms)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Cùng luồng ở 6b nhưng tách theo giai đoạn, mỗi giai đoạn nêu tên kỹ thuật và nó làm gì bằng lời thường. Thuật ngữ giải nghĩa đầy đủ ở <a href="03-elicitation.html#thuat-ngu">03 · Thuật ngữ</a>. Mã giai đoạn khớp với <a href="15-implementation-flow.html">15</a>.</p>
+</div>
+<p><b>Hình dung:</b> chúng ta lấy một người đã tốt nghiệp giỏi (Qwen), cho họ đọc tài liệu công ty, luyện trả lời bằng bài tập, rồi thi thử. Không nuôi một người mới từ đầu.</p>
+<div class="scroll"><table>
+  <tr><th>Giai đoạn</th><th>Việc làm (nói thường)</th><th>Kỹ thuật và nó làm gì</th><th>Chạy ở</th><th>Cho ra</th></tr>
+  <tr><td><b>0. Chuẩn bị nguồn</b></td><td>Lấy tài liệu mẫu, tự bịa thêm 100 thông tin mà mô hình chắc chắn chưa biết</td><td><b>Fact bịa</b>: thông tin tự đặt để chứng minh mô hình học từ dữ liệu của mình. Tên chương trình đặt kiểu lạ ("Zephyr wellness fund") để không trùng kiến thức sẵn có</td><td>Máy bạn</td><td>Tệp nguồn 4 dạng: markdown, PDF, bảng CSV, SQLite</td></tr>
+  <tr><td><b>1. Nạp và làm sạch</b></td><td>Cắt tài liệu thành đoạn nhỏ, ghi mỗi đoạn lấy từ đâu, bỏ rác và trùng</td><td><b>pdfplumber</b> đọc PDF kèm bảng; <b>chunk</b> (đoạn) mang <b>trích dẫn</b> dạng <span class="mono">[pdf:hb-pto#p4]</span>; làm sạch bằng quy tắc ghi lại</td><td>Máy bạn</td><td><span class="mono">chunks.jsonl</span> (613 đoạn)</td></tr>
+  <tr><td><b>2. Hỏi-đáp và bộ đề</b></td><td>Tạo bài tập có đáp án, giữ riêng một phần làm đề thi</td><td><b>Cặp hỏi-đáp</b> sinh từ mỗi đoạn, mỗi thông tin hỏi nhiều cách (<b>diễn đạt lại</b>). <b>Bộ eval</b>: cách hỏi giữ riêng, mô hình không được học trước. Câu <b>ngoài phạm vi</b> có đáp án "không có thông tin" để dạy không bịa</td><td>Máy bạn; với tài liệu thật cần mô hình ~14B chạy bằng <b>vLLM</b> trên Kaggle</td><td><span class="mono">qa.jsonl</span> (810 cặp, 355 câu thi), <span class="mono">pretrain.jsonl</span></td></tr>
+  <tr><td><b>3. Đo mốc</b></td><td>Cho mô hình gốc chưa học làm đề thi để biết điểm xuất phát</td><td><b>Mô hình gốc (base model)</b> = Qwen3-4B-Base, 4 tỷ tham số. <b>RAG baseline</b> chỉ để so sánh lúc chấm, không dùng khi trả lời (D-07)</td><td>Kaggle</td><td>Điểm mốc</td></tr>
+  <tr><td><b>4a. Pretrain tiếp</b></td><td>Cho mô hình đọc tài liệu công ty để nạp kiến thức</td><td><b>Continued pretraining</b>: học tiếp trên văn bản thô. Dùng <b>LoRA/QLoRA</b>: không sửa 4 tỷ tham số gốc mà gắn thêm một lớp nhỏ (<b>adapter</b>) để học, nên GPU nhỏ chịu được; QLoRA nén mô hình gốc xuống 4-bit trong lúc học. Công cụ <b>Unsloth</b>, độ chính xác <b>fp16</b> (T4 không có BF16)</td><td>Kaggle, GPU <b>Tesla T4</b></td><td>Adapter (khoảng 540 MB)</td></tr>
+  <tr><td><b>4b. SFT</b></td><td>Luyện trả lời bằng bài tập: có đáp án đúng, có trích dẫn, có câu từ chối</td><td><b>SFT (supervised fine-tuning)</b>: học từ cặp câu hỏi và đáp án mẫu. Cùng adapter LoRA, học tiếp</td><td>Kaggle</td><td>Adapter cập nhật</td></tr>
+  <tr><td><b>5. Đánh giá</b></td><td>Cho làm đề thi chưa từng thấy, chấm điểm, so với mốc</td><td>Các tỷ lệ: <b>đúng</b>, <b>từ chối đúng</b>, <b>từ chối nhầm</b>, <b>bịa</b>, <b>nguồn kiểm chứng được</b>; kèm <b>khoảng tin cậy</b> vì mẫu nhỏ. Bộ <b>kiểm nguồn</b>: tra mã trích dẫn trong kho đoạn</td><td>Kaggle</td><td>Báo cáo eval (JSON, HTML)</td></tr>
+  <tr><td><b>6. Nén</b></td><td>Gộp phần học thêm vào mô hình gốc rồi nén cho nhẹ</td><td><b>Gộp adapter (merge)</b>; <b>quantization</b> xuống INT8 và INT4; <b>llama.cpp</b> xuất định dạng <b>GGUF</b> (Q8_0, Q4_K_M) mà Ollama đọc được</td><td>Kaggle</td><td>Một tệp GGUF, khoảng 2–3 GB</td></tr>
+  <tr><td><b>7. Phục vụ</b></td><td>Mở mô hình thành dịch vụ để ứng dụng gọi vào</td><td><b>Ollama</b>: phần mềm chạy tệp GGUF và mở <b>API kiểu OpenAI</b> (<span class="mono">/v1/chat/completions</span>). <b>System prompt</b> (RULES và POLICY) gắn sẵn vào mọi câu hỏi</td><td>Máy bạn (CPU, 8 GB RAM)</td><td>Endpoint chạy được</td></tr>
+  <tr><td><b>Giao diện thử</b></td><td>Trang web để hỏi, rê chuột vào số trích dẫn xem nguyên văn đoạn nguồn</td><td>Trang web tĩnh (HTML, JavaScript) gọi API của Ollama; tra <span class="mono">chunks.jsonl</span> để hiển thị đoạn gốc (W-03)</td><td>Máy bạn, trình duyệt</td><td>Bảng thử nghiệm</td></tr>
+</table></div>
+<p><b>Chỉ có giai đoạn 3 đến 6 cần GPU</b> nên chạy trên Kaggle; giai đoạn 0 đến 2 và 7 chạy trên máy bạn. Kết quả đo ở <a href="14-tech-spike.html">14 · mục 7b</a> (spike 1: nhớ được fact mới, từ 5% lên 85% trên 20 fact, 852 token/giây).</p>
+
 <h2>7. Chi phí và lợi ích (Cost and benefit)</h2>
 <table>
   <tr><th>Hạng mục (Item)</th><th>Ước tính (Estimate)</th></tr>
@@ -181,6 +201,7 @@ flowchart LR
 <h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-10</td><td>Thêm mục 6c: luồng từng giai đoạn với tên kỹ thuật và việc nó làm</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm mục 6b: công nghệ sử dụng (sơ đồ và bảng, đã chốt ở 14)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Phạm vi: thêm bảng thử nghiệm W-03 (D-16); giao diện người dùng cuối vẫn ngoài phạm vi</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo cách hỏi, thêm mẫu số và cách chấm, hạ lời hứa về nguồn, thêm rủi ro, bỏ "đã chọn" khi chưa duyệt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
