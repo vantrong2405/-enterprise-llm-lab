@@ -87,7 +87,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .st.ok{color:var(--ok);background:var(--ok-bg)}
 .st.no{color:var(--bad);background:var(--bad-bg)}
 /* popover */
-#pop{position:fixed;z-index:50;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:none;pointer-events:none}
+#pop{position:fixed;z-index:50;width:380px;max-width:calc(100vw - 16px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:none;pointer-events:none}
 #pop.show{display:block}
 /* drawer */
 #drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .2s;z-index:60;overflow:auto;padding:18px}
@@ -244,13 +244,18 @@ chat.addEventListener("click",e=>{
   if(card){card.scrollIntoView({block:"nearest",behavior:"smooth"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}
 });
 // hover popover, kiểu NotebookLM
+const KIND={pto:"PDF · trang 4 · hb-pto.pdf",sick:"Markdown · mục Notify your manager · hb-sick.md",zeph:"Bảng · dòng ZEPHYR-01 · benefits-2026.csv",perk:"PDF · trang 2 · hb-perks.pdf",bad:"Không có tệp hoặc trang này"};
 function showPop(c){
-  const idx=+c.dataset.a,n=+c.dataset.n,s=SRC[QA[idx].cites[n-1]];
-  pop.innerHTML=`<div class="card ${s.ok?"":"bad"}" style="margin:0;border:0;padding:0"><div class="hd"><span class="n">${n}</span><span class="t">${s.title}</span></div>
-   <div class="loc">[${s.loc}]</div><p class="ex" style="margin-bottom:6px">${s.ex}</p>
-   <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho · bấm để xem bên phải":"Không có trong kho"}</span></div>`;
+  const idx=+c.dataset.a,n=+c.dataset.n,key=QA[idx].cites[n-1],s=SRC[key],total=QA[idx].cites.length;
+  pop.innerHTML=`<div class="card ${s.ok?"":"bad"}" style="margin:0;border:0;padding:0">
+   <div class="hd"><span class="n">${n}</span><span class="t">${s.title}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">nguồn ${n} / ${total}</span></div>
+   <div class="loc">${KIND[key]}<br>[${s.loc}]</div>
+   <div style="font-size:12px;color:var(--mute);margin-bottom:4px">${s.ok?"Nguyên văn trong kho tài liệu:":"Không đọc được nguyên văn:"}</div>
+   <p class="ex" style="margin-bottom:8px;max-height:160px;overflow:auto">${s.ex}</p>
+   <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho":"Không có trong kho"}</span>
+   <div style="font-size:12px;color:var(--mute);margin-top:8px">${s.ok?"Đoạn này lấy từ kho tài liệu, không phải do mô hình viết. Bạn tự đối chiếu với câu trả lời. Bấm số để xem ở panel bên phải.":"Mô hình trích một nguồn không tồn tại. Đừng tin câu trả lời này."}</div></div>`;
   pop.classList.add("show");
-  const r=c.getBoundingClientRect(),w=300;
+  const r=c.getBoundingClientRect(),w=380;
   let x=Math.min(Math.max(8,r.left-20),innerWidth-w-8),y=r.bottom+8;
   if(y+pop.offsetHeight>innerHeight-8)y=r.top-pop.offsetHeight-8;
   pop.style.left=x+"px";pop.style.top=y+"px";
