@@ -8,3 +8,6 @@ Question: how many exposures per fact until the model memorises? (train 1: ~27 f
 - Each eval: 150 held-out questions (+OOS) and a 50-question train-wording control (separates "not memorised" from "memorised wording only").
 - Estimated: ~1.5 h on 1 T4 (not measured). Stop and read results; no retry until analysed.
 - Reading: pick the smallest exposure level reaching >=70% on held-out wordings; if even 794 fails, the problem is not exposure count.
+
+## Curve 2 (added, same approval)
+Same script, 2 processes in parallel on the 2 T4s (untested whether Kaggle allows it): A = Vietnamese labels `Câu hỏi/Trả lời`, B = LR 5e-4. Compare against curve-1. If a process OOMs or one GPU is unused, that is itself the result.

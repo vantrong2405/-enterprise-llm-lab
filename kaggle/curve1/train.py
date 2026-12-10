@@ -3,7 +3,10 @@ constant LR, train in segments and eval after each (cumulative epochs 4/12/31/62
 Each eval: 200 questions = 150 held-out wordings (+ OOS) and a 50-question train-wording control."""
 import glob, json, os, subprocess, sys, time, traceback
 
-OUT = "/kaggle/working"
+OUT = os.environ.get("OUT_DIR", "/kaggle/working")
+os.makedirs(OUT, exist_ok=True)
+LQ, LA = os.environ.get("LABEL_Q", "Question"), os.environ.get("LABEL_A", "Answer")
+LR = float(os.environ.get("LR", "2e-4"))
 R = {"steps": []}
 
 
@@ -18,8 +21,9 @@ def step(name, **kw):
 
 
 try:
-    p = subprocess.run("pip install -q unsloth 2>&1 | tail -3", shell=True, capture_output=True, text=True)
-    print(p.stdout)
+    if not os.environ.get("SKIP_PIP"):
+        p = subprocess.run("pip install -q unsloth 2>&1 | tail -3", shell=True, capture_output=True, text=True)
+        print(p.stdout)
     import torch
     from unsloth import FastLanguageModel
     from datasets import Dataset
@@ -52,9 +56,9 @@ try:
         use_gradient_checkpointing="unsloth", random_state=3407)
 
     def answer(q):
-        ids = tok(f"Question: {q}\nAnswer:", return_tensors="pt").to("cuda")
+        ids = tok(f"{LQ}: {q}\n{LA}:", return_tensors="pt").to("cuda")
         out = model.generate(**ids, max_new_tokens=60, do_sample=False, pad_token_id=tok.eos_token_id)
-        return tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True).split("\nQuestion:")[0].strip()
+        return tok.decode(out[0][ids["input_ids"].shape[1]:], skip_special_tokens=True).split(f"\n{LQ}:")[0].strip()
 
     def run_eval(label):
         FastLanguageModel.for_inference(model)
@@ -69,7 +73,7 @@ try:
         FastLanguageModel.for_training(model)
         ds = Dataset.from_dict({"text": texts})
         kw = dict(dataset_text_field="text", packing=packing, per_device_train_batch_size=batch, gradient_accumulation_steps=accum,
-                  num_train_epochs=epochs, learning_rate=2e-4, lr_scheduler_type="constant", warmup_steps=5, logging_steps=10, optim="adamw_8bit",
+                  num_train_epochs=epochs, learning_rate=LR, lr_scheduler_type="constant", warmup_steps=5, logging_steps=10, optim="adamw_8bit",
                   fp16=True, bf16=False, report_to="none", output_dir=f"{OUT}/ckpt_{name}", save_strategy="no", seed=3407)
         try:
             cfg = SFTConfig(max_seq_length=2048, **kw)
@@ -88,7 +92,7 @@ try:
     fab = [json.loads(l) for l in open(f"{B}/pretrain.jsonl")]
     fab = [x["text"] for x in fab if (x["chunk_id"] or "").startswith("fab")]
     trq = [q for q in tr if q["qtype"] != "oos"]
-    corpus = [t + tok.eos_token for t in fab] + [f"Question: {q['question']}\nAnswer: {q['answer']}" + tok.eos_token for q in tr]
+    corpus = [t + tok.eos_token for t in fab] + [f"{LQ}: {q['question']}\n{LA}: {q['answer']}" + tok.eos_token for q in tr]
     per_epoch = (len(fab) + len(trq)) / len({q["fact_id"] for q in trq})
     step("corpus", texts=len(corpus), exposures_per_fact_per_epoch=round(per_epoch, 1))
     import random
