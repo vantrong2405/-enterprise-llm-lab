@@ -110,9 +110,32 @@ loc    := md: slug-heading
 </table>
 <p>Kết quả spike ghi vào sổ chạy (FR-21). Phép thử nào trượt thì dùng phương án dự phòng ở mục 2 và ghi quyết định mới ở 12; không sửa D-12 → D-15.</p>
 
+<h2>7b. Kết quả spike 1 (Spike 1 results · đã chạy 2026-12-10)</h2>
+<div class="callout"><b>Đo thật trên Kaggle (2 GPU Tesla T4, 15 GB mỗi GPU)</b>, một lần chạy duy nhất, 20 fact bịa. Mẫu nhỏ nên khoảng tin cậy rộng. Kết quả thô: <span class="mono">kaggle/spike1/out/spike_result.json</span>; mã chạy: <span class="mono">kaggle/spike1/spike.py</span>.</div>
+<table>
+  <tr><th>Phép thử</th><th>Đo được</th><th>Kết luận</th></tr>
+  <tr><td>1. QLoRA Qwen3-4B-Base fp16 trên T4</td><td>Cài Unsloth 37 giây; nạp mô hình 54 giây, 3,3 GB VRAM; train 150 bước trong 2.884 giây (48 phút) ở <b>852 token/giây</b>, đỉnh VRAM <b>10,5 GB</b>; loss 3,21 → 0,047; <b>không NaN</b>. <span class="mono">bf16_supported = False</span>, compute capability 7.5, fp16 chạy bình thường</td><td><span class="b b-green">Đạt</span>. Tốc độ đúng với giả định 500–1000 token/giây. Máy thấy 2 GPU nhưng chỉ dùng 1 (D-12)</td></tr>
+  <tr><td>1. Lưu và nạp lại checkpoint</td><td>Adapter <b>540 MB</b> (r=64, mọi lớp linear). Nạp lại cho cùng điểm (85%)</td><td><span class="b b-green">Đạt</span>. Adapter lớn hơn ước tính 50–300 MB</td></tr>
+  <tr><td>2. Kiến thức có "ăn" không</td><td>20 fact bịa, hỏi bằng cách hỏi chưa từng thấy. Trước train: <b>5% (1/20)</b>. Sau train: <b>85% (17/20)</b>, khoảng tin cậy 95% khoảng 64–95%</td><td><span class="b b-green">Đạt</span> ngưỡng ≥70% với mẫu nhỏ. Xem giới hạn bên dưới</td></tr>
+  <tr><td>4. pdfplumber đọc bảng trong PDF</td><td>Kiểm thử tự động tạo PDF có bảng, không mất cột, số trang đúng (chạy cục bộ)</td><td><span class="b b-green">Đạt</span> với PDF tự xuất; PDF thật chưa thử</td></tr>
+  <tr><td>3. vLLM 14B AWQ sinh hỏi-đáp</td><td>Chưa chạy</td><td><span class="b b-gray">Chưa</span></td></tr>
+  <tr><td>5. GGUF Q4_K_M qua Ollama</td><td>Chưa chạy</td><td><span class="b b-gray">Chưa</span></td></tr>
+</table>
+<h3>Giới hạn của kết quả này (đọc trước khi tin)</h3>
+<ul>
+  <li><b>Chỉ 20 fact, cùng một mẫu câu.</b> 85% không có nghĩa mô hình nhớ được thông tin đa dạng như tài liệu thật.</li>
+  <li><b>Quá khớp có chủ đích:</b> corpus nhỏ lặp lại hàng trăm lượt (loss cuối 0,047). Đây là phép thử "có nhớ được không", không phải mô hình dùng được.</li>
+  <li><b>Chưa thử trích nguồn hay từ chối.</b> Chỉ kiểm tra đáp số.</li>
+  <li>Mô hình gốc đoán bừa con số ("$1000 per year") thay vì từ chối, đúng như rủi ro đã nêu ở BRL-06.</li>
+  <li>Tiêu tốn khoảng 52 phút trong hạn mức GPU tuần. Hạn mức còn lại: bạn xem trên trang Kaggle.</li>
+</ul>
+<h3>Cập nhật ước tính tài nguyên từ số đo</h3>
+<p>Với 852 token/giây: corpus pretrain khoảng 0,5M token × 3 epoch ≈ 30 phút; SFT khoảng 810 cặp × 3 epoch dưới 10 phút. Vậy <b>bước train rẻ hơn ước tính 7–11 giờ rất nhiều</b>; phần tốn thời gian còn lại là sinh hỏi-đáp bằng mô hình 14B và chấm (chưa đo, phép thử 3).</p>
+
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm kết quả spike 1 (đo thật trên Kaggle T4)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thêm kết quả kiểm chứng giấy phép, T4, Unsloth, Kaggle, điều khoản API; đổi dự phòng đầu tiên sang SmolLM3-3B</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: chọn công nghệ, định dạng trích nguồn, ước tính tài nguyên, lược đồ, spike. Chưa chạy thử</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>

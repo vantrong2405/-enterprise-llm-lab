@@ -7,3 +7,5 @@ customers/*/build/
 .env
 .env.*
 !.env.example
+kaggle/spike1/out/*
+!kaggle/spike1/out/spike_result.json
