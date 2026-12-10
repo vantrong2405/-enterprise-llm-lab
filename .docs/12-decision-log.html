@@ -19,6 +19,7 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -35,6 +36,15 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Theo dạng ADR (MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
 </div>
+
+<h3>D-11 · Đợt 1 dùng tiếng Anh</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Q-04: vòng 1 cần tiếng Việt hay chỉ tiếng Anh. Tiếng Việt khó hơn: mô hình 3B yếu hơn, tốn nhiều token hơn, bộ chấm tự động kém hơn (nhận định chưa đo).</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Tiếng Anh trước, tiếng Việt sau · B. Đổi sang nguồn tiếng Việt ngay · C. Làm song song hai ngôn ngữ</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A. Chỉ có một biến số lạ ở lần chạy đầu là chính pipeline.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Mô hình gốc có thể chọn theo tiếng Anh. Khi làm tiếng Việt phải chọn lại mô hình gốc đa ngữ, dựng lại bộ eval và fact bịa bằng tiếng Việt (xem 13 · Dùng lại).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Xét lại khi lập kế hoạch đợt 2 hoặc khi khách thật yêu cầu tiếng Việt.</td></tr>
+</table>
 
 <h3>D-10 · Không tra lúc trả lời ở đợt 1</h3>
 <table class="meta">
@@ -106,7 +116,7 @@
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>EL-4. Chưa có dữ liệu doanh nghiệp thật; cần dữ liệu công khai để chứng minh quy trình.</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Dùng GitLab Handbook (CC BY-SA 4.0), mảng HR và chính sách, cộng fact bịa.</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>Báo cáo không dựa vào doanh nghiệp cụ thể nào; dữ liệu tiếng Anh nên tiếng Việt chờ Q-04; dữ liệu thật để đợt sau (TR-01 → TR-04).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Báo cáo không dựa vào doanh nghiệp cụ thể nào; dữ liệu tiếng Anh nên tiếng Việt để đợt sau (D-11); dữ liệu thật để đợt sau (TR-01 → TR-04).</td></tr>
 </table>
 
 <h3>D-01 · Không dùng RAG</h3>
