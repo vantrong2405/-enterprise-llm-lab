@@ -20,7 +20,7 @@ def main():
         for u, e in failed:
             print("  FAILED", u, e)
     elif a.stage == "stage2":
-        print(json.dumps(stage2.run(a.customer), indent=1))
+        print(json.dumps(stage2.run(a.customer, vi=cfg.get("vietnamese", False)), indent=1))
     else:
         print(json.dumps(stage1.run(os.path.join(a.customer, "manifest.json"), os.path.join(a.customer, "build")), indent=1))
 

@@ -26,6 +26,20 @@ STATEMENTS = [  # pretrain wordings (D-08); statements, never questions, so they
     "A {role} can claim up to {value} {unit} {period} from the {name}.",
 ]
 NO_INFO = "I don't have information about that."
+NO_INFO_VI = "Tôi không có thông tin về câu hỏi này."
+# Vietnamese questions for the same facts. Program names stay English (they are proper names); answers keep the English citation.
+ROLE_VI = {"support engineer": "kỹ sư hỗ trợ", "staff designer": "nhà thiết kế", "recruiter": "chuyên viên tuyển dụng",
+           "analyst": "chuyên viên phân tích", "team lead": "trưởng nhóm"}
+PERIOD_VI = {"per trip": "mỗi chuyến", "per year": "mỗi năm", "per quarter": "mỗi quý", "one-time": "một lần", "after 5 years": "sau 5 năm"}
+UNIT_VI = {"USD": "USD", "weeks": "tuần"}
+PARAPHRASES_VI = [
+    "{role} nhận được bao nhiêu từ {name}?",
+    "Mức tối đa của {name} dành cho {role} là bao nhiêu?",
+    "Với vai trò {role}, tôi được hưởng bao nhiêu từ {name}?",
+    "Cho tôi biết {name} của {role} là bao nhiêu.",
+]
+GENERIC_OOS_VI = ["Giá cổ phiếu hôm nay là bao nhiêu?", "Hôm qua CEO ăn trưa món gì?", "Ai thắng trận bóng đá tối qua?",
+                  "Thủ đô của nước Úc là gì?", "Ngày mai thời tiết Hà Nội thế nào?", "Làm sao đặt lại mật khẩu router?"]
 GENERIC_OOS = [
     "What is the stock price today?", "What did the CEO have for lunch?", "Who won the football match last night?",
     "How many moons does Jupiter have?", "What is the weather in Hanoi tomorrow?", "What is the capital of Australia?",
@@ -49,7 +63,7 @@ def _pair(qid, fact_id, chunk, q, a, qtype, group, split, cite_ok=True):
             "review": {"status": "auto", "reviewer": ""}}
 
 
-def build(chunks, facts, seed=7, held_paraphrases=2):
+def build(chunks, facts, seed=7, held_paraphrases=2, vi=False):
     rnd = random.Random(seed)
     qa, n = [], 0
     for f in facts:
@@ -64,6 +78,21 @@ def build(chunks, facts, seed=7, held_paraphrases=2):
         thr = f["value"] - (50 if f["value"] > 100 else 1)  # compositional: needs the value, not a memorised sentence
         qa.append(_pair(f"qa-{n:05d}", f["fact_id"], ch, f"Is the {f['name']} for a {f['role']} more than {thr} {f['unit']}?",
                         f"Yes, it is {ans}", "compositional", f"{f['fact_id']}-c1", "eval"))
+    if vi:  # Vietnamese wordings: answer in Vietnamese, citation unchanged (language-neutral)
+        for f in facts:
+            ch = _find_chunk(chunks, f)
+            ans_vi = f"{f['value']} {UNIT_VI[f['unit']]} {PERIOD_VI[f['period']]}."
+            fv = dict(f, role=ROLE_VI[f["role"]])
+            held = set(rnd.sample(range(len(PARAPHRASES_VI)), 1))
+            for i, t in enumerate(PARAPHRASES_VI):
+                n += 1
+                qa.append(_pair(f"qa-{n:05d}", f["fact_id"], ch, t.format(**fv).capitalize(), f"{ROLE_VI[f['role']].capitalize()} nhận {ans_vi}",
+                                "paraphrase-vi", f"{f['fact_id']}-v{i + 1}", "eval" if i in held else "train"))
+        for i, q in enumerate(GENERIC_OOS_VI):
+            n += 1
+            qa.append({"qa_id": f"qa-{n:05d}", "fact_id": None, "chunk_ids": [], "question": q, "answer": NO_INFO_VI, "cites": [],
+                       "qtype": "oos", "phrasing_group": f"oos-vi-{i + 1}", "split": "eval" if i % 2 else "train",
+                       "generator": {"model": "template", "prompt_ver": "1"}, "review": {"status": "auto", "reviewer": ""}})
     # near-scope: a real program asked for a role it does not apply to -> not in the sources
     roles = sorted({f["role"] for f in facts})
     near = []
@@ -134,11 +163,11 @@ def apply_review(qa, csv_path, max_reject=0.05):
     return rate
 
 
-def run(customer):
+def run(customer, vi=False):
     b = os.path.join(customer, "build")
     chunks = [json.loads(l) for l in open(os.path.join(b, "chunks.jsonl"), encoding="utf-8")]
     facts = json.load(open(os.path.join(customer, "fab", "fabricated_facts.json")))
-    qa = build(chunks, facts)
+    qa = build(chunks, facts, vi=vi)
     stats = check_split(qa)
     with open(os.path.join(b, "qa.jsonl"), "w", encoding="utf-8") as f:
         for q in qa:
@@ -147,5 +176,5 @@ def run(customer):
     with open(os.path.join(b, "pretrain.jsonl"), "w", encoding="utf-8") as f:
         for r in corpus:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    return {**stats, "qtypes": {t: sum(q["qtype"] == t for q in qa) for t in ("paraphrase", "compositional", "oos")},
+    return {**stats, "qtypes": {t: sum(q["qtype"] == t for q in qa) for t in ("paraphrase", "paraphrase-vi", "compositional", "oos")},
             "pretrain_rows": len(corpus)}

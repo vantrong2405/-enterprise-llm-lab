@@ -83,3 +83,18 @@ def test_review_gate_blocks_bad_batch(tmp_path):
     stage2.apply_review(qa, tmp_path / "s.csv")
     assert sum(q["review"]["status"] == "rejected" for q in qa) == 1
     assert all(q["review"]["status"] in ("accepted", "rejected") for q in qa)
+
+
+def test_vietnamese_variants_keep_english_citation_and_split_rules(built):
+    chunks, facts = built
+    qa = stage2.build(chunks, facts, vi=True)
+    stage2.check_split(qa)  # same hard gate: no wording group on both sides, every fact has both sides
+    vi = [q for q in qa if q["qtype"] == "paraphrase-vi"]
+    assert len(vi) == 400 and {q["split"] for q in vi} == {"train", "eval"}
+    assert all(cite.parse(q["answer"]) for q in vi)  # citation is the same English-format code
+    assert all("nhận" in q["answer"] for q in vi)
+    assert all(q["question"].endswith(("?", ".")) for q in vi)
+    oos_vi = [q for q in qa if q["qtype"] == "oos" and q["answer"] == stage2.NO_INFO_VI]
+    assert len(oos_vi) == len(stage2.GENERIC_OOS_VI)
+    from pipeline import evaluate
+    assert evaluate.refused(stage2.NO_INFO_VI) and evaluate.correct("4 tuần sau 5 năm.", "Nhà thiết kế nhận 4 tuần sau 5 năm.")
