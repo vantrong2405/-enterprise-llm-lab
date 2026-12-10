@@ -1,0 +1,3 @@
+{"id": "trongdn2405/llm-rnd-spike-2-gguf", "title": "llm rnd spike 2 gguf", "code_file": "spike2.py", "language": "python",
+ "kernel_type": "script", "is_private": true, "enable_gpu": true, "enable_tpu": false, "enable_internet": true,
+ "dataset_sources": [], "competition_sources": [], "kernel_sources": ["trongdn2405/llm-rnd-spike-1"], "model_sources": []}

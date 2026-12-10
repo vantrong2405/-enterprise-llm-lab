@@ -9,3 +9,4 @@ customers/*/build/
 !.env.example
 kaggle/spike1/out/*
 !kaggle/spike1/out/spike_result.json
+kaggle/train1-data/
