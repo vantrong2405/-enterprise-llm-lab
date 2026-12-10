@@ -1,0 +1,63 @@
+import json
+
+import pytest
+
+from pipeline import cite, evaluate, stage0, stage1, stage2
+
+
+@pytest.fixture(scope="module")
+def world(tmp_path_factory):
+    d = tmp_path_factory.mktemp("e")
+    docs = stage0.write_fabricated(d / "fab", 100, 7)
+    json.dump({"docs": docs}, open(d / "manifest.json", "w"))
+    stage1.run(d / "manifest.json", d / "build")
+    chunks = [json.loads(l) for l in open(d / "build" / "chunks.jsonl")]
+    facts = json.load(open(d / "fab" / "fabricated_facts.json"))
+    qa = [q for q in stage2.build(chunks, facts) if q["split"] == "eval"]
+    return chunks, qa, d
+
+
+def test_wilson_interval_basics():
+    assert evaluate.wilson(0, 0) == (0.0, 0.0)
+    lo, hi = evaluate.wilson(50, 100)
+    assert 0.40 < lo < 0.41 and 0.59 < hi < 0.60
+
+
+def test_perfect_model_passes_everything(world):
+    chunks, qa, _ = world
+    gold = {q["question"]: q["answer"] for q in qa}
+    m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: gold[q]))
+    assert all(v["pass"] for v in m.values()), m
+    assert m["accuracy"]["value"] == 1 and m["refusal_ok"]["value"] == 1
+
+
+def test_base_model_that_guesses_fails_the_right_metrics(world):
+    chunks, qa, _ = world
+    m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: "It is about 12 days per year."))  # confident guess, no source
+    assert not m["accuracy"]["pass"] and not m["refusal_ok"]["pass"] and not m["fabricated"]["pass"]
+    assert m["source_verifiable"]["value"] == 0
+
+
+def test_always_refusing_model_hits_false_refusal(world):
+    chunks, qa, _ = world
+    m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: "I don't have information about that."))
+    assert m["false_refusal"]["value"] == 1 and not m["false_refusal"]["pass"] and m["refusal_ok"]["value"] == 1
+
+
+def test_correct_value_but_made_up_citation_is_not_verifiable(world):
+    chunks, qa, _ = world
+    q = next(x for x in qa if x["qtype"] == "paraphrase")
+    right = q["answer"]
+    fake = cite.CITE.sub("[pdf:fab-policy#p99]", right)  # right number, source that does not exist
+    rows = evaluate.run([q], chunks, lambda _: fake)
+    assert rows[0]["correct"] and not rows[0]["supported"]
+    wrong_chunk = next(c for c in chunks if c["cite"] != q["cites"][0] and c["source_type"] == "tbl")
+    swapped = cite.CITE.sub(wrong_chunk["cite"], right)  # real citation, but it does not say that number
+    assert not evaluate.run([q], chunks, lambda _: swapped)[0]["supported"]
+
+
+def test_report_written(world, tmp_path):
+    chunks, qa, _ = world
+    m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: "unknown guess 5"))
+    evaluate.report_html({"base": m, "trained": m}, str(tmp_path / "r.html"))
+    assert "Evaluation report" in open(tmp_path / "r.html").read() and (tmp_path / "r.json").exists()
