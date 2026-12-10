@@ -22,7 +22,7 @@
   <tr><td>D-15</td><td>2026-12-10</td><td>Nén và phục vụ: làm trước gộp LoRA → GGUF (Q8_0, Q4_K_M) → Ollama; vLLM và AWQ để sau</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14, FR-17, FR-18</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-14</td><td>2026-12-10</td><td>Định dạng trích nguồn cố định <span class="mono">[type:doc_id#loc]</span> cho 4 dạng nguồn, chi tiết ở 14</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-14, FR-23, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Dự phòng ở 14. Giấy phép phải kiểm lại khi bắt đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Giấy phép Apache 2.0 đã kiểm (14 · Kiểm chứng); Llama chưa kiểm được</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -58,7 +58,7 @@
 <h3>D-13 · Ai sinh và chấm hỏi-đáp</h3>
 <table class="meta">
   <tr><th>Phương án (Options)</th><td>A. Mô hình mở trên Kaggle · B. API thương mại</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Chọn A: 0 đồng và tránh điều khoản cấm dùng đầu ra để train mô hình (theo nhận định review, cần kiểm lại điều khoản). API chỉ được phép chấm, không tạo dữ liệu train.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn A: 0 đồng và tránh điều khoản cấm dùng đầu ra để train mô hình (điều khoản OpenAI và Anthropic đã kiểm, xem 14). API chỉ được phép chấm, không tạo dữ liệu train.</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>Chất lượng hỏi-đáp phụ thuộc mô hình mở; phải duyệt mẫu tay (BRL-12).</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Spike 14 phép thử 3.</td></tr>
 </table>

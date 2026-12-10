@@ -149,7 +149,35 @@ flowchart LR
   <span class="kw">Given</span> các câu hỏi trong phạm vi của bộ eval
   <span class="kw">When</span>  chạy toàn bộ bộ eval
   <span class="kw">Then</span>  tỷ lệ câu trả lời có nguồn đúng định dạng và đúng nội dung đạt ngưỡng ở BRL-05, không xét từng câu riêng lẻ</pre>
-<p class="ph">[Mới 5/22 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
+
+<h3>US-23 · Diễn đạt lại trước khi pretrain</h3>
+<pre class="code"><span class="kw">Scenario:</span> Mỗi đoạn có nhiều biến thể, giữ nguồn
+  <span class="kw">Given</span> đoạn policy-pdf-p3-01 và cấu hình 5 biến thể
+  <span class="kw">When</span>  hệ thống diễn đạt lại để làm corpus pretrain
+  <span class="kw">Then</span>  có 5 biến thể, mỗi biến thể mang mã nguồn policy-pdf-p3-01
+
+<span class="kw">Scenario:</span> Biến thể của đoạn eval bị chặn
+  <span class="kw">Given</span> một biến thể sinh từ đoạn đã giữ cho eval
+  <span class="kw">When</span>  người thực hiện lưu corpus pretrain
+  <span class="kw">Then</span>  hệ thống chặn và báo biến thể trùng với eval (BRL-03)</pre>
+
+<h3>US-24 · RAG baseline lúc đánh giá</h3>
+<pre class="code"><span class="kw">Scenario:</span> Báo cáo có điểm RAG baseline
+  <span class="kw">Given</span> bộ eval và kho đoạn đã gắn nguồn
+  <span class="kw">When</span>  chạy eval
+  <span class="kw">Then</span>  báo cáo có điểm mô hình gốc, mô hình đã train và RAG baseline trên cùng bộ câu hỏi
+
+<span class="kw">Scenario:</span> RAG không lọt vào endpoint
+  <span class="kw">Given</span> endpoint phục vụ mô hình đã train
+  <span class="kw">When</span>  kiểm tra cấu hình và nhật ký gọi
+  <span class="kw">Then</span>  không có lệnh gọi truy xuất tài liệu nào lúc trả lời (BRL-01)</pre>
+
+<h3>US-25 · Đo chi phí cập nhật</h3>
+<pre class="code"><span class="kw">Scenario:</span> Sửa 10 fact và train lại
+  <span class="kw">Given</span> mô hình đã train và 10 fact được sửa trong kho đoạn
+  <span class="kw">When</span>  chạy lại pipeline
+  <span class="kw">Then</span>  sổ chạy ghi thời gian train lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời</pre>
+<p class="ph">[Mới 8/25 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -187,7 +215,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản Gherkin</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: US-10 tách theo cách hỏi, thêm US-22, kịch bản kiểm theo lô và kịch bản thứ hai cho US-05</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
