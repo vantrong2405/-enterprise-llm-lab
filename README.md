@@ -14,3 +14,7 @@ Kaggle: copy `.env.example` to `.env`, fill in your username and API token (git-
 
 Done: stage 0, 1, 2 (FR-01..FR-10, FR-24; `python -m pipeline stage2` writes build/qa.jsonl and pretrain.jsonl; LLM Q&A for real chunks is qa_gen.py, to run on Kaggle). Next: the Kaggle spike in `.docs/14-tech-spike.html`.
 Fetched pages and `build/` are git-ignored; they are rebuilt by the two commands above.
+
+## Web app
+
+`app/` is the test console (Next.js + TanStack Query), see `app/README.md`. Run `python -m pipeline export --customer customers/gitlab-sample` first.

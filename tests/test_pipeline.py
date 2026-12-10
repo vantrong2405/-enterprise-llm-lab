@@ -96,3 +96,14 @@ def test_front_matter_keeps_title_only_and_long_blocks_are_split(tmp_path):
     p.write_text("# Table\n" + "\n".join(f"| row{i} | value value value value |" for i in range(200)))
     cs = list(loaders.load_md({"doc_id": "tab-doc"}, p))
     assert len(cs) > 1 and max(len(c["text"]) for c in cs) <= loaders.MAX_CHARS + 100
+
+
+def test_export_viewer_covers_every_doc_type(tmp_path):
+    from pipeline import export_viewer
+    docs = stage0.write_fabricated(tmp_path / "fab", 100, 7)
+    json.dump({"docs": docs}, open(tmp_path / "manifest.json", "w"))
+    (tmp_path / "build").mkdir()
+    types = export_viewer.export(str(tmp_path))
+    assert set(types.values()) == {"md", "pdf", "tbl", "db"}
+    v = json.load(open(tmp_path / "build" / "viewer.json"))
+    assert v["fab-policy"]["pages"] and v["fab-benefits"]["rows"][0][0] == "FX-003" and v["fab-hr.perks"]["key"] == "code"
