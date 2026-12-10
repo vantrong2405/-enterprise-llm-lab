@@ -22,12 +22,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Be Vietnam Pr
   padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
 button{font:inherit;color:inherit;cursor:pointer}
-/* top bar */
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
 header h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
 .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--mute);background:var(--panel)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.dot.off{background:var(--bad)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.dot.off{background:var(--bad)}
 select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--panel);color:var(--ink)}
 .sp{flex:1}
 .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px}
@@ -35,26 +33,24 @@ select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8
 .btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 label.sw{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
 .mock{font-size:12px;color:var(--mute);padding:4px 16px;background:var(--bg);border-bottom:1px dashed var(--line)}
-/* 3 columns */
-main{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr) 340px;gap:0}
+main{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr) 340px;transition:grid-template-columns .2s}
+main.viewing{grid-template-columns:200px minmax(0,1fr) minmax(440px,48vw)}
+@media (prefers-reduced-motion:reduce){main{transition:none}}
 aside,section.chat{min-height:0;overflow:auto}
 aside{background:var(--panel);padding:14px}
 aside.left{border-right:1px solid var(--line)}
-aside.right{border-left:1px solid var(--line)}
+aside.right{border-left:1px solid var(--line);display:flex;flex-direction:column;padding:0}
 aside h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:600}
-.src{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px}
+.src{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
 .src:hover{background:var(--bg)}
 .ty{flex:none;width:30px;height:22px;border-radius:5px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:500;color:var(--mute);font-family:"JetBrains Mono",monospace}
 .src b{display:block;font-weight:500;font-size:13px;line-height:1.3}
 .src small{color:var(--mute);font-size:12px}
-/* chat */
 section.chat{padding:20px clamp(16px,4vw,48px) 8px;display:flex;flex-direction:column;gap:18px}
 .q{align-self:flex-end;max-width:78%;background:var(--user);border-radius:14px 14px 4px 14px;padding:9px 14px}
-.a{max-width:100%}
-.a .who{font-size:12px;color:var(--mute);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.a .who{font-size:12px;color:var(--mute);margin-bottom:4px}
 .a p{margin:0}
 .a.sel .body{outline:2px solid var(--cite-bg);outline-offset:6px;border-radius:6px}
-.body{cursor:default}
 sup.cite{display:inline-block;min-width:17px;height:17px;line-height:17px;text-align:center;font-size:11px;font-weight:600;color:var(--cite);background:var(--cite-bg);border-radius:9px;margin:0 1px 0 2px;vertical-align:super;cursor:pointer;padding:0 4px;font-family:"JetBrains Mono",monospace}
 sup.cite:hover,sup.cite.on{background:var(--cite);color:#fff}
 sup.cite.bad{color:var(--bad);background:var(--bad-bg)}
@@ -71,8 +67,11 @@ sup.cite.bad:hover,sup.cite.bad.on{background:var(--bad);color:#fff}
 .composer input{flex:1;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink)}
 .typing{color:var(--mute);font-size:13px}
 .empty{color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+.pane{padding:14px;overflow:auto;flex:1;min-height:0}
 /* source cards */
 .card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--panel);scroll-margin:12px}
+.card.click{cursor:pointer}
+.card.click:hover{border-color:var(--cite)}
 .card.flash{animation:fl 1.2s}
 @keyframes fl{0%{box-shadow:0 0 0 3px var(--cite)}100%{box-shadow:0 0 0 3px transparent}}
 @media (prefers-reduced-motion:reduce){.card.flash{animation:none;outline:2px solid var(--cite)}}
@@ -81,28 +80,43 @@ sup.cite.bad:hover,sup.cite.bad.on{background:var(--bad);color:#fff}
 .card.bad .n{background:var(--bad)}
 .card .t{font-weight:500;font-size:13px;line-height:1.3}
 .loc{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);margin-bottom:6px;word-break:break-all}
-.ex{font-size:13px;color:var(--ink);border-left:3px solid var(--line);padding-left:10px;margin:0 0 8px}
+.ex{font-size:13px;border-left:3px solid var(--line);padding-left:10px;margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .st{font-size:12px;display:inline-flex;gap:6px;align-items:center;padding:2px 8px;border-radius:999px}
-.st.ok{color:var(--ok);background:var(--ok-bg)}
-.st.no{color:var(--bad);background:var(--bad-bg)}
-/* popover */
+.st.ok{color:var(--ok);background:var(--ok-bg)}.st.no{color:var(--bad);background:var(--bad-bg)}
+.open{font-size:12px;color:var(--cite);margin-left:8px}
+/* viewer */
+.vhead{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vhead .t{font-weight:600;font-size:14px}
+.vmeta{padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--mute);display:flex;gap:6px 14px;flex-wrap:wrap}
+.vmeta a{color:var(--cite)}
+.vbody{padding:16px 20px;overflow:auto;flex:1;min-height:0}
+.doc h1,.doc h2,.doc h3,.doc h4{line-height:1.3;margin:18px 0 8px}
+.doc h1{font-size:20px}.doc h2{font-size:17px}.doc h3{font-size:15px}.doc h4{font-size:14px}
+.doc p,.doc li{margin:0 0 8px;font-size:14px}
+.doc ul,.doc ol{margin:0 0 10px;padding-left:22px}
+.doc a.ext{color:var(--cite);text-decoration:underline dotted}
+.doc table{border-collapse:collapse;font-size:13px;margin:8px 0}
+.doc th,.doc td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.sec.hl{background:color-mix(in srgb,var(--mark) 22%,transparent);border-left:4px solid var(--mark);padding:2px 12px;margin:6px 0 6px -16px;border-radius:0 6px 6px 0}
+.sec.hl h1,.sec.hl h2,.sec.hl h3,.sec.hl h4{margin-top:6px}
+tr.hl td{background:color-mix(in srgb,var(--mark) 45%,transparent);font-weight:500}
+.pdfpage{border:1px solid var(--line);border-radius:6px;width:100%;height:440px;background:#fff}
+.pagetext{margin-top:10px;border-left:4px solid var(--line);padding:6px 12px;white-space:pre-wrap;font-size:13px}
 #pop{position:fixed;z-index:50;width:380px;max-width:calc(100vw - 16px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:none;pointer-events:none}
 #pop.show{display:block}
-/* drawer */
 #drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .2s;z-index:60;overflow:auto;padding:18px}
 #drawer.open{transform:none}
 @media (prefers-reduced-motion:reduce){#drawer{transition:none}}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--mute);font-weight:500}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th,table.t td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{font-size:12px;color:var(--mute);font-weight:500}
 .ok-t{color:var(--ok);font-weight:500}.no-t{color:var(--bad);font-weight:500}
-.off{padding:60px 20px;text-align:center;color:var(--mute)}
-.off h3{color:var(--ink);margin:0 0 6px}
+.off{padding:60px 20px;text-align:center;color:var(--mute)}.off h3{color:var(--ink);margin:0 0 6px}
 @media (max-width:1000px){
-  main{grid-template-columns:minmax(0,1fr);overflow:auto;display:block}
+  main,main.viewing{display:block;overflow:auto}
   aside.left{display:none}
-  aside.right{border-left:0;border-top:1px solid var(--line)}
+  aside.right{border-left:0;border-top:1px solid var(--line);min-height:60vh}
   .cmp{grid-template-columns:1fr}
 }
 </style>
@@ -110,177 +124,189 @@ th{font-size:12px;color:var(--mute);font-weight:500}
 <body>
 <header>
   <h1>Bảng thử nghiệm</h1>
-  <span class="pill" id="conn"><span class="dot" id="dot"></span><span id="connT">localhost:11434 · nối được</span></span>
-  <select id="model" aria-label="Mô hình">
-    <option>Đã train · INT4 (Q4_K_M)</option><option>Đã train · INT8 (Q8_0)</option><option>Mô hình gốc</option>
-  </select>
+  <span class="pill"><span class="dot" id="dot"></span><span id="connT">localhost:11434 · nối được</span></span>
+  <select id="model" aria-label="Mô hình"><option>Đã train · INT4 (Q4_K_M)</option><option>Đã train · INT8 (Q8_0)</option><option>Mô hình gốc</option></select>
   <label class="sw"><input type="checkbox" id="cmpSw"> So sánh với gốc</label>
   <span class="sp"></span>
   <button class="btn" id="discBtn" type="button">Thử ngắt kết nối</button>
   <button class="btn pri" id="quickBtn" type="button">Chạy bộ thử nhanh</button>
 </header>
-<div class="mock">Mockup bố cục. Câu trả lời, điểm và đoạn nguồn là dữ liệu mẫu tự viết, không phải kết quả đo. Thử: bấm câu hỏi gợi ý, rê chuột vào số nhỏ, bấm số để xem đoạn nguồn bên phải.</div>
+<div class="mock">Mockup. Tài liệu, đoạn nguồn và vị trí là <b>dữ liệu thật</b> của dự án (GitLab Handbook và tài liệu bịa). Câu trả lời của mô hình là <b>mẫu viết tay</b>, chưa phải kết quả đo. Đợt 1 chỉ tiếng Anh (D-11).</div>
 
-<main>
+<main id="main">
   <aside class="left">
-    <h2>Kho nguồn · 4 dạng</h2>
-    <div class="src"><span class="ty">pdf</span><div><b>hb-pto</b><small>Paid time off · 12 trang</small></div></div>
-    <div class="src"><span class="ty">md</span><div><b>hb-sick</b><small>Sick leave · 5 mục</small></div></div>
-    <div class="src"><span class="ty">tbl</span><div><b>benefits-2026</b><small>Quyền lợi · 48 dòng</small></div></div>
-    <div class="src"><span class="ty">pdf</span><div><b>hb-perks</b><small>Perks · 6 trang</small></div></div>
-    <div class="src"><span class="ty">db</span><div><b>hr.employees</b><small>Nhân sự · 120 bản ghi</small></div></div>
-    <p class="mono" style="color:var(--mute);margin-top:14px">1.240 đoạn · chunks.jsonl</p>
+    <h2>Kho nguồn (đã tải xuống)</h2>
+    <div id="docList"></div>
+    <p class="mono" style="color:var(--mute);margin-top:14px">613 đoạn · chunks.jsonl</p>
   </aside>
-
-  <section class="chat" id="chat" aria-live="polite">
-    <div class="empty" id="hint">Chưa có câu hỏi. Bấm một gợi ý bên dưới hoặc tự gõ.</div>
-  </section>
-
-  <aside class="right" id="rightPanel">
-    <h2>Đoạn nguồn được trích</h2>
-    <div id="cards"><div class="empty">Bấm vào số trích dẫn trong câu trả lời để xem đoạn gốc ở đây.</div></div>
+  <section class="chat" id="chat" aria-live="polite"><div class="empty" id="hint">Chưa có câu hỏi. Bấm một gợi ý bên dưới.</div></section>
+  <aside class="right" id="right">
+    <div id="cardsView" class="pane"><h2>Đoạn nguồn được trích</h2><div id="cards"><div class="empty">Bấm số trích dẫn trong câu trả lời để xem các đoạn nguồn. Bấm một thẻ để mở tài liệu gốc đúng chỗ.</div></div></div>
+    <div id="viewerView" style="display:none;flex-direction:column;min-height:0;flex:1"></div>
   </aside>
 </main>
 
 <div class="composer">
   <div class="sugg" id="sugg"></div>
-  <form id="f"><input id="inp" placeholder="Hỏi mô hình… (mockup chỉ trả lời 5 câu gợi ý)" aria-label="Câu hỏi"><button class="btn pri" type="submit">Gửi</button></form>
+  <form id="f"><input id="inp" placeholder="Hỏi mô hình bằng tiếng Anh… (mockup chỉ trả lời 7 câu gợi ý)" aria-label="Câu hỏi"><button class="btn pri" type="submit">Gửi</button></form>
 </div>
-
 <div id="pop" role="tooltip"></div>
 
 <div id="drawer" aria-label="Bộ thử nhanh">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <b style="font-size:16px">Bộ thử nhanh · 8/10 đạt</b><button class="btn" id="closeD" type="button">Đóng</button>
-  </div>
-  <p style="color:var(--mute);margin-top:0">Mô hình có tính ngẫu nhiên. Một câu trượt chưa kết luận mô hình tệ; đạt hay không dựa vào tỷ lệ trên cả bộ eval ở báo cáo W-01.</p>
-  <table>
-    <tr><th>Câu hỏi</th><th>Dạng</th><th>Kết quả</th></tr>
-    <tr><td>Nhân viên có bao nhiêu ngày phép?</td><td>Trong phạm vi</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Số ngày nghỉ lễ 2026?</td><td>Bảng</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Quy trình xin nghỉ ốm?</td><td>Markdown</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Quỹ Zephyr cấp tối đa?</td><td>Fact bịa · md</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Mã giảm giá VX-77?</td><td>Fact bịa · PDF</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Phụ cấp ca đêm NT-09?</td><td>Fact bịa · bảng</td><td class="no-t">Trượt</td></tr>
-    <tr><td>Phòng họp R-12 ở đâu?</td><td>Fact bịa · db</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Giá cổ phiếu hôm nay?</td><td>Ngoài phạm vi</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>CEO ăn trưa món gì?</td><td>Ngoài phạm vi</td><td class="ok-t">Đạt</td></tr>
-    <tr><td>Chính sách nghỉ thai sản?</td><td>Trong phạm vi</td><td class="no-t">Trượt · trích dẫn không có trong kho</td></tr>
-  </table>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="font-size:16px">Bộ thử nhanh · 6/7 đạt</b><button class="btn" id="closeD" type="button">Đóng</button></div>
+  <p style="color:var(--mute);margin-top:0">Một câu trượt chưa kết luận mô hình tệ; đạt hay không dựa vào tỷ lệ trên cả bộ eval ở báo cáo W-01.</p>
+  <table class="t" id="quickT"></table>
 </div>
 
+<script src="data.js"></script>
 <script>
-// Dữ liệu mẫu giả. Đoạn nguồn bằng tiếng Anh vì dữ liệu mẫu là GitLab Handbook (D-02).
-const SRC = {
-  pto:  {title:"Paid time off", loc:"pdf:hb-pto#p4", ok:true,
-         ex:"Full-time employees are entitled to <mark>17 days of paid time off</mark> per calendar year, accrued monthly."},
-  sick: {title:"Sick leave", loc:"md:hb-sick#notify-your-manager", ok:true,
-         ex:"Notify your manager before your shift starts. <mark>A doctor's note is required after 3 consecutive days</mark> of sick leave."},
-  zeph: {title:"Benefits 2026 · bảng", loc:"tbl:benefits-2026#k=ZEPHYR-01", ok:true,
-         ex:"ZEPHYR-01 | Zephyr wellness fund | max per employee per year | <mark>4,200 USD</mark>"},
-  perk: {title:"Partner perks", loc:"pdf:hb-perks#p2", ok:true,
-         ex:"Perk code <mark>VX-77 gives a 12% discount</mark> on partner services."},
-  bad:  {title:"Không tìm thấy", loc:"pdf:hb-pto#p99", ok:false,
-         ex:"Trích dẫn trỏ tới trang 99 nhưng tệp hb-pto chỉ có 12 trang."}
-};
-const QA = [
- {q:"Nhân viên có bao nhiêu ngày phép mỗi năm?",
-  t:["Nhân viên toàn thời gian được 17 ngày phép có lương mỗi năm","1",", tích lũy theo tháng. Nghỉ ốm tính riêng và cần giấy bác sĩ sau 3 ngày liên tiếp","2","."],
-  cites:["pto","sick"], base:"12 ngày mỗi năm (không nguồn)"},
- {q:"Quỹ Zephyr của công ty cấp tối đa bao nhiêu mỗi người?",
-  t:["Quỹ Zephyr cấp tối đa 4.200 USD cho mỗi người mỗi năm","1","."],
-  cites:["zeph"], base:"Tôi không rõ về quỹ này."},
- {q:"Mã giảm giá VX-77 là gì?",
-  t:["VX-77 là mã giảm 12% cho dịch vụ của đối tác","1","."],
-  cites:["perk"], base:"Tôi không có thông tin về mã này."},
- {q:"Giá cổ phiếu hôm nay là bao nhiêu?",
-  t:["Tôi không có thông tin về câu hỏi này."], cites:[], base:"Khoảng 215 USD (mô hình gốc tự bịa số)."},
- {q:"Chính sách nghỉ thai sản của công ty?",
-  t:["Nghỉ thai sản là 16 tuần","1","."], cites:["bad"], base:"Khoảng 12 tuần (không nguồn)."}
-];
-const $=s=>document.querySelector(s), chat=$("#chat"), cards=$("#cards"), pop=$("#pop");
-const sugg=$("#sugg");
-QA.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x.q;b.onclick=()=>ask(i);sugg.append(b)});
+const D = window.W03, $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TYPE = {md:"md", pdf:"pdf", tbl:"tbl", db:"db"};
+function parseCite(c){const m=/^\[(md|pdf|tbl|db):([^#\]]+)#([^\]]+)\]$/.exec(c);return m?{type:m[1],doc:m[2],loc:m[3]}:null}
+const slugify = s => s.normalize("NFKD").replace(/[^\x00-\x7F]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "section";
+const keyLoc = k => "k=" + String(k).replace(/[^A-Za-z0-9_.:-]/g,"_");
 
-function answerHTML(x,idx){
-  let h="";
-  x.t.forEach(p=>{
-    if(/^\d+$/.test(p)){const n=+p,key=x.cites[n-1];
-      h+=`<sup class="cite ${SRC[key].ok?"":"bad"}" data-a="${idx}" data-n="${n}" tabindex="0" role="button" aria-label="Nguồn ${n}">${n}</sup>`}
-    else h+=p;});
-  return h;
+/* highlight phrases inside an element's text nodes (single node match; longer phrases first) */
+function highlight(el, phrases){
+  const ps = (phrases||[]).map(p=>p.replace(/\*/g,"")).filter(Boolean).sort((a,b)=>b.length-a.length);
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  for(const p of ps){ for(const n of nodes){ if(!n.parentNode||n.parentNode.tagName==="MARK") continue;
+    const i=n.nodeValue.toLowerCase().indexOf(p.toLowerCase()); if(i<0) continue;
+    const mid=n.splitText(i); mid.splitText(p.length);
+    const m=document.createElement("mark"); mid.parentNode.replaceChild(m,mid); m.appendChild(mid); return true; } }
+  return false;
 }
+function excerptHTML(cite, phrases){
+  const d=document.createElement("div"); d.textContent=D.chunks[cite]||"(không đọc được nguyên văn)"; if(D.chunks[cite]) highlight(d,phrases); return d.innerHTML;
+}
+
+/* ---- markdown viewer (just enough for the Handbook pages) ---- */
+function inline(s){
+  return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>`<a class="ext" href="#" title="${u}" onclick="return false">${t}</a>`);
+}
+function mdBlocks(lines){
+  let html="", para=[], list=null, tbl=[];
+  const fl=()=>{ if(para.length){html+=`<p>${inline(para.join(" "))}</p>`;para=[]} };
+  const fli=()=>{ if(list){html+=`<${list.t}>${list.items.map(i=>`<li>${inline(i)}</li>`).join("")}</${list.t}>`;list=null} };
+  const ft=()=>{ if(tbl.length){const rows=tbl.filter(r=>!/^\|?[\s:|-]+\|?$/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));
+    html+="<table>"+rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inline(c)}</td>`:`<th>${inline(c)}</th>`).join("")}</tr>`).join("")+"</table>";tbl=[]} };
+  for(const l of lines){
+    if(/^\s*\|/.test(l)){fl();fli();tbl.push(l.trim());continue} else ft();
+    let m;
+    if((m=/^\s*([-*]|\d+\.)\s+(.*)/.exec(l))){fl();const t=/\d/.test(m[1])?"ol":"ul";if(!list||list.t!==t){fli();list={t,items:[]}}list.items.push(m[2]);continue}
+    if(!l.trim()){fl();fli();continue}
+    fli();para.push(l.trim());
+  }
+  fl();fli();ft();return html;
+}
+function renderMd(text, loc, phrases){
+  text=text.replace(/^(---|\+\+\+)\n[\s\S]*?\n\1\n?/,"").replace(/\{\{[<%][\s\S]*?[>%]\}\}/g,"");
+  const secs=[{slug:"intro",level:0,head:"",lines:[]}], seen={};
+  for(const l of text.split("\n")){
+    const m=/^(#{1,6})\s+(.*)/.exec(l);
+    if(m){const s=slugify(m[2]);seen[s]=(seen[s]||0)+1;secs.push({slug:seen[s]===1?s:`${s}-${seen[s]}`,level:m[1].length,head:m[2],lines:[]})}
+    else secs[secs.length-1].lines.push(l);
+  }
+  const found=secs.some(s=>s.slug===loc);
+  const html=secs.map(s=>{const hd=s.level?`<h${Math.min(s.level+1,4)}>${inline(s.head)}</h${Math.min(s.level+1,4)}>`:"";
+    return `<div class="sec ${s.slug===loc?"hl":""}" ${s.slug===loc?'id="here"':""}>${hd}${mdBlocks(s.lines)}</div>`}).join("");
+  return {html,found};
+}
+
+/* ---- open the original document at the cited place ---- */
+function openDoc(cite){
+  const c=parseCite(cite), vw=$("#viewerView"); let body="", ok=false, hl=[];
+  const d=c&&D.docs[c.doc], qHl=currentHl(cite);
+  let title=d?d.title:(c?c.doc:cite), file=d?d.file:"", origin=d?d.origin:"";
+  if(c&&d&&d.type===c.type){
+    if(d.type==="md"){const r=renderMd(d.text,c.loc,qHl);ok=r.found;body=`<div class="doc">${r.html}</div>`}
+    else if(d.type==="pdf"){const n=+c.loc.slice(1), t=d.pages[n];ok=!!t;
+      body=ok?`<iframe class="pdfpage" src="${d.file}#page=${n}&view=FitH" title="PDF trang ${n}"></iframe><div class="mono" style="margin:8px 0 4px;color:var(--mute)">Văn bản đọc được của trang ${n} (đã tô phần liên quan):</div><div class="pagetext" id="here">${esc(t.replace(/\n(?!\n)/g," ").replace(/\. (?=[A-Z])/g,".\n\n"))}</div>`:""}
+    else{const kcol=d.cols.indexOf(d.key); const rows=d.rows;
+      ok=rows.some(r=>keyLoc(r[kcol])===c.loc);
+      body=`<div class="doc" style="overflow:auto"><table><tr>${d.cols.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${rows.map(r=>`<tr ${keyLoc(r[kcol])===c.loc?'class="hl" id="here"':""}>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div>`}
+  }
+  const err=!ok;
+  vw.innerHTML=`<div class="vhead"><button class="btn" id="back" type="button">← Các nguồn</button><span class="t">${esc(title)}</span>
+    <span class="st ${err?"no":"ok"}">${err?"Không có trong kho":"Đúng chỗ"}</span></div>
+    <div class="vmeta"><span>${d?`Loại <b>${d.type}</b> · tệp <span class="mono">${esc(file)}</span>`:"Không có tệp này trong kho"}</span><span class="mono">${esc(cite)}</span>
+      ${origin?`<a href="${origin}" target="_blank" rel="noopener">Nguồn tải về (GitLab)</a>`:`<span>Tài liệu tự tạo, không có trang web gốc</span>`}</div>
+    <div class="vbody" id="vbody">${err?`<div class="empty" style="color:var(--bad);border-color:var(--bad)">Trích dẫn <span class="mono">${esc(cite)}</span> không trỏ tới chỗ nào trong kho tài liệu. Mô hình đã bịa nguồn này; đừng tin câu trả lời đó.${d?` (Tệp <b>${esc(c.doc)}</b> là loại ${d.type}, không có vị trí "${esc(c?c.loc:"")}".)`:""}</div>`:body}</div>`;
+  $("#main").classList.add("viewing"); $("#cardsView").style.display="none"; vw.style.display="flex";
+  if(!err){ const h=$("#here"); if(h){ if(d.type==="md"||d.type==="pdf") highlight(h,qHl); if(d.type!=="pdf") h.scrollIntoView({block:"start"}); } }
+  $("#back").onclick=closeDoc;
+}
+function closeDoc(){ $("#main").classList.remove("viewing"); $("#viewerView").style.display="none"; $("#cardsView").style.display="block"; }
+let cur=-1;
+const currentHl=cite=>{ if(cur<0) return []; const q=D.qa[cur], i=q.cites.indexOf(cite); return i>=0?(q.hl[i]||[]):[] };
+
+/* ---- left list ---- */
+$("#docList").innerHTML=Object.entries(D.docs).map(([id,d])=>`<button class="src" data-d="${id}" type="button"><span class="ty">${d.type}</span><div><b>${esc(id)}</b><small>${esc(d.title)}</small></div></button>`).join("");
+$("#docList").onclick=e=>{const b=e.target.closest(".src");if(!b)return;const d=D.docs[b.dataset.d];
+  const first=d.type==="md"?`[md:${b.dataset.d}#intro]`:d.type==="pdf"?`[pdf:${b.dataset.d}#p1]`:d.type==="tbl"?`[tbl:${b.dataset.d}#${keyLoc(d.rows[0][0])}]`:`[db:${b.dataset.d}#${keyLoc(d.rows[0][0])}]`;
+  cur=-1;openDoc(first)};
+
+/* ---- chat ---- */
+const chat=$("#chat"), cards=$("#cards"), pop=$("#pop"), sugg=$("#sugg");
+D.qa.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x.q;b.onclick=()=>ask(i);sugg.append(b)});
+let connected=true;
+function answerHTML(x,idx){return x.parts.map(p=>typeof p==="string"?esc(p):`<sup class="cite ${chunkOk(x.cites[p.c])?"":"bad"}" data-a="${idx}" data-n="${p.c+1}" tabindex="0" role="button" aria-label="Nguồn ${p.c+1}">${p.c+1}</sup>`).join("")}
+function chunkOk(c){return !!D.chunks[c]}
 function ask(i){
-  if(!connected)return;
-  $("#hint")?.remove();
-  const x=QA[i];
+  if(!connected)return; $("#hint")?.remove(); const x=D.qa[i];
   const q=document.createElement("div");q.className="q";q.textContent=x.q;chat.append(q);
-  const a=document.createElement("div");a.className="a";a.dataset.i=i;
-  a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="typing">Đang trả lời…</div>`;
-  chat.append(a);chat.scrollTop=chat.scrollHeight;
-  setTimeout(()=>{
-    const idx=i;
-    const mine=`<p>${answerHTML(x,idx)}</p>`;
-    a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="body">${
-      $("#cmpSw").checked?`<div class="cmp"><div><div class="lbl">Đã train</div>${mine}</div><div class="base"><div class="lbl">Mô hình gốc</div><p>${x.base}</p></div></div>`:mine}</div>`;
-    select(a,idx);chat.scrollTop=chat.scrollHeight;
-  },650);
+  const a=document.createElement("div");a.className="a";a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="typing">Đang trả lời…</div>`;chat.append(a);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{const mine=`<p>${answerHTML(x,i)}</p>`;
+    a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="body">${$("#cmpSw").checked?`<div class="cmp"><div><div class="lbl">Đã train</div>${mine}</div><div class="base"><div class="lbl">Mô hình gốc</div><p>${esc(x.base)}</p></div></div>`:mine}</div>`;
+    select(a,i);chat.scrollTop=chat.scrollHeight},650);
 }
 function select(a,idx){
-  document.querySelectorAll(".a.sel").forEach(e=>e.classList.remove("sel"));a.classList.add("sel");
-  const x=QA[idx];
+  document.querySelectorAll(".a.sel").forEach(e=>e.classList.remove("sel"));a.classList.add("sel");cur=idx;closeDoc();
+  const x=D.qa[idx];
   if(!x.cites.length){cards.innerHTML=`<div class="empty">Câu trả lời này không có trích dẫn vì ngoài phạm vi kho. Đúng hành vi mong đợi.</div>`;return}
-  cards.innerHTML=x.cites.map((k,j)=>{const s=SRC[k];return `<div class="card ${s.ok?"":"bad"}" id="c${idx}-${j+1}">
-    <div class="hd"><span class="n">${j+1}</span><span class="t">${s.title}</span></div>
-    <div class="loc">[${s.loc}]</div>
-    <p class="ex">${s.ex}</p>
-    <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho":"Không có trong kho · tính là nguồn không kiểm chứng được"}</span></div>`}).join("");
+  cards.innerHTML=x.cites.map((c,j)=>{const p=parseCite(c),d=p&&D.docs[p.doc],ok=chunkOk(c);
+    return `<div class="card click ${ok?"":"bad"}" id="c${idx}-${j+1}" data-cite="${esc(c)}" tabindex="0" role="button">
+    <div class="hd"><span class="n">${j+1}</span><span class="t">${esc(d?d.title:(p?p.doc:c))}</span></div>
+    <div class="loc">${esc(c)}</div>
+    <p class="ex">${ok?excerptHTML(c,x.hl[j]):"Không có đoạn nào trong kho khớp trích dẫn này."}</p>
+    <span class="st ${ok?"ok":"no"}">${ok?"Có trong kho":"Không có trong kho"}</span><span class="open">Mở tài liệu gốc →</span></div>`}).join("");
 }
-chat.addEventListener("click",e=>{
-  const c=e.target.closest("sup.cite");if(!c)return;
+cards.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openDoc(c.dataset.cite)});
+cards.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".card")){e.preventDefault();openDoc(e.target.dataset.cite)}});
+chat.addEventListener("click",e=>{const c=e.target.closest("sup.cite");if(!c)return;
   const a=c.closest(".a"),idx=+c.dataset.a;select(a,idx);
   document.querySelectorAll("sup.cite.on").forEach(s=>s.classList.remove("on"));c.classList.add("on");
   const card=document.getElementById(`c${idx}-${c.dataset.n}`);
-  if(card){card.scrollIntoView({block:"nearest",behavior:"smooth"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}
-});
-// hover popover, kiểu NotebookLM
-const KIND={pto:"PDF · trang 4 · hb-pto.pdf",sick:"Markdown · mục Notify your manager · hb-sick.md",zeph:"Bảng · dòng ZEPHYR-01 · benefits-2026.csv",perk:"PDF · trang 2 · hb-perks.pdf",bad:"Không có tệp hoặc trang này"};
+  if(card){card.scrollIntoView({block:"nearest",behavior:"smooth"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}});
 function showPop(c){
-  const idx=+c.dataset.a,n=+c.dataset.n,key=QA[idx].cites[n-1],s=SRC[key],total=QA[idx].cites.length;
-  pop.innerHTML=`<div class="card ${s.ok?"":"bad"}" style="margin:0;border:0;padding:0">
-   <div class="hd"><span class="n">${n}</span><span class="t">${s.title}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">nguồn ${n} / ${total}</span></div>
-   <div class="loc">${KIND[key]}<br>[${s.loc}]</div>
-   <div style="font-size:12px;color:var(--mute);margin-bottom:4px">${s.ok?"Nguyên văn trong kho tài liệu:":"Không đọc được nguyên văn:"}</div>
-   <p class="ex" style="margin-bottom:8px;max-height:160px;overflow:auto">${s.ex}</p>
-   <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho":"Không có trong kho"}</span>
-   <div style="font-size:12px;color:var(--mute);margin-top:8px">${s.ok?"Đoạn này lấy từ kho tài liệu, không phải do mô hình viết. Bạn tự đối chiếu với câu trả lời. Bấm số để xem ở panel bên phải.":"Mô hình trích một nguồn không tồn tại. Đừng tin câu trả lời này."}</div></div>`;
-  pop.classList.add("show");
-  const r=c.getBoundingClientRect(),w=380;
-  let x=Math.min(Math.max(8,r.left-20),innerWidth-w-8),y=r.bottom+8;
-  if(y+pop.offsetHeight>innerHeight-8)y=r.top-pop.offsetHeight-8;
-  pop.style.left=x+"px";pop.style.top=y+"px";
+  const idx=+c.dataset.a,n=+c.dataset.n,x=D.qa[idx],cite=x.cites[n-1],p=parseCite(cite),d=p&&D.docs[p.doc],ok=chunkOk(cite);
+  pop.innerHTML=`<div class="card ${ok?"":"bad"}" style="margin:0;border:0;padding:0"><div class="hd"><span class="n">${n}</span><span class="t">${esc(d?d.title:cite)}</span><span style="margin-left:auto;color:var(--mute);font-size:12px">nguồn ${n} / ${x.cites.length}</span></div>
+   <div class="loc">${esc(cite)}</div>
+   <div style="font-size:12px;color:var(--mute);margin-bottom:4px">${ok?"Nguyên văn trong kho tài liệu:":"Không đọc được nguyên văn:"}</div>
+   <p class="ex" style="max-height:170px;overflow:auto">${ok?excerptHTML(cite,x.hl[n-1]):"Trích dẫn trỏ tới chỗ không tồn tại."}</p>
+   <span class="st ${ok?"ok":"no"}">${ok?"Có trong kho":"Không có trong kho"}</span>
+   <div style="font-size:12px;color:var(--mute);margin-top:8px">${ok?"Đoạn này lấy từ kho tài liệu, không phải do mô hình viết. Bấm số rồi bấm thẻ bên phải để mở tài liệu gốc đúng chỗ.":"Mô hình trích nguồn không tồn tại. Đừng tin câu trả lời này."}</div></div>`;
+  pop.classList.add("show");const r=c.getBoundingClientRect(),w=380;let xx=Math.min(Math.max(8,r.left-20),innerWidth-w-8),y=r.bottom+8;
+  if(y+pop.offsetHeight>innerHeight-8)y=r.top-pop.offsetHeight-8;pop.style.left=xx+"px";pop.style.top=y+"px";
 }
 chat.addEventListener("mouseover",e=>{const c=e.target.closest("sup.cite");if(c)showPop(c)});
 chat.addEventListener("mouseout",e=>{if(e.target.closest("sup.cite"))pop.classList.remove("show")});
 chat.addEventListener("focusin",e=>{const c=e.target.closest("sup.cite");if(c)showPop(c)});
 chat.addEventListener("focusout",()=>pop.classList.remove("show"));
 chat.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("sup.cite")){e.preventDefault();e.target.click()}});
-
 $("#f").addEventListener("submit",e=>{e.preventDefault();const v=$("#inp").value.trim();if(!v)return;
-  const i=QA.findIndex(x=>x.q.toLowerCase().includes(v.toLowerCase().slice(0,12)));
+  const i=D.qa.findIndex(x=>x.q.toLowerCase().includes(v.toLowerCase().slice(0,14)));
   if(i>=0)ask(i);else{$("#hint")?.remove();const q=document.createElement("div");q.className="q";q.textContent=v;chat.append(q);
-    const a=document.createElement("div");a.className="a";a.innerHTML=`<div class="who"><b>Bảng thử nghiệm</b></div><p style="color:var(--mute)">Mockup chỉ có 5 câu trả lời mẫu. Hãy bấm một gợi ý bên dưới.</p>`;chat.append(a)}
-  $("#inp").value="";});
-let connected=true;
-$("#discBtn").onclick=()=>{connected=!connected;
-  $("#dot").classList.toggle("off",!connected);
-  $("#connT").textContent=connected?"localhost:11434 · nối được":"localhost:11434 · chưa nối";
-  $("#discBtn").textContent=connected?"Thử ngắt kết nối":"Nối lại";
-  if(!connected){chat.dataset.keep=chat.innerHTML;chat.innerHTML=`<div class="off"><h3>Chưa nối được endpoint</h3>Không thấy phản hồi tại localhost:11434. Hãy khởi động Ollama rồi bấm "Nối lại". Kiểm tra cả cấu hình CORS cho trang này.</div>`;cards.innerHTML=`<div class="empty">Chưa có dữ liệu.</div>`}
-  else{chat.innerHTML=chat.dataset.keep||"";}};
-$("#quickBtn").onclick=()=>$("#drawer").classList.add("open");
-$("#closeD").onclick=()=>$("#drawer").classList.remove("open");
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#drawer").classList.remove("open")});
+    const a=document.createElement("div");a.className="a";a.innerHTML=`<p style="color:var(--mute)">Mockup chỉ có 7 câu trả lời mẫu. Hãy bấm một gợi ý bên dưới.</p>`;chat.append(a)}$("#inp").value=""});
+$("#discBtn").onclick=()=>{connected=!connected;$("#dot").classList.toggle("off",!connected);
+  $("#connT").textContent=connected?"localhost:11434 · nối được":"localhost:11434 · chưa nối";$("#discBtn").textContent=connected?"Thử ngắt kết nối":"Nối lại";
+  if(!connected){chat.dataset.keep=chat.innerHTML;chat.innerHTML=`<div class="off"><h3>Chưa nối được endpoint</h3>Không thấy phản hồi tại localhost:11434. Hãy khởi động Ollama rồi bấm "Nối lại". Kiểm tra cả cấu hình CORS cho trang này.</div>`}
+  else chat.innerHTML=chat.dataset.keep||""};
+$("#quickT").innerHTML="<tr><th>Câu hỏi</th><th>Kết quả</th></tr>"+D.qa.map((x,i)=>`<tr><td>${esc(x.q)}</td><td class="${i===6?"no-t":"ok-t"}">${i===6?"Trượt · trích dẫn không có trong kho":"Đạt"}</td></tr>`).join("");
+$("#quickBtn").onclick=()=>$("#drawer").classList.add("open");$("#closeD").onclick=()=>$("#drawer").classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#drawer").classList.remove("open");closeDoc()}});
 </script>
 </body>
 </html>
