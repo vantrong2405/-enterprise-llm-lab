@@ -12,5 +12,5 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Kaggle: copy `.env.example` to `.env`, fill in your username and API token (git-ignored), then `set -a; . ./.env; set +a` before running `kaggle`.
 
-Done: stage 0 and 1 (FR-01..FR-05, FR-08). Next: stage 2 (Q&A + eval split), then the Kaggle spike in `.docs/14-tech-spike.html`.
+Done: stage 0, 1, 2 (FR-01..FR-10, FR-24; `python -m pipeline stage2` writes build/qa.jsonl and pretrain.jsonl; LLM Q&A for real chunks is qa_gen.py, to run on Kaggle). Next: the Kaggle spike in `.docs/14-tech-spike.html`.
 Fetched pages and `build/` are git-ignored; they are rebuilt by the two commands above.

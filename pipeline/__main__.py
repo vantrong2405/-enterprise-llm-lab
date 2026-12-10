@@ -3,12 +3,12 @@ import argparse
 import json
 import os
 
-from . import stage0, stage1
+from . import stage0, stage1, stage2
 
 
 def main():
     ap = argparse.ArgumentParser(prog="pipeline")
-    ap.add_argument("stage", choices=["stage0", "stage1"])
+    ap.add_argument("stage", choices=["stage0", "stage1", "stage2"])
     ap.add_argument("--customer", required=True)
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(a.customer, "config.json")))
@@ -19,6 +19,8 @@ def main():
         print(f"manifest: {len(fetched) + len(docs)} docs; fetch failed: {len(failed)}")
         for u, e in failed:
             print("  FAILED", u, e)
+    elif a.stage == "stage2":
+        print(json.dumps(stage2.run(a.customer), indent=1))
     else:
         print(json.dumps(stage1.run(os.path.join(a.customer, "manifest.json"), os.path.join(a.customer, "build")), indent=1))
 

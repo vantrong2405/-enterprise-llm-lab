@@ -1,0 +1,85 @@
+import csv
+import json
+
+import pytest
+
+from pipeline import cite, qa_gen, stage0, stage1, stage2
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    d = tmp_path_factory.mktemp("c")
+    docs = stage0.write_fabricated(d / "fab", 100, 7)
+    json.dump({"docs": docs}, open(d / "manifest.json", "w"))
+    stage1.run(d / "manifest.json", d / "build")
+    chunks = [json.loads(l) for l in open(d / "build" / "chunks.jsonl")]
+    facts = json.load(open(d / "fab" / "fabricated_facts.json"))
+    return chunks, facts
+
+
+def test_build_meets_eval_size_and_split_rules(built):
+    chunks, facts = built
+    qa = stage2.build(chunks, facts)
+    stats = stage2.check_split(qa)
+    assert stats["eval"] >= 200  # BRL-03 minimum eval size
+    assert {q["qtype"] for q in qa} == {"paraphrase", "compositional", "oos"}
+    for q in qa:
+        if q["qtype"] != "oos":
+            assert cite.parse(q["answer"]) and q["chunk_ids"]  # every in-scope pair traces to a chunk (NFR-03)
+        else:
+            assert q["answer"] == stage2.NO_INFO and not q["cites"]
+
+
+def test_check_split_catches_leak_and_thin_facts(built):
+    chunks, facts = built
+    qa = stage2.build(chunks, facts)
+    leaked = [dict(q) for q in qa]
+    g = next(q for q in leaked if q["split"] == "train" and q["qtype"] == "paraphrase")
+    leaked.append(dict(g, qa_id="x", split="eval"))  # same wording group on both sides
+    with pytest.raises(ValueError, match="leaked"):
+        stage2.check_split(leaked)
+    thin = [q for q in qa if not (q["fact_id"] == "F-001" and q["split"] == "eval")]
+    with pytest.raises(ValueError, match="missing a side"):
+        stage2.check_split(thin)
+
+
+def test_eval_question_text_never_in_train(built):
+    chunks, facts = built
+    qa = stage2.build(chunks, facts)
+    tr = {q["question"] for q in qa if q["split"] == "train"}
+    assert not any(q["question"] in tr for q in qa if q["split"] == "eval")
+
+
+def test_pretrain_corpus_has_all_chunks_and_five_wordings(built):
+    chunks, facts = built
+    rows = stage2.pretrain_corpus(chunks, facts)
+    assert len(rows) == len(chunks) + 100 * 5  # BRL-03: every chunk feeds pretrain; FR-24: 5 wordings per fact
+    assert all("?" not in r["text"] for r in rows[len(chunks):])  # statements only
+
+
+def test_qa_gen_parse_forces_own_citation_and_drops_garbage():
+    chunk = {"cite": "[md:hb-pto#intro]", "chunk_id": "hb-pto:intro:01", "text": "x"}
+    reply = 'junk line\n{"question": "How many days?", "answer": "17 days [pdf:other#p9]"}\n{"question": "", "answer": "x"}\nnot json {oops}'
+    out = qa_gen.parse(chunk, reply)
+    assert len(out) == 1 and out[0]["answer"] == "17 days [md:hb-pto#intro]"  # model's citation replaced by the known source
+    pairs = qa_gen.generate_pairs([chunk], lambda ps: [reply])
+    assert pairs[0]["review"]["status"] == "pending"
+
+
+def test_review_gate_blocks_bad_batch(tmp_path):
+    qa = [{"qa_id": f"q{i}", "question": "q", "answer": "a", "review": {"status": "pending", "reviewer": ""}} for i in range(120)]
+    n = stage2.review_sample(qa, tmp_path / "s.csv")
+    assert n == 100  # max(10%, 100)
+    rows = list(csv.reader(open(tmp_path / "s.csv")))
+    for i, r in enumerate(rows[1:]):
+        r[3] = "reject" if i < 10 else "accept"  # 10% rejected
+    csv.writer(open(tmp_path / "s.csv", "w", newline="")).writerows(rows)
+    with pytest.raises(ValueError, match="BRL-12"):
+        stage2.apply_review(qa, tmp_path / "s.csv")
+    for r in rows[1:]:
+        r[3] = "accept"
+    rows[1][3] = "reject"  # 1% rejected
+    csv.writer(open(tmp_path / "s.csv", "w", newline="")).writerows(rows)
+    stage2.apply_review(qa, tmp_path / "s.csv")
+    assert sum(q["review"]["status"] == "rejected" for q in qa) == 1
+    assert all(q["review"]["status"] in ("accepted", "rejected") for q in qa)
