@@ -10,3 +10,4 @@ customers/*/build/
 kaggle/spike1/out/*
 !kaggle/spike1/out/spike_result.json
 kaggle/train1-data/
+kaggle/spike2/out/
