@@ -11,7 +11,7 @@
 
 <h2>1. Mục đích (Purpose)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mô tả bằng lời cách tổ chức mã, luồng xử lý và đầu ra cuối để bạn kiểm thử, <b>không có mã</b>. Giả định bạn đã có tài khoản và GPU Kaggle. Công nghệ chọn ở <a href="14-tech-spike.html">14</a>; yêu cầu ở <a href="06-srs.html">06</a>; ngưỡng ở <a href="05-brd.html">05</a>.</p>
+  <p>Mô tả bằng lời cách tổ chức mã, luồng xử lý và đầu ra cuối để bạn kiểm thử, <b>không có mã</b>. Giả định bạn đã có tài khoản và GPU Kaggle. Bạn kiểm thử bằng một giao diện web cục bộ (W-03). Công nghệ chọn ở <a href="14-tech-spike.html">14</a>; yêu cầu ở <a href="06-srs.html">06</a>; ngưỡng ở <a href="05-brd.html">05</a>.</p>
 </div>
 <p><b>Một câu:</b> lấy tài liệu GitLab Handbook ở 4 dạng, biến thành dữ liệu sạch có nguồn, dạy mô hình Qwen3-4B-Base nhớ kiến thức đó và trả lời kèm nguồn, đo kết quả so với mô hình gốc và RAG baseline, rồi nén và mở một endpoint để bạn gọi thử.</p>
 
@@ -54,7 +54,7 @@ flowchart TB
   <tr><td><b>4. Train</b></td><td>Corpus pretrain, <span class="mono">qa_train.jsonl</span></td><td>Pretrain tiếp bằng LoRA trên corpus, rồi SFT dạy trả lời kèm nguồn và từ chối khi không biết. Lưu checkpoint sau mỗi giai đoạn, chia phiên để không vượt 12 giờ</td><td>Adapter (sau pretrain, sau SFT)</td><td>Kaggle (1 GPU)</td><td>FR-11 → FR-13</td></tr>
   <tr><td><b>5. Đánh giá</b></td><td>Adapter, bộ eval</td><td>Hỏi mô hình đã train toàn bộ bộ eval, không kèm tài liệu. Tính: tỷ lệ đúng, đúng trên fact bịa, từ chối câu ngoài phạm vi, từ chối nhầm. Bộ kiểm nguồn: mã kiểm trích dẫn tồn tại, mô hình chấm kiểm đoạn có ủng hộ</td><td>Báo cáo eval (JSON + HTML) với khoảng tin cậy</td><td>Kaggle</td><td>FR-15, FR-16</td></tr>
   <tr><td><b>6. Nén</b></td><td>Adapter đạt ngưỡng</td><td>Gộp vào mô hình gốc, xuất GGUF Q8_0 và Q4_K_M, chạy lại eval trên từng bản</td><td>Hai tệp GGUF + bảng chênh điểm</td><td>Kaggle</td><td>FR-17</td></tr>
-  <tr><td><b>7. Phục vụ</b></td><td>GGUF + RULES/POLICY</td><td>Tạo mô hình trong Ollama kèm system prompt cố định. Mở endpoint kiểu OpenAI. Chạy bộ thử nhanh</td><td>Endpoint chạy được</td><td>Máy bạn (Ollama)</td><td>FR-18 → FR-20, FR-23</td></tr>
+  <tr><td><b>7. Phục vụ</b></td><td>GGUF + RULES/POLICY</td><td>Tạo mô hình trong Ollama kèm system prompt cố định. Mở endpoint kiểu OpenAI. Mở bảng thử nghiệm W-03 và chạy bộ thử nhanh</td><td>Endpoint chạy được và bảng thử nghiệm</td><td>Máy bạn (Ollama)</td><td>FR-18 → FR-20, FR-23, FR-27</td></tr>
 </table>
 <p>Vòng lặp "Chưa đạt": quay lại giai đoạn 2 để sửa dữ liệu (thêm biến thể, sửa cặp sai) rồi train lại. Mỗi vòng ghi vào sổ chạy; ước tính khoảng 7–11 giờ GPU một vòng (14, chưa đo).</p>
 
@@ -66,7 +66,8 @@ flowchart TB
 <h3>4.1 Gói giao (Delivery kit)</h3>
 <table>
   <tr><th>Thứ</th><th>Là gì</th><th>Bạn làm gì với nó</th></tr>
-  <tr><td><b>Endpoint</b></td><td>Mô hình đã train chạy trong Ollama trên máy bạn, gọi theo kiểu OpenAI (<span class="mono">/v1/chat/completions</span>)</td><td>Hỏi trực tiếp</td></tr>
+  <tr><td><b>Endpoint</b></td><td>Mô hình đã train chạy trong Ollama trên máy bạn, gọi theo kiểu OpenAI (<span class="mono">/v1/chat/completions</span>)</td><td>Hỏi trực tiếp, hoặc qua bảng thử nghiệm</td></tr>
+  <tr><td><b>Bảng thử nghiệm (UI)</b></td><td>Một trang web cục bộ (W-03, xem <a href="10-wireframes-screen-flow.html">10</a>): chat, so với mô hình gốc, chạy bộ thử nhanh, bấm trích dẫn để xem đoạn gốc</td><td>Mở trong trình duyệt và làm ba kiểm thử ở mục 4.2 bằng giao diện</td></tr>
   <tr><td><b>Báo cáo eval</b></td><td>Một trang HTML: điểm mô hình gốc, RAG baseline, bản đã train, bản INT8 và INT4, kèm khoảng tin cậy</td><td>Đọc, so, đối chiếu ngưỡng</td></tr>
   <tr><td><b>Bộ thử nhanh</b></td><td>Danh sách khoảng 10 câu hỏi cố định, mỗi câu có hành vi mong đợi</td><td>Chạy một lệnh, xem đạt hay trượt từng câu</td></tr>
 </table>
@@ -105,6 +106,7 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-10</td><td>Thêm bảng thử nghiệm UI (W-03, D-16) vào gói giao và giai đoạn 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: cấu trúc mã, luồng 8 giai đoạn, đầu ra kiểm thử. Giả định đã có tài khoản Kaggle</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 

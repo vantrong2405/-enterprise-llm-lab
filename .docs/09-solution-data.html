@@ -47,6 +47,7 @@ flowchart LR
   <tr><td>Kho dữ liệu và mô hình</td><td>Kaggle Dataset, Hugging Face</td><td>Giữ kho đoạn, tập train, bộ eval, adapter ngoài phiên (BRL-10)</td></tr>
   <tr><td>Bộ đánh giá và kiểm tra nguồn</td><td>Python</td><td>Chạy eval, kiểm tra nguồn, lập báo cáo (FR-14 đến FR-16)</td></tr>
   <tr><td>Dịch vụ phục vụ</td><td>Ollama (chỉ chạy GGUF) hoặc vLLM; chốt ở 14 (D-12 → D-15)</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19)</td></tr>
+  <tr><td>Bảng thử nghiệm</td><td>Trang web tĩnh cục bộ (HTML và JavaScript), gọi endpoint; nạp <span class="mono">chunks.jsonl</span> để tra trích dẫn</td><td>Công cụ cho người thử: hỏi, so với mô hình gốc, chạy bộ thử nhanh, đối chiếu trích dẫn (FR-27, D-16)</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>

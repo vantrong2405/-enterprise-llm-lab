@@ -18,7 +18,7 @@
   <tr><td><span class="id">EP-1</span> Dữ liệu</td><td>Nhận kiến thức nhiều định dạng thành kho đoạn sạch có nguồn</td><td>US-01 → US-05</td><td>BR-05, BR-01</td></tr>
   <tr><td><span class="id">EP-2</span> Hỏi-đáp và bộ eval</td><td>Tạo tập train tốt và bộ eval giữ riêng</td><td>US-06 → US-10</td><td>BR-01, BR-02, BR-03, BR-04</td></tr>
   <tr><td><span class="id">EP-3</span> Train và đánh giá</td><td>Nạp kiến thức vào mô hình và đo mức đúng, mức bịa, mức có nguồn</td><td>US-11 → US-15, US-23, US-24</td><td>BR-01, BR-02, BR-03, BR-04, BR-06</td></tr>
-  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời kèm nguồn</td><td>US-16 → US-19, US-22</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
+  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời kèm nguồn</td><td>US-16 → US-19, US-22, US-26</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
   <tr><td><span class="id">EP-5</span> Tái dùng và nghiên cứu</td><td>Chạy lại được và hiểu thêm MoE, BitNet</td><td>US-20 → US-21, US-25</td><td>BR-06, BR-09</td></tr>
 </table>
 
@@ -82,6 +82,7 @@ flowchart LR
   <tr><td><span class="id">US-23</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn diễn đạt lại mỗi đoạn nguồn nhiều lần trước khi pretrain để mô hình nhớ được fact chứ không chỉ một câu chữ.</td><td>FR-24</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-24</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy điểm RAG baseline cạnh điểm mô hình đã train để biết bỏ RAG mất bao nhiêu chất lượng.</td><td>FR-25</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-blue">Could</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
 </table>
 
 <h2>4. Tiêu chí chấp nhận (Acceptance criteria)</h2>
@@ -177,7 +178,23 @@ flowchart LR
   <span class="kw">Given</span> mô hình đã train và 10 fact được sửa trong kho đoạn
   <span class="kw">When</span>  chạy lại pipeline
   <span class="kw">Then</span>  sổ chạy ghi thời gian train lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời</pre>
-<p class="ph">[Mới 8/25 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
+
+<h3>US-26 · Bảng thử nghiệm</h3>
+<pre class="code"><span class="kw">Scenario:</span> Hỏi và tra nguồn
+  <span class="kw">Given</span> endpoint đang chạy và kho đoạn đã nạp vào bảng
+  <span class="kw">When</span>  người thử hỏi "Nhân viên có bao nhiêu ngày phép?" rồi bấm trích dẫn trong câu trả lời
+  <span class="kw">Then</span>  bảng hiện đoạn gốc của trích dẫn đó
+
+<span class="kw">Scenario:</span> Trích dẫn không có trong kho
+  <span class="kw">Given</span> mô hình trả lời với một trích dẫn không khớp đoạn nào
+  <span class="kw">When</span>  người thử bấm trích dẫn
+  <span class="kw">Then</span>  bảng tô đỏ thẻ và ghi "không có trong kho"
+
+<span class="kw">Scenario:</span> Endpoint chưa chạy
+  <span class="kw">Given</span> Ollama chưa khởi động
+  <span class="kw">When</span>  người thử mở bảng
+  <span class="kw">Then</span>  bảng báo "chưa nối" kèm địa chỉ đang dùng và nút thử lại</pre>
+<p class="ph">[Mới 9/26 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -215,6 +232,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho bảng thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản Gherkin</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: US-10 tách theo cách hỏi, thêm US-22, kịch bản kiểm theo lô và kịch bản thứ hai cho US-05</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

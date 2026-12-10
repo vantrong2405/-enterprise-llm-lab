@@ -13,12 +13,12 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Nơi duy nhất định nghĩa mã W-. Mỗi FR cần giao diện phải có ít nhất một màn ở đây. Độ chi tiết: phác thảo (low-fidelity) — bố cục, nội dung, trạng thái; chưa có màu sắc thương hiệu.</p>
 </div>
-<div class="callout">Dự án này <b>không có giao diện người dùng riêng</b> (xem <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>). Các "màn" dưới đây là những bề mặt đầu ra mà người dùng thật sự nhìn thấy: báo cáo đánh giá và khung trả lời của endpoint. Ứng dụng thử chỉ để chứng minh cắm vào được.</div>
+<div class="callout">Dự án này <b>không có giao diện người dùng riêng</b> (xem <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>). Các "màn" dưới đây là những bề mặt đầu ra mà người dùng thật sự nhìn thấy: báo cáo đánh giá, khung trả lời của endpoint, và bảng thử nghiệm cho người thử (D-16).</div>
 <table>
   <tr><th>Mã (ID)</th><th>Màn (Screen)</th><th>Thiết bị (Device)</th><th>Vai trò dùng (Roles)</th><th>FR</th><th>Phác thảo (Sketch)</th></tr>
   <tr><td><span class="id">W-01</span></td><td>Báo cáo đánh giá (Evaluation report)</td><td>Notebook, máy tính</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-14, FR-15, FR-16, FR-17</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
   <tr><td><span class="id">W-02</span></td><td>Khung trả lời của endpoint (Endpoint response)</td><td>Ứng dụng nội bộ bất kỳ</td><td>Ứng dụng nội bộ, người dùng cuối</td><td>FR-18, FR-19, FR-20</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
-  <tr><td><span class="id">W-03</span></td><td>Ứng dụng thử (Demo chat)</td><td>Máy tính</td><td>Người giao việc</td><td>FR-18</td><td><span class="b b-gray">Chưa vẽ (To do)</span></td></tr>
+  <tr><td><span class="id">W-03</span></td><td>Bảng thử nghiệm (Test console)</td><td>Máy tính, trình duyệt</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-18, FR-27</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
 </table>
 
 <h2>2. Luồng màn hình (Screen flow)</h2>
@@ -30,7 +30,7 @@ flowchart LR
   NB(["Notebook: chạy eval"]) -->|xong| W01["W-01 Báo cáo đánh giá"]
   W01 -->|đạt ngưỡng| EP(["Mở endpoint"])
   W01 -->|chưa đạt| NB2(["Sửa dữ liệu, train lại"])
-  W03["W-03 Ứng dụng thử"] -->|gửi câu hỏi| EP
+  W03["W-03 Bảng thử nghiệm"] -->|gửi câu hỏi| EP
   EP --> W02["W-02 Khung trả lời"]
   W02 -->|hiển thị| W03
 </pre>
@@ -92,8 +92,53 @@ Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
   </table>
 </div>
 
-<h2>5. W-03 Ứng dụng thử (Demo chat)</h2>
-<p>Chưa vẽ. Chỉ cần một ô nhập câu hỏi và khung W-02 để chứng minh cắm endpoint vào được (BR-08). Nằm ngoài phạm vi sản phẩm, làm khi cần trình diễn.</p>
+<h2>5. W-03 Bảng thử nghiệm (Test console)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Đây là công cụ cho người thử (bạn và người giao việc), <b>không phải giao diện cho người dùng cuối</b> (xem D-16). Một trang web chạy cục bộ, gọi endpoint kiểu OpenAI. Bảng này chỉ hiển thị và tra đoạn nguồn để người thử đối chiếu; nó không đưa tài liệu cho mô hình, nên không đổi D-01 và D-10.</p>
+</div>
+<div class="mb-6">
+<pre class="code">+-------------------------------------------------------------+
+| Bảng thử nghiệm   Endpoint: (1) [localhost:11434] ● nối được |
+| Mô hình: (2) [INT4 đã train v]   [x] (3) So sánh với gốc     |
++--------------------------+----------------------------------+
+| (4) BỘ THỬ NHANH         | (6) HỘI THOẠI                    |
+|  [Chạy cả bộ]  8/10 đạt  |                                  |
+|  v Ngày phép trong ph.   | Hỏi:  Nhân viên có bao nhiêu     |
+|  v Fact bịa (md)         |       ngày phép?                 |
+|  v Fact bịa (PDF)        |                                  |
+|  x Fact bịa (bảng)       | Đã train:  17 ngày phép mỗi năm. |
+|  v Ngoài phạm vi         |   (7) [pdf:hb-pto#p4]            |
+|  ...                     | Gốc:       12 ngày (không nguồn) |
+|                          |                                  |
+| (5) Đoạn nguồn           | Hỏi:  Giá cổ phiếu hôm nay?      |
+|  pdf:hb-pto#p4  Có trong | Đã train:  Tôi không có thông    |
+|  kho. "...17 ngày..."    |            tin về câu hỏi này.   |
++--------------------------+----------------------------------+
+| (8) Ô nhập câu hỏi ........................... [Gửi]        |
+| (9) Xem báo cáo eval (W-01)    (10) Tải nhật ký phiên        |
++-------------------------------------------------------------+</pre>
+  <table>
+    <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
+    <tr><td>1</td><td>Địa chỉ endpoint và trạng thái nối</td><td>Mặc định máy cục bộ; báo rõ khi không nối được</td></tr>
+    <tr><td>2</td><td>Chọn mô hình</td><td>Gốc, đã train, INT8, INT4 (FR-17)</td></tr>
+    <tr><td>3</td><td>So sánh với gốc</td><td>Bật thì mỗi câu hỏi gửi cho cả hai và hiển thị cạnh nhau (Should)</td></tr>
+    <tr><td>4</td><td>Bộ thử nhanh</td><td>Khoảng 10 câu cố định, mỗi câu có hành vi mong đợi; nút chạy cả bộ, báo đạt hoặc trượt từng câu. Một câu trượt chưa kết luận mô hình tệ: đạt hay không dựa vào tỷ lệ ở W-01 (BRL-13)</td></tr>
+    <tr><td>5</td><td>Đoạn nguồn</td><td>Bấm một trích dẫn thì hiện đoạn gốc trong kho đoạn, hoặc "không có trong kho" (trích dẫn bịa). Chỉ để người thử đối chiếu</td></tr>
+    <tr><td>6</td><td>Hội thoại</td><td>Mỗi câu trả lời theo khung W-02</td></tr>
+    <tr><td>7</td><td>Trích dẫn</td><td>Hiển thị dạng thẻ bấm được; trích dẫn sai định dạng được tô để thấy ngay (FR-23)</td></tr>
+    <tr><td>8</td><td>Ô nhập</td><td>Câu hỏi tự do</td></tr>
+    <tr><td>9</td><td>Liên kết báo cáo eval</td><td>Mở W-01 của lần chạy tương ứng</td></tr>
+    <tr><td>10</td><td>Tải nhật ký phiên</td><td>Xuất câu hỏi và trả lời để đưa vào sổ chạy</td></tr>
+  </table>
+</div>
+<h3>Trạng thái màn (Screen states)</h3>
+<table>
+  <tr><th>Trạng thái (State)</th><th>Khi nào (When)</th><th>Hiển thị gì (Shows)</th></tr>
+  <tr><td>Chưa nối (Disconnected)</td><td>Endpoint không phản hồi</td><td>Thông báo kèm địa chỉ đang dùng; nút thử lại</td></tr>
+  <tr><td>Đang trả lời (Loading)</td><td>Mô hình đang sinh</td><td>Chỉ báo đang chờ trên câu hỏi đó</td></tr>
+  <tr><td>Không có trong kho (Citation not found)</td><td>Trích dẫn không khớp đoạn nào</td><td>Thẻ trích dẫn tô đỏ, ghi "không có trong kho"</td></tr>
+  <tr><td>Thiếu kho đoạn (No chunk store)</td><td>Không nạp được <span class="mono">chunks.jsonl</span></td><td>Vẫn chat được; thẻ trích dẫn không tra được và báo vì sao</td></tr>
+</table>
 
 <h2>6. Quy tắc thiết kế áp dụng (Design rules applied)</h2>
 <table>
@@ -107,6 +152,7 @@ Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Vẽ W-03 Bảng thử nghiệm (D-16)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: thêm từ chối nhầm, ngưỡng trỏ về BRL</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: 3 bề mặt đầu ra, phác thảo W-01 và W-02. Các con số trong phác thảo là chỗ trống, điền khi có kết quả</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
