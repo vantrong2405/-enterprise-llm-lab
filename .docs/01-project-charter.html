@@ -61,7 +61,7 @@
       <li>Pipeline dữ liệu nhiều định dạng: văn bản, markdown, PDF (kể cả bảng), bảng/cơ sở dữ liệu. Mỗi đoạn được gắn nguồn (tệp, trang hoặc mục, dòng hoặc bản ghi)</li>
       <li>Làm sạch, chuẩn hóa đầu vào/đầu ra, sinh và duyệt cặp hỏi-đáp có kèm nguồn, tách bộ eval</li>
       <li>Dữ liệu mẫu: GitLab Handbook (mảng HR và chính sách), một phần xuất sang PDF và bảng, cộng fact bịa đặt ở cả 4 dạng nguồn</li>
-      <li>Nạp kiến thức vào mô hình: pretrain tiếp (continued pretraining) trên kho tài liệu sạch, rồi train cặp hỏi-đáp (SFT). Dùng LoRA/QLoRA và công cụ mở có sẵn (Unsloth, Axolotl, LLaMA-Factory hoặc TRL), chạy trên Kaggle</li>
+      <li>Nạp kiến thức vào mô hình: pretrain tiếp (continued pretraining) trên kho tài liệu sạch, rồi train cặp hỏi-đáp (SFT). Dùng LoRA/QLoRA và công cụ mở có sẵn (đã chốt Unsloth, xem 6b), chạy trên Kaggle</li>
       <li>Mô hình học cách trả lời kèm nguồn và từ chối khi không biết</li>
       <li>Bộ kiểm tra nguồn tự động, chỉ dùng lúc đánh giá: tra nguồn mô hình trích trong kho tài liệu và kiểm tra đoạn đó ủng hộ câu trả lời. Lúc chạy thật, mô hình tự trả lời, không tra tài liệu</li>
       <li>Quantization sau train: INT8 và INT4 (GPTQ hoặc AWQ cho 4-bit; GGUF cho Ollama, ví dụ Q8_0 và Q4_K_M), so chất lượng với bản gốc</li>
@@ -104,6 +104,33 @@
   <tr><td>C. RAG (mô hình + truy xuất tài liệu)</td><td>Tìm đoạn tài liệu liên quan rồi trả lời từ đoạn đó</td><td>Xem mục 7</td><td>Chứng minh nguồn chắc hơn, nhưng kiến thức không nằm trong mô hình, trái yêu cầu của người giao việc</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
   <tr><td>D. Pretrain từ đầu</td><td>Train mô hình mới từ dữ liệu thô</td><td>Rất cao</td><td>Quá sức với Kaggle miễn phí</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
 </table>
+
+<h2 id="cong-nghe">6b. Công nghệ sử dụng (Technology stack)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Tóm tắt một trang để người duyệt thấy mỗi bước dùng công nghệ gì, chạy ở đâu, tốn bao nhiêu. Chi tiết kỹ thuật ở 14.</p>
+</div>
+<pre class="mermaid" data-alt="Công nghệ dùng ở từng bước từ tài liệu đến endpoint">
+flowchart LR
+  A["Tài liệu doanh nghiệp<br/>markdown, PDF, bảng, SQLite"] --> B["Làm sạch và gắn nguồn<br/>Python: pdfplumber, csv, sqlite3"]
+  B --> C["Sinh hỏi-đáp và bộ eval<br/>mô hình mở ~14B chạy bằng vLLM"]
+  C --> D["Train trên Kaggle (GPU T4, miễn phí)<br/>Unsloth + LoRA trên Qwen3-4B-Base"]
+  D --> E["Đổi định dạng và nén<br/>llama.cpp: GGUF Q8_0, Q4_K_M"]
+  E --> F["Phục vụ trên máy bạn<br/>Ollama: API kiểu OpenAI"]
+  F --> G["Bảng thử nghiệm W-03<br/>trang web cục bộ"]
+  F --> H["Ứng dụng nội bộ<br/>gọi API"]
+</pre>
+<table>
+  <tr><th>Việc cần làm</th><th>Công nghệ</th><th>Chạy ở đâu</th><th>Chi phí</th></tr>
+  <tr><td>Nạp và làm sạch dữ liệu</td><td>Python (pdfplumber, csv, sqlite3)</td><td>Máy bạn hoặc Kaggle</td><td>Miễn phí</td></tr>
+  <tr><td>Mô hình để dạy</td><td>Qwen3-4B-Base (Apache 2.0)</td><td>—</td><td>Miễn phí</td></tr>
+  <tr><td>Train (pretrain tiếp và SFT)</td><td>Unsloth + LoRA/QLoRA, fp16</td><td><b>Kaggle</b>, GPU Tesla T4</td><td>Miễn phí, có hạn mức giờ mỗi tuần</td></tr>
+  <tr><td>Sinh hỏi-đáp, chấm</td><td>Mô hình mở cỡ 14B chạy bằng vLLM</td><td>Kaggle (2 GPU)</td><td>Miễn phí</td></tr>
+  <tr><td>Đổi định dạng và nén</td><td>llama.cpp (qua Unsloth): GGUF Q8_0, Q4_K_M</td><td>Kaggle</td><td>Miễn phí</td></tr>
+  <tr><td>Chạy mô hình để hỏi đáp</td><td><b>Ollama</b> (mở file GGUF, tạo API kiểu OpenAI)</td><td><b>Máy bạn</b> (laptop 8 GB RAM, không GPU, chậm nhưng đủ thử)</td><td>Miễn phí</td></tr>
+  <tr><td>Giao diện thử</td><td>Trang web tĩnh (HTML, JavaScript), gọi API của Ollama</td><td>Máy bạn, trình duyệt</td><td>Miễn phí</td></tr>
+  <tr><td>Lưu dữ liệu và adapter ngoài phiên</td><td>Kaggle Dataset, Hugging Face</td><td>Kaggle, Hugging Face</td><td>Miễn phí</td></tr>
+</table>
+<p><b>Ba điều dễ nhầm:</b> (1) Qwen là <i>mô hình</i>, Ollama là <i>phần mềm chạy mô hình</i>, hai thứ tách rời. (2) Kaggle chỉ dùng để <i>train</i>, không dùng để phục vụ hỏi đáp. (3) Không có API trả phí nào: mọi thứ chạy trên máy bạn hoặc Kaggle miễn phí. Lý do chọn và dự phòng ở <a href="14-tech-spike.html">14</a>; quyết định ở <a href="12-decision-log.html">12</a> (D-12 → D-15).</p>
 
 <h2>7. Chi phí và lợi ích (Cost and benefit)</h2>
 <table>
@@ -154,6 +181,7 @@
 <h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-10</td><td>Thêm mục 6b: công nghệ sử dụng (sơ đồ và bảng, đã chốt ở 14)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Phạm vi: thêm bảng thử nghiệm W-03 (D-16); giao diện người dùng cuối vẫn ngoài phạm vi</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo cách hỏi, thêm mẫu số và cách chấm, hạ lời hứa về nguồn, thêm rủi ro, bỏ "đã chọn" khi chưa duyệt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

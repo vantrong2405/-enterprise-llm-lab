@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hỏi thử mô hình spike</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--line:#e3e6eb;--ink:#161a21;--mute:#667085;--ok:#177a4b;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1217;--panel:#171b22;--line:#2a303a;--ink:#e8ebf0;--mute:#99a1ae;--ok:#6fd3a0;--bad:#ff9a90}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,sans-serif;padding:20px max(16px,env(safe-area-inset-left))}
+main{max-width:860px;margin:auto}h1{font-size:18px;margin:0 0 4px}.mute{color:var(--mute)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+input{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.pri{background:var(--ink);color:var(--bg)}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+#st{font-size:13px}code{font-family:ui-monospace,monospace;font-size:12px}
+</style></head><body><main>
+<h1>Hỏi thử mô hình spike (Qwen3-4B + LoRA)</h1>
+<p class="mute">Mô hình này chỉ được train trên <b>20 fact bịa</b> (spike 1). Nó chưa biết trích nguồn hay từ chối. Dùng để xem việc "train nhớ kiến thức mới" có thật không, không phải sản phẩm. <span id="st"></span></p>
+<div class="box"><b>Hỏi tự do</b>
+  <form id="f" style="display:flex;gap:8px;margin-top:8px"><input id="q" value="How much does a support engineer get from the Oxbow travel allowance?"><button class="pri">Hỏi</button></form>
+  <p id="ans" style="margin:10px 0 0"></p></div>
+<div class="box"><div style="display:flex;justify-content:space-between;align-items:center"><b>20 câu thử (cách hỏi chưa từng thấy lúc train)</b><button id="all" class="pri">Chạy cả 20 câu</button></div>
+  <p class="mute" id="sum"></p><table id="t"><tr><th>Câu hỏi</th><th>Đáp án đúng</th><th>Mô hình trả lời</th><th></th></tr></table></div>
+<script>
+const CASES=[{"q": "How much does a support engineer get from the Oxbow travel allowance?", "gold": "250", "gold_full": "250 USD per trip"}, {"q": "How much does a staff designer get from the Brindlewood wellness fund?", "gold": "4200", "gold_full": "4200 USD per year"}, {"q": "How much does a recruiter get from the Thistledown sabbatical?", "gold": "4", "gold_full": "4 weeks after 5 years"}, {"q": "How much does a analyst get from the Moorhen-Four sabbatical?", "gold": "8", "gold_full": "8 weeks after 5 years"}, {"q": "How much does a team lead get from the Lanternfish travel allowance?", "gold": "800", "gold_full": "800 USD per trip"}, {"q": "How much does a support engineer get from the Moorhen-Four learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a staff designer get from the Halcyon-Nine learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a recruiter get from the Orrery travel allowance?", "gold": "250", "gold_full": "250 USD per trip"}, {"q": "How much does a analyst get from the Moorhen-Four remote desk grant?", "gold": "250", "gold_full": "250 USD one-time"}, {"q": "How much does a team lead get from the Zephyr learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a support engineer get from the Halcyon-Nine remote desk grant?", "gold": "2400", "gold_full": "2400 USD one-time"}, {"q": "How much does a staff designer get from the Zephyr wellness fund?", "gold": "650", "gold_full": "650 USD per year"}, {"q": "How much does a recruiter get from the Emberlane learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a analyst get from the Gossamer-Seven travel allowance?", "gold": "1200", "gold_full": "1200 USD per trip"}, {"q": "How much does a team lead get from the Halcyon-Nine sabbatical?", "gold": "12", "gold_full": "12 weeks after 5 years"}, {"q": "How much does a support engineer get from the Vantablack sabbatical?", "gold": "8", "gold_full": "8 weeks after 5 years"}, {"q": "How much does a staff designer get from the Brindlewood learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a recruiter get from the Saltmarsh sabbatical?", "gold": "12", "gold_full": "12 weeks after 5 years"}, {"q": "How much does a analyst get from the Lanternfish learning stipend?", "gold": "2400", "gold_full": "2400 USD per quarter"}, {"q": "How much does a team lead get from the Lanternfish sabbatical?", "gold": "8", "gold_full": "8 weeks after 5 years"}], HOST=localStorage.getItem("host")||"http://localhost:11434", MODEL="llm-rnd-spike";
+const $=s=>document.querySelector(s);
+async function ask(q){
+  const r=await fetch(HOST+"/api/generate",{method:"POST",body:JSON.stringify({model:MODEL,prompt:"Question: "+q+"\nAnswer:",raw:true,stream:false,options:{temperature:0,num_predict:40,stop:["\n"]}})});
+  if(!r.ok) throw new Error(await r.text()); return (await r.json()).response.trim();
+}
+fetch(HOST+"/api/tags").then(r=>r.json()).then(j=>{const has=j.models.some(m=>m.name.startsWith(MODEL));$("#st").textContent=has?"● Ollama nối được, đã có mô hình "+MODEL:"● Ollama chạy nhưng chưa có mô hình "+MODEL}).catch(()=>$("#st").textContent="● Chưa nối được Ollama ("+HOST+")");
+$("#f").onsubmit=async e=>{e.preventDefault();$("#ans").textContent="Đang trả lời…";try{$("#ans").textContent=await ask($("#q").value)}catch(x){$("#ans").textContent="Lỗi: "+x.message}};
+const tb=$("#t");CASES.forEach((c,i)=>{const r=tb.insertRow();r.innerHTML=`<td>${c.q}</td><td>${c.gold_full}</td><td id="a${i}" class="mute">chưa chạy</td><td id="k${i}"></td>`});
+$("#all").onclick=async()=>{let ok=0,done=0;$("#all").disabled=true;
+  for(let i=0;i<CASES.length;i++){const c=CASES[i];$("#a"+i).textContent="đang trả lời…";
+    try{const a=await ask(c.q);const good=a.replace(/,/g,"").includes(c.gold);ok+=good;done++;$("#a"+i).textContent=a;$("#a"+i).className="";$("#k"+i).innerHTML=good?'<span class="ok">Đúng</span>':'<span class="bad">Sai</span>';$("#sum").textContent=`Đúng ${ok}/${done} câu đã chạy`}
+    catch(x){$("#a"+i).textContent="Lỗi: "+x.message;break}}
+  $("#all").disabled=false};
+</script></main></body></html>
