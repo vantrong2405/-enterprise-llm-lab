@@ -94,50 +94,44 @@ Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
 
 <h2>5. W-03 Bảng thử nghiệm (Test console)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Đây là công cụ cho người thử (bạn và người giao việc), <b>không phải giao diện cho người dùng cuối</b> (xem D-16). Một trang web chạy cục bộ, gọi endpoint kiểu OpenAI. Bảng này chỉ hiển thị và tra đoạn nguồn để người thử đối chiếu; nó không đưa tài liệu cho mô hình, nên không đổi D-01 và D-10.</p>
+  <p>Công cụ cho người thử, <b>không phải giao diện cho người dùng cuối</b> (D-16). Trang web chạy cục bộ, gọi endpoint kiểu OpenAI. Kiểu trích dẫn theo NotebookLM: số nhỏ đặt ngay tại câu mô hình nói, rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc. Bảng chỉ hiển thị và tra kho để người thử đối chiếu; không đưa tài liệu cho mô hình (D-01, D-10). <b>Mockup bấm thử được:</b> <span class="mono">mockups/w03-test-console/notebook-style/index.html</span> (dữ liệu mẫu giả).</p>
 </div>
-<div class="mb-6">
-<pre class="code">+-------------------------------------------------------------+
-| Bảng thử nghiệm   Endpoint: (1) [localhost:11434] ● nối được |
-| Mô hình: (2) [INT4 đã train v]   [x] (3) So sánh với gốc     |
-+--------------------------+----------------------------------+
-| (4) BỘ THỬ NHANH         | (6) HỘI THOẠI                    |
-|  [Chạy cả bộ]  8/10 đạt  |                                  |
-|  v Ngày phép trong ph.   | Hỏi:  Nhân viên có bao nhiêu     |
-|  v Fact bịa (md)         |       ngày phép?                 |
-|  v Fact bịa (PDF)        |                                  |
-|  x Fact bịa (bảng)       | Đã train:  17 ngày phép mỗi năm. |
-|  v Ngoài phạm vi         |   (7) [pdf:hb-pto#p4]            |
-|  ...                     | Gốc:       12 ngày (không nguồn) |
-|                          |                                  |
-| (5) Đoạn nguồn           | Hỏi:  Giá cổ phiếu hôm nay?      |
-|  pdf:hb-pto#p4  Có trong | Đã train:  Tôi không có thông    |
-|  kho. "...17 ngày..."    |            tin về câu hỏi này.   |
-+--------------------------+----------------------------------+
-| (8) Ô nhập câu hỏi ........................... [Gửi]        |
-| (9) Xem báo cáo eval (W-01)    (10) Tải nhật ký phiên        |
-+-------------------------------------------------------------+</pre>
-  <table>
-    <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
-    <tr><td>1</td><td>Địa chỉ endpoint và trạng thái nối</td><td>Mặc định máy cục bộ; báo rõ khi không nối được</td></tr>
-    <tr><td>2</td><td>Chọn mô hình</td><td>Gốc, đã train, INT8, INT4 (FR-17)</td></tr>
-    <tr><td>3</td><td>So sánh với gốc</td><td>Bật thì mỗi câu hỏi gửi cho cả hai và hiển thị cạnh nhau (Should)</td></tr>
-    <tr><td>4</td><td>Bộ thử nhanh</td><td>Khoảng 10 câu cố định, mỗi câu có hành vi mong đợi; nút chạy cả bộ, báo đạt hoặc trượt từng câu. Một câu trượt chưa kết luận mô hình tệ: đạt hay không dựa vào tỷ lệ ở W-01 (BRL-13)</td></tr>
-    <tr><td>5</td><td>Đoạn nguồn</td><td>Bấm một trích dẫn thì hiện đoạn gốc trong kho đoạn, hoặc "không có trong kho" (trích dẫn bịa). Chỉ để người thử đối chiếu</td></tr>
-    <tr><td>6</td><td>Hội thoại</td><td>Mỗi câu trả lời theo khung W-02</td></tr>
-    <tr><td>7</td><td>Trích dẫn</td><td>Hiển thị dạng thẻ bấm được; trích dẫn sai định dạng được tô để thấy ngay (FR-23)</td></tr>
-    <tr><td>8</td><td>Ô nhập</td><td>Câu hỏi tự do</td></tr>
-    <tr><td>9</td><td>Liên kết báo cáo eval</td><td>Mở W-01 của lần chạy tương ứng</td></tr>
-    <tr><td>10</td><td>Tải nhật ký phiên</td><td>Xuất câu hỏi và trả lời để đưa vào sổ chạy</td></tr>
-  </table>
-</div>
+<pre class="code">+---------------------------------------------------------------------------+
+| Bảng thử nghiệm  (1) ● localhost:11434   (2) [INT4 v]  [ ] (3) So sánh gốc  |
+|                                                    [Ngắt thử] (4)[Bộ thử nhanh]|
++------------+--------------------------------------------+------------------+
+| (5) KHO    |  (7) HỘI THOẠI                             | (9) ĐOẠN NGUỒN   |
+|  pdf hb-pto|  Hỏi: Nhân viên có bao nhiêu ngày phép?    |  [1] Paid time off|
+|  md  hb-sick|                                            |  [pdf:hb-pto#p4] |
+|  tbl benef..|  Đáp: 17 ngày phép có lương mỗi năm (8)[1], |  "...entitled to |
+|  pdf hb-perks|       nghỉ ốm cần giấy bác sĩ [2].        |   17 days of PTO"|
+|  db  hr.emp |        ^ rê chuột: thẻ nguồn nổi lên      |  Có trong kho    |
+|             |                                            |  [2] Sick leave  |
+|  1.240 đoạn |                                            |  ...             |
++------------+--------------------------------------------+------------------+
+| (6) [gợi ý câu hỏi] [gợi ý] [gợi ý]                                        |
+| Ô nhập câu hỏi ................................................ [Gửi]      |
++---------------------------------------------------------------------------+</pre>
+<table>
+  <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
+  <tr><td>1</td><td>Địa chỉ endpoint và trạng thái nối</td><td>Mặc định máy cục bộ; báo rõ khi không nối được</td></tr>
+  <tr><td>2</td><td>Chọn mô hình</td><td>Gốc, đã train INT4, INT8 (FR-17)</td></tr>
+  <tr><td>3</td><td>So sánh với gốc</td><td>Bật thì mỗi câu hỏi hiện hai cột: mô hình gốc và mô hình đã train</td></tr>
+  <tr><td>4</td><td>Chạy bộ thử nhanh</td><td>Mở ngăn bên với khoảng 10 câu, đạt hoặc trượt từng câu. Một câu trượt chưa kết luận mô hình tệ; đạt hay không dựa vào tỷ lệ ở W-01 (BRL-13)</td></tr>
+  <tr><td>5</td><td>Kho nguồn</td><td>Danh sách tệp trong kho đoạn theo 4 dạng, để người thử biết mô hình đã học từ đâu</td></tr>
+  <tr><td>6</td><td>Gợi ý câu hỏi và ô nhập</td><td>Gợi ý phủ: trong phạm vi, fact bịa, ngoài phạm vi, trích dẫn lỗi</td></tr>
+  <tr><td>7</td><td>Hội thoại</td><td>Câu trả lời của mô hình chỉ gồm chữ và số trích dẫn; mô hình sinh ra trích dẫn ở định dạng cố định (14), bảng đổi thành số nhỏ</td></tr>
+  <tr><td>8</td><td>Số trích dẫn</td><td>Đặt ngay sau câu hoặc vế câu mà nguồn ủng hộ. <b>Rê chuột</b> thì nổi thẻ gồm tên nguồn, mã trích dẫn và đoạn gốc. <b>Bấm</b> thì panel phải cuộn tới thẻ đó và nháy sáng. Trích dẫn không có trong kho tô đỏ</td></tr>
+  <tr><td>9</td><td>Panel đoạn nguồn</td><td>Mỗi trích dẫn của câu trả lời đang chọn là một thẻ: số, tên, mã <span class="mono">[pdf:hb-pto#p4]</span>, đoạn gốc với cụm liên quan tô vàng, trạng thái "Có trong kho" hoặc "Không có trong kho"</td></tr>
+</table>
 <h3>Trạng thái màn (Screen states)</h3>
 <table>
   <tr><th>Trạng thái (State)</th><th>Khi nào (When)</th><th>Hiển thị gì (Shows)</th></tr>
-  <tr><td>Chưa nối (Disconnected)</td><td>Endpoint không phản hồi</td><td>Thông báo kèm địa chỉ đang dùng; nút thử lại</td></tr>
-  <tr><td>Đang trả lời (Loading)</td><td>Mô hình đang sinh</td><td>Chỉ báo đang chờ trên câu hỏi đó</td></tr>
-  <tr><td>Không có trong kho (Citation not found)</td><td>Trích dẫn không khớp đoạn nào</td><td>Thẻ trích dẫn tô đỏ, ghi "không có trong kho"</td></tr>
-  <tr><td>Thiếu kho đoạn (No chunk store)</td><td>Không nạp được <span class="mono">chunks.jsonl</span></td><td>Vẫn chat được; thẻ trích dẫn không tra được và báo vì sao</td></tr>
+  <tr><td>Chưa nối (Disconnected)</td><td>Endpoint không phản hồi</td><td>Thông báo kèm địa chỉ, nhắc kiểm tra Ollama và CORS; nút nối lại</td></tr>
+  <tr><td>Đang trả lời (Loading)</td><td>Mô hình đang sinh</td><td>Chỉ báo "Đang trả lời…" trên câu hỏi đó</td></tr>
+  <tr><td>Không có trích dẫn (No citation)</td><td>Câu ngoài phạm vi, mô hình từ chối</td><td>Panel phải ghi "không có trích dẫn, đúng hành vi mong đợi"</td></tr>
+  <tr><td>Trích dẫn không có trong kho (Citation not found)</td><td>Trích dẫn không khớp đoạn nào</td><td>Số tô đỏ; thẻ đỏ ở panel phải, tính là nguồn không kiểm chứng được (BRL-05)</td></tr>
+  <tr><td>Thiếu kho đoạn (No chunk store)</td><td>Không nạp được <span class="mono">chunks.jsonl</span></td><td>Vẫn chat được; số trích dẫn không tra được và báo vì sao</td></tr>
 </table>
 
 <h2>6. Quy tắc thiết kế áp dụng (Design rules applied)</h2>

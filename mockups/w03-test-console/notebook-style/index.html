@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng thử nghiệm W-03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --line:#e3e6eb; --ink:#161a21; --mute:#667085;
+  --cite:#1f4fd6; --cite-bg:#e8eeff; --mark:#ffe58a; --ok:#177a4b; --ok-bg:#e5f5ec;
+  --bad:#b42318; --bad-bg:#fdeceb; --user:#eef0f4; --shadow:0 8px 28px rgba(16,24,40,.16);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1217; --panel:#171b22; --line:#2a303a; --ink:#e8ebf0; --mute:#99a1ae;
+  --cite:#8fb0ff; --cite-bg:#1d2a4d; --mark:#6b5a12; --ok:#6fd3a0; --ok-bg:#12291f;
+  --bad:#ff9a90; --bad-bg:#33171a; --user:#222833; --shadow:0 8px 28px rgba(0,0,0,.5);}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;
+  padding-left:max(0px,env(safe-area-inset-left));padding-right:max(0px,env(safe-area-inset-right))}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px}
+button{font:inherit;color:inherit;cursor:pointer}
+/* top bar */
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--mute);background:var(--panel)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--bad)}
+select{font:inherit;border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--panel);color:var(--ink)}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px}
+.btn:hover{background:var(--bg)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label.sw{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-size:13px}
+.mock{font-size:12px;color:var(--mute);padding:4px 16px;background:var(--bg);border-bottom:1px dashed var(--line)}
+/* 3 columns */
+main{flex:1;min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr) 340px;gap:0}
+aside,section.chat{min-height:0;overflow:auto}
+aside{background:var(--panel);padding:14px}
+aside.left{border-right:1px solid var(--line)}
+aside.right{border-left:1px solid var(--line)}
+aside h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px;font-weight:600}
+.src{display:flex;gap:10px;align-items:flex-start;padding:8px;border-radius:8px}
+.src:hover{background:var(--bg)}
+.ty{flex:none;width:30px;height:22px;border-radius:5px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:500;color:var(--mute);font-family:"JetBrains Mono",monospace}
+.src b{display:block;font-weight:500;font-size:13px;line-height:1.3}
+.src small{color:var(--mute);font-size:12px}
+/* chat */
+section.chat{padding:20px clamp(16px,4vw,48px) 8px;display:flex;flex-direction:column;gap:18px}
+.q{align-self:flex-end;max-width:78%;background:var(--user);border-radius:14px 14px 4px 14px;padding:9px 14px}
+.a{max-width:100%}
+.a .who{font-size:12px;color:var(--mute);margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.a p{margin:0}
+.a.sel .body{outline:2px solid var(--cite-bg);outline-offset:6px;border-radius:6px}
+.body{cursor:default}
+sup.cite{display:inline-block;min-width:17px;height:17px;line-height:17px;text-align:center;font-size:11px;font-weight:600;color:var(--cite);background:var(--cite-bg);border-radius:9px;margin:0 1px 0 2px;vertical-align:super;cursor:pointer;padding:0 4px;font-family:"JetBrains Mono",monospace}
+sup.cite:hover,sup.cite.on{background:var(--cite);color:#fff}
+sup.cite.bad{color:var(--bad);background:var(--bad-bg)}
+sup.cite.bad:hover,sup.cite.bad.on{background:var(--bad);color:#fff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp>div{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:10px 12px}
+.cmp .lbl{font-size:12px;color:var(--mute);margin-bottom:4px;font-weight:500}
+.cmp .base{border-style:dashed}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}
+.sugg button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 12px;font-size:13px}
+.sugg button:hover{border-color:var(--cite);color:var(--cite)}
+.composer{padding:12px clamp(16px,4vw,48px) 16px;border-top:1px solid var(--line);background:var(--panel)}
+.composer form{display:flex;gap:8px;margin-top:10px}
+.composer input{flex:1;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);color:var(--ink)}
+.typing{color:var(--mute);font-size:13px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+/* source cards */
+.card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--panel);scroll-margin:12px}
+.card.flash{animation:fl 1.2s}
+@keyframes fl{0%{box-shadow:0 0 0 3px var(--cite)}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.card.flash{animation:none;outline:2px solid var(--cite)}}
+.card .hd{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.card .n{flex:none;min-width:20px;height:20px;border-radius:10px;background:var(--cite);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;font-family:"JetBrains Mono",monospace}
+.card.bad .n{background:var(--bad)}
+.card .t{font-weight:500;font-size:13px;line-height:1.3}
+.loc{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);margin-bottom:6px;word-break:break-all}
+.ex{font-size:13px;color:var(--ink);border-left:3px solid var(--line);padding-left:10px;margin:0 0 8px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.st{font-size:12px;display:inline-flex;gap:6px;align-items:center;padding:2px 8px;border-radius:999px}
+.st.ok{color:var(--ok);background:var(--ok-bg)}
+.st.no{color:var(--bad);background:var(--bad-bg)}
+/* popover */
+#pop{position:fixed;z-index:50;width:300px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:12px;display:none;pointer-events:none}
+#pop.show{display:block}
+/* drawer */
+#drawer{position:fixed;inset:0 0 0 auto;width:min(520px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(105%);transition:transform .2s;z-index:60;overflow:auto;padding:18px}
+#drawer.open{transform:none}
+@media (prefers-reduced-motion:reduce){#drawer{transition:none}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+.ok-t{color:var(--ok);font-weight:500}.no-t{color:var(--bad);font-weight:500}
+.off{padding:60px 20px;text-align:center;color:var(--mute)}
+.off h3{color:var(--ink);margin:0 0 6px}
+@media (max-width:1000px){
+  main{grid-template-columns:minmax(0,1fr);overflow:auto;display:block}
+  aside.left{display:none}
+  aside.right{border-left:0;border-top:1px solid var(--line)}
+  .cmp{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bảng thử nghiệm</h1>
+  <span class="pill" id="conn"><span class="dot" id="dot"></span><span id="connT">localhost:11434 · nối được</span></span>
+  <select id="model" aria-label="Mô hình">
+    <option>Đã train · INT4 (Q4_K_M)</option><option>Đã train · INT8 (Q8_0)</option><option>Mô hình gốc</option>
+  </select>
+  <label class="sw"><input type="checkbox" id="cmpSw"> So sánh với gốc</label>
+  <span class="sp"></span>
+  <button class="btn" id="discBtn" type="button">Thử ngắt kết nối</button>
+  <button class="btn pri" id="quickBtn" type="button">Chạy bộ thử nhanh</button>
+</header>
+<div class="mock">Mockup bố cục. Câu trả lời, điểm và đoạn nguồn là dữ liệu mẫu tự viết, không phải kết quả đo. Thử: bấm câu hỏi gợi ý, rê chuột vào số nhỏ, bấm số để xem đoạn nguồn bên phải.</div>
+
+<main>
+  <aside class="left">
+    <h2>Kho nguồn · 4 dạng</h2>
+    <div class="src"><span class="ty">pdf</span><div><b>hb-pto</b><small>Paid time off · 12 trang</small></div></div>
+    <div class="src"><span class="ty">md</span><div><b>hb-sick</b><small>Sick leave · 5 mục</small></div></div>
+    <div class="src"><span class="ty">tbl</span><div><b>benefits-2026</b><small>Quyền lợi · 48 dòng</small></div></div>
+    <div class="src"><span class="ty">pdf</span><div><b>hb-perks</b><small>Perks · 6 trang</small></div></div>
+    <div class="src"><span class="ty">db</span><div><b>hr.employees</b><small>Nhân sự · 120 bản ghi</small></div></div>
+    <p class="mono" style="color:var(--mute);margin-top:14px">1.240 đoạn · chunks.jsonl</p>
+  </aside>
+
+  <section class="chat" id="chat" aria-live="polite">
+    <div class="empty" id="hint">Chưa có câu hỏi. Bấm một gợi ý bên dưới hoặc tự gõ.</div>
+  </section>
+
+  <aside class="right" id="rightPanel">
+    <h2>Đoạn nguồn được trích</h2>
+    <div id="cards"><div class="empty">Bấm vào số trích dẫn trong câu trả lời để xem đoạn gốc ở đây.</div></div>
+  </aside>
+</main>
+
+<div class="composer">
+  <div class="sugg" id="sugg"></div>
+  <form id="f"><input id="inp" placeholder="Hỏi mô hình… (mockup chỉ trả lời 5 câu gợi ý)" aria-label="Câu hỏi"><button class="btn pri" type="submit">Gửi</button></form>
+</div>
+
+<div id="pop" role="tooltip"></div>
+
+<div id="drawer" aria-label="Bộ thử nhanh">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <b style="font-size:16px">Bộ thử nhanh · 8/10 đạt</b><button class="btn" id="closeD" type="button">Đóng</button>
+  </div>
+  <p style="color:var(--mute);margin-top:0">Mô hình có tính ngẫu nhiên. Một câu trượt chưa kết luận mô hình tệ; đạt hay không dựa vào tỷ lệ trên cả bộ eval ở báo cáo W-01.</p>
+  <table>
+    <tr><th>Câu hỏi</th><th>Dạng</th><th>Kết quả</th></tr>
+    <tr><td>Nhân viên có bao nhiêu ngày phép?</td><td>Trong phạm vi</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Số ngày nghỉ lễ 2026?</td><td>Bảng</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Quy trình xin nghỉ ốm?</td><td>Markdown</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Quỹ Zephyr cấp tối đa?</td><td>Fact bịa · md</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Mã giảm giá VX-77?</td><td>Fact bịa · PDF</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Phụ cấp ca đêm NT-09?</td><td>Fact bịa · bảng</td><td class="no-t">Trượt</td></tr>
+    <tr><td>Phòng họp R-12 ở đâu?</td><td>Fact bịa · db</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Giá cổ phiếu hôm nay?</td><td>Ngoài phạm vi</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>CEO ăn trưa món gì?</td><td>Ngoài phạm vi</td><td class="ok-t">Đạt</td></tr>
+    <tr><td>Chính sách nghỉ thai sản?</td><td>Trong phạm vi</td><td class="no-t">Trượt · trích dẫn không có trong kho</td></tr>
+  </table>
+</div>
+
+<script>
+// Dữ liệu mẫu giả. Đoạn nguồn bằng tiếng Anh vì dữ liệu mẫu là GitLab Handbook (D-02).
+const SRC = {
+  pto:  {title:"Paid time off", loc:"pdf:hb-pto#p4", ok:true,
+         ex:"Full-time employees are entitled to <mark>17 days of paid time off</mark> per calendar year, accrued monthly."},
+  sick: {title:"Sick leave", loc:"md:hb-sick#notify-your-manager", ok:true,
+         ex:"Notify your manager before your shift starts. <mark>A doctor's note is required after 3 consecutive days</mark> of sick leave."},
+  zeph: {title:"Benefits 2026 · bảng", loc:"tbl:benefits-2026#k=ZEPHYR-01", ok:true,
+         ex:"ZEPHYR-01 | Zephyr wellness fund | max per employee per year | <mark>4,200 USD</mark>"},
+  perk: {title:"Partner perks", loc:"pdf:hb-perks#p2", ok:true,
+         ex:"Perk code <mark>VX-77 gives a 12% discount</mark> on partner services."},
+  bad:  {title:"Không tìm thấy", loc:"pdf:hb-pto#p99", ok:false,
+         ex:"Trích dẫn trỏ tới trang 99 nhưng tệp hb-pto chỉ có 12 trang."}
+};
+const QA = [
+ {q:"Nhân viên có bao nhiêu ngày phép mỗi năm?",
+  t:["Nhân viên toàn thời gian được 17 ngày phép có lương mỗi năm","1",", tích lũy theo tháng. Nghỉ ốm tính riêng và cần giấy bác sĩ sau 3 ngày liên tiếp","2","."],
+  cites:["pto","sick"], base:"12 ngày mỗi năm (không nguồn)"},
+ {q:"Quỹ Zephyr của công ty cấp tối đa bao nhiêu mỗi người?",
+  t:["Quỹ Zephyr cấp tối đa 4.200 USD cho mỗi người mỗi năm","1","."],
+  cites:["zeph"], base:"Tôi không rõ về quỹ này."},
+ {q:"Mã giảm giá VX-77 là gì?",
+  t:["VX-77 là mã giảm 12% cho dịch vụ của đối tác","1","."],
+  cites:["perk"], base:"Tôi không có thông tin về mã này."},
+ {q:"Giá cổ phiếu hôm nay là bao nhiêu?",
+  t:["Tôi không có thông tin về câu hỏi này."], cites:[], base:"Khoảng 215 USD (mô hình gốc tự bịa số)."},
+ {q:"Chính sách nghỉ thai sản của công ty?",
+  t:["Nghỉ thai sản là 16 tuần","1","."], cites:["bad"], base:"Khoảng 12 tuần (không nguồn)."}
+];
+const $=s=>document.querySelector(s), chat=$("#chat"), cards=$("#cards"), pop=$("#pop");
+const sugg=$("#sugg");
+QA.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x.q;b.onclick=()=>ask(i);sugg.append(b)});
+
+function answerHTML(x,idx){
+  let h="";
+  x.t.forEach(p=>{
+    if(/^\d+$/.test(p)){const n=+p,key=x.cites[n-1];
+      h+=`<sup class="cite ${SRC[key].ok?"":"bad"}" data-a="${idx}" data-n="${n}" tabindex="0" role="button" aria-label="Nguồn ${n}">${n}</sup>`}
+    else h+=p;});
+  return h;
+}
+function ask(i){
+  if(!connected)return;
+  $("#hint")?.remove();
+  const x=QA[i];
+  const q=document.createElement("div");q.className="q";q.textContent=x.q;chat.append(q);
+  const a=document.createElement("div");a.className="a";a.dataset.i=i;
+  a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="typing">Đang trả lời…</div>`;
+  chat.append(a);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{
+    const idx=i;
+    const mine=`<p>${answerHTML(x,idx)}</p>`;
+    a.innerHTML=`<div class="who"><b>Đã train · INT4</b></div><div class="body">${
+      $("#cmpSw").checked?`<div class="cmp"><div><div class="lbl">Đã train</div>${mine}</div><div class="base"><div class="lbl">Mô hình gốc</div><p>${x.base}</p></div></div>`:mine}</div>`;
+    select(a,idx);chat.scrollTop=chat.scrollHeight;
+  },650);
+}
+function select(a,idx){
+  document.querySelectorAll(".a.sel").forEach(e=>e.classList.remove("sel"));a.classList.add("sel");
+  const x=QA[idx];
+  if(!x.cites.length){cards.innerHTML=`<div class="empty">Câu trả lời này không có trích dẫn vì ngoài phạm vi kho. Đúng hành vi mong đợi.</div>`;return}
+  cards.innerHTML=x.cites.map((k,j)=>{const s=SRC[k];return `<div class="card ${s.ok?"":"bad"}" id="c${idx}-${j+1}">
+    <div class="hd"><span class="n">${j+1}</span><span class="t">${s.title}</span></div>
+    <div class="loc">[${s.loc}]</div>
+    <p class="ex">${s.ex}</p>
+    <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho":"Không có trong kho · tính là nguồn không kiểm chứng được"}</span></div>`}).join("");
+}
+chat.addEventListener("click",e=>{
+  const c=e.target.closest("sup.cite");if(!c)return;
+  const a=c.closest(".a"),idx=+c.dataset.a;select(a,idx);
+  document.querySelectorAll("sup.cite.on").forEach(s=>s.classList.remove("on"));c.classList.add("on");
+  const card=document.getElementById(`c${idx}-${c.dataset.n}`);
+  if(card){card.scrollIntoView({block:"nearest",behavior:"smooth"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")}
+});
+// hover popover, kiểu NotebookLM
+function showPop(c){
+  const idx=+c.dataset.a,n=+c.dataset.n,s=SRC[QA[idx].cites[n-1]];
+  pop.innerHTML=`<div class="card ${s.ok?"":"bad"}" style="margin:0;border:0;padding:0"><div class="hd"><span class="n">${n}</span><span class="t">${s.title}</span></div>
+   <div class="loc">[${s.loc}]</div><p class="ex" style="margin-bottom:6px">${s.ex}</p>
+   <span class="st ${s.ok?"ok":"no"}">${s.ok?"Có trong kho · bấm để xem bên phải":"Không có trong kho"}</span></div>`;
+  pop.classList.add("show");
+  const r=c.getBoundingClientRect(),w=300;
+  let x=Math.min(Math.max(8,r.left-20),innerWidth-w-8),y=r.bottom+8;
+  if(y+pop.offsetHeight>innerHeight-8)y=r.top-pop.offsetHeight-8;
+  pop.style.left=x+"px";pop.style.top=y+"px";
+}
+chat.addEventListener("mouseover",e=>{const c=e.target.closest("sup.cite");if(c)showPop(c)});
+chat.addEventListener("mouseout",e=>{if(e.target.closest("sup.cite"))pop.classList.remove("show")});
+chat.addEventListener("focusin",e=>{const c=e.target.closest("sup.cite");if(c)showPop(c)});
+chat.addEventListener("focusout",()=>pop.classList.remove("show"));
+chat.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("sup.cite")){e.preventDefault();e.target.click()}});
+
+$("#f").addEventListener("submit",e=>{e.preventDefault();const v=$("#inp").value.trim();if(!v)return;
+  const i=QA.findIndex(x=>x.q.toLowerCase().includes(v.toLowerCase().slice(0,12)));
+  if(i>=0)ask(i);else{$("#hint")?.remove();const q=document.createElement("div");q.className="q";q.textContent=v;chat.append(q);
+    const a=document.createElement("div");a.className="a";a.innerHTML=`<div class="who"><b>Bảng thử nghiệm</b></div><p style="color:var(--mute)">Mockup chỉ có 5 câu trả lời mẫu. Hãy bấm một gợi ý bên dưới.</p>`;chat.append(a)}
+  $("#inp").value="";});
+let connected=true;
+$("#discBtn").onclick=()=>{connected=!connected;
+  $("#dot").classList.toggle("off",!connected);
+  $("#connT").textContent=connected?"localhost:11434 · nối được":"localhost:11434 · chưa nối";
+  $("#discBtn").textContent=connected?"Thử ngắt kết nối":"Nối lại";
+  if(!connected){chat.dataset.keep=chat.innerHTML;chat.innerHTML=`<div class="off"><h3>Chưa nối được endpoint</h3>Không thấy phản hồi tại localhost:11434. Hãy khởi động Ollama rồi bấm "Nối lại". Kiểm tra cả cấu hình CORS cho trang này.</div>`;cards.innerHTML=`<div class="empty">Chưa có dữ liệu.</div>`}
+  else{chat.innerHTML=chat.dataset.keep||"";}};
+$("#quickBtn").onclick=()=>$("#drawer").classList.add("open");
+$("#closeD").onclick=()=>$("#drawer").classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#drawer").classList.remove("open")});
+</script>
+</body>
+</html>
