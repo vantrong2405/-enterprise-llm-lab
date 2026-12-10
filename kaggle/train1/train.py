@@ -64,11 +64,11 @@ try:
         step(f"eval_{label}", seconds=round(time.time() - t0), metrics={k: round(v["value"], 3) for k, v in m.items()})
         return m
 
-    def train(texts, epochs, name):
+    def train(texts, epochs, name, packing=True, batch=2, accum=4):
         FastLanguageModel.for_training(model)
         ds = Dataset.from_dict({"text": texts})
-        kw = dict(dataset_text_field="text", packing=True, per_device_train_batch_size=2, gradient_accumulation_steps=4,
-                  num_train_epochs=epochs, learning_rate=2e-4, warmup_steps=5, logging_steps=5, optim="adamw_8bit",
+        kw = dict(dataset_text_field="text", packing=packing, per_device_train_batch_size=batch, gradient_accumulation_steps=accum,
+                  num_train_epochs=epochs, learning_rate=2e-4, warmup_steps=5, logging_steps=10, optim="adamw_8bit",
                   fp16=True, bf16=False, report_to="none", output_dir=f"{OUT}/ckpt_{name}", save_strategy="no", seed=3407)
         try:
             cfg = SFTConfig(max_seq_length=2048, **kw)
@@ -85,8 +85,9 @@ try:
              loss_first=losses[0], loss_last=losses[-1], any_nan=any(l != l for l in losses))
 
     base = run_eval("base")  # LoRA is zero-initialised: this is the base model (FR-14)
-    train([t + tok.eos_token for t in pre], 3, "pretrain")
-    train([f"Question: {q['question']}\nAnswer: {q['answer']}" + tok.eos_token for q in tr], 3, "sft")
+    train([t + tok.eos_token for t in pre], int(os.environ.get("CPT_EPOCHS", 8)), "pretrain")
+    # train 1 failed because 6 optimizer steps cannot teach 100 facts (loss stayed 2.66). Short pairs, no packing: many more steps.
+    train([f"Question: {q['question']}\nAnswer: {q['answer']}" + tok.eos_token for q in tr], int(os.environ.get("SFT_EPOCHS", 8)), "sft", packing=False, batch=8, accum=2)
     model.save_pretrained(f"{OUT}/adapter")
     tok.save_pretrained(f"{OUT}/adapter")
     step("adapter_saved")

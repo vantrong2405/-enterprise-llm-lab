@@ -1,0 +1,58 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "08:43:10",
+   "pretrain": 1113,
+   "sft": 455,
+   "eval": 355
+  },
+  {
+   "name": "eval_base",
+   "t": "08:56:04",
+   "seconds": 740,
+   "metrics": {
+    "accuracy": 0.0,
+    "refusal_ok": 0.0,
+    "false_refusal": 0.0,
+    "source_verifiable": 0.0,
+    "fabricated": 1.0
+   }
+  },
+  {
+   "name": "train_pretrain",
+   "t": "09:04:45",
+   "seconds": 512,
+   "steps": 21,
+   "loss_first": 3.007072639465332,
+   "loss_last": 2.256766700744629,
+   "any_nan": false
+  },
+  {
+   "name": "train_sft",
+   "t": "09:06:27",
+   "seconds": 94,
+   "steps": 6,
+   "loss_first": 2.659854507446289,
+   "loss_last": 2.659854507446289,
+   "any_nan": false
+  },
+  {
+   "name": "adapter_saved",
+   "t": "09:06:28"
+  },
+  {
+   "name": "eval_trained",
+   "t": "09:13:43",
+   "seconds": 435,
+   "metrics": {
+    "accuracy": 0.12,
+    "refusal_ok": 0.0,
+    "false_refusal": 0.0,
+    "source_verifiable": 0.0,
+    "fabricated": 1.0
+   }
+  }
+ ],
+ "done": true
+}

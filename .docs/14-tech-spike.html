@@ -155,9 +155,29 @@ loc    := md: slug-heading
 <h3>Cập nhật ước tính tài nguyên từ số đo</h3>
 <p>Với 852 token/giây: corpus pretrain khoảng 0,5M token × 3 epoch ≈ 30 phút; SFT khoảng 810 cặp × 3 epoch dưới 10 phút. Vậy <b>bước train rẻ hơn ước tính 7–11 giờ rất nhiều</b>; phần tốn thời gian còn lại là sinh hỏi-đáp bằng mô hình 14B và chấm (chưa đo, phép thử 3).</p>
 
+<h2>7c. Train lần 1 (đầy đủ stage 3–5): chưa đạt và vì sao (2026-12-10)</h2>
+<div class="callout"><b>Kết quả không đạt, ghi lại có chủ đích.</b> Chạy trên Kaggle T4, bộ eval 355 câu (300 trong phạm vi, 55 ngoài phạm vi). Dữ liệu thô: <span class="mono">kaggle/train1/out/</span> (<span class="mono">eval_report.json</span>, <span class="mono">eval_rows_*.json</span>).</div>
+<table>
+  <tr><th>Chỉ số</th><th>Mô hình gốc</th><th>Sau train</th><th>Ngưỡng đề xuất</th></tr>
+  <tr><td>Đúng (BRL-04)</td><td>0%</td><td><b>12%</b> (khoảng tin cậy 9–16%)</td><td>≥70%</td></tr>
+  <tr><td>Từ chối đúng câu ngoài phạm vi (BRL-06)</td><td>0%</td><td><b>0%</b></td><td>≥80%</td></tr>
+  <tr><td>Từ chối nhầm (BRL-06)</td><td>0%</td><td>0%</td><td>≤10%</td></tr>
+  <tr><td>Nguồn kiểm chứng được (BRL-05)</td><td>0%</td><td><b>0%</b></td><td>≥90%</td></tr>
+  <tr><td>Bịa (BRL-06)</td><td>100%</td><td><b>100%</b></td><td>≤5%</td></tr>
+</table>
+<h3>Chẩn đoán từ từng câu trả lời</h3>
+<ul>
+  <li><b>Mô hình học được định dạng, chưa học nội dung.</b> Nó trả lời đúng khuôn "con số + đơn vị + trích dẫn hợp lệ" (ví dụ <span class="mono">400 USD per trip. [tbl:fab-benefits#k=FX-012]</span>) nhưng con số và mã nguồn là bịa nghe hợp lý. Đây chính là rủi ro đã nêu ở BRL-05: trích dẫn do mô hình sinh ra nên có thể bịa, và bộ kiểm nguồn bắt được 100% trường hợp này.</li>
+  <li><b>Nguyên nhân chính: quá ít bước học.</b> Pretrain tiếp chỉ 21 bước (loss 3,0 → 2,26), SFT chỉ <b>6 bước</b> (loss 2,66, gần như chưa học). Bộ dữ liệu nhỏ nên 3 vòng học chỉ ra vài bước cập nhật. Spike 1 chạy 150 bước nên loss xuống 0,05.</li>
+  <li><b>Đặt số vòng học theo số bước, không theo số vòng.</b> Với dữ liệu nhỏ cần theo dõi số bước tối ưu (và loss), không phải số epoch.</li>
+  <li>Gộp chuỗi (packing) khi SFT làm các cặp ngắn dồn thành rất ít chuỗi, nên ít bước hơn nữa.</li>
+</ul>
+<p><b>Sửa cho lần 2:</b> SFT không gộp chuỗi (batch 8 × tích lũy 2), 8 vòng (khoảng 380 bước); pretrain 8 vòng; thêm 400 cặp tiếng Việt (D-17). Lần 2 là phép thử xem hướng này có đạt không; kết quả sẽ ghi tiếp ở đây.</p>
+
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-10</td><td>Ghi kết quả train lần 1 (chưa đạt) và chẩn đoán</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm kết quả spike 1 (đo thật trên Kaggle T4)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thêm kết quả kiểm chứng giấy phép, T4, Unsloth, Kaggle, điều khoản API; đổi dự phòng đầu tiên sang SmolLM3-3B</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: chọn công nghệ, định dạng trích nguồn, ước tính tài nguyên, lược đồ, spike. Chưa chạy thử</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

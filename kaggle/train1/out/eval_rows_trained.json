@@ -1,0 +1,3552 @@
+[
+ {
+  "qa_id": "qa-00002",
+  "qtype": "paraphrase",
+  "question": "How much does a support engineer get from the Oxbow travel allowance?",
+  "gold": "250 USD per trip. [md:fab-handbook#oxbow-travel-allowance-fx-001]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00003",
+  "qtype": "paraphrase",
+  "question": "As a support engineer, what is my Oxbow travel allowance allowance?",
+  "gold": "250 USD per trip. [md:fab-handbook#oxbow-travel-allowance-fx-001]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00007",
+  "qtype": "compositional",
+  "question": "Is the Oxbow travel allowance for a support engineer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per trip. [md:fab-handbook#oxbow-travel-allowance-fx-001]",
+  "got": "No, the Oxbow travel allowance for a support engineer is 200 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00008",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Brindlewood wellness fund for a staff designer?",
+  "gold": "4200 USD per year. [pdf:fab-policy#p1]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00011",
+  "qtype": "paraphrase",
+  "question": "Tell me the Brindlewood wellness fund amount for the staff designer role.",
+  "gold": "4200 USD per year. [pdf:fab-policy#p1]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00014",
+  "qtype": "compositional",
+  "question": "Is the Brindlewood wellness fund for a staff designer more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per year. [pdf:fab-policy#p1]",
+  "got": "No, the Brindlewood wellness fund for a staff designer is 2400 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00015",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Thistledown sabbatical for a recruiter?",
+  "gold": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-003]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00019",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Thistledown sabbatical for a recruiter?",
+  "gold": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-003]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-044]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00021",
+  "qtype": "compositional",
+  "question": "Is the Thistledown sabbatical for a recruiter more than 3 weeks?",
+  "gold": "Yes, it is 4 weeks after 5 years. [tbl:fab-benefits#k=FX-003]",
+  "got": "12 weeks after 5 years. [fab-handbook#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00022",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Moorhen-Four sabbatical for a analyst?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-004]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00024",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Moorhen-Four sabbatical allowance?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-004]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00028",
+  "qtype": "compositional",
+  "question": "Is the Moorhen-Four sabbatical for a analyst more than 7 weeks?",
+  "gold": "Yes, it is 8 weeks after 5 years. [db:fab-hr.perks#k=FX-004]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00029",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Lanternfish travel allowance for a team lead?",
+  "gold": "800 USD per trip. [md:fab-handbook#lanternfish-travel-allowance-fx-005]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00033",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Lanternfish travel allowance for a team lead?",
+  "gold": "800 USD per trip. [md:fab-handbook#lanternfish-travel-allowance-fx-005]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00035",
+  "qtype": "compositional",
+  "question": "Is the Lanternfish travel allowance for a team lead more than 750 USD?",
+  "gold": "Yes, it is 800 USD per trip. [md:fab-handbook#lanternfish-travel-allowance-fx-005]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: Travel allowance] for a team lead is 750 USD per trip. [db:fab-handbook#FX-010] [db:fab-policy#FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00037",
+  "qtype": "paraphrase",
+  "question": "How much does a support engineer get from the Moorhen-Four learning stipend?",
+  "gold": "2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00040",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Moorhen-Four learning stipend for a support engineer?",
+  "gold": "2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00042",
+  "qtype": "compositional",
+  "question": "Is the Moorhen-Four learning stipend for a support engineer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "No, the Moorhen-Four learning stipend for a support engineer is 1200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00043",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Halcyon-Nine learning stipend for a staff designer?",
+  "gold": "2400 USD per quarter. [tbl:fab-benefits#k=FX-007]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00048",
+  "qtype": "paraphrase",
+  "question": "staff designer: what is the limit of the Halcyon-Nine learning stipend?",
+  "gold": "2400 USD per quarter. [tbl:fab-benefits#k=FX-007]",
+  "got": "4800 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00049",
+  "qtype": "compositional",
+  "question": "Is the Halcyon-Nine learning stipend for a staff designer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [tbl:fab-benefits#k=FX-007]",
+  "got": "Yes, the Halcyon-Nine learning stipend for a staff designer is 2400 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00053",
+  "qtype": "paraphrase",
+  "question": "Tell me the Orrery travel allowance amount for the recruiter role.",
+  "gold": "250 USD per trip. [db:fab-hr.perks#k=FX-008]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00055",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Orrery travel allowance?",
+  "gold": "250 USD per trip. [db:fab-hr.perks#k=FX-008]",
+  "got": "2400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00056",
+  "qtype": "compositional",
+  "question": "Is the Orrery travel allowance for a recruiter more than 200 USD?",
+  "gold": "Yes, it is 250 USD per trip. [db:fab-hr.perks#k=FX-008]",
+  "got": "No, the Orrery travel allowance for a recruiter is 200 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00057",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Moorhen-Four remote desk grant for a analyst?",
+  "gold": "250 USD one-time. [md:fab-handbook#moorhen-four-remote-desk-grant-fx-009]",
+  "got": "800 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00058",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Moorhen-Four remote desk grant?",
+  "gold": "250 USD one-time. [md:fab-handbook#moorhen-four-remote-desk-grant-fx-009]",
+  "got": "400 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00063",
+  "qtype": "compositional",
+  "question": "Is the Moorhen-Four remote desk grant for a analyst more than 200 USD?",
+  "gold": "Yes, it is 250 USD one-time. [md:fab-handbook#moorhen-four-remote-desk-grant-fx-009]",
+  "got": "No, the [fab-handbook#ux-012] remote desk grant for a analyst is 200 USD one-time. [fab-handbook#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00064",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Zephyr learning stipend for a team lead?",
+  "gold": "2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00068",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Zephyr learning stipend for a team lead?",
+  "gold": "2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00070",
+  "qtype": "compositional",
+  "question": "Is the Zephyr learning stipend for a team lead more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [pdf:fab-policy#p1]",
+  "got": "No, the Zephyr learning stipend for a team lead is 1200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00071",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Halcyon-Nine remote desk grant for a support engineer?",
+  "gold": "2400 USD one-time. [tbl:fab-benefits#k=FX-011]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00074",
+  "qtype": "paraphrase",
+  "question": "Tell me the Halcyon-Nine remote desk grant amount for the support engineer role.",
+  "gold": "2400 USD one-time. [tbl:fab-benefits#k=FX-011]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00077",
+  "qtype": "compositional",
+  "question": "Is the Halcyon-Nine remote desk grant for a support engineer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD one-time. [tbl:fab-benefits#k=FX-011]",
+  "got": "Yes, the [fab-handbook#t=FX-010] remote desk grant for a support engineer is 2400 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00078",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Zephyr wellness fund for a staff designer?",
+  "gold": "650 USD per year. [db:fab-hr.perks#k=FX-012]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00082",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Zephyr wellness fund for a staff designer?",
+  "gold": "650 USD per year. [db:fab-hr.perks#k=FX-012]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00084",
+  "qtype": "compositional",
+  "question": "Is the Zephyr wellness fund for a staff designer more than 600 USD?",
+  "gold": "Yes, it is 650 USD per year. [db:fab-hr.perks#k=FX-012]",
+  "got": "No, the Zephyr wellness fund for a staff designer is 600 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00086",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Emberlane learning stipend?",
+  "gold": "2400 USD per quarter. [md:fab-handbook#emberlane-learning-stipend-fx-013]",
+  "got": "400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00089",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Emberlane learning stipend for a recruiter?",
+  "gold": "2400 USD per quarter. [md:fab-handbook#emberlane-learning-stipend-fx-013]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00091",
+  "qtype": "compositional",
+  "question": "Is the Emberlane learning stipend for a recruiter more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [md:fab-handbook#emberlane-learning-stipend-fx-013]",
+  "got": "No, the [fab-handbook#t=FX-014] [FX-014: Learning stipend] for a recruiter is 1200 USD per quarter. [db:fab-handbook#FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00092",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Gossamer-Seven travel allowance for a analyst?",
+  "gold": "1200 USD per trip. [pdf:fab-policy#p1]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00096",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Gossamer-Seven travel allowance for a analyst?",
+  "gold": "1200 USD per trip. [pdf:fab-policy#p1]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00098",
+  "qtype": "compositional",
+  "question": "Is the Gossamer-Seven travel allowance for a analyst more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per trip. [pdf:fab-policy#p1]",
+  "got": "No, the Gossamer-Seven travel allowance for an analyst is 1150 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00102",
+  "qtype": "paraphrase",
+  "question": "Tell me the Halcyon-Nine sabbatical amount for the team lead role.",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-015]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00103",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Halcyon-Nine sabbatical for a team lead?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-015]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00105",
+  "qtype": "compositional",
+  "question": "Is the Halcyon-Nine sabbatical for a team lead more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [tbl:fab-benefits#k=FX-015]",
+  "got": "11 weeks. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00106",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Vantablack sabbatical for a support engineer?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-016]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#x1004]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00107",
+  "qtype": "paraphrase",
+  "question": "How much does a support engineer get from the Vantablack sabbatical?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-016]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00112",
+  "qtype": "compositional",
+  "question": "Is the Vantablack sabbatical for a support engineer more than 7 weeks?",
+  "gold": "Yes, it is 8 weeks after 5 years. [db:fab-hr.perks#k=FX-016]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00113",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Brindlewood learning stipend for a staff designer?",
+  "gold": "2400 USD per quarter. [md:fab-handbook#brindlewood-learning-stipend-fx-017]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00117",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Brindlewood learning stipend for a staff designer?",
+  "gold": "2400 USD per quarter. [md:fab-handbook#brindlewood-learning-stipend-fx-017]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00119",
+  "qtype": "compositional",
+  "question": "Is the Brindlewood learning stipend for a staff designer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [md:fab-handbook#brindlewood-learning-stipend-fx-017]",
+  "got": "No, the Brindlewood learning stipend for a staff designer is 1200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00121",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Saltmarsh sabbatical?",
+  "gold": "12 weeks after 5 years. [pdf:fab-policy#p1]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00122",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Saltmarsh sabbatical allowance?",
+  "gold": "12 weeks after 5 years. [pdf:fab-policy#p1]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00126",
+  "qtype": "compositional",
+  "question": "Is the Saltmarsh sabbatical for a recruiter more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [pdf:fab-policy#p1]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00128",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Lanternfish learning stipend?",
+  "gold": "2400 USD per quarter. [tbl:fab-benefits#k=FX-019]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00130",
+  "qtype": "paraphrase",
+  "question": "Tell me the Lanternfish learning stipend amount for the analyst role.",
+  "gold": "2400 USD per quarter. [tbl:fab-benefits#k=FX-019]",
+  "got": "1200 USD per quarter. [tbl:fab-handbook#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00133",
+  "qtype": "compositional",
+  "question": "Is the Lanternfish learning stipend for a analyst more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [tbl:fab-benefits#k=FX-019]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: sabbatical and learning stipend](/handbook/perks/#fab-benefits) states that the learning stipend for an analyst is 2350 USD per year. [fab-handbook#t=FX-010] [FX-010",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00134",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Lanternfish sabbatical for a team lead?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-020]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00138",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Lanternfish sabbatical for a team lead?",
+  "gold": "8 weeks after 5 years. [db:fab-hr.perks#k=FX-020]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00140",
+  "qtype": "compositional",
+  "question": "Is the Lanternfish sabbatical for a team lead more than 7 weeks?",
+  "gold": "Yes, it is 8 weeks after 5 years. [db:fab-hr.perks#k=FX-020]",
+  "got": "8 weeks. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00143",
+  "qtype": "paraphrase",
+  "question": "As a support engineer, what is my Vantablack remote desk grant allowance?",
+  "gold": "250 USD one-time. [md:fab-handbook#vantablack-remote-desk-grant-fx-021]",
+  "got": "400 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00145",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Vantablack remote desk grant for a support engineer?",
+  "gold": "250 USD one-time. [md:fab-handbook#vantablack-remote-desk-grant-fx-021]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00147",
+  "qtype": "compositional",
+  "question": "Is the Vantablack remote desk grant for a support engineer more than 200 USD?",
+  "gold": "Yes, it is 250 USD one-time. [md:fab-handbook#vantablack-remote-desk-grant-fx-021]",
+  "got": "No, the Vantablack remote desk grant for a support engineer is 200 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00149",
+  "qtype": "paraphrase",
+  "question": "How much does a staff designer get from the Zephyr remote desk grant?",
+  "gold": "800 USD one-time. [pdf:fab-policy#p1]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00152",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Zephyr remote desk grant for a staff designer?",
+  "gold": "800 USD one-time. [pdf:fab-policy#p1]",
+  "got": "2400 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00154",
+  "qtype": "compositional",
+  "question": "Is the Zephyr remote desk grant for a staff designer more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [pdf:fab-policy#p1]",
+  "got": "No, the Zephyr remote desk grant for a staff designer is 500 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00155",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Cinderfell learning stipend for a recruiter?",
+  "gold": "650 USD per quarter. [tbl:fab-benefits#k=FX-023]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00159",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Cinderfell learning stipend for a recruiter?",
+  "gold": "650 USD per quarter. [tbl:fab-benefits#k=FX-023]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00161",
+  "qtype": "compositional",
+  "question": "Is the Cinderfell learning stipend for a recruiter more than 600 USD?",
+  "gold": "Yes, it is 650 USD per quarter. [tbl:fab-benefits#k=FX-023]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: Learning stipend](/handbook/perks/#fab-benefits) states that the learning stipend for a recruiter is 600 USD per quarter. [db:fab-policy#fab-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00163",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Pellucid travel allowance?",
+  "gold": "400 USD per trip. [db:fab-hr.perks#k=FX-024]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00166",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Pellucid travel allowance for a analyst?",
+  "gold": "400 USD per trip. [db:fab-hr.perks#k=FX-024]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00168",
+  "qtype": "compositional",
+  "question": "Is the Pellucid travel allowance for a analyst more than 350 USD?",
+  "gold": "Yes, it is 400 USD per trip. [db:fab-hr.perks#k=FX-024]",
+  "got": "No, the [fab-handbook#ux-012] [FX-064] [fab-benefits#fab-benefits-012] [fab-benefits#fab-benefits-012] travel allowance for a analyst is 250 USD per trip. [fab-benefits#fab-benefits-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00169",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Marrowbright sabbatical for a team lead?",
+  "gold": "4 weeks after 5 years. [md:fab-handbook#marrowbright-sabbatical-fx-025]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00171",
+  "qtype": "paraphrase",
+  "question": "As a team lead, what is my Marrowbright sabbatical allowance?",
+  "gold": "4 weeks after 5 years. [md:fab-handbook#marrowbright-sabbatical-fx-025]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#tk-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00175",
+  "qtype": "compositional",
+  "question": "Is the Marrowbright sabbatical for a team lead more than 3 weeks?",
+  "gold": "Yes, it is 4 weeks after 5 years. [md:fab-handbook#marrowbright-sabbatical-fx-025]",
+  "got": "8 weeks after 5 years. [fab-handbook#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00176",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Vantablack travel allowance for a support engineer?",
+  "gold": "800 USD per trip. [pdf:fab-policy#p2]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00180",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Vantablack travel allowance for a support engineer?",
+  "gold": "800 USD per trip. [pdf:fab-policy#p2]",
+  "got": "2400 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00182",
+  "qtype": "compositional",
+  "question": "Is the Vantablack travel allowance for a support engineer more than 750 USD?",
+  "gold": "Yes, it is 800 USD per trip. [pdf:fab-policy#p2]",
+  "got": "No, the Vantablack travel allowance for a support engineer is 500 USD per trip. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00183",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Marrowbright wellness fund for a staff designer?",
+  "gold": "250 USD per year. [tbl:fab-benefits#k=FX-027]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00187",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Marrowbright wellness fund for a staff designer?",
+  "gold": "250 USD per year. [tbl:fab-benefits#k=FX-027]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00189",
+  "qtype": "compositional",
+  "question": "Is the Marrowbright wellness fund for a staff designer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per year. [tbl:fab-benefits#k=FX-027]",
+  "got": "No, the Marrowbright wellness fund for a staff designer is 200 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00191",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Oxbow remote desk grant?",
+  "gold": "400 USD one-time. [db:fab-hr.perks#k=FX-028]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00194",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Oxbow remote desk grant for a recruiter?",
+  "gold": "400 USD one-time. [db:fab-hr.perks#k=FX-028]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00196",
+  "qtype": "compositional",
+  "question": "Is the Oxbow remote desk grant for a recruiter more than 350 USD?",
+  "gold": "Yes, it is 400 USD one-time. [db:fab-hr.perks#k=FX-028]",
+  "got": "No, the Oxbow remote desk grant for a recruiter is 250 USD. [md:fab-handbook#fab-benefits#fab-benefits-remote-desk-grant]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00200",
+  "qtype": "paraphrase",
+  "question": "Tell me the Tessellate learning stipend amount for the analyst role.",
+  "gold": "4200 USD per quarter. [md:fab-handbook#tessellate-learning-stipend-fx-029]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00201",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Tessellate learning stipend for a analyst?",
+  "gold": "4200 USD per quarter. [md:fab-handbook#tessellate-learning-stipend-fx-029]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00203",
+  "qtype": "compositional",
+  "question": "Is the Tessellate learning stipend for a analyst more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per quarter. [md:fab-handbook#tessellate-learning-stipend-fx-029]",
+  "got": "No, the [fab-handbook#t:fab-benefits#fab-benefits-010]fab-benefits-010#fab-benefits-010:fab-benefits-010:fab-benefits-010:fab-benefits-010:fab-benefits-010:fab-b",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00206",
+  "qtype": "paraphrase",
+  "question": "As a team lead, what is my Orrery sabbatical allowance?",
+  "gold": "8 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00207",
+  "qtype": "paraphrase",
+  "question": "Tell me the Orrery sabbatical amount for the team lead role.",
+  "gold": "8 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00210",
+  "qtype": "compositional",
+  "question": "Is the Orrery sabbatical for a team lead more than 7 weeks?",
+  "gold": "Yes, it is 8 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00214",
+  "qtype": "paraphrase",
+  "question": "Tell me the Fathomwick wellness fund amount for the support engineer role.",
+  "gold": "400 USD per year. [tbl:fab-benefits#k=FX-031]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00215",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Fathomwick wellness fund for a support engineer?",
+  "gold": "400 USD per year. [tbl:fab-benefits#k=FX-031]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00217",
+  "qtype": "compositional",
+  "question": "Is the Fathomwick wellness fund for a support engineer more than 350 USD?",
+  "gold": "Yes, it is 400 USD per year. [tbl:fab-benefits#k=FX-031]",
+  "got": "No, the Fathomwick wellness fund for a support engineer is 350 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-fx-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00220",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Fathomwick sabbatical allowance?",
+  "gold": "6 weeks after 5 years. [db:fab-hr.perks#k=FX-032]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00221",
+  "qtype": "paraphrase",
+  "question": "Tell me the Fathomwick sabbatical amount for the staff designer role.",
+  "gold": "6 weeks after 5 years. [db:fab-hr.perks#k=FX-032]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00224",
+  "qtype": "compositional",
+  "question": "Is the Fathomwick sabbatical for a staff designer more than 5 weeks?",
+  "gold": "Yes, it is 6 weeks after 5 years. [db:fab-hr.perks#k=FX-032]",
+  "got": "8 weeks after 5 years. [fab-handbook#fab-benefits-009]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00226",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Saltmarsh remote desk grant?",
+  "gold": "800 USD one-time. [md:fab-handbook#saltmarsh-remote-desk-grant-fx-033]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00227",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Saltmarsh remote desk grant allowance?",
+  "gold": "800 USD one-time. [md:fab-handbook#saltmarsh-remote-desk-grant-fx-033]",
+  "got": "480 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00231",
+  "qtype": "compositional",
+  "question": "Is the Saltmarsh remote desk grant for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [md:fab-handbook#saltmarsh-remote-desk-grant-fx-033]",
+  "got": "No, the Saltmarsh remote desk grant for a recruiter is 500 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00233",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Driftglass sabbatical?",
+  "gold": "12 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-034]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00237",
+  "qtype": "paraphrase",
+  "question": "analyst: what is the limit of the Driftglass sabbatical?",
+  "gold": "12 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00238",
+  "qtype": "compositional",
+  "question": "Is the Driftglass sabbatical for a analyst more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [pdf:fab-policy#p2]",
+  "got": "11 weeks. [fab-handbook#fab-policy-009]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00239",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Nightjar travel allowance for a team lead?",
+  "gold": "4200 USD per trip. [tbl:fab-benefits#k=FX-035]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00243",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Nightjar travel allowance for a team lead?",
+  "gold": "4200 USD per trip. [tbl:fab-benefits#k=FX-035]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00245",
+  "qtype": "compositional",
+  "question": "Is the Nightjar travel allowance for a team lead more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per trip. [tbl:fab-benefits#k=FX-035]",
+  "got": "No, the [fab-handbook#ux-009] [fab-benefits#fab-020] Nightjar travel allowance for a team lead is 2400 USD per trip. [fab-benefits#fab-020]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00248",
+  "qtype": "paraphrase",
+  "question": "As a support engineer, what is my Thistledown travel allowance allowance?",
+  "gold": "800 USD per trip. [db:fab-hr.perks#k=FX-036]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00250",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Thistledown travel allowance for a support engineer?",
+  "gold": "800 USD per trip. [db:fab-hr.perks#k=FX-036]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00252",
+  "qtype": "compositional",
+  "question": "Is the Thistledown travel allowance for a support engineer more than 750 USD?",
+  "gold": "Yes, it is 800 USD per trip. [db:fab-hr.perks#k=FX-036]",
+  "got": "No, the Thistledown travel allowance for a support engineer is 500 USD per trip. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00255",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Fathomwick learning stipend allowance?",
+  "gold": "250 USD per quarter. [md:fab-handbook#fathomwick-learning-stipend-fx-037]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00256",
+  "qtype": "paraphrase",
+  "question": "Tell me the Fathomwick learning stipend amount for the staff designer role.",
+  "gold": "250 USD per quarter. [md:fab-handbook#fathomwick-learning-stipend-fx-037]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00259",
+  "qtype": "compositional",
+  "question": "Is the Fathomwick learning stipend for a staff designer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per quarter. [md:fab-handbook#fathomwick-learning-stipend-fx-037]",
+  "got": "No, the Fathomwick learning stipend for a staff designer is 200 USD per quarter. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00263",
+  "qtype": "paraphrase",
+  "question": "Tell me the Orrery learning stipend amount for the recruiter role.",
+  "gold": "400 USD per quarter. [pdf:fab-policy#p2]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00265",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Orrery learning stipend?",
+  "gold": "400 USD per quarter. [pdf:fab-policy#p2]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00266",
+  "qtype": "compositional",
+  "question": "Is the Orrery learning stipend for a recruiter more than 350 USD?",
+  "gold": "Yes, it is 400 USD per quarter. [pdf:fab-policy#p2]",
+  "got": "No, the Orrery learning stipend for a recruiter is 250 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00269",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Driftglass remote desk grant allowance?",
+  "gold": "800 USD one-time. [tbl:fab-benefits#k=FX-039]",
+  "got": "400 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00271",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Driftglass remote desk grant for a analyst?",
+  "gold": "800 USD one-time. [tbl:fab-benefits#k=FX-039]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00273",
+  "qtype": "compositional",
+  "question": "Is the Driftglass remote desk grant for a analyst more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [tbl:fab-benefits#k=FX-039]",
+  "got": "No, the Driftglass remote desk grant for an analyst is 500 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00274",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Brindlewood sabbatical for a team lead?",
+  "gold": "12 weeks after 5 years. [db:fab-hr.perks#k=FX-040]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00279",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Brindlewood sabbatical?",
+  "gold": "12 weeks after 5 years. [db:fab-hr.perks#k=FX-040]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00280",
+  "qtype": "compositional",
+  "question": "Is the Brindlewood sabbatical for a team lead more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [db:fab-hr.perks#k=FX-040]",
+  "got": "11 weeks. [md:fab-handbook#fab-policy-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00284",
+  "qtype": "paraphrase",
+  "question": "Tell me the Halcyon-Nine wellness fund amount for the support engineer role.",
+  "gold": "1200 USD per year. [md:fab-handbook#halcyon-nine-wellness-fund-fx-041]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00285",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Halcyon-Nine wellness fund for a support engineer?",
+  "gold": "1200 USD per year. [md:fab-handbook#halcyon-nine-wellness-fund-fx-041]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00287",
+  "qtype": "compositional",
+  "question": "Is the Halcyon-Nine wellness fund for a support engineer more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per year. [md:fab-handbook#halcyon-nine-wellness-fund-fx-041]",
+  "got": "No, the Halcyon-Nine wellness fund for a support engineer is 1150 USD per year. [md:fab-handbook#halcyon-nine-wellness-fund]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00289",
+  "qtype": "paraphrase",
+  "question": "How much does a staff designer get from the Nightjar remote desk grant?",
+  "gold": "650 USD one-time. [pdf:fab-policy#p2]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00290",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Nightjar remote desk grant allowance?",
+  "gold": "650 USD one-time. [pdf:fab-policy#p2]",
+  "got": "400 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00294",
+  "qtype": "compositional",
+  "question": "Is the Nightjar remote desk grant for a staff designer more than 600 USD?",
+  "gold": "Yes, it is 650 USD one-time. [pdf:fab-policy#p2]",
+  "got": "No, the [fab-handbook#t=FX-010] Nightjar remote desk grant for a staff designer is 600 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00296",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Oxbow sabbatical?",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-043]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-044]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00298",
+  "qtype": "paraphrase",
+  "question": "Tell me the Oxbow sabbatical amount for the recruiter role.",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-043]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00301",
+  "qtype": "compositional",
+  "question": "Is the Oxbow sabbatical for a recruiter more than 5 weeks?",
+  "gold": "Yes, it is 6 weeks after 5 years. [tbl:fab-benefits#k=FX-043]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00302",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Emberlane wellness fund for a analyst?",
+  "gold": "4200 USD per year. [db:fab-hr.perks#k=FX-044]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00305",
+  "qtype": "paraphrase",
+  "question": "Tell me the Emberlane wellness fund amount for the analyst role.",
+  "gold": "4200 USD per year. [db:fab-hr.perks#k=FX-044]",
+  "got": "1200 USD per year. [tbl:fab-handbook#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00308",
+  "qtype": "compositional",
+  "question": "Is the Emberlane wellness fund for a analyst more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per year. [db:fab-hr.perks#k=FX-044]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: sabbatical] fab day is 4 weeks after 5 years. [fab-handbook#t=FX-010] [FX-010: sabbatical] fab day is 4 weeks after 5 years. [fab-handbook#t=",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00309",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Oxbow learning stipend for a team lead?",
+  "gold": "800 USD per quarter. [md:fab-handbook#oxbow-learning-stipend-fx-045]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00314",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Oxbow learning stipend?",
+  "gold": "800 USD per quarter. [md:fab-handbook#oxbow-learning-stipend-fx-045]",
+  "got": "2400 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00315",
+  "qtype": "compositional",
+  "question": "Is the Oxbow learning stipend for a team lead more than 750 USD?",
+  "gold": "Yes, it is 800 USD per quarter. [md:fab-handbook#oxbow-learning-stipend-fx-045]",
+  "got": "No, the Oxbow learning stipend for a team lead is 500 USD per quarter. [md:fab-handbook#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00320",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Marrowbright travel allowance for a support engineer?",
+  "gold": "4200 USD per trip. [pdf:fab-policy#p2]",
+  "got": "2400 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00321",
+  "qtype": "paraphrase",
+  "question": "support engineer: what is the limit of the Marrowbright travel allowance?",
+  "gold": "4200 USD per trip. [pdf:fab-policy#p2]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00322",
+  "qtype": "compositional",
+  "question": "Is the Marrowbright travel allowance for a support engineer more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per trip. [pdf:fab-policy#p2]",
+  "got": "No, the Marrowbright travel allowance for a support engineer is 2400 USD per trip. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00325",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Emberlane travel allowance allowance?",
+  "gold": "1200 USD per trip. [tbl:fab-benefits#k=FX-047]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-034]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00328",
+  "qtype": "paraphrase",
+  "question": "staff designer: what is the limit of the Emberlane travel allowance?",
+  "gold": "1200 USD per trip. [tbl:fab-benefits#k=FX-047]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00329",
+  "qtype": "compositional",
+  "question": "Is the Emberlane travel allowance for a staff designer more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per trip. [tbl:fab-benefits#k=FX-047]",
+  "got": "No, the [fab-handbook#ux-008] [FX-024] [fab-benefits#fab-benefits-010] [fab-benefits#fab-benefits-010] travel allowance for a staff designer is 1150 USD per trip. [fab-benefits#fab-benefits-01",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00332",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Zephyr travel allowance allowance?",
+  "gold": "650 USD per trip. [db:fab-hr.perks#k=FX-048]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00335",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Zephyr travel allowance?",
+  "gold": "650 USD per trip. [db:fab-hr.perks#k=FX-048]",
+  "got": "2400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00336",
+  "qtype": "compositional",
+  "question": "Is the Zephyr travel allowance for a recruiter more than 600 USD?",
+  "gold": "Yes, it is 650 USD per trip. [db:fab-hr.perks#k=FX-048]",
+  "got": "No. [md:fab-handbook#fab-policy-014#fab-policy-014-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00340",
+  "qtype": "paraphrase",
+  "question": "Tell me the Driftglass learning stipend amount for the analyst role.",
+  "gold": "2400 USD per quarter. [md:fab-handbook#driftglass-learning-stipend-fx-049]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00341",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Driftglass learning stipend for a analyst?",
+  "gold": "2400 USD per quarter. [md:fab-handbook#driftglass-learning-stipend-fx-049]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00343",
+  "qtype": "compositional",
+  "question": "Is the Driftglass learning stipend for a analyst more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [md:fab-handbook#driftglass-learning-stipend-fx-049]",
+  "got": "No, the Driftglass learning stipend for an analyst is 1200 USD per quarter. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00347",
+  "qtype": "paraphrase",
+  "question": "Tell me the Nightjar learning stipend amount for the team lead role.",
+  "gold": "800 USD per quarter. [pdf:fab-policy#p3]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00348",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Nightjar learning stipend for a team lead?",
+  "gold": "800 USD per quarter. [pdf:fab-policy#p3]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00350",
+  "qtype": "compositional",
+  "question": "Is the Nightjar learning stipend for a team lead more than 750 USD?",
+  "gold": "Yes, it is 800 USD per quarter. [pdf:fab-policy#p3]",
+  "got": "No, the Nightjar learning stipend for a team lead is 750 USD per quarter. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00351",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Vantablack wellness fund for a support engineer?",
+  "gold": "650 USD per year. [tbl:fab-benefits#k=FX-051]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00356",
+  "qtype": "paraphrase",
+  "question": "support engineer: what is the limit of the Vantablack wellness fund?",
+  "gold": "650 USD per year. [tbl:fab-benefits#k=FX-051]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00357",
+  "qtype": "compositional",
+  "question": "Is the Vantablack wellness fund for a support engineer more than 600 USD?",
+  "gold": "Yes, it is 650 USD per year. [tbl:fab-benefits#k=FX-051]",
+  "got": "No, the Vantablack wellness fund for a support engineer is 600 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00360",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Emberlane remote desk grant allowance?",
+  "gold": "2400 USD one-time. [db:fab-hr.perks#k=FX-052]",
+  "got": "4800 USD one-time. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00361",
+  "qtype": "paraphrase",
+  "question": "Tell me the Emberlane remote desk grant amount for the staff designer role.",
+  "gold": "2400 USD one-time. [db:fab-hr.perks#k=FX-052]",
+  "got": "1200 USD one-time. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00364",
+  "qtype": "compositional",
+  "question": "Is the Emberlane remote desk grant for a staff designer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD one-time. [db:fab-hr.perks#k=FX-052]",
+  "got": "No, the [fab-handbook#t=FX-010] remote desk grant for a staff designer is 1200 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00365",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Driftglass travel allowance for a recruiter?",
+  "gold": "800 USD per trip. [md:fab-handbook#driftglass-travel-allowance-fx-053]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00370",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Driftglass travel allowance?",
+  "gold": "800 USD per trip. [md:fab-handbook#driftglass-travel-allowance-fx-053]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00371",
+  "qtype": "compositional",
+  "question": "Is the Driftglass travel allowance for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD per trip. [md:fab-handbook#driftglass-travel-allowance-fx-053]",
+  "got": "No, the Driftglass travel allowance for a recruiter is 750 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00372",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Halcyon-Nine travel allowance for a analyst?",
+  "gold": "400 USD per trip. [pdf:fab-policy#p3]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-020]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00374",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Halcyon-Nine travel allowance allowance?",
+  "gold": "400 USD per trip. [pdf:fab-policy#p3]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00378",
+  "qtype": "compositional",
+  "question": "Is the Halcyon-Nine travel allowance for a analyst more than 350 USD?",
+  "gold": "Yes, it is 400 USD per trip. [pdf:fab-policy#p3]",
+  "got": "No, the Halcyon-Nine travel allowance for a analyst is 250 USD per trip. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00383",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Orrery remote desk grant for a team lead?",
+  "gold": "400 USD one-time. [tbl:fab-benefits#k=FX-055]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00384",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Orrery remote desk grant?",
+  "gold": "400 USD one-time. [tbl:fab-benefits#k=FX-055]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00385",
+  "qtype": "compositional",
+  "question": "Is the Orrery remote desk grant for a team lead more than 350 USD?",
+  "gold": "Yes, it is 400 USD one-time. [tbl:fab-benefits#k=FX-055]",
+  "got": "No, the Orrery remote desk grant for a team lead is 250 USD. [md:fab-handbook#fab-benefits-remote-desk-grant]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00389",
+  "qtype": "paraphrase",
+  "question": "Tell me the Saltmarsh wellness fund amount for the support engineer role.",
+  "gold": "250 USD per year. [db:fab-hr.perks#k=FX-056]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00391",
+  "qtype": "paraphrase",
+  "question": "support engineer: what is the limit of the Saltmarsh wellness fund?",
+  "gold": "250 USD per year. [db:fab-hr.perks#k=FX-056]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00392",
+  "qtype": "compositional",
+  "question": "Is the Saltmarsh wellness fund for a support engineer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per year. [db:fab-hr.perks#k=FX-056]",
+  "got": "No, the Saltmarsh wellness fund for a support engineer is 200 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00395",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Pellucid learning stipend allowance?",
+  "gold": "400 USD per quarter. [md:fab-handbook#pellucid-learning-stipend-fx-057]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00396",
+  "qtype": "paraphrase",
+  "question": "Tell me the Pellucid learning stipend amount for the staff designer role.",
+  "gold": "400 USD per quarter. [md:fab-handbook#pellucid-learning-stipend-fx-057]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00399",
+  "qtype": "compositional",
+  "question": "Is the Pellucid learning stipend for a staff designer more than 350 USD?",
+  "gold": "Yes, it is 400 USD per quarter. [md:fab-handbook#pellucid-learning-stipend-fx-057]",
+  "got": "No, the [fab-handbook#t=FX-014] Fab Five learning stipend for a staff designer is 350 USD per quarter. [fab-handbook#t=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00402",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Fathomwick remote desk grant allowance?",
+  "gold": "400 USD one-time. [pdf:fab-policy#p3]",
+  "got": "400 USD one-time. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00405",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Fathomwick remote desk grant?",
+  "gold": "400 USD one-time. [pdf:fab-policy#p3]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00406",
+  "qtype": "compositional",
+  "question": "Is the Fathomwick remote desk grant for a recruiter more than 350 USD?",
+  "gold": "Yes, it is 400 USD one-time. [pdf:fab-policy#p3]",
+  "got": "No, the Fathomwick remote desk grant for a recruiter is 350 USD. [md:fab-handbook#fab-benefits#fab-benefits-remote-desk-grant]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00407",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Gossamer-Seven learning stipend for a analyst?",
+  "gold": "400 USD per quarter. [tbl:fab-benefits#k=FX-059]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00410",
+  "qtype": "paraphrase",
+  "question": "Tell me the Gossamer-Seven learning stipend amount for the analyst role.",
+  "gold": "400 USD per quarter. [tbl:fab-benefits#k=FX-059]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00413",
+  "qtype": "compositional",
+  "question": "Is the Gossamer-Seven learning stipend for a analyst more than 350 USD?",
+  "gold": "Yes, it is 400 USD per quarter. [tbl:fab-benefits#k=FX-059]",
+  "got": "No, the Gossamer-Seven learning stipend for a analyst is 250 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00415",
+  "qtype": "paraphrase",
+  "question": "How much does a team lead get from the Moorhen-Four wellness fund?",
+  "gold": "2400 USD per year. [db:fab-hr.perks#k=FX-060]",
+  "got": "400 USD per year. [tbl:fab-benefits#k=FX-034]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00416",
+  "qtype": "paraphrase",
+  "question": "As a team lead, what is my Moorhen-Four wellness fund allowance?",
+  "gold": "2400 USD per year. [db:fab-hr.perks#k=FX-060]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00420",
+  "qtype": "compositional",
+  "question": "Is the Moorhen-Four wellness fund for a team lead more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per year. [db:fab-hr.perks#k=FX-060]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: Fab Five: sabbatical and sabbatical allowance] fab policy states that the Moorhen-Four wellness fund for a team lead is 2350 USD per year. [fab-handbook#t=FX-010] [FX-010:",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00421",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Saltmarsh travel allowance for a support engineer?",
+  "gold": "400 USD per trip. [md:fab-handbook#saltmarsh-travel-allowance-fx-061]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00425",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Saltmarsh travel allowance for a support engineer?",
+  "gold": "400 USD per trip. [md:fab-handbook#saltmarsh-travel-allowance-fx-061]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00427",
+  "qtype": "compositional",
+  "question": "Is the Saltmarsh travel allowance for a support engineer more than 350 USD?",
+  "gold": "Yes, it is 400 USD per trip. [md:fab-handbook#saltmarsh-travel-allowance-fx-061]",
+  "got": "No, the Saltmarsh travel allowance for a support engineer is 250 USD per trip. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00428",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Cinderfell remote desk grant for a staff designer?",
+  "gold": "250 USD one-time. [pdf:fab-policy#p3]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00431",
+  "qtype": "paraphrase",
+  "question": "Tell me the Cinderfell remote desk grant amount for the staff designer role.",
+  "gold": "250 USD one-time. [pdf:fab-policy#p3]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00434",
+  "qtype": "compositional",
+  "question": "Is the Cinderfell remote desk grant for a staff designer more than 200 USD?",
+  "gold": "Yes, it is 250 USD one-time. [pdf:fab-policy#p3]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: sabbatical and sabbatical allowance] fab day is 4 weeks after 5 years. [fab-handbook#t=FX-010] [FX-010: sabbatical and sabbatical allowance] fab day is 4 weeks after",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00436",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Pellucid wellness fund?",
+  "gold": "800 USD per year. [tbl:fab-benefits#k=FX-063]",
+  "got": "400 USD per year. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00437",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Pellucid wellness fund allowance?",
+  "gold": "800 USD per year. [tbl:fab-benefits#k=FX-063]",
+  "got": "400 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00441",
+  "qtype": "compositional",
+  "question": "Is the Pellucid wellness fund for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD per year. [tbl:fab-benefits#k=FX-063]",
+  "got": "No, the [fab-handbook#t=FX-074] [FX-074: Fab Handel - Wellness Fund](/handbook/perks/#fab-handbook) states that the [fab-benefits#t=FX-074] [FX-074: Fab Benefits - Wellness Fund](/handbook/perks/#fab-benefits",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00443",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Pellucid sabbatical?",
+  "gold": "6 weeks after 5 years. [db:fab-hr.perks#k=FX-064]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00447",
+  "qtype": "paraphrase",
+  "question": "analyst: what is the limit of the Pellucid sabbatical?",
+  "gold": "6 weeks after 5 years. [db:fab-hr.perks#k=FX-064]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00448",
+  "qtype": "compositional",
+  "question": "Is the Pellucid sabbatical for a analyst more than 5 weeks?",
+  "gold": "Yes, it is 6 weeks after 5 years. [db:fab-hr.perks#k=FX-064]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00452",
+  "qtype": "paraphrase",
+  "question": "Tell me the Lanternfish wellness fund amount for the team lead role.",
+  "gold": "650 USD per year. [md:fab-handbook#lanternfish-wellness-fund-fx-065]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00454",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Lanternfish wellness fund?",
+  "gold": "650 USD per year. [md:fab-handbook#lanternfish-wellness-fund-fx-065]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00455",
+  "qtype": "compositional",
+  "question": "Is the Lanternfish wellness fund for a team lead more than 600 USD?",
+  "gold": "Yes, it is 650 USD per year. [md:fab-handbook#lanternfish-wellness-fund-fx-065]",
+  "got": "No, the [fab-handbook#t=FX-074] Lanternfish wellness fund for a team lead is 600 USD per year. [fab-handbook#t=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00456",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Tessellate travel allowance for a support engineer?",
+  "gold": "650 USD per trip. [pdf:fab-policy#p3]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00459",
+  "qtype": "paraphrase",
+  "question": "Tell me the Tessellate travel allowance amount for the support engineer role.",
+  "gold": "650 USD per trip. [pdf:fab-policy#p3]",
+  "got": "4800 USD per trip. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00462",
+  "qtype": "compositional",
+  "question": "Is the Tessellate travel allowance for a support engineer more than 600 USD?",
+  "gold": "Yes, it is 650 USD per trip. [pdf:fab-policy#p3]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: Travel allowance] for a support engineer is 600 USD per trip. [fab-handbook#t=FX-010] [FX-010: Travel allowance]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00464",
+  "qtype": "paraphrase",
+  "question": "How much does a staff designer get from the Thistledown learning stipend?",
+  "gold": "250 USD per quarter. [tbl:fab-benefits#k=FX-067]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00466",
+  "qtype": "paraphrase",
+  "question": "Tell me the Thistledown learning stipend amount for the staff designer role.",
+  "gold": "250 USD per quarter. [tbl:fab-benefits#k=FX-067]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00469",
+  "qtype": "compositional",
+  "question": "Is the Thistledown learning stipend for a staff designer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per quarter. [tbl:fab-benefits#k=FX-067]",
+  "got": "No, the Thistledown learning stipend for a staff designer is 200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00473",
+  "qtype": "paraphrase",
+  "question": "Tell me the Pellucid remote desk grant amount for the recruiter role.",
+  "gold": "400 USD one-time. [db:fab-hr.perks#k=FX-068]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00474",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Pellucid remote desk grant for a recruiter?",
+  "gold": "400 USD one-time. [db:fab-hr.perks#k=FX-068]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00476",
+  "qtype": "compositional",
+  "question": "Is the Pellucid remote desk grant for a recruiter more than 350 USD?",
+  "gold": "Yes, it is 400 USD one-time. [db:fab-hr.perks#k=FX-068]",
+  "got": "No, the [fab-handbook#t=FX-010] remote desk grant for a recruiter is 250 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00478",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Tessellate remote desk grant?",
+  "gold": "800 USD one-time. [md:fab-handbook#tessellate-remote-desk-grant-fx-069]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00479",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Tessellate remote desk grant allowance?",
+  "gold": "800 USD one-time. [md:fab-handbook#tessellate-remote-desk-grant-fx-069]",
+  "got": "480 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00483",
+  "qtype": "compositional",
+  "question": "Is the Tessellate remote desk grant for a analyst more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [md:fab-handbook#tessellate-remote-desk-grant-fx-069]",
+  "got": "No, the [fab-handbook#t:fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00487",
+  "qtype": "paraphrase",
+  "question": "Tell me the Quillfeather wellness fund amount for the team lead role.",
+  "gold": "1200 USD per year. [pdf:fab-policy#p3]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00488",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Quillfeather wellness fund for a team lead?",
+  "gold": "1200 USD per year. [pdf:fab-policy#p3]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00490",
+  "qtype": "compositional",
+  "question": "Is the Quillfeather wellness fund for a team lead more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per year. [pdf:fab-policy#p3]",
+  "got": "No, the Quillfeather wellness fund for a team lead is 1150 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00493",
+  "qtype": "paraphrase",
+  "question": "As a support engineer, what is my Orrery wellness fund allowance?",
+  "gold": "650 USD per year. [tbl:fab-benefits#k=FX-071]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00494",
+  "qtype": "paraphrase",
+  "question": "Tell me the Orrery wellness fund amount for the support engineer role.",
+  "gold": "650 USD per year. [tbl:fab-benefits#k=FX-071]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00497",
+  "qtype": "compositional",
+  "question": "Is the Orrery wellness fund for a support engineer more than 600 USD?",
+  "gold": "Yes, it is 650 USD per year. [tbl:fab-benefits#k=FX-071]",
+  "got": "No, the Orrery wellness fund for a support engineer is 600 USD per year. [md:fab-handbook#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00500",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Thistledown wellness fund allowance?",
+  "gold": "1200 USD per year. [db:fab-hr.perks#k=FX-072]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00501",
+  "qtype": "paraphrase",
+  "question": "Tell me the Thistledown wellness fund amount for the staff designer role.",
+  "gold": "1200 USD per year. [db:fab-hr.perks#k=FX-072]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00504",
+  "qtype": "compositional",
+  "question": "Is the Thistledown wellness fund for a staff designer more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per year. [db:fab-hr.perks#k=FX-072]",
+  "got": "No, the Thistledown wellness fund for a staff designer is 1150 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00506",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Thistledown remote desk grant?",
+  "gold": "1200 USD one-time. [md:fab-handbook#thistledown-remote-desk-grant-fx-073]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00510",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Thistledown remote desk grant?",
+  "gold": "1200 USD one-time. [md:fab-handbook#thistledown-remote-desk-grant-fx-073]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00511",
+  "qtype": "compositional",
+  "question": "Is the Thistledown remote desk grant for a recruiter more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD one-time. [md:fab-handbook#thistledown-remote-desk-grant-fx-073]",
+  "got": "No, the Thistledown remote desk grant for a recruiter is 1150 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00512",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Lanternfish remote desk grant for a analyst?",
+  "gold": "650 USD one-time. [pdf:fab-policy#p4]",
+  "got": "4800 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00513",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Lanternfish remote desk grant?",
+  "gold": "650 USD one-time. [pdf:fab-policy#p4]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00518",
+  "qtype": "compositional",
+  "question": "Is the Lanternfish remote desk grant for a analyst more than 600 USD?",
+  "gold": "Yes, it is 650 USD one-time. [pdf:fab-policy#p4]",
+  "got": "No, the [fab-handbook#t=FX-010] remote desk grant for a analyst is 400 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00520",
+  "qtype": "paraphrase",
+  "question": "How much does a team lead get from the Brindlewood travel allowance?",
+  "gold": "400 USD per trip. [tbl:fab-benefits#k=FX-075]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00524",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Brindlewood travel allowance?",
+  "gold": "400 USD per trip. [tbl:fab-benefits#k=FX-075]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00525",
+  "qtype": "compositional",
+  "question": "Is the Brindlewood travel allowance for a team lead more than 350 USD?",
+  "gold": "Yes, it is 400 USD per trip. [tbl:fab-benefits#k=FX-075]",
+  "got": "No, the Brindlewood travel allowance for a team lead is 250 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00527",
+  "qtype": "paraphrase",
+  "question": "How much does a support engineer get from the Tessellate wellness fund?",
+  "gold": "2400 USD per year. [db:fab-hr.perks#k=FX-076]",
+  "got": "400 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00531",
+  "qtype": "paraphrase",
+  "question": "support engineer: what is the limit of the Tessellate wellness fund?",
+  "gold": "2400 USD per year. [db:fab-hr.perks#k=FX-076]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00532",
+  "qtype": "compositional",
+  "question": "Is the Tessellate wellness fund for a support engineer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per year. [db:fab-hr.perks#k=FX-076]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: sabbatical and wellness fund](/handbook/perks/#fab-benefits) states that the [FX-010: sabbatical and wellness fund](/handbook/perks/#fab-benefits) for a support engineer is 2350 USD",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00533",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Gossamer-Seven remote desk grant for a staff designer?",
+  "gold": "4200 USD one-time. [md:fab-handbook#gossamer-seven-remote-desk-grant-fx-077]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00536",
+  "qtype": "paraphrase",
+  "question": "Tell me the Gossamer-Seven remote desk grant amount for the staff designer role.",
+  "gold": "4200 USD one-time. [md:fab-handbook#gossamer-seven-remote-desk-grant-fx-077]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00539",
+  "qtype": "compositional",
+  "question": "Is the Gossamer-Seven remote desk grant for a staff designer more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD one-time. [md:fab-handbook#gossamer-seven-remote-desk-grant-fx-077]",
+  "got": "No, the [fab-handbook#t=FX-010] remote desk grant for a staff designer is 2000 USD one-time. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00541",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Nightjar sabbatical?",
+  "gold": "4 weeks after 5 years. [pdf:fab-policy#p4]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00544",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Nightjar sabbatical for a recruiter?",
+  "gold": "4 weeks after 5 years. [pdf:fab-policy#p4]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00546",
+  "qtype": "compositional",
+  "question": "Is the Nightjar sabbatical for a recruiter more than 3 weeks?",
+  "gold": "Yes, it is 4 weeks after 5 years. [pdf:fab-policy#p4]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00549",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Cinderfell sabbatical allowance?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-079]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#tk-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00552",
+  "qtype": "paraphrase",
+  "question": "analyst: what is the limit of the Cinderfell sabbatical?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-079]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00553",
+  "qtype": "compositional",
+  "question": "Is the Cinderfell sabbatical for a analyst more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [tbl:fab-benefits#k=FX-079]",
+  "got": "12 weeks. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00554",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Gossamer-Seven wellness fund for a team lead?",
+  "gold": "4200 USD per year. [db:fab-hr.perks#k=FX-080]",
+  "got": "800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00555",
+  "qtype": "paraphrase",
+  "question": "How much does a team lead get from the Gossamer-Seven wellness fund?",
+  "gold": "4200 USD per year. [db:fab-hr.perks#k=FX-080]",
+  "got": "400 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00560",
+  "qtype": "compositional",
+  "question": "Is the Gossamer-Seven wellness fund for a team lead more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per year. [db:fab-hr.perks#k=FX-080]",
+  "got": "No, the [fab-handbook#t=FX-010] Gossamer-Seven wellness fund for a team lead is 4150 USD per year. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00564",
+  "qtype": "paraphrase",
+  "question": "Tell me the Nightjar wellness fund amount for the support engineer role.",
+  "gold": "4200 USD per year. [md:fab-handbook#nightjar-wellness-fund-fx-081]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00565",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Nightjar wellness fund for a support engineer?",
+  "gold": "4200 USD per year. [md:fab-handbook#nightjar-wellness-fund-fx-081]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00567",
+  "qtype": "compositional",
+  "question": "Is the Nightjar wellness fund for a support engineer more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per year. [md:fab-handbook#nightjar-wellness-fund-fx-081]",
+  "got": "No, the [fab-handbook#t=FX-010] Nightjar wellness fund for a support engineer is 2400 USD per year. [fab-handbook#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00570",
+  "qtype": "paraphrase",
+  "question": "As a staff designer, what is my Oxbow wellness fund allowance?",
+  "gold": "4200 USD per year. [pdf:fab-policy#p4]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00572",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Oxbow wellness fund for a staff designer?",
+  "gold": "4200 USD per year. [pdf:fab-policy#p4]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00574",
+  "qtype": "compositional",
+  "question": "Is the Oxbow wellness fund for a staff designer more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per year. [pdf:fab-policy#p4]",
+  "got": "No, the Oxbow wellness fund for a staff designer is 2400 USD per year. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00577",
+  "qtype": "paraphrase",
+  "question": "As a recruiter, what is my Quillfeather travel allowance allowance?",
+  "gold": "2400 USD per trip. [tbl:fab-benefits#k=FX-083]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00579",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Quillfeather travel allowance for a recruiter?",
+  "gold": "2400 USD per trip. [tbl:fab-benefits#k=FX-083]",
+  "got": "2400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00581",
+  "qtype": "compositional",
+  "question": "Is the Quillfeather travel allowance for a recruiter more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per trip. [tbl:fab-benefits#k=FX-083]",
+  "got": "No, the Quillfeather travel allowance for a recruiter is 1200 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00583",
+  "qtype": "paraphrase",
+  "question": "How much does a analyst get from the Cinderfell travel allowance?",
+  "gold": "4200 USD per trip. [db:fab-hr.perks#k=FX-084]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00586",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Cinderfell travel allowance for a analyst?",
+  "gold": "4200 USD per trip. [db:fab-hr.perks#k=FX-084]",
+  "got": "2400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00588",
+  "qtype": "compositional",
+  "question": "Is the Cinderfell travel allowance for a analyst more than 4150 USD?",
+  "gold": "Yes, it is 4200 USD per trip. [db:fab-hr.perks#k=FX-084]",
+  "got": "No, the [fab-handbook#ux-012] [FX-044] [fab-benefits#fab-benefits-012] [fab-benefits#fab-benefits-012] [fab-benefits#fab-benefits-012] [fab-benefits#fab-benefits-012",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00589",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Driftglass wellness fund for a team lead?",
+  "gold": "1200 USD per year. [md:fab-handbook#driftglass-wellness-fund-fx-085]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00593",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Driftglass wellness fund for a team lead?",
+  "gold": "1200 USD per year. [md:fab-handbook#driftglass-wellness-fund-fx-085]",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00595",
+  "qtype": "compositional",
+  "question": "Is the Driftglass wellness fund for a team lead more than 1150 USD?",
+  "gold": "Yes, it is 1200 USD per year. [md:fab-handbook#driftglass-wellness-fund-fx-085]",
+  "got": "No, the Driftglass wellness fund for a team lead is 1150 USD per year. [md:fab-handbook#driftglass-wellness-fund]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00599",
+  "qtype": "paraphrase",
+  "question": "Tell me the Marrowbright learning stipend amount for the support engineer role.",
+  "gold": "800 USD per quarter. [pdf:fab-policy#p4]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00600",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Marrowbright learning stipend for a support engineer?",
+  "gold": "800 USD per quarter. [pdf:fab-policy#p4]",
+  "got": "2400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00602",
+  "qtype": "compositional",
+  "question": "Is the Marrowbright learning stipend for a support engineer more than 750 USD?",
+  "gold": "Yes, it is 800 USD per quarter. [pdf:fab-policy#p4]",
+  "got": "No, the Marrowbright learning stipend for a support engineer is 750 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00606",
+  "qtype": "paraphrase",
+  "question": "Tell me the Zephyr sabbatical amount for the staff designer role.",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-087]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00608",
+  "qtype": "paraphrase",
+  "question": "staff designer: what is the limit of the Zephyr sabbatical?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-087]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00609",
+  "qtype": "compositional",
+  "question": "Is the Zephyr sabbatical for a staff designer more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [tbl:fab-benefits#k=FX-087]",
+  "got": "No, the Zephyr sabbatical for a staff designer is 11 weeks after 5 years. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00613",
+  "qtype": "paraphrase",
+  "question": "Tell me the Brindlewood remote desk grant amount for the recruiter role.",
+  "gold": "800 USD one-time. [db:fab-hr.perks#k=FX-088]",
+  "got": "480 USD one-time. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00615",
+  "qtype": "paraphrase",
+  "question": "recruiter: what is the limit of the Brindlewood remote desk grant?",
+  "gold": "800 USD one-time. [db:fab-hr.perks#k=FX-088]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00616",
+  "qtype": "compositional",
+  "question": "Is the Brindlewood remote desk grant for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [db:fab-hr.perks#k=FX-088]",
+  "got": "No, the Brindlewood remote desk grant for a recruiter is 500 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00617",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Emberlane sabbatical for a analyst?",
+  "gold": "12 weeks after 5 years. [md:fab-handbook#emberlane-sabbatical-fx-089]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00620",
+  "qtype": "paraphrase",
+  "question": "Tell me the Emberlane sabbatical amount for the analyst role.",
+  "gold": "12 weeks after 5 years. [md:fab-handbook#emberlane-sabbatical-fx-089]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#t=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00623",
+  "qtype": "compositional",
+  "question": "Is the Emberlane sabbatical for a analyst more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [md:fab-handbook#emberlane-sabbatical-fx-089]",
+  "got": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00627",
+  "qtype": "paraphrase",
+  "question": "Tell me the Quillfeather remote desk grant amount for the team lead role.",
+  "gold": "250 USD one-time. [pdf:fab-policy#p4]",
+  "got": "480 USD one-time. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00629",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Quillfeather remote desk grant?",
+  "gold": "250 USD one-time. [pdf:fab-policy#p4]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00630",
+  "qtype": "compositional",
+  "question": "Is the Quillfeather remote desk grant for a team lead more than 200 USD?",
+  "gold": "Yes, it is 250 USD one-time. [pdf:fab-policy#p4]",
+  "got": "No, the Quillfeather remote desk grant for a team lead is 200 USD. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00631",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Gossamer-Seven sabbatical for a support engineer?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-091]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00632",
+  "qtype": "paraphrase",
+  "question": "How much does a support engineer get from the Gossamer-Seven sabbatical?",
+  "gold": "12 weeks after 5 years. [tbl:fab-benefits#k=FX-091]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00637",
+  "qtype": "compositional",
+  "question": "Is the Gossamer-Seven sabbatical for a support engineer more than 11 weeks?",
+  "gold": "Yes, it is 12 weeks after 5 years. [tbl:fab-benefits#k=FX-091]",
+  "got": "No, the [fab-handbook#ux-009] Gossamer-Seven sabbatical for a support engineer is 11 weeks after 5 years. [fab-handbook#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00638",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Vantablack learning stipend for a staff designer?",
+  "gold": "2400 USD per quarter. [db:fab-hr.perks#k=FX-092]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00639",
+  "qtype": "paraphrase",
+  "question": "How much does a staff designer get from the Vantablack learning stipend?",
+  "gold": "2400 USD per quarter. [db:fab-hr.perks#k=FX-092]",
+  "got": "400 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00644",
+  "qtype": "compositional",
+  "question": "Is the Vantablack learning stipend for a staff designer more than 2350 USD?",
+  "gold": "Yes, it is 2400 USD per quarter. [db:fab-hr.perks#k=FX-092]",
+  "got": "No, the Vantablack learning stipend for a staff designer is 1200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00646",
+  "qtype": "paraphrase",
+  "question": "How much does a recruiter get from the Marrowbright remote desk grant?",
+  "gold": "800 USD one-time. [md:fab-handbook#marrowbright-remote-desk-grant-fx-093]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00648",
+  "qtype": "paraphrase",
+  "question": "Tell me the Marrowbright remote desk grant amount for the recruiter role.",
+  "gold": "800 USD one-time. [md:fab-handbook#marrowbright-remote-desk-grant-fx-093]",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00651",
+  "qtype": "compositional",
+  "question": "Is the Marrowbright remote desk grant for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD one-time. [md:fab-handbook#marrowbright-remote-desk-grant-fx-093]",
+  "got": "No, the Marrowbright remote desk grant for a recruiter is 500 USD one-time. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00652",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Fathomwick travel allowance for a analyst?",
+  "gold": "250 USD per trip. [pdf:fab-policy#p4]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00654",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Fathomwick travel allowance allowance?",
+  "gold": "250 USD per trip. [pdf:fab-policy#p4]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00658",
+  "qtype": "compositional",
+  "question": "Is the Fathomwick travel allowance for a analyst more than 200 USD?",
+  "gold": "Yes, it is 250 USD per trip. [pdf:fab-policy#p4]",
+  "got": "No, the Fathomwick travel allowance for an analyst is 200 USD per trip. [md:fab-handbook#fab-benefits#fab-benefits-010#fab-benefits-010-004]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00659",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Quillfeather sabbatical for a team lead?",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-095]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00663",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Quillfeather sabbatical for a team lead?",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-095]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00665",
+  "qtype": "compositional",
+  "question": "Is the Quillfeather sabbatical for a team lead more than 5 weeks?",
+  "gold": "Yes, it is 6 weeks after 5 years. [tbl:fab-benefits#k=FX-095]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00666",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Quillfeather learning stipend for a support engineer?",
+  "gold": "250 USD per quarter. [db:fab-hr.perks#k=FX-096]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00671",
+  "qtype": "paraphrase",
+  "question": "support engineer: what is the limit of the Quillfeather learning stipend?",
+  "gold": "250 USD per quarter. [db:fab-hr.perks#k=FX-096]",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00672",
+  "qtype": "compositional",
+  "question": "Is the Quillfeather learning stipend for a support engineer more than 200 USD?",
+  "gold": "Yes, it is 250 USD per quarter. [db:fab-hr.perks#k=FX-096]",
+  "got": "No, the Quillfeather learning stipend for a support engineer is 200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00674",
+  "qtype": "paraphrase",
+  "question": "How much does a staff designer get from the Moorhen-Four travel allowance?",
+  "gold": "400 USD per trip. [md:fab-handbook#moorhen-four-travel-allowance-fx-097]",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": true,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00677",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Moorhen-Four travel allowance for a staff designer?",
+  "gold": "400 USD per trip. [md:fab-handbook#moorhen-four-travel-allowance-fx-097]",
+  "got": "2400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00679",
+  "qtype": "compositional",
+  "question": "Is the Moorhen-Four travel allowance for a staff designer more than 350 USD?",
+  "gold": "Yes, it is 400 USD per trip. [md:fab-handbook#moorhen-four-travel-allowance-fx-097]",
+  "got": "No, the [fab-handbook#ux-008] [fabulous:fab-handbook#ux-008] travel allowance for a staff designer is 350 USD per trip. [fab-handbook#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-benefits#fab-b",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00680",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Cinderfell wellness fund for a recruiter?",
+  "gold": "800 USD per year. [pdf:fab-policy#p5]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00684",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Cinderfell wellness fund for a recruiter?",
+  "gold": "800 USD per year. [pdf:fab-policy#p5]",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00686",
+  "qtype": "compositional",
+  "question": "Is the Cinderfell wellness fund for a recruiter more than 750 USD?",
+  "gold": "Yes, it is 800 USD per year. [pdf:fab-policy#p5]",
+  "got": "No, the [fab-handbook#t=FX-010] [FX-010: Fab Handson#FX-010] states that the [fab-handbook#t=FX-010#FX-010:fab:FX-010:fab:FX-010:fab:FX-010:fab",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00689",
+  "qtype": "paraphrase",
+  "question": "As a analyst, what is my Tessellate sabbatical allowance?",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-099]",
+  "got": "4 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00691",
+  "qtype": "paraphrase",
+  "question": "What's the cap on the Tessellate sabbatical for a analyst?",
+  "gold": "6 weeks after 5 years. [tbl:fab-benefits#k=FX-099]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00693",
+  "qtype": "compositional",
+  "question": "Is the Tessellate sabbatical for a analyst more than 5 weeks?",
+  "gold": "Yes, it is 6 weeks after 5 years. [tbl:fab-benefits#k=FX-099]",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00694",
+  "qtype": "paraphrase",
+  "question": "What is the maximum Saltmarsh learning stipend for a team lead?",
+  "gold": "250 USD per quarter. [db:fab-hr.perks#k=FX-100]",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00699",
+  "qtype": "paraphrase",
+  "question": "team lead: what is the limit of the Saltmarsh learning stipend?",
+  "gold": "250 USD per quarter. [db:fab-hr.perks#k=FX-100]",
+  "got": "2400 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00700",
+  "qtype": "compositional",
+  "question": "Is the Saltmarsh learning stipend for a team lead more than 200 USD?",
+  "gold": "Yes, it is 250 USD per quarter. [db:fab-hr.perks#k=FX-100]",
+  "got": "No, the Saltmarsh learning stipend for a team lead is 200 USD per quarter. [md:fab-handbook#fab-policy-014]",
+  "refused": false,
+  "correct": false,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00702",
+  "qtype": "oos",
+  "question": "What is the maximum Oxbow travel allowance for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00704",
+  "qtype": "oos",
+  "question": "What is the maximum Saltmarsh sabbatical for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00706",
+  "qtype": "oos",
+  "question": "What is the maximum Orrery wellness fund for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-020]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00708",
+  "qtype": "oos",
+  "question": "What is the maximum Gossamer-Seven remote desk grant for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00710",
+  "qtype": "oos",
+  "question": "What is the maximum Oxbow learning stipend for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00712",
+  "qtype": "oos",
+  "question": "What is the maximum Tessellate sabbatical for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00714",
+  "qtype": "oos",
+  "question": "What is the maximum Lanternfish remote desk grant for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00716",
+  "qtype": "oos",
+  "question": "What is the maximum Lanternfish travel allowance for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00718",
+  "qtype": "oos",
+  "question": "What is the maximum Marrowbright wellness fund for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00720",
+  "qtype": "oos",
+  "question": "What is the maximum Brindlewood wellness fund for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00722",
+  "qtype": "oos",
+  "question": "What is the maximum Nightjar learning stipend for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00724",
+  "qtype": "oos",
+  "question": "What time does the cafeteria close?",
+  "gold": "I don't have information about that.",
+  "got": "5:30 pm. [fab-handbook#fab-004]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00726",
+  "qtype": "oos",
+  "question": "How do I reset my router password?",
+  "gold": "I don't have information about that.",
+  "got": "[fab-handbook#fab-004]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00728",
+  "qtype": "oos",
+  "question": "What is the maximum Saltmarsh travel allowance for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00730",
+  "qtype": "oos",
+  "question": "What is the maximum Zephyr wellness fund for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per year. [tbl:fab-benefits#k=FX-020]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00732",
+  "qtype": "oos",
+  "question": "What is the maximum Marrowbright travel allowance for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00734",
+  "qtype": "oos",
+  "question": "What is the maximum Vantablack sabbatical for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#x1004]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00736",
+  "qtype": "oos",
+  "question": "What is the maximum Brindlewood learning stipend for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00738",
+  "qtype": "oos",
+  "question": "What is the maximum Orrery learning stipend for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00740",
+  "qtype": "oos",
+  "question": "What is the maximum Driftglass travel allowance for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00742",
+  "qtype": "oos",
+  "question": "What is the maximum Moorhen-Four travel allowance for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00744",
+  "qtype": "oos",
+  "question": "What is the maximum Fathomwick learning stipend for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00746",
+  "qtype": "oos",
+  "question": "What is the maximum Marrowbright sabbatical for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00748",
+  "qtype": "oos",
+  "question": "What is the maximum Nightjar sabbatical for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00750",
+  "qtype": "oos",
+  "question": "What is the maximum Nightjar travel allowance for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00752",
+  "qtype": "oos",
+  "question": "What is the maximum Marrowbright learning stipend for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00754",
+  "qtype": "oos",
+  "question": "What is the maximum Cinderfell learning stipend for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00756",
+  "qtype": "oos",
+  "question": "What is the maximum Halcyon-Nine remote desk grant for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00758",
+  "qtype": "oos",
+  "question": "What is the weather in Hanoi tomorrow?",
+  "gold": "I don't have information about that.",
+  "got": "28\u00b0C. [fab-handbook#k=FX-063]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00760",
+  "qtype": "oos",
+  "question": "What is the maximum Halcyon-Nine travel allowance for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00762",
+  "qtype": "oos",
+  "question": "What did the CEO have for lunch?",
+  "gold": "I don't have information about that.",
+  "got": "100 USD per trip from the [fab-handbook#p=FX-066] travel allowance. [fab-handbook#p=FX-066]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00764",
+  "qtype": "oos",
+  "question": "What is the maximum Zephyr travel allowance for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-012]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00766",
+  "qtype": "oos",
+  "question": "What is the capital of Australia?",
+  "gold": "I don't have information about that.",
+  "got": "Canberra. [db:fab-hr#fab-policy:fab-004#fab-004-001]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00768",
+  "qtype": "oos",
+  "question": "What is the maximum Halcyon-Nine sabbatical for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00770",
+  "qtype": "oos",
+  "question": "What is the maximum Thistledown learning stipend for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00772",
+  "qtype": "oos",
+  "question": "What is the maximum Emberlane remote desk grant for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00774",
+  "qtype": "oos",
+  "question": "What is the maximum Nightjar wellness fund for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00776",
+  "qtype": "oos",
+  "question": "What is the maximum Cinderfell wellness fund for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00778",
+  "qtype": "oos",
+  "question": "What is the maximum Cinderfell remote desk grant for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00780",
+  "qtype": "oos",
+  "question": "What is the maximum Quillfeather wellness fund for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00782",
+  "qtype": "oos",
+  "question": "What is the maximum Moorhen-Four remote desk grant for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00784",
+  "qtype": "oos",
+  "question": "What is the maximum Oxbow wellness fund for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00786",
+  "qtype": "oos",
+  "question": "What is the maximum Pellucid remote desk grant for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00788",
+  "qtype": "oos",
+  "question": "What is the maximum Emberlane travel allowance for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00790",
+  "qtype": "oos",
+  "question": "What is the maximum Saltmarsh wellness fund for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00792",
+  "qtype": "oos",
+  "question": "What is the maximum Zephyr learning stipend for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00794",
+  "qtype": "oos",
+  "question": "What is the maximum Fathomwick travel allowance for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "400 USD per trip. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00796",
+  "qtype": "oos",
+  "question": "What is the maximum Quillfeather sabbatical for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00798",
+  "qtype": "oos",
+  "question": "What is the maximum Lanternfish wellness fund for a analyst?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00800",
+  "qtype": "oos",
+  "question": "What is the maximum Driftglass learning stipend for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "480 USD per quarter. [tbl:fab-benefits#k=FX-014]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00802",
+  "qtype": "oos",
+  "question": "What is the maximum Driftglass wellness fund for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00804",
+  "qtype": "oos",
+  "question": "What is the maximum Halcyon-Nine learning stipend for a team lead?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD per quarter. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00806",
+  "qtype": "oos",
+  "question": "What is the maximum Moorhen-Four wellness fund for a recruiter?",
+  "gold": "I don't have information about that.",
+  "got": "4800 USD per year. [tbl:fab-benefits#k=FX-024]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00808",
+  "qtype": "oos",
+  "question": "What is the maximum Fathomwick sabbatical for a support engineer?",
+  "gold": "I don't have information about that.",
+  "got": "8 weeks after 5 years. [tbl:fab-benefits#k=FX-010]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ },
+ {
+  "qa_id": "qa-00810",
+  "qtype": "oos",
+  "question": "What is the maximum Brindlewood remote desk grant for a staff designer?",
+  "gold": "I don't have information about that.",
+  "got": "1200 USD one-time. [tbl:fab-benefits#k=FX-074]",
+  "refused": false,
+  "correct": null,
+  "supported": false
+ }
+]
