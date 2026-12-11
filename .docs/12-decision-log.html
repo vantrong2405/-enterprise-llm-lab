@@ -48,10 +48,10 @@
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
   <tr><td>D-28</td><td>2026-12-11</td><td>Cách dạy bằng Handbook thật được chốt bằng đo (theo lượng dữ liệu, thử một thay đổi mỗi lần) và học theo hướng dẫn công khai, không đoán. Ba việc cần đo trước khi dạy bản đầy đủ: dạy với 25%, 50%, 100% Handbook; thêm việc học hai phần đầu vào và đầu ra với tốc độ học nhỏ hơn; khoảng cách so với tra cứu (D-07)</td><td>SH-02</td><td>16 · 4b, D-07, D-24</td><td>— (bổ sung D-24)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-27</td><td>2026-12-11</td><td>Mô hình gốc là <b>Qwen3-1.7B-Base</b>: dạy nhanh hơn, file nhỏ hơn, đúng hướng mô hình nhỏ gọn (Q-11). Công cụ dạy (Unsloth, 1 GPU) và mô hình viết câu hỏi 14B giữ nguyên</td><td>SH-02 (đã báo SH-01, SH-01 có thể bác)</td><td>Q-11, D-12, 14 · mục 7</td><td>D-12</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-27</td><td>2026-12-11</td><td>Mô hình gốc là <b>Qwen3-1.7B-Base</b>: file nhỏ hơn, đúng hướng mô hình nhỏ gọn (Q-11); lý do "dạy nhanh hơn" đo sau thấy gần như không đúng (14 · 7.9). Công cụ dạy (Unsloth, 1 GPU) và mô hình viết câu hỏi 14B giữ nguyên</td><td>SH-02 (đã báo SH-01, SH-01 có thể bác)</td><td>Q-11, D-12, 14 · mục 7</td><td>D-12</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-26</td><td>2026-12-11</td><td>MoE: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4. BitNet 1.58 chỉ nghiên cứu (cần train theo kiểu riêng). Đề xuất trả lời Q-06</td><td>Chưa có (SH-01 duyệt)</td><td>Q-06, D-04, 16 · 2b</td><td>— (làm rõ D-04)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-25</td><td>2026-12-11</td><td>Thêm bảng so sánh nén làm đầu ra: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K, mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề (16 · P5b)</td><td>Chưa có (đề xuất SH-02, SH-01 duyệt)</td><td>EL-2, D-15, 16 · 2b</td><td>— (mở rộng D-15)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
-  <tr><td>D-24</td><td>2026-12-11</td><td>Hủy train lần 2 (2026-12-10) vì cấu hình chỉ là phỏng đoán. Cấu hình train trên Handbook chốt bằng đường cong số lần nhìn và ablation (16 · P0), không đoán. Loại LR 5e-4; giữ LR 2e-4 không đổi và nhãn Question/Answer (14 · mục 7)</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14 · mục 7</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-24</td><td>2026-12-11</td><td>Hủy train lần 2 (2026-12-10) vì cấu hình chỉ là phỏng đoán. Cấu hình train trên Handbook chốt bằng đường cong số lần nhìn và ablation (16 · P0), không đoán. Loại tốc độ học (LR) 5e-4; giữ LR 2e-4 không đổi và nhãn Question/Answer (14 · mục 7)</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14 · mục 7</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-23</td><td>2026-12-11</td><td>Sinh hỏi-đáp Handbook bằng Qwen3-14B bản 4-bit chạy qua Unsloth/transformers (không dùng vLLM); tiếng Anh chạy trên Kaggle, tiếng Việt chạy trên Colab; trích dẫn do hệ thống gắn; chạy trên 477 đoạn dùng được. Chấm hiện là mã tất định (số trong đáp án phải có trong đoạn); mô hình chấm khác họ chưa làm. Phải kiểm giấy phép Qwen3-14B</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-13, D-22, FR-06</td><td>D-13 (một phần: công cụ, nơi chạy)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-22</td><td>2026-12-11</td><td>Tài nguyên tính toán: một người một tài khoản Kaggle (quy định hiện trong hộp thoại xác minh của Kaggle), không dùng nhiều tài khoản; tối đa 2 phiên GPU chạy đồng thời mỗi tài khoản; Colab T4 miễn phí làm chỗ chạy thêm</td><td>SH-02 (theo quy định của Kaggle)</td><td>D-03</td><td>— (bổ sung D-03)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-21</td><td>2026-12-11</td><td>Chỉ số chính: độ đúng trên cách hỏi mới về Handbook (đề xuất ≥70%, chờ Q-03); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt; phép thử "trò chuyện bình thường" (50 câu). Trích dẫn khớp và từ chối đúng là chỉ số theo dõi, không chặn</td><td>SH-02</td><td>D-20, BRL-04, BRL-15</td><td>— (đổi vai trò BRL-05, BRL-06: cần CR ở 11)</td><td><span class="b b-green">Hiệu lực (Active)</span>, ngưỡng chờ Q-03</td></tr>
@@ -64,7 +64,7 @@
   <tr><td>D-14</td><td>2026-12-10</td><td>Định dạng trích nguồn cố định <span class="mono">[type:doc_id#loc]</span> cho 4 dạng nguồn, chi tiết ở 14</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-14, FR-23, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-23</span></td></tr>
   <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Giấy phép Apache 2.0 đã kiểm (14 · Kiểm chứng); Llama chưa kiểm được</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-gray">Bị thay thế (Superseded) bởi D-27</span></td></tr>
-  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded)</span></td></tr>
+  <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-19</span></td></tr>
   <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-20</span></td></tr>
   <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -96,7 +96,7 @@
   <tr><th>Bối cảnh (Context)</th><td>D-12 chọn Qwen3-4B-Base. Q-11 đặt hướng mô hình nhỏ gọn.</td></tr>
   <tr><th>Phương án (Options)</th><td>A. Qwen3-4B-Base · B. Qwen3-1.7B-Base · C. Qwen3-0.6B-Base</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Chọn B: dạy nhanh hơn, file nhỏ hơn, đúng hướng Q-11.</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>Số đo ở 14 · mục 7 không tự đúng cho mô hình này; lần chạy sample-1 đo trước trên thông tin bịa. Tốc độ và cỡ file (khoảng 1,1 GB khi nén mức vừa) là ước tính. Giấy phép phải kiểm (14). Cỡ 0,6 tỷ và 4 tỷ đo ở thang cỡ (16 · P5c).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Số đo độ đúng ở 14 · mục 7 không tự đúng cho mô hình này; lần chạy sample-1 đo trước trên thông tin bịa. Đã đo: mỗi lần chỉnh mất khoảng 1,03 giây, gần bằng bản 4 tỷ (1,10 giây) với cùng cách học, nên dạy không nhanh hơn đáng kể (14 · 7.9). Cỡ file (khoảng 1,1 GB khi nén mức vừa) vẫn là ước tính. Giấy phép phải kiểm (14). Thang cỡ chỉ so 0,6 tỷ với 1,7 tỷ (16 · P5c).</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>sample-1 có kết quả; SH-01 không bác.</td></tr>
 </table>
 
@@ -112,14 +112,14 @@
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>Brief nêu nén FP16/BF16/FP32 về INT8, INT4, BitNet 1.58. D-15 chỉ làm Q8_0 và Q4_K_M; hiện mới có một mức (Q4_K_M).</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Đề xuất: cùng một mô hình đã train ở FP16, Q8_0 (gần INT8), Q4_K_M (INT4 hỗn hợp), Q2_K (khoảng 2 bit); mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề. BitNet không nằm trong bảng (D-26).</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>FP16 (khoảng 8 GB) không chạy được trên laptop 8 GB RAM, nên đo FP16 trên Kaggle. Báo cáo ghi đúng tên định dạng (D-15).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Bản FP16 của mô hình 1,7 tỷ nặng khoảng 4 GB (ước tính: khoảng 2 tỷ con số kể cả phần đầu vào, mỗi con số 2 byte), sát giới hạn laptop 8 GB RAM, nên đo FP16 trên Kaggle. Báo cáo ghi đúng tên định dạng (D-15).</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>16 · P5b có đủ ba số đo cho mỗi mức. Kernel <span class="mono">sample-1</span> làm thử trước trên fact bịa.</td></tr>
 </table>
 
 <h3>D-24 · Hủy train lần 2, chốt cấu hình bằng số đo</h3>
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>Train 1 chỉ đạt 12%. Cấu hình lần 2 (khoảng 70–100 lần nhìn) là phỏng đoán (14 · mục 7).</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Hủy lần 2 trước khi tốn giờ GPU. Đo đường cong số lần nhìn rồi ablation để tìm nguyên nhân (14 · mục 7); cấu hình train trên Handbook chốt ở 16 · P0. Loại LR 5e-4 (sụp đổ sau 31 epoch); giữ LR 2e-4 không đổi và nhãn Question/Answer (nhãn tiếng Việt không khác trong sai số).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Hủy lần 2 trước khi tốn giờ GPU. Đo đường cong số lần nhìn rồi ablation để tìm nguyên nhân (14 · mục 7); cấu hình train trên Handbook chốt ở 16 · P0. Loại LR 5e-4 (mô hình hỏng vì lỗi số học trong khoảng từ vòng học 12 đến 31); giữ LR 2e-4 không đổi và nhãn Question/Answer (nhãn tiếng Việt không khác trong sai số).</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>Chậm hơn một ngày nhưng tránh chạy lại cấu hình sai. Kết quả chỉ trên fact bịa khuôn mẫu.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>16 · P0: có ô tái hiện lỗi train 1 và ô sửa được.</td></tr>
 </table>
@@ -128,14 +128,14 @@
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>D-13 và 14 định dùng Qwen2.5-14B-Instruct-AWQ chạy bằng vLLM trên 2×T4; chưa thử. D-22 giới hạn 2 phiên GPU đồng thời.</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Dùng <span class="mono">unsloth/Qwen3-14B-unsloth-bnb-4bit</span> qua Unsloth/transformers (cùng thư viện đã chạy ổn khi train), 1 GPU. Tiếng Anh chạy trên Kaggle (<span class="mono">kaggle/qagen</span>), tiếng Việt chạy trên Colab (<span class="mono">colab/qagen_vi.ipynb</span>), cùng một mã. Chạy thử 8 đoạn rồi 477 đoạn dùng được (trong 532 đoạn Handbook). Trích dẫn do hệ thống gắn, số trong đáp án phải có trong đoạn.</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>Chậm hơn vLLM (chưa đo). Mô hình sinh cùng họ Qwen với mô hình được train; mô hình chấm khác họ (D-13) chưa làm, bộ chấm hiện là mã tất định. Giấy phép Qwen3-14B chưa ghi vào bảng kiểm chứng ở 14.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Đã đo trên Kaggle: tiếng Anh 1431 cặp từ 477 đoạn trong 2237 giây (37 phút); chưa so với vLLM (14 · 7.9). Mô hình sinh cùng họ Qwen với mô hình được train; mô hình chấm khác họ (D-13) chưa làm, bộ chấm hiện là mã tất định. Giấy phép Qwen3-14B chưa kiểm (14 · Kiểm chứng).</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Cổng P1 ở 16; người xem mẫu 30 cặp (BRL-12).</td></tr>
 </table>
 
 <h3>D-22 · Quy tắc tài nguyên tính toán</h3>
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>Chạy song song nhiều thí nghiệm (ablation, sinh hỏi-đáp). Hộp thoại xác minh của Kaggle ghi mỗi người chỉ một tài khoản.</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Một người một tài khoản Kaggle, không dùng nhiều tài khoản. Tối đa 2 phiên GPU đồng thời mỗi tài khoản (giới hạn của Kaggle). Colab T4 miễn phí làm chỗ chạy thêm.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Một người một tài khoản Kaggle, không dùng nhiều tài khoản. Tối đa 2 phiên GPU đồng thời mỗi tài khoản (giới hạn của Kaggle; đã gặp: gửi phiên thứ ba thì Kaggle báo lỗi). Colab T4 miễn phí làm chỗ chạy thêm.</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>Gói nhiều ô vào một kernel (mỗi ô một tiến trình) và xếp hàng theo 2 phiên; việc không cần Kaggle Dataset đưa sang Colab.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Không còn phiên bị từ chối vì vượt giới hạn.</td></tr>
 </table>
@@ -144,7 +144,7 @@
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>D-20 chuyển từ chối và kiểm trích dẫn sang lớp ứng dụng. Ép mô hình luôn trả "số kèm trích dẫn" làm hỏng câu hỏi thường (train 1: 54/55 câu ngoài phạm vi bị trả lời kiểu đó).</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Chặn (gate): độ đúng trên cách hỏi mới về Handbook (đề xuất ≥70%, chờ Q-03); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt (BRL-15); trò chuyện bình thường trên 50 câu (đề xuất ≥90%, chờ Q-03). Theo dõi, không chặn: trích dẫn khớp nội dung, từ chối đúng, bịa.</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>BRL-05 và BRL-06 đổi từ ngưỡng đạt sang chỉ số theo dõi: cần CR ở 11. Bộ chấm <span class="mono">pipeline/evaluate.py</span> đánh dấu ba chỉ số theo dõi là không chặn và có thêm <span class="mono">chat_sanity</span>.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>BRL-05 và BRL-06 đổi từ ngưỡng đạt sang chỉ số theo dõi: cần CR ở 11. Bộ chấm <span class="mono">pipeline/evaluate.py</span> đánh dấu ba chỉ số theo dõi (<span class="mono">refusal_ok</span>, <span class="mono">source_verifiable</span>, <span class="mono">fabricated</span>) là không chặn và có thêm <span class="mono">chat_sanity</span>. Lưu ý: trong mã, từ chối nhầm (<span class="mono">false_refusal</span>, tối đa 10%) vẫn là điều kiện chặn. Bộ thi hiện có 12 câu trò chuyện (<span class="mono">pipeline/stage3.py</span>), chưa đủ 50.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval tách hai nhóm chỉ số.</td></tr>
 </table>
 
@@ -162,7 +162,7 @@
   <tr><th>Bối cảnh (Context)</th><td>D-11 đặt đợt 1 chỉ tiếng Anh để giảm biến số. Người thực hiện yêu cầu luôn hỏi và nhận trả lời bằng tiếng Việt, trích dẫn tiếng Anh.</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Câu hỏi và câu trả lời tiếng Việt; trích dẫn như <span class="mono">[md:hb-pto#...]</span> giữ nguyên vì chỉ là mã. Nguyên văn đoạn nguồn trong trình xem vẫn là tiếng Anh (tài liệu gốc). D-11 chỉ còn đúng ở chỗ "tài liệu nguồn đợt 1 bằng tiếng Anh".</td></tr>
   <tr><th>Bằng chứng hiện có (Evidence)</th><td>Mô hình spike (chỉ học tiếng Anh) đã nhớ 20 fact: hỏi tiếng Việt đúng 6/8 con số và 6/8 trả lời bằng tiếng Việt (tiếng Anh cùng các fact đó: 16/20). Mẫu rất nhỏ. Khi đã nhớ fact thì tiếng Việt chuyển khá tốt; điểm nghẽn thật là chưa nhớ được fact (14 · mục 7).</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>(1) Bộ hỏi-đáp train và eval chủ yếu bằng tiếng Việt; cặp tiếng Việt cho tài liệu Handbook thật cần mô hình dịch hoặc sinh bằng tiếng Việt và chưa đo chất lượng. (2) Thêm chỉ số "trả lời đúng ngôn ngữ" (BRL-15). (3) Chưa biết Qwen3-4B đủ tốt tiếng Việt hay phải đổi mô hình gốc: cần đo trước khi quyết. (4) Giao diện, gợi ý câu hỏi và bộ thử nhanh chuyển sang tiếng Việt.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>(1) Bộ hỏi-đáp train và eval chủ yếu bằng tiếng Việt; cặp tiếng Việt cho tài liệu Handbook thật cần mô hình dịch hoặc sinh bằng tiếng Việt và chưa đo chất lượng. (2) Thêm chỉ số "trả lời đúng ngôn ngữ" (BRL-15). (3) Chưa biết mô hình gốc đủ tốt tiếng Việt hay phải đổi: cần đo trước khi quyết. (4) Giao diện, gợi ý câu hỏi và bộ thử nhanh chuyển sang tiếng Việt.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt.</td></tr>
 </table>
 
@@ -292,7 +292,7 @@
 <h3>D-03 · Train trên Kaggle</h3>
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>EL-4. Cần GPU miễn phí.</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Dùng Kaggle (GPU 2×T4, hạn mức theo tuần, phiên tối đa 12 giờ).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Dùng Kaggle (GPU 2×T4, hạn mức theo tuần, phiên tối đa 12 giờ; hai con số này chưa kiểm từ nguồn chính thức, xem 14).</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>Phải lưu checkpoint ngoài phiên (BRL-10); dữ liệu nhạy cảm không đưa lên (BRL-11).</td></tr>
 </table>
 
@@ -327,7 +327,7 @@
   <tr><td>Giấy phép nội dung Handbook chưa xác nhận từ nguồn chính thức (CC BY-SA 4.0 chỉ thấy ở bản sao blog)</td><td>D-02, 14</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng nội bộ, không phát hành lại dữ liệu hay mô hình cho tới khi xác nhận; manifest ghi "unverified" (NFR-04)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Fine-tune làm mô hình bịa hoặc từ chối nhầm nhiều hơn</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo từ chối nhầm (BRL-06) và quên kiến thức chung</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Kiến thức Handbook thật chưa đo; bộ eval hiện tại vẫn là khuôn mẫu (cách hỏi mới cùng họ với cách hỏi đã học), nên kết quả tốt trên thông tin bịa không suy ra được cho Handbook</td><td>14 · mục 7, 16</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>16 · P4 đo trên Handbook thật; thêm 30 câu viết tay khác phong cách</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
-  <tr><td>Sinh hỏi-đáp bằng 14B trên T4 chưa đo tốc độ và chất lượng; giấy phép Qwen3-14B chưa ghi kiểm chứng</td><td>D-23</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chạy thử 8 đoạn trước; chia tiếng Anh (Kaggle) và tiếng Việt (Colab); cổng P1 ở 16</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Cặp hỏi-đáp do mô hình 14B viết chưa được người xem mẫu (chất lượng chưa biết); giấy phép Qwen3-14B và Qwen3-1.7B-Base chưa kiểm. Tốc độ đã đo: tiếng Anh 37 phút cho 477 đoạn</td><td>D-23, D-27</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Người xem mẫu 30 cặp (BRL-12); điều kiện bước P1 ở 16; kiểm thẻ mô hình chính thức trước khi phát hành ra ngoài</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
 </table>
 
 </main>

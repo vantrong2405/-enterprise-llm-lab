@@ -43,9 +43,9 @@ flowchart LR
   B --> C[Làm sạch, chuẩn hóa,<br/>lọc thông tin cá nhân, bỏ trùng lặp]
   C --> D[Tạo và duyệt cặp câu hỏi – đáp án kèm nguồn]
   D --> E[Tách riêng bộ đề thi]
-  C --> F[Cho mô hình đọc tài liệu<br/>trên máy mượn Kaggle]
-  D --> G[Luyện câu hỏi – đáp án<br/>bằng cách dạy nhẹ LoRA]
-  F --> G
+  C --> F[Trộn văn bản tài liệu<br/>với cặp câu hỏi – đáp án]
+  D --> F
+  F --> G[Dạy một lượt bằng cách dạy nhẹ LoRA<br/>trên máy mượn Kaggle hoặc Colab]
   G --> H{Đạt điều kiện bắt buộc?<br/>đúng trên cách hỏi mới về Handbook,<br/>trả lời tiếng Việt, trò chuyện thường}
   H -- Chưa --> D
   H -- Đạt --> I[Nén mô hình ở 3 mức, so chất lượng]
@@ -58,7 +58,8 @@ flowchart LR
 <p>Giải nghĩa các bước trong sơ đồ:</p>
 <ul>
   <li><b>Markdown:</b> văn bản thường có thêm vài ký hiệu định dạng đơn giản.</li>
-  <li><b>Kaggle:</b> trang web cho mượn máy có card đồ họa (linh kiện tính toán nhanh, cần để dạy mô hình) miễn phí.</li>
+  <li><b>Kaggle, Colab:</b> trang web cho mượn máy có card đồ họa (linh kiện tính toán nhanh, cần để dạy mô hình) miễn phí.</li>
+  <li><b>Trộn văn bản với cặp câu hỏi – đáp án:</b> mô hình học cả câu nêu thông tin lẫn bài tập có đáp án trong cùng một lượt dạy, không tách thành hai đợt.</li>
   <li><b>LoRA:</b> cách dạy nhẹ, chỉ học thêm một phần nhỏ, không sửa cả mô hình.</li>
   <li><b>Handbook:</b> GitLab Handbook, sổ tay nội bộ công khai của công ty GitLab, dùng làm dữ liệu mẫu.</li>
   <li><b>Nén mô hình:</b> lưu mô hình gọn hơn (càng nén càng nhỏ, nhanh nhưng có thể kém hơn). Ba mức là Q8_0 (nén nhẹ), Q4_K_M (vừa) và Q2_K (mạnh); so với bản chưa nén FP16.</li>
@@ -95,7 +96,7 @@ flowchart LR
   <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc.</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được; lọc thông tin cá nhân và loại bỏ nội dung trùng lặp trước khi dạy.</td></tr>
   <tr><td>Tạo bài tập câu hỏi – đáp án</td><td>Không có.</td><td>Cặp câu hỏi – đáp án kèm nguồn, đã được người xem mẫu, mỗi thông tin được hỏi theo đủ nhiều cách.</td></tr>
   <tr><td>Đo mô hình trả lời đúng bao nhiêu</td><td>Không đo.</td><td>Bộ đề thi giữ riêng (mô hình chưa từng gặp), có thông tin tự bịa (để chắc mô hình chưa biết trước) và câu hỏi ngoài phạm vi.</td></tr>
-  <tr><td>Đưa kiến thức vào mô hình</td><td>Mô hình gốc không biết.</td><td>Cho mô hình đọc tài liệu, rồi dạy bằng LoRA trên Kaggle với công cụ miễn phí có sẵn.</td></tr>
+  <tr><td>Đưa kiến thức vào mô hình</td><td>Mô hình gốc không biết.</td><td>Dạy bằng LoRA trên Kaggle hoặc Colab với công cụ miễn phí có sẵn, cho mô hình học văn bản tài liệu và cặp câu hỏi – đáp án trộn chung một lượt.</td></tr>
   <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn.</td><td>Phần ứng dụng bên ngoài mô hình kiểm mã trích dẫn với kho đoạn tài liệu lúc chạy; bài thi đo để theo dõi.</td></tr>
   <tr><td>Không bịa</td><td>Mô hình bịa khi không biết.</td><td>Phần ứng dụng bên ngoài mô hình từ chối câu hỏi ngoài phạm vi, theo quy định được và không được nói gì (POLICY); bài thi đo để theo dõi.</td></tr>
   <tr><td>Trả lời bằng tiếng Việt</td><td>Không có.</td><td>Hỏi và trả lời bằng tiếng Việt, tự nhiên như trò chuyện.</td></tr>
@@ -107,6 +108,7 @@ flowchart LR
 <h2>5. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Kiểm lại với mã nguồn: việc dạy trộn văn bản và cặp hỏi – đáp trong một lượt (sơ đồ mong muốn và bảng khoảng trống), chạy trên Kaggle hoặc Colab</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Viết lại bằng lời thường: thêm "Tóm tắt dễ hiểu"; sơ đồ dùng lời thường, thêm phần giải nghĩa dưới sơ đồ; bảng viết thành câu. Không đổi số liệu, mã hay quyết định</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-11</td><td>Theo phân vai (D-20) và chỉ số (D-21): cổng eval chỉ xét chỉ số chính; lớp ứng dụng kiểm trích dẫn và từ chối; thêm lọc dữ liệu cá nhân và bỏ trùng, năng lực tiếng Việt, MoE/BitNet; mức nén Q8_0, Q4_K_M, Q2_K</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

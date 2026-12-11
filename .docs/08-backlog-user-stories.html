@@ -112,33 +112,34 @@ flowchart LR
 <pre class="code"><span class="kw">Scenario:</span> Không gửi tài liệu nhạy cảm đi                   <span class="kw">#</span> UC-01.AF.1
   <span class="kw">Given</span> tệp luong.csv được đánh dấu nhạy cảm
   <span class="kw">When</span>  người thực hiện đóng gói dữ liệu gửi lên Kaggle
-  <span class="kw">Then</span>  gói không có luong.csv
+  <span class="kw">Then</span>  gói (tệp chunks_upload.jsonl) không có đoạn nào lấy từ luong.csv
 
 <span class="kw">Scenario:</span> Tài liệu không nhạy cảm vẫn được gửi             <span class="kw">#</span> UC-01 luồng chính
   <span class="kw">Given</span> tệp policy.md không bị đánh dấu nhạy cảm
   <span class="kw">When</span>  người thực hiện đóng gói dữ liệu gửi lên Kaggle
-  <span class="kw">Then</span>  gói có policy.md</pre>
+  <span class="kw">Then</span>  gói có các đoạn lấy từ policy.md</pre>
 
 <h3>US-10 · Tách đề kiểm tra theo nhóm cách hỏi</h3>
 <pre class="code"><span class="kw">Scenario:</span> Câu hỏi trong đề không lẫn vào bài tập          <span class="kw">#</span> UC-02 luồng chính
-  <span class="kw">Given</span> thông tin "số ngày phép" có 6 cách hỏi, thuộc nhóm g-017
-  <span class="kw">When</span>  hệ thống giữ 2 cách hỏi làm đề và dùng 4 cách còn lại làm bài tập
-  <span class="kw">Then</span>  không cách hỏi nào vừa ở đề vừa ở bài tập
-  <span class="kw">And</span>   đoạn tài liệu nói về thông tin đó vẫn có trong phần mô hình được đọc
+  <span class="kw">Given</span> fact F-001 có 6 cách hỏi tiếng Anh, mỗi cách một nhóm F-001-p1 … F-001-p6
+  <span class="kw">When</span>  hệ thống giữ 2 cách hỏi và câu hỏi ghép F-001-c1 làm đề, dùng 4 cách còn lại làm bài tập
+  <span class="kw">Then</span>  không nhóm cách hỏi nào vừa ở đề vừa ở bài tập
+  <span class="kw">And</span>   F-001 vẫn có cách hỏi ở cả đề lẫn bài tập, nên mô hình vẫn được dạy thông tin đó
 
 <span class="kw">Scenario:</span> Câu trong đề lọt vào bài tập thì bị chặn          <span class="kw">#</span> UC-02.EX.1
-  <span class="kw">Given</span> một cách hỏi có mặt ở cả đề kiểm tra lẫn bài tập
+  <span class="kw">Given</span> một nhóm cách hỏi có mặt ở cả đề kiểm tra lẫn bài tập
   <span class="kw">When</span>  người thực hiện lưu dữ liệu dạy
-  <span class="kw">Then</span>  hệ thống chặn và báo cách hỏi bị trùng</pre>
+  <span class="kw">Then</span>  hệ thống chặn, báo nhóm bị trùng và không ghi tệp dữ liệu dạy</pre>
 
 <h3>US-15 · Kiểm nguồn</h3>
 <pre class="code"><span class="kw">Scenario:</span> Nguồn có thật và nói đúng điều câu trả lời nói    <span class="kw">#</span> UC-03 luồng chính
   <span class="kw">Given</span> mô hình trả lời về số ngày phép và trích [pdf:policy#p3] (tệp policy.pdf, trang 3)
   <span class="kw">When</span>  bộ kiểm nguồn đối chiếu
-  <span class="kw">Then</span>  trang 3 có thật và máy chấm xác nhận nội dung trang ủng hộ câu trả lời, dù câu chữ khác
+  <span class="kw">Then</span>  trang 3 có trong kho đoạn và mọi con số trong câu trả lời đều có trong đoạn của trang 3
+  <span class="kw">And</span>   khi có máy chấm hiểu nghĩa (BRL-13), máy chấm xác nhận nội dung trang ủng hộ câu trả lời, dù câu chữ khác
 
 <span class="kw">Scenario:</span> Nguồn không có thật                              <span class="kw">#</span> UC-03 bước 6, trường hợp lỗi
-  <span class="kw">Given</span> mô hình trích [pdf:policy#p99] nhưng tệp chỉ có 12 trang
+  <span class="kw">Given</span> mô hình trích [pdf:policy#p99] nhưng kho đoạn không có trang 99 của tệp này
   <span class="kw">When</span>  bộ kiểm nguồn đối chiếu
   <span class="kw">Then</span>  câu trả lời bị tính là không có nguồn kiểm chứng được</pre>
 
@@ -161,14 +162,15 @@ flowchart LR
 
 <h3>US-23 · Diễn đạt lại trước khi cho mô hình đọc</h3>
 <pre class="code"><span class="kw">Scenario:</span> Mỗi đoạn có nhiều bản diễn đạt lại, vẫn ghi nguồn
-  <span class="kw">Given</span> đoạn policy-pdf-p3-01 và thiết lập 5 bản diễn đạt lại
+  <span class="kw">Given</span> fact F-001 nằm ở đoạn fab-handbook:oxbow-travel-allowance-fx-001:01 và thiết lập 5 bản diễn đạt lại
   <span class="kw">When</span>  hệ thống diễn đạt lại để mô hình đọc khi học tiếp
-  <span class="kw">Then</span>  có 5 bản, bản nào cũng mang mã nguồn policy-pdf-p3-01
+  <span class="kw">Then</span>  có 5 câu khẳng định, câu nào cũng mang mã đoạn fab-handbook:oxbow-travel-allowance-fx-001:01
 
 <span class="kw">Scenario:</span> Bản diễn đạt lại của câu thuộc đề bị chặn
-  <span class="kw">Given</span> một bản diễn đạt lại sinh ra từ phần đã giữ riêng làm đề
+  <span class="kw">Given</span> một bản diễn đạt lại trùng nguyên văn một câu hỏi trong đề kiểm tra
   <span class="kw">When</span>  người thực hiện lưu phần tài liệu cho mô hình đọc
-  <span class="kw">Then</span>  hệ thống chặn và báo bản đó trùng với đề kiểm tra (BRL-03)</pre>
+  <span class="kw">Then</span>  hệ thống chặn và báo bản đó trùng với đề kiểm tra (BRL-03)
+  <span class="kw">#</span>     chưa có bước máy kiểm này; hiện tránh trùng bằng cách chỉ dùng câu khẳng định, không dùng câu hỏi</pre>
 
 <h3>US-24 · Mốc so sánh "tra tài liệu rồi trả lời" khi chấm điểm</h3>
 <pre class="code"><span class="kw">Scenario:</span> Báo cáo có điểm của cách tra tài liệu rồi trả lời
@@ -201,12 +203,13 @@ flowchart LR
 <span class="kw">Scenario:</span> Trích dẫn không có trong kho
   <span class="kw">Given</span> mô hình trả lời với một trích dẫn không khớp đoạn nào
   <span class="kw">When</span>  người thử bấm trích dẫn
-  <span class="kw">Then</span>  trang tô đỏ thẻ nguồn và ghi "không có trong kho"
+  <span class="kw">Then</span>  trang tô đỏ thẻ nguồn, ghi "Không có trong kho" và cảnh báo đừng tin câu trả lời đó
 
 <span class="kw">Scenario:</span> Mô hình chưa chạy
   <span class="kw">Given</span> Ollama (chương trình chạy mô hình) chưa bật
-  <span class="kw">When</span>  người thử mở trang
-  <span class="kw">Then</span>  trang báo "chưa nối" kèm địa chỉ đang dùng và nút thử lại</pre>
+  <span class="kw">When</span>  người thử gửi một câu hỏi
+  <span class="kw">Then</span>  trang báo không gọi được mô hình kèm lý do, và dấu trạng thái Ollama chuyển sang "lỗi gần nhất"
+  <span class="kw">And</span>   người thử gửi lại câu hỏi sau khi bật Ollama thì nhận được câu trả lời</pre>
 
 <h3>US-27 · Hỏi và đáp tiếng Việt</h3>
 <pre class="code"><span class="kw">Scenario:</span> Hỏi tiếng Việt, đáp tiếng Việt, trích dẫn tiếng Anh
@@ -222,9 +225,9 @@ flowchart LR
 
 <h3>US-28 · Thử trò chuyện thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Trả lời tự nhiên câu đơn giản                     <span class="kw">#</span> UC-03 bước 6
-  <span class="kw">Given</span> bộ 50 câu hỏi đơn giản, ví dụ "Chào bạn, bạn giúp được gì?"
+  <span class="kw">Given</span> bộ câu hỏi đơn giản giữ riêng làm đề, ví dụ "Bạn làm được những việc gì?" (hiện 12 câu, mục tiêu 50 theo BRL-16)
   <span class="kw">When</span>  chạy phần thử trò chuyện thường
-  <span class="kw">Then</span>  câu nào cũng được trả lời tự nhiên bằng tiếng Việt, không chèn con số hay trích dẫn không cần
+  <span class="kw">Then</span>  câu nào cũng được trả lời tự nhiên bằng tiếng Việt, không có trích dẫn và không có con số mà câu hỏi không có
   <span class="kw">And</span>   báo cáo ghi số câu đạt so với ngưỡng BRL-16
 
 <span class="kw">Scenario:</span> Câu trả lời bị gò ép                              <span class="kw">#</span> UC-03 bước 6
@@ -234,24 +237,25 @@ flowchart LR
 
 <h3>US-29 · Phần ứng dụng kiểm trích dẫn và từ chối</h3>
 <pre class="code"><span class="kw">Scenario:</span> Trích dẫn có trong kho                            <span class="kw">#</span> UC-04 bước 5
-  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p4] và đoạn đó có trong kho
+  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [md:hb-time-off-types#flexible-paid-time-off-pto] và đoạn đó có trong kho
   <span class="kw">When</span>  phần ứng dụng kiểm trích dẫn
   <span class="kw">Then</span>  trích dẫn được hiện bình thường
 
 <span class="kw">Scenario:</span> Trích dẫn không có trong kho                      <span class="kw">#</span> UC-04 bước 5
-  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p99] không khớp đoạn nào
+  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [md:hb-time-off-types#muc-khong-co] không khớp đoạn nào
   <span class="kw">When</span>  phần ứng dụng kiểm trích dẫn
   <span class="kw">Then</span>  trích dẫn bị đánh dấu "không có trong kho" và được ghi lại để theo dõi
 
 <span class="kw">Scenario:</span> Câu hỏi ngoài phạm vi                             <span class="kw">#</span> UC-04.AF.1
   <span class="kw">Given</span> người dùng hỏi "Giá cổ phiếu hôm nay là bao nhiêu?"
   <span class="kw">When</span>  phần ứng dụng áp chính sách từ chối (POLICY)
-  <span class="kw">Then</span>  người dùng nhận câu "không có thông tin", không có con số nào</pre>
+  <span class="kw">Then</span>  người dùng nhận câu "không có thông tin", không có con số nào
+  <span class="kw">#</span>     phần từ chối này chưa làm (FR-29)</pre>
 
 <h3>US-30 · Bảng so sánh các mức nén</h3>
 <pre class="code"><span class="kw">Scenario:</span> Đủ bốn mức nén                                    <span class="kw">#</span> UC-05 luồng chính
   <span class="kw">Given</span> một mô hình đã học
-  <span class="kw">When</span>  xuất bốn bản FP16, Q8_0, Q4_K_M, Q2_K và cho cả bốn làm cùng đề
+  <span class="kw">When</span>  xuất bốn bản FP16, Q8_0, Q4_K_M, Q2_K (dạng file GGUF) và cho cả bốn làm cùng đề
   <span class="kw">Then</span>  bảng có dung lượng, tốc độ và tỷ lệ đúng của cả bốn bản
 
 <span class="kw">Scenario:</span> Một mức nén kém quá ngưỡng                         <span class="kw">#</span> UC-05.AF.1
@@ -296,6 +300,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.7</td><td>2026-12-11</td><td>Đối chiếu kịch bản với mã nguồn: US-10 nhóm cách hỏi theo đúng mã thật (F-001-p1…), US-15 kiểm nguồn bằng con số (máy chấm hiểu nghĩa chưa có), US-23 diễn đạt lại theo fact bịa và mã đoạn thật, US-26 trạng thái lỗi đúng như trang đang làm, US-28 bộ câu trò chuyện hiện có 12 câu đề, US-29 trích dẫn Handbook thật và ghi rõ phần từ chối chưa làm, US-05 gói gửi đi là chunks_upload.jsonl</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: thêm US-28 đến US-30 kèm kịch bản; hạ US-07, US-15 xuống Should; viết lại US-12, US-16, US-18, US-19, US-21; kịch bản US-19, US-27 không ép trích dẫn, BRL-05 chỉ để theo dõi; thêm kịch bản thứ hai cho US-25; trích dẫn theo định dạng D-14; sửa nhóm và bản đồ story; điều kiện sẵn sàng theo 16. Viết lại bằng lời dễ hiểu, thêm tóm tắt; không đổi nội dung</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm US-27: hỏi đáp tiếng Việt (FR-28)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho trang thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

@@ -65,7 +65,7 @@
   <tr><td><span class="id">Q-08</span></td><td>"BF32" trong danh sách cách lưu số của mô hình gốc là cách nào? Có thể là TF32 (một kiểu lưu số của card đồ họa Nvidia) hoặc gõ nhầm.</td><td>SH-01</td><td>Trước khi viết mục nén</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-gray">Đang mở (Open)</span> Đề xuất hiểu là FP32 (lưu số bằng 32 bit), khớp danh sách FP16/BF16/FP32 ở EL-2; chờ người giao việc xác nhận.</td></tr>
   <tr><td><span class="id">Q-09</span></td><td>Lúc chạy thật, có cho kiểm tra nguồn sau khi trả lời không? Tức là tra mã đoạn tài liệu mà mô hình trích, nhưng không đưa tài liệu vào câu hỏi. Đây là cách duy nhất tiến gần NotebookLM mà không thành RAG.</td><td>SH-01</td><td>Trước khi lập kế hoạch</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-green">Đã đóng (Closed)</span> Có, xem D-20: phần ứng dụng bên ngoài mô hình kiểm trích dẫn lúc chạy. Xem thêm D-10.</td></tr>
   <tr><td><span class="id">Q-10</span></td><td>Nguồn dạng cơ sở dữ liệu thật là gì, có đổi thường xuyên không, và bao lâu phải cập nhật kiến thức (dạy lại) một lần?</td><td>SH-01</td><td>Trước đợt 2</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-11</span></td><td>Trưởng nhóm gợi ý thử mô hình nhỏ: có nên đo lần lượt nhiều cỡ mô hình (2–3 triệu tham số tự dạy từ đầu; 0,6 tỷ; 1,7 tỷ tham số) để xem cỡ nào đủ nhớ kiến thức không? Tham số là các con số bên trong mô hình; càng nhiều thì mô hình càng to.</td><td>SH-01</td><td>Trước bước P4 (<a href="16-plan-to-real-model.html">16</a>)</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> Chưa quyết.</td></tr>
+  <tr><td><span class="id">Q-11</span></td><td>Trưởng nhóm gợi ý thử mô hình nhỏ: có nên đo lần lượt nhiều cỡ mô hình (2–3 triệu tham số tự dạy từ đầu; 0,6 tỷ; 1,7 tỷ tham số) để xem cỡ nào đủ nhớ kiến thức không? Tham số là các con số bên trong mô hình; càng nhiều thì mô hình càng to.</td><td>SH-01</td><td>Trước bước P4 (<a href="16-plan-to-real-model.html">16</a>)</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> Chưa quyết. Đang đo trên 100 thông tin bịa với cùng cách dạy: cỡ 1,7 tỷ (sample-1) và 0,6 tỷ (ladder-2), chưa có kết quả. Thời gian mỗi lần chỉnh gần như không đổi theo cỡ, nên mô hình nhỏ chủ yếu lợi ở cỡ file và tốc độ trả lời.</td></tr>
 </table>
 
 <h2 id="hoan-lai">4. Quyết định hoãn lại (Deferred decisions)</h2>
@@ -91,18 +91,18 @@
   <tr><td>Mô hình mở (Open model)</td><td>Mô hình được phát miễn phí, ai cũng tải về dùng và dạy thêm được.</td></tr>
   <tr><td>Mô hình gốc (Base model)</td><td>Mô hình mở có sẵn, chưa biết kiến thức doanh nghiệp, luôn được bật khi chạy. Ta dạy thêm cho nó.</td></tr>
   <tr><td>Tham số (Parameter)</td><td>Các con số bên trong mô hình lưu "kiến thức". "1,7 tỷ tham số" (viết tắt 1.7B) là cỡ mô hình; càng lớn càng nặng.</td></tr>
-  <tr><td>Qwen3-1.7B-Base</td><td>Mô hình gốc của dự án (D-27): 1,7 tỷ tham số, do công ty Alibaba dạy sẵn, giấy phép Apache 2.0 cho dùng tự do. Bản "Base" chưa được dạy trò chuyện, để ta tự dạy cách trả lời. Chưa có số đo nào trên mô hình này.</td></tr>
+  <tr><td>Qwen3-1.7B-Base</td><td>Mô hình gốc của dự án (D-27): 1,7 tỷ tham số, do công ty Alibaba dạy sẵn. Giấy phép ghi là Apache 2.0 (cho dùng tự do) nhưng chưa kiểm cho bản này. Bản "Base" chưa được dạy trò chuyện, để ta tự dạy cách trả lời. Độ đúng trên mô hình này chưa đo.</td></tr>
   <tr><td>Dạy mô hình (Train)</td><td>Cho mô hình xem dữ liệu nhiều lần để nó chỉnh các con số bên trong, nhờ đó nhớ được kiến thức mới.</td></tr>
   <tr><td>Pretrain tiếp (Continued pretraining)</td><td>Cho mô hình gốc đọc tiếp văn bản của doanh nghiệp để nạp kiến thức, giống cho học sinh đọc sách.</td></tr>
-  <tr><td>Dạy có đáp án mẫu (SFT, supervised fine-tuning)</td><td>Dạy bằng cặp câu hỏi và câu trả lời mẫu để mô hình học cách trả lời, giống cho học sinh làm bài tập có đáp án.</td></tr>
+  <tr><td>Dạy có đáp án mẫu (SFT, supervised fine-tuning)</td><td>Dạy bằng cặp câu hỏi và câu trả lời mẫu để mô hình học cách trả lời, giống cho học sinh làm bài tập có đáp án. Cách dạy hiện tại trộn văn bản (pretrain tiếp) và cặp hỏi – đáp (SFT) trong cùng một lượt dạy, không làm thành hai đợt.</td></tr>
   <tr><td>Dạy thêm (Fine-tune)</td><td>Tên chung cho việc dạy thêm một mô hình đã có sẵn.</td></tr>
-  <tr><td>LoRA / QLoRA</td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, không sửa cả mô hình. QLoRA giống LoRA nhưng nén tạm mô hình gốc xuống 4 bit trong lúc học, nên tốn ít bộ nhớ của card đồ họa.</td></tr>
+  <tr><td>LoRA / QLoRA</td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, không sửa cả mô hình. QLoRA giống LoRA nhưng nén tạm mô hình gốc xuống 4 bit trong lúc học, nên tốn ít bộ nhớ của card đồ họa. Dự án đang dùng QLoRA.</td></tr>
   <tr><td>Phần học thêm (Adapter)</td><td>File nhỏ gắn vào mô hình gốc, chứa phần kiến thức học thêm bằng LoRA.</td></tr>
   <tr><td>Gộp phần học thêm (Merge)</td><td>Ghép phần học thêm vào mô hình gốc thành một mô hình duy nhất để nén và chạy.</td></tr>
   <tr><td>Mô hình nhiều chuyên gia nhỏ (MoE, mixture of experts)</td><td>Mô hình gồm nhiều khối "chuyên gia"; mỗi câu hỏi chỉ bật vài khối, nên chạy nhẹ hơn so với cỡ của nó.</td></tr>
   <tr><td>Mô hình thường (Dense model)</td><td>Mô hình mà mọi phần đều chạy cho mỗi câu hỏi; ngược với MoE.</td></tr>
   <tr><td>Dạy từ đầu (Pretrain từ đầu)</td><td>Dạy một mô hình mới từ con số không bằng rất nhiều dữ liệu thô. Rất tốn kém, dự án không làm ở quy mô lớn.</td></tr>
-  <tr><td>Chỉ dẫn cố định (System prompt)</td><td>Đoạn chỉ dẫn đặt trước mọi câu hỏi, gồm RULES (cách trả lời) và POLICY (được và không được nói gì).</td></tr>
+  <tr><td>Chỉ dẫn cố định (System prompt)</td><td>Đoạn chỉ dẫn đặt trước mọi câu hỏi, gồm RULES (cách trả lời) và POLICY (được và không được nói gì). Có trong sơ đồ của người giao việc (EL-3) nhưng <b>chưa làm</b>: mô hình hiện được dạy và được hỏi theo khuôn "Question: … / Answer: …", không kèm chỉ dẫn cố định.</td></tr>
   <tr><td>Phần ứng dụng bên ngoài mô hình (Application layer)</td><td>Phần mềm gửi câu hỏi tới mô hình. Nó kiểm mã trích dẫn, từ chối câu hỏi ngoài phạm vi và áp quy tắc; mô hình chỉ nhớ và trả lời (D-20).</td></tr>
   <tr><td>RAG (retrieval-augmented generation)</td><td>Cách làm "tìm tài liệu rồi mới trả lời". <b>Không dùng</b> trong dự án này (D-01).</td></tr>
   <tr><td>Kho tìm kiếm theo nghĩa (Cơ sở dữ liệu vector)</td><td>Kho dữ liệu tìm đoạn văn có nghĩa gần với câu hỏi; thường đi kèm RAG. Không dùng.</td></tr>
@@ -114,17 +114,17 @@
   <tr><td>Markdown</td><td>Văn bản thường có thêm vài ký hiệu định dạng đơn giản (tiêu đề, danh sách).</td></tr>
   <tr><td>Đoạn tài liệu (Chunk)</td><td>Một mẩu tài liệu đã cắt nhỏ và ghi nguồn; đơn vị nhỏ nhất của kho kiến thức.</td></tr>
   <tr><td>Nguồn (Provenance)</td><td>Dấu vết của một đoạn kiến thức: tệp, trang hoặc mục, dòng hoặc bản ghi.</td></tr>
-  <tr><td>Trích dẫn (Citation)</td><td>Chuỗi ngắn chỉ đoạn nguồn, dạng <span class="mono">[pdf:hb-pto#p4]</span>: tệp PDF "hb-pto", trang 4 (D-14). Trên giao diện hiển thị thành số nhỏ, rê chuột vào để xem nguyên văn.</td></tr>
+  <tr><td>Trích dẫn (Citation)</td><td>Chuỗi ngắn chỉ đoạn nguồn, dạng <span class="mono">[pdf:fab-policy#p2]</span>: tệp PDF "fab-policy", trang 2 (D-14). Trên giao diện hiển thị thành số nhỏ, rê chuột vào để xem nguyên văn.</td></tr>
   <tr><td>Thông tin bịa (Fact bịa, synthetic fact)</td><td>Thông tin dự án tự đặt ra, mô hình gốc chắc chắn chưa từng thấy; dùng để chứng minh mô hình học từ dữ liệu của dự án. Số lượng ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a>.</td></tr>
   <tr><td>Diễn đạt lại (Paraphrase)</td><td>Viết cùng một thông tin bằng nhiều cách khác nhau để mô hình nhớ ý, không học vẹt một câu (D-08).</td></tr>
   <tr><td>Bộ đề thi (Eval, evaluation set)</td><td>Các câu hỏi giữ riêng, mô hình chưa từng gặp khi học, dùng để chấm mô hình. Điểm đạt ở <a href="05-brd.html#quy-tac">quy tắc nghiệp vụ</a>.</td></tr>
   <tr><td>Giữ riêng (Held-out)</td><td>Để riêng ra, không cho mô hình học, chỉ dùng để thi.</td></tr>
   <tr><td>Mốc so sánh (Baseline)</td><td>Điểm của mô hình gốc chưa dạy, hoặc của một cách làm khác, để so với kết quả mới.</td></tr>
   <tr><td>Bịa (Hallucination)</td><td>Mô hình trả lời tự tin nhưng nội dung không có trong nguồn.</td></tr>
-  <tr><td>Thử trò chuyện thường (Chat sanity check)</td><td>50 câu đơn giản để kiểm mô hình vẫn trò chuyện tự nhiên, không chèn số hay trích dẫn vô cớ (BRL-16).</td></tr>
+  <tr><td>Thử trò chuyện thường (Chat sanity check)</td><td>Các câu đơn giản (chào hỏi, cảm ơn, hỏi "bạn là ai") để kiểm mô hình vẫn trò chuyện tự nhiên, không chèn số hay trích dẫn vô cớ. Số câu ở BRL-16.</td></tr>
   <tr><td>Chỉ số chỉ để theo dõi (Monitoring metric)</td><td>Con số được đo và báo cáo nhưng không quyết định đạt hay không.</td></tr>
   <tr><td>Thông tin cá nhân (PII)</td><td>Thông tin nhận ra được một người (tên, email, số điện thoại...). Phải lọc trước khi dạy (BRL-17).</td></tr>
-  <tr><td>Loại bỏ nội dung trùng lặp (Deduplication)</td><td>Bỏ các đoạn giống hoặc gần giống nhau để mô hình không học lệch (BRL-17).</td></tr>
+  <tr><td>Loại bỏ nội dung trùng lặp (Deduplication)</td><td>Bỏ các đoạn giống hoặc gần giống nhau để mô hình không học lệch (BRL-17). Hiện mới bỏ được đoạn giống y hệt.</td></tr>
   <tr><td>Đọc chữ từ ảnh (OCR)</td><td>Chuyển ảnh chụp trang giấy thành chữ máy đọc được.</td></tr>
 </table>
 <h3>Đo lường khi dạy</h3>
@@ -160,17 +160,18 @@
   <tr><td>Kaggle</td><td>Trang web cho mượn máy có card đồ họa T4 miễn phí, dùng để dạy, tạo câu hỏi – đáp án và nén; không dùng để trả lời người dùng. Mỗi người một tài khoản, tối đa 2 phiên dùng card cùng lúc (D-22). Số giờ được dùng mỗi tuần chưa kiểm.</td></tr>
   <tr><td>Colab</td><td>Trang tương tự Kaggle của Google, có card T4 miễn phí; dùng làm nơi chạy thêm khi Kaggle đã đủ 2 phiên (D-22).</td></tr>
   <tr><td>Mã nguồn mở (Open source)</td><td>Phần mềm công khai mã, dùng miễn phí.</td></tr>
-  <tr><td>Unsloth</td><td>Thư viện mã nguồn mở giúp dạy bằng LoRA nhanh và tốn ít bộ nhớ trên card đồ họa nhỏ (D-12).</td></tr>
+  <tr><td>Unsloth</td><td>Thư viện mã nguồn mở giúp dạy bằng LoRA nhanh và tốn ít bộ nhớ trên card đồ họa nhỏ (D-27). Dự án cũng dùng nó để chạy Qwen3-14B viết câu hỏi – đáp án (D-23).</td></tr>
   <tr><td>llama.cpp</td><td>Chương trình mã nguồn mở để chạy và đổi định dạng mô hình; Unsloth dùng nó để xuất file GGUF.</td></tr>
   <tr><td>Ollama</td><td>Phần mềm chạy file GGUF trên máy và mở địa chỉ hỏi đáp kiểu OpenAI để ứng dụng gửi câu hỏi tới (D-15). Khác với mô hình: Ollama là "bếp", Qwen là "đầu bếp".</td></tr>
-  <tr><td>vLLM</td><td>Phần mềm chạy mô hình nhanh trên card đồ họa. Chưa thử được trên card T4; việc tạo câu hỏi – đáp án hiện dùng Qwen3-14B nén 4 bit qua Unsloth (D-23).</td></tr>
-  <tr><td>Địa chỉ hỏi đáp (Endpoint) và cách gọi kiểu OpenAI (API)</td><td>Địa chỉ mạng mà ứng dụng gửi câu hỏi tới, theo cách gọi chuẩn <span class="mono">/v1/chat/completions</span>. Ứng dụng nào đã gọi ChatGPT của OpenAI chỉ cần đổi địa chỉ là dùng được mô hình của ta.</td></tr>
-  <tr><td>Hugging Face</td><td>Trang lưu và tải mô hình mở; dự án cũng cất phần học thêm ở đây khi hết phiên Kaggle.</td></tr>
+  <tr><td>vLLM</td><td>Phần mềm chạy mô hình nhanh trên card đồ họa. Dự án chưa thử; việc tạo câu hỏi – đáp án dùng Qwen3-14B nén 4 bit qua Unsloth (D-23), việc phục vụ dùng Ollama; vLLM để sau (D-15).</td></tr>
+  <tr><td>Địa chỉ hỏi đáp (Endpoint) và cách gọi kiểu OpenAI (API)</td><td>Địa chỉ mạng mà ứng dụng gửi câu hỏi tới, theo cách gọi chuẩn <span class="mono">/v1/chat/completions</span>. Ứng dụng nào đã gọi ChatGPT của OpenAI chỉ cần đổi địa chỉ là dùng được mô hình của ta. Ollama có sẵn địa chỉ này; bảng thử nghiệm W-03 hiện dùng địa chỉ riêng của Ollama (<span class="mono">/api/generate</span>) để gửi đúng khuôn mô hình đã học.</td></tr>
+  <tr><td>Hugging Face</td><td>Trang lưu và tải mô hình mở; dự án tải mô hình gốc từ đây. Phần học thêm hiện được giữ trong thư mục kết quả của mỗi lần chạy trên Kaggle, chưa cất lên Hugging Face.</td></tr>
 </table>
 
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.7</td><td>2026-12-11</td><td>Kiểm lại với mã nguồn: giấy phép Qwen chưa kiểm; dự án dùng QLoRA, trộn văn bản và cặp hỏi – đáp một lượt; chỉ dẫn cố định chưa làm; ví dụ trích dẫn dùng tệp có thật; số câu trò chuyện trỏ BRL-16; bỏ trùng mới có loại y hệt; Unsloth trỏ D-27; vLLM chưa thử; Hugging Face chưa dùng để cất phần học thêm; Q-11 ghi các lần đo đang chạy</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.6</td><td>2026-12-11</td><td>Viết cho kế hoạch hiện tại: chỉ nêu mô hình gốc Qwen3-1.7B-Base; bỏ số đo của các lần thử đầu khỏi thuật ngữ, trỏ tới 14; Q-04, Q-09 chỉ ghi quyết định hiện hành</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-11</td><td>Viết lại bằng lời thường: thêm "Tóm tắt dễ hiểu"; giải nghĩa thuật ngữ ngay trong câu hỏi và bảng; thuật ngữ chia thành 5 nhóm, cách gọi thường đặt trước, tên tiếng Anh trong ngoặc; thêm vài từ còn thiếu (mô hình mở, card đồ họa, bit, giữ riêng, mốc so sánh, điểm lưu giữa chừng, OCR, GPTQ/AWQ). Không đổi số liệu, mã hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Thêm EL-5 (phân vai, D-20, D-21) và Q-11 (thang cỡ mô hình nhỏ); mô hình gốc Qwen3-1.7B-Base (D-27); Q-04 trỏ D-19; đóng Q-09 (D-20); cập nhật Q-03, Q-06 (D-26), Q-07, Q-08; EL-2 ghi định dạng gốc; sửa thuật ngữ Quantization, Kaggle, vLLM; thêm thuật ngữ đo lường và Colab, PII, bỏ trùng</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
