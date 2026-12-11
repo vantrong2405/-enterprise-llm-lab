@@ -1,5 +1,5 @@
 """LLM Q&A generation for real Handbook chunks (FR-06). The model call is injected so this is testable without a GPU;
-on Kaggle `generate` wraps vLLM (doc 14, D-13). Pairs without a valid citation to their own chunk are dropped (FR-06)."""
+on Kaggle `generate` wraps Unsloth/transformers with Qwen3-14B 4-bit (doc 14, D-23). Pairs without a valid citation to their own chunk are dropped (FR-06)."""
 import json
 import re
 

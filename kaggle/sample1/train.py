@@ -1,6 +1,6 @@
-"""Sample 1: the whole chain once on the 100 fabricated facts with the recipe that worked (many small steps, constant LR, no packing, no Handbook):
+"""Sample 1: the whole chain once on the 100 fabricated facts with the recipe that worked on the 4B (many small steps, constant LR, no packing, no Handbook):
 train -> eval -> merge -> GGUF at three compression levels (Q4_K_M, Q8_0, Q2_K). Output: /kaggle/working/out/*.gguf + sample1_result.json + eval rows.
-Goal: a model file the Ollama test console can use, and size per compression level. Not the final model (that one trains on the real Handbook)."""
+Base model: Qwen3-1.7B-Base (SH-02 decision 2026-12-11, D-27); the 93% result was measured on the 4B and is NOT assumed to transfer. Goal: a model file the Ollama test console can use, and size per compression level. Not the final model (that one trains on the real Handbook)."""
 import glob, json, os, shutil, subprocess, sys, time, traceback
 
 OUT = "/kaggle/working"
@@ -18,7 +18,7 @@ try:
     shutil.copy(glob.glob("/kaggle/input/**/ablate_worker.py", recursive=True)[0], f"{OUT}/worker.py")
     work = f"{OUT}/train"
     os.makedirs(work, exist_ok=True)
-    env = {**os.environ, "OUT_DIR": work, "SKIP_PIP": "1", "HB": "0", "PACK": "0", "BATCH": "16", "ACCUM": "1", "SCHED": "constant", "SEGS": "20"}
+    env = {**os.environ, "OUT_DIR": work, "SKIP_PIP": "1", "HB": "0", "PACK": "0", "BATCH": "16", "ACCUM": "1", "SCHED": "constant", "SEGS": "20", "MODEL": os.environ.get("MODEL", "unsloth/Qwen3-1.7B-Base")}
     t0 = time.time()
     p = subprocess.Popen([sys.executable, "-u", f"{OUT}/worker.py"], env=env, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for l in p.stdout:
@@ -38,7 +38,7 @@ try:
         ggufs = [g for g in glob.glob(f"{OUT}/exp_{q}*/**/*.gguf", recursive=True) + glob.glob(f"{OUT}/exp_{q}*.gguf") if "BF16" not in g.upper() and "F16" not in os.path.basename(g).upper().replace("Q", "_")]
         ggufs = ggufs or glob.glob(f"{OUT}/exp_{q}*/**/*.gguf", recursive=True)
         for g in ggufs:
-            shutil.move(g, f"{OUT}/out/Qwen3-4B-curve-{q}.gguf")
+            shutil.move(g, f"{OUT}/out/Qwen3-1.7B-curve-{q}.gguf")
             break
         for d in glob.glob(f"{OUT}/exp_{q}*"):
             shutil.rmtree(d, ignore_errors=True)

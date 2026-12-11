@@ -2,7 +2,11 @@
 code scores the base model, the trained model, a quantized build, or the RAG baseline (D-07).
 
 Source check (FR-16): "source exists" is exact code; "source supports the answer" is the deterministic part we can do
-without a judge model: every number in the answer must appear in the cited chunk. A judge model refines this on Kaggle."""
+without a judge model: every number in the answer must appear in the cited chunk. No judge model is used yet.
+
+Gates vs monitoring (D-20, D-21): the model answers naturally; citation checks and refusal live in the app layer, so
+refusal_ok, source_verifiable and fabricated are reported but never decide pass/fail ("gate": False).
+chat_sanity (qtype "chat"): plain chat questions must get a plain answer, no citation and no number the question did not give."""
 import html
 import json
 import math
@@ -12,10 +16,11 @@ from . import cite
 
 REFUSAL = re.compile(r"(don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy", re.I)
 NUM = re.compile(r"\d[\d,.]*")
-# Proposed thresholds, pending Q-03 (05): name -> (min or max, value)
 VI_CHARS = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]", re.I)
 THRESHOLDS = {"vi_language": (">=", 0.95), "accuracy": (">=", 0.70), "refusal_ok": (">=", 0.80), "false_refusal": ("<=", 0.10),
-              "source_verifiable": (">=", 0.90), "fabricated": ("<=", 0.05)}
+              "source_verifiable": (">=", 0.90), "fabricated": ("<=", 0.05), "chat_sanity": (">=", 0.90)}
+# Proposed thresholds, pending Q-03 (05): name -> (min or max, value). Monitoring-only metrics never gate (D-21).
+MONITOR_ONLY = {"refusal_ok", "source_verifiable", "fabricated"}
 
 
 def wilson(k, n, z=1.96):
@@ -60,6 +65,11 @@ def supported(answer, by_cite):
     return all(any(n in c["text"].replace(",", "") for c in chunks) for n in need) if need else True
 
 
+def chat_ok(question, answer):
+    """Plain chat answer: not empty, no citation, no number that the question did not contain."""
+    return bool(answer.strip()) and not cite.CITE.search(answer) and _nums(answer) <= _nums(question)
+
+
 def run(qa_eval, chunks, model):
     by_cite = {}
     for c in chunks:
@@ -68,12 +78,15 @@ def run(qa_eval, chunks, model):
     for q in qa_eval:
         a = model(q["question"])
         rows.append({"qa_id": q["qa_id"], "qtype": q["qtype"], "question": q["question"], "gold": q["answer"], "got": a,
-                     "refused": refused(a), "correct": correct(q["answer"], a) if q["qtype"] != "oos" else None,
-                     "supported": supported(a, by_cite), "vi_question": is_vietnamese(q["question"]), "vi_answer": is_vietnamese(a)})
+                     "refused": refused(a), "correct": correct(q["answer"], a) if q["qtype"] not in ("oos", "chat") else None,
+                     "supported": supported(a, by_cite), "vi_question": is_vietnamese(q["question"]), "vi_answer": is_vietnamese(a),
+                     "chat_ok": chat_ok(q["question"], a) if q["qtype"] == "chat" else None})
     return rows
 
 
 def metrics(rows):
+    chat = [r for r in rows if r["qtype"] == "chat"]
+    rows = [r for r in rows if r["qtype"] != "chat"]  # chat questions only feed chat_sanity
     inn = [r for r in rows if r["qtype"] != "oos"]
     oos = [r for r in rows if r["qtype"] == "oos"]
     answered = [r for r in rows if not r["refused"]]
@@ -85,13 +98,15 @@ def metrics(rows):
     vi = [r for r in answered if r.get("vi_question")]  # answered Vietnamese questions: did the model answer in Vietnamese? (BRL-15)
     if vi:
         k["vi_language"] = (sum(r["vi_answer"] for r in vi), len(vi))
+    if chat:
+        k["chat_sanity"] = (sum(r["chat_ok"] for r in chat), len(chat))
     out = {}
     for name, (hit, n) in k.items():
         lo, hi = wilson(hit, n)
         op, thr = THRESHOLDS[name]
         v = hit / n if n else 0.0
         out[name] = {"value": v, "n": n, "ci": [lo, hi], "threshold": f"{op} {thr}",
-                     "pass": (v >= thr) if op == ">=" else (v <= thr)}
+                     "pass": (v >= thr) if op == ">=" else (v <= thr), "gate": name not in MONITOR_ONLY}
     return out
 
 
@@ -106,7 +121,8 @@ def report_html(results, path):
             r = results[l][m]
             cls = "ok" if r["pass"] else "bad"
             cells += f'<td class="{cls}">{r["value"]:.0%} <small>[{r["ci"][0]:.0%}-{r["ci"][1]:.0%}] n={r["n"]}</small></td>'
-        body += f"<tr><td>{m}</td><td>{results[labels[0]][m]['threshold']}</td>{cells}</tr>"
+        kind = "" if results[labels[0]][m].get("gate", True) else " <small>(monitoring, not a gate)</small>"
+        body += f"<tr><td>{m}{kind}</td><td>{results[labels[0]][m]['threshold']}</td>{cells}</tr>"
     page = ('<!doctype html><meta charset="utf-8"><title>Eval report</title><style>body{font:14px system-ui;margin:24px}'
             'td,th{padding:6px 12px;border-bottom:1px solid #ddd;text-align:left}.ok{color:#177a4b}.bad{color:#b42318;font-weight:600}'
             'small{color:#666}</style><h1>Evaluation report</h1><p>Thresholds are proposals pending Q-03.</p>'

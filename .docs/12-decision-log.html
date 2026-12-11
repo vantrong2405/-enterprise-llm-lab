@@ -19,21 +19,28 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-26</td><td>2026-12-11</td><td>MoE: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4. BitNet 1.58 chỉ nghiên cứu (cần train theo kiểu riêng). Đề xuất trả lời Q-06</td><td>Chưa có (SH-01 duyệt)</td><td>Q-06, D-04, 16 · 2b</td><td>— (làm rõ D-04)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-25</td><td>2026-12-11</td><td>Thêm bảng so sánh nén làm đầu ra: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K, mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề (16 · P5b)</td><td>Chưa có (đề xuất SH-02, SH-01 duyệt)</td><td>EL-2, D-15, 16 · 2b</td><td>— (mở rộng D-15)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-24</td><td>2026-12-11</td><td>Hủy train lần 2 (2026-12-10) vì cấu hình chỉ là phỏng đoán. Cấu hình train trên Handbook chốt bằng đường cong số lần nhìn và ablation (16 · P0), không đoán. Loại LR 5e-4; giữ LR 2e-4 không đổi và nhãn Question/Answer (14 · 7d)</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14 · 7c, 7d, 7e</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-23</td><td>2026-12-11</td><td>Sinh hỏi-đáp Handbook bằng Qwen3-14B bản 4-bit chạy qua Unsloth/transformers (không dùng vLLM); tiếng Anh chạy trên Kaggle, tiếng Việt chạy trên Colab; trích dẫn do hệ thống gắn; chạy trên 477 đoạn dùng được. Chấm hiện là mã tất định (số trong đáp án phải có trong đoạn); mô hình chấm khác họ chưa làm. Phải kiểm giấy phép Qwen3-14B</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-13, D-22, FR-06</td><td>D-13 (một phần: công cụ, nơi chạy)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-22</td><td>2026-12-11</td><td>Tài nguyên tính toán: một người một tài khoản Kaggle (quy định hiện trong hộp thoại xác minh của Kaggle), không dùng nhiều tài khoản; tối đa 2 phiên GPU chạy đồng thời mỗi tài khoản; Colab T4 miễn phí làm chỗ chạy thêm</td><td>SH-02 (theo quy định của Kaggle)</td><td>D-03</td><td>— (bổ sung D-03)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-21</td><td>2026-12-11</td><td>Chỉ số chính: độ đúng trên cách hỏi mới về Handbook (đề xuất ≥70%, chờ Q-03); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt; phép thử "trò chuyện bình thường" (50 câu). Trích dẫn khớp và từ chối đúng là chỉ số theo dõi, không chặn</td><td>SH-02</td><td>D-20, BRL-04, BRL-15</td><td>— (đổi vai trò BRL-05, BRL-06: cần CR ở 11)</td><td><span class="b b-green">Hiệu lực (Active)</span>, ngưỡng chờ Q-03</td></tr>
+  <tr><td>D-20</td><td>2026-12-11</td><td>Phân vai: mô hình nhớ kiến thức và trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn (mã tất định), xử lý từ chối và quy tắc. Không đưa tài liệu cho mô hình, nên D-01 không đổi</td><td>SH-02 (báo SH-01, vì D-10 ghi SH-01 vẫn có thể bác)</td><td>D-01, D-05, D-10, D-18, 16 · 6</td><td>D-10 (một phần), D-05 (một phần)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-19</td><td>2026-12-10</td><td>Ngôn ngữ làm việc là <b>tiếng Việt</b>: người dùng hỏi tiếng Việt, mô hình trả lời tiếng Việt, trích dẫn giữ định dạng tiếng Anh (không phụ thuộc ngôn ngữ). Tài liệu nguồn của đợt 1 vẫn là tiếng Anh. Phải đo riêng độ đúng và việc trả lời đúng ngôn ngữ trên câu hỏi tiếng Việt</td><td>SH-02 (yêu cầu trực tiếp của người thực hiện)</td><td>D-11, D-14, D-17</td><td>D-11 (một phần)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-18</td><td>2026-12-10</td><td>Giao diện thử nghiệm W-03 làm bằng một app Next.js (giao diện và API cùng dự án), TanStack Query phía giao diện. Server gọi Ollama, tách và kiểm tra trích dẫn; dữ liệu lấy từ file do pipeline Python xuất</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-16, D-15, FR-27</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-18</td><td>2026-12-10</td><td>Giao diện thử nghiệm W-03 làm bằng một app Next.js (giao diện và API cùng dự án), TanStack Query phía giao diện. Server gọi Ollama, tách và kiểm tra trích dẫn; dữ liệu lấy từ file do pipeline Python xuất</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-16, D-15, FR-27</td><td>D-16 (một phần: trang tĩnh)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-17</td><td>2026-12-10</td><td>Tài liệu giữ tiếng Anh nhưng thêm câu hỏi và trả lời bằng tiếng Việt cho fact bịa (trích dẫn giữ nguyên định dạng tiếng Anh). Bổ sung cho D-11, không thay thế</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-11, D-14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-16</td><td>2026-12-10</td><td>Đợt 1 có một bảng thử nghiệm web cục bộ (W-03) cho người thử. Không làm giao diện cho người dùng cuối</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BR-08, 10, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-16</td><td>2026-12-10</td><td>Đợt 1 có một bảng thử nghiệm web cục bộ (W-03) cho người thử. Không làm giao diện cho người dùng cuối</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BR-08, 10, 13</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-18</span></td></tr>
   <tr><td>D-15</td><td>2026-12-10</td><td>Nén và phục vụ: làm trước gộp LoRA → GGUF (Q8_0, Q4_K_M) → Ollama; vLLM và AWQ để sau</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14, FR-17, FR-18</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-14</td><td>2026-12-10</td><td>Định dạng trích nguồn cố định <span class="mono">[type:doc_id#loc]</span> cho 4 dạng nguồn, chi tiết ở 14</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-14, FR-23, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
-  <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-13</td><td>2026-12-10</td><td>Sinh hỏi-đáp và chấm bằng mô hình mở chạy trên Kaggle (chấm dùng mô hình khác họ); không dùng đầu ra API thương mại để train</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-13, 14</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-23</span></td></tr>
   <tr><td>D-12</td><td>2026-12-10</td><td>Mô hình gốc Qwen3-4B-Base; công cụ train Unsloth 1 GPU. Giấy phép Apache 2.0 đã kiểm (14 · Kiểm chứng); Llama chưa kiểm được</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>BRL-09, 14</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-11</td><td>2026-12-10</td><td>Đợt 1 chỉ dùng tiếng Anh (GitLab Handbook). Tiếng Việt làm ở đợt sau bằng nguồn tiếng Việt công khai có giấy phép. Đóng Q-04</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>Q-04, D-02</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded)</span></td></tr>
-  <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-10</td><td>2026-12-10</td><td>Không tra tài liệu hay mã nguồn lúc trả lời ở đợt 1, kể cả tra đúng mã. Kiểm chứng nguồn chỉ ở bước đánh giá (D-05). Xét lại ở đợt 2 nếu kết quả BRL-05 thấp</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, D-05, 13</td><td>—</td><td><span class="b b-gray">Bị thay thế một phần (Superseded) bởi D-20</span></td></tr>
   <tr><td>D-09</td><td>2026-12-10</td><td>Thí nghiệm cập nhật kiến thức: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, Q-10</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-08</td><td>2026-12-10</td><td>Diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) trước khi pretrain tiếp; con số chốt lại sau lần chạy thử đầu</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>13 · Giới hạn đã biết, BRL-03</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-07</td><td>2026-12-10</td><td>Dựng một RAG đơn giản chỉ để đo so sánh lúc đánh giá; không dùng lúc trả lời và không phải đầu ra giao</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-01, 13 · Giới hạn đã biết</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-06</td><td>2026-12-10</td><td>Đề xuất chọn hướng B (pretrain tiếp + LoRA, trả lời kèm nguồn) ở 01 · Phương án</td><td>Chưa có</td><td>01 · Phương án, D-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
-  <tr><td>D-05</td><td>2026-12-10</td><td>Chứng minh nguồn bằng bộ kiểm tra chỉ dùng lúc đánh giá; đo và công bố mức sai, không hứa tuyệt đối</td><td>Chưa có</td><td>EL-4, BRL-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>D-05</td><td>2026-12-10</td><td>Chứng minh nguồn bằng bộ kiểm tra chỉ dùng lúc đánh giá; đo và công bố mức sai, không hứa tuyệt đối</td><td>Chưa có</td><td>EL-4, BRL-01</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span>; một phần bị thay thế bởi D-20 (bộ kiểm trích dẫn chạy cả ở lớp ứng dụng lúc trả lời)</td></tr>
   <tr><td>D-04</td><td>2026-12-10</td><td>Chỉ pretrain tiếp và LoRA/QLoRA, mô hình không quá 8 tỷ tham số; MoE và BitNet chỉ nghiên cứu (Q-06)</td><td>Chưa có</td><td>EL-2</td><td>—</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-03</td><td>2026-12-10</td><td>Train trên Kaggle (GPU miễn phí)</td><td>SH-02</td><td>EL-4</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-02</td><td>2026-12-10</td><td>Dữ liệu mẫu là GitLab Handbook; chỉ dùng nguồn công khai có giấy phép</td><td>SH-02</td><td>EL-4</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
@@ -44,6 +51,63 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Theo dạng ADR (MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
 </div>
+
+<h3>D-26 · MoE và BitNet chỉ nghiên cứu</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Brief nêu hai dạng train LoRA và MoE. Q-06 chưa đóng; D-04 đề xuất MoE và BitNet chỉ nghiên cứu. 16 · 2b ghi MoE là mục brief chưa chạm.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Đề xuất: tìm hiểu cách train MoE và đo thử một mô hình MoE nhỏ có sẵn (chạy suy luận, không tự train trên T4). BitNet 1.58 chỉ viết báo cáo, vì cần train theo kiểu riêng, không nén thẳng từ mô hình có sẵn.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>FR-22 vẫn là báo cáo, thêm một phép đo nhỏ. Không tốn hạn mức train.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>SH-01 trả lời Q-06.</td></tr>
+</table>
+
+<h3>D-25 · Bảng so sánh nén</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Brief nêu nén FP16/BF16/FP32 về INT8, INT4, BitNet 1.58. D-15 chỉ làm Q8_0 và Q4_K_M; hiện mới có một mức (Q4_K_M).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Đề xuất: cùng một mô hình đã train ở FP16, Q8_0 (gần INT8), Q4_K_M (INT4 hỗn hợp), Q2_K (khoảng 2 bit); mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề. BitNet không nằm trong bảng (D-26).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>FP16 (khoảng 8 GB) không chạy được trên laptop 8 GB RAM, nên đo FP16 trên Kaggle. Báo cáo ghi đúng tên định dạng (D-15).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>16 · P5b có đủ ba số đo cho mỗi mức. Kernel <span class="mono">sample-1</span> làm thử trước trên fact bịa.</td></tr>
+</table>
+
+<h3>D-24 · Hủy train lần 2, chốt cấu hình bằng số đo</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Train 1 chỉ đạt 12%. Cấu hình lần 2 (khoảng 70–100 lần nhìn) là phỏng đoán (14 · 7c).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Hủy lần 2 trước khi tốn giờ GPU. Đo đường cong số lần nhìn (14 · 7d) rồi ablation (14 · 7e) để tìm nguyên nhân; cấu hình train trên Handbook chốt ở 16 · P0. Loại LR 5e-4 (sụp đổ sau 31 epoch); giữ LR 2e-4 không đổi và nhãn Question/Answer (nhãn tiếng Việt không khác trong sai số).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Chậm hơn một ngày nhưng tránh chạy lại cấu hình sai. Kết quả chỉ trên fact bịa khuôn mẫu.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>16 · P0: có ô tái hiện lỗi train 1 và ô sửa được.</td></tr>
+</table>
+
+<h3>D-23 · Sinh hỏi-đáp bằng Qwen3-14B qua Unsloth</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-13 và 14 định dùng Qwen2.5-14B-Instruct-AWQ chạy bằng vLLM trên 2×T4; chưa thử. D-22 giới hạn 2 phiên GPU đồng thời.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Dùng <span class="mono">unsloth/Qwen3-14B-unsloth-bnb-4bit</span> qua Unsloth/transformers (cùng thư viện đã chạy ổn khi train), 1 GPU. Tiếng Anh chạy trên Kaggle (<span class="mono">kaggle/qagen</span>), tiếng Việt chạy trên Colab (<span class="mono">colab/qagen_vi.ipynb</span>), cùng một mã. Chạy thử 8 đoạn rồi 477 đoạn dùng được (trong 532 đoạn Handbook). Trích dẫn do hệ thống gắn, số trong đáp án phải có trong đoạn.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Chậm hơn vLLM (chưa đo). Mô hình sinh cùng họ Qwen với mô hình được train; mô hình chấm khác họ (D-13) chưa làm, bộ chấm hiện là mã tất định. Giấy phép Qwen3-14B chưa ghi vào bảng kiểm chứng ở 14.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Cổng P1 ở 16; người xem mẫu 30 cặp (BRL-12).</td></tr>
+</table>
+
+<h3>D-22 · Quy tắc tài nguyên tính toán</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Chạy song song nhiều thí nghiệm (ablation, sinh hỏi-đáp). Hộp thoại xác minh của Kaggle ghi mỗi người chỉ một tài khoản.</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Một người một tài khoản Kaggle, không dùng nhiều tài khoản. Tối đa 2 phiên GPU đồng thời mỗi tài khoản (giới hạn của Kaggle). Colab T4 miễn phí làm chỗ chạy thêm.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Gói nhiều ô vào một kernel (mỗi ô một tiến trình) và xếp hàng theo 2 phiên; việc không cần Kaggle Dataset đưa sang Colab.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Không còn phiên bị từ chối vì vượt giới hạn.</td></tr>
+</table>
+
+<h3>D-21 · Chỉ số chính và chỉ số theo dõi</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>D-20 chuyển từ chối và kiểm trích dẫn sang lớp ứng dụng. Ép mô hình luôn trả "số kèm trích dẫn" làm hỏng câu hỏi thường (train 1: 54/55 câu ngoài phạm vi bị trả lời kiểu đó).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chặn (gate): độ đúng trên cách hỏi mới về Handbook (đề xuất ≥70%, chờ Q-03); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt (BRL-15); trò chuyện bình thường trên 50 câu (đề xuất ≥90%, chờ Q-03). Theo dõi, không chặn: trích dẫn khớp nội dung, từ chối đúng, bịa.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>BRL-05 và BRL-06 đổi từ ngưỡng đạt sang chỉ số theo dõi: cần CR ở 11. Bộ chấm <span class="mono">pipeline/evaluate.py</span> đánh dấu ba chỉ số theo dõi là không chặn và có thêm <span class="mono">chat_sanity</span>.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval tách hai nhóm chỉ số.</td></tr>
+</table>
+
+<h3>D-20 · Phân vai mô hình và lớp ứng dụng</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Brief: một mô hình train cho doanh nghiệp, không cần tốt nhất, cắm vào ứng dụng thì tự trả lời. Từ chối và trích dẫn do mô hình tự đảm nhiệm thì hay bịa số kèm trích dẫn, còn ép chặt trong dữ liệu train lại làm hỏng câu hỏi đơn giản (16 · 6). Server của app (D-18) đã có bộ kiểm trích dẫn tất định.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Mô hình tự lo từ chối và trích dẫn đúng · B. Mô hình nhớ và trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn, từ chối, áp quy tắc</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B. Lớp ứng dụng chỉ kiểm mã trích dẫn mô hình sinh ra và áp quy tắc; không tìm kiếm, không đưa tài liệu vào ngữ cảnh mô hình, nên D-01 giữ nguyên. Thay một phần D-10 (nay có bước kiểm mã nguồn lúc trả lời) và D-05 (bộ kiểm không chỉ dùng lúc đánh giá).</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Chỉ số thay đổi theo D-21. Thêm yêu cầu lớp ứng dụng (FR-29). SH-01 cần được báo vì D-10 ghi SH-01 vẫn có thể bác.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Trên UI: trích dẫn bịa bị báo, câu ngoài phạm vi được lớp ứng dụng từ chối; câu hỏi thường được trả lời tự nhiên.</td></tr>
+</table>
 
 <h3>D-19 · Tiếng Việt là ngôn ngữ làm việc</h3>
 <table class="meta">
@@ -209,11 +273,13 @@
   <tr><td>Mô hình trích nguồn bịa</td><td>01, D-05</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-16; duyệt mẫu bằng tay; ghi mức sai còn lại</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Mô hình bịa khi ngoài phạm vi</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-07, FR-19; đo ở BRL-06</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Fact lọt từ train sang eval</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>FR-10 tách eval và kiểm tra tự động</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
-  <tr><td>Hạn mức Kaggle hết hoặc đổi chính sách</td><td>01, D-03</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Mô hình 3B trước; lưu checkpoint (FR-13); sổ chạy (FR-21)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Hạn mức Kaggle hết hoặc đổi chính sách</td><td>01, D-03</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Mô hình 4B (D-12); tối đa 2 phiên GPU đồng thời, Colab làm chỗ chạy thêm (D-22); lưu checkpoint (FR-13); sổ chạy (FR-21)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Chưa chốt ngưỡng đạt, deadline</td><td>Q-02, Q-03</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>SH-01 trả lời trước khi train</td><td>SH-01</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Mô hình gốc đã biết dữ liệu mẫu, điểm cao mà không do training</td><td>01</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo mô hình gốc trước; chỉ tiêu theo mức tăng; fact bịa (BRL-07)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Giấy phép nội dung Handbook chưa xác nhận từ nguồn chính thức (CC BY-SA 4.0 chỉ thấy ở bản sao blog)</td><td>D-02, 14</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng nội bộ, không phát hành lại dữ liệu hay mô hình cho tới khi xác nhận; manifest ghi "unverified" (NFR-04)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Fine-tune làm mô hình bịa hoặc từ chối nhầm nhiều hơn</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo từ chối nhầm (BRL-06) và quên kiến thức chung</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Kiến thức Handbook thật chưa đo; bộ eval hiện tại vẫn là khuôn mẫu (cách hỏi mới cùng họ với cách hỏi đã học), nên 93–98% trên fact bịa không suy ra được cho Handbook</td><td>14 · 7d, 16</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>16 · P4 đo trên Handbook thật; thêm 30 câu viết tay khác phong cách</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Sinh hỏi-đáp bằng 14B trên T4 chưa đo tốc độ và chất lượng; giấy phép Qwen3-14B chưa ghi kiểm chứng</td><td>D-23</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chạy thử 8 đoạn trước; chia tiếng Anh (Kaggle) và tiếng Việt (Colab); cổng P1 ở 16</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
 </table>
 
 </main>

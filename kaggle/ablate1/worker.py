@@ -68,7 +68,7 @@ try:
     corpus = [t + EOS for t in fab + hbt] + [f"{LQ}: {q['question']}\n{LA}: {q['answer']}" + EOS for q in tr]
     per_epoch = (len(fab) + len(trq)) / len({q["fact_id"] for q in trq})
     step("corpus", texts=len(corpus), fab=len(fab), handbook=len(hbt), sft=len(tr), exposures_per_fact_per_epoch=round(per_epoch, 1),
-         approx_tokens=sum(len(t) for t in corpus) // 4, cfg=dict(TWO=TWO, SFT_EP=SFT_EP, HB=HB, PACK=PACK, BATCH=BATCH, ACCUM=ACCUM, SCHED=SCHED, LR=LR, SEED=SEED, SEGS=SEGS))
+         approx_tokens=sum(len(t) for t in corpus) // 4, cfg=dict(MODEL=os.environ.get("MODEL", "unsloth/Qwen3-4B-Base"), TWO=TWO, SFT_EP=SFT_EP, HB=HB, PACK=PACK, BATCH=BATCH, ACCUM=ACCUM, SCHED=SCHED, LR=LR, SEED=SEED, SEGS=SEGS))
     import random
     rnd = random.Random(7)
     pick = lambda xs, n: rnd.sample(xs, min(n, len(xs)))
@@ -84,7 +84,7 @@ try:
                           approx_steps_per_epoch=(math.ceil(tok_est / (BATCH * ACCUM * 2048)) if PACK else math.ceil(len(corpus) / (BATCH * ACCUM)))), flush=True)
         sys.exit(0)
 
-    model, tok = FastLanguageModel.from_pretrained("unsloth/Qwen3-4B-Base", max_seq_length=2048, dtype=torch.float16, load_in_4bit=True)
+    model, tok = FastLanguageModel.from_pretrained(os.environ.get("MODEL", "unsloth/Qwen3-4B-Base"), max_seq_length=2048, dtype=torch.float16, load_in_4bit=True)
     model = FastLanguageModel.get_peft_model(
         model, r=64, lora_alpha=64, lora_dropout=0, bias="none",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],

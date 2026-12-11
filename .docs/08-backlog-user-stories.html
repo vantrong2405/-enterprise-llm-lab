@@ -17,8 +17,8 @@
   <tr><th>Epic</th><th>Mục tiêu (Goal)</th><th>Stories</th><th>Yêu cầu nghiệp vụ (BR)</th></tr>
   <tr><td><span class="id">EP-1</span> Dữ liệu</td><td>Nhận kiến thức nhiều định dạng thành kho đoạn sạch có nguồn</td><td>US-01 → US-05</td><td>BR-05, BR-01</td></tr>
   <tr><td><span class="id">EP-2</span> Hỏi-đáp và bộ eval</td><td>Tạo tập train tốt và bộ eval giữ riêng</td><td>US-06 → US-10</td><td>BR-01, BR-02, BR-03, BR-04</td></tr>
-  <tr><td><span class="id">EP-3</span> Train và đánh giá</td><td>Nạp kiến thức vào mô hình và đo mức đúng, mức bịa, mức có nguồn</td><td>US-11 → US-15, US-23, US-24</td><td>BR-01, BR-02, BR-03, BR-04, BR-06</td></tr>
-  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời kèm nguồn</td><td>US-16 → US-19, US-22, US-26</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
+  <tr><td><span class="id">EP-3</span> Train và đánh giá</td><td>Nạp kiến thức vào mô hình và đo chỉ số chính (đúng, tiếng Việt, trò chuyện) cùng chỉ số theo dõi (nguồn, từ chối)</td><td>US-11 → US-15, US-23, US-24, US-27, US-28</td><td>BR-01, BR-02, BR-03, BR-04, BR-06, BR-10</td></tr>
+  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn và từ chối</td><td>US-16 → US-19, US-22, US-26, US-29, US-30</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
   <tr><td><span class="id">EP-5</span> Tái dùng và nghiên cứu</td><td>Chạy lại được và hiểu thêm MoE, BitNet</td><td>US-20 → US-21, US-25</td><td>BR-06, BR-09</td></tr>
 </table>
 
@@ -38,15 +38,15 @@ flowchart LR
   end
   subgraph S3["EP-3 Train và đánh giá"]
     direction TB
-    c1["US-11 Pretrain tiếp"] ~~~ c2["US-12 Train hỏi-đáp"] ~~~ c3["US-13 Lưu checkpoint"] ~~~ c4["US-14 Chạy eval"] ~~~ c5["US-15 Kiểm tra nguồn"]
+    c0["US-23 Diễn đạt lại"] ~~~ c1["US-11 Pretrain tiếp"] ~~~ c2["US-12 Train hỏi-đáp"] ~~~ c3["US-13 Lưu checkpoint"] ~~~ c4["US-14 Chạy eval"] ~~~ c6["US-27 Tiếng Việt"] ~~~ c7["US-28 Phép thử trò chuyện"] ~~~ c5["US-15 Kiểm tra nguồn"] ~~~ c8["US-24 RAG baseline"]
   end
   subgraph S4["EP-4 Nén và phục vụ"]
     direction TB
-    d1["US-16 Nén INT8/INT4"] ~~~ d2["US-17 Endpoint"] ~~~ d3["US-18 System prompt"] ~~~ d4["US-19 Trả lời kèm nguồn"] ~~~ d5["US-22 Định dạng nguồn"]
+    d1["US-16 Nén"] ~~~ d6["US-30 Bảng so sánh nén"] ~~~ d2["US-17 Endpoint"] ~~~ d3["US-18 System prompt"] ~~~ d4["US-19 Trả lời"] ~~~ d7["US-29 Kiểm trích dẫn, từ chối"] ~~~ d5["US-22 Định dạng nguồn"] ~~~ d8["US-26 Bảng thử nghiệm"]
   end
   subgraph S5["EP-5 Tái dùng và nghiên cứu"]
     direction TB
-    e1["US-20 Sổ chạy"] ~~~ e2["US-21 Báo cáo MoE, BitNet · đợt 2"]
+    e1["US-20 Sổ chạy"] ~~~ e3["US-25 Chi phí cập nhật"] ~~~ e2["US-21 Báo cáo MoE, BitNet · đợt 2"]
   end
   S1 --> S2 --> S3 --> S4 --> S5
 </pre>
@@ -63,25 +63,25 @@ flowchart LR
   <tr><td><span class="id">US-04</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn làm sạch và chuẩn hóa theo quy tắc ghi lại để dữ liệu train không có rác và mâu thuẫn.</td><td>FR-04</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-05</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đánh dấu nguồn nhạy cảm để chúng không bị gửi lên Kaggle.</td><td>FR-05</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-06</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn sinh cặp hỏi-đáp kèm nguồn và nhiều cách hỏi để mô hình nhớ thông tin chứ không nhớ một câu hỏi.</td><td>FR-06</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-07</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có câu hỏi ngoài phạm vi kèm đáp án "không có thông tin" để mô hình học không bịa.</td><td>FR-07</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-07</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có câu hỏi ngoài phạm vi kèm đáp án "không có thông tin" để đo tỷ lệ từ chối và kiểm thử quy tắc từ chối của lớp ứng dụng (D-20).</td><td>FR-07</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-08</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy mô hình trả lời đúng các fact bịa ở cả 4 dạng nguồn để tin rằng nó học từ dữ liệu của mình.</td><td>FR-08</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-09</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn duyệt mẫu cặp hỏi-đáp để cặp sai không vào tập train.</td><td>FR-09</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-10</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn tách bộ eval theo nhóm cách hỏi để điểm đo được khả năng nhớ thông tin chứ không đo việc mô hình đoán.</td><td>FR-10</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-11</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn pretrain tiếp trên kho tài liệu sạch để mô hình nạp kiến thức doanh nghiệp.</td><td>FR-11</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-12</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn train hỏi-đáp để mô hình trả lời kèm nguồn và biết từ chối.</td><td>FR-12</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-12</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn train hỏi-đáp để mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20).</td><td>FR-12</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-13</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn lưu checkpoint và adapter ra ngoài phiên để không mất công khi phiên Kaggle hết.</td><td>FR-13</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-14</span></td><td>Là <b>người giao việc</b>, tôi muốn xem điểm mô hình gốc và mô hình đã train trên cùng bộ eval để biết training có tác dụng.</td><td>FR-14, FR-15</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-15</span></td><td>Là <b>người giao việc</b>, tôi muốn có tỷ lệ câu trả lời có nguồn kiểm chứng được để tin câu trả lời.</td><td>FR-16</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-16</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nén mô hình xuống INT8 và INT4 và so chất lượng để chọn bản chạy nhẹ mà vẫn đủ tốt.</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-15</span></td><td>Là <b>người giao việc</b>, tôi muốn theo dõi tỷ lệ câu trả lời có nguồn kiểm chứng được để biết mô hình trích nguồn tốt đến đâu (chỉ số theo dõi, D-21).</td><td>FR-16</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-16</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nén mô hình xuống Q8_0, Q4_K_M và Q2_K và so chất lượng với FP16 để chọn bản chạy nhẹ mà vẫn đủ tốt (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-17</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn gọi mô hình qua endpoint kiểu OpenAI để cắm vào ứng dụng mà không viết mã riêng.</td><td>FR-18</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-18</span></td><td>Là <b>người giao việc</b>, tôi muốn mô hình luôn theo RULES và POLICY để câu trả lời nhất quán và an toàn.</td><td>FR-19</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-19</span></td><td>Là <b>người dùng cuối</b>, tôi muốn câu trả lời kèm nguồn, hoặc được báo "không có thông tin", để tôi tự kiểm tra và không bị đánh lừa.</td><td>FR-20</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-18</span></td><td>Là <b>người giao việc</b>, tôi muốn mọi yêu cầu có RULES và POLICY, và lớp ứng dụng áp các quy tắc đó (D-20), để câu trả lời nhất quán và an toàn.</td><td>FR-19</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-19</span></td><td>Là <b>người dùng cuối</b>, tôi muốn nhận câu trả lời tự nhiên, kèm trích dẫn khi có, hoặc được báo "không có thông tin", để dùng được ngay mà không bị đánh lừa.</td><td>FR-20</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-20</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có sổ ghi mỗi lần chạy để người khác chạy lại được.</td><td>FR-21</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-21</span></td><td>Là <b>người giao việc</b>, tôi muốn có báo cáo về train MoE và nén BitNet để biết hướng mở rộng.</td><td>FR-22</td><td><span class="b b-gray">Could</span></td><td>2</td></tr>
+  <tr><td><span class="id">US-21</span></td><td>Là <b>người giao việc</b>, tôi muốn có báo cáo đo thử một mô hình MoE nhỏ có sẵn (không tự train) và về BitNet 1.58 để biết hướng mở rộng (D-26, chờ Q-06).</td><td>FR-22</td><td><span class="b b-gray">Could</span></td><td>2</td></tr>
   <tr><td><span class="id">US-22</span></td><td>Là <b>người dùng cuối</b>, tôi muốn nguồn luôn có định dạng cố định để tìm lại được tài liệu gốc.</td><td>FR-23</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-23</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn diễn đạt lại mỗi đoạn nguồn nhiều lần trước khi pretrain để mô hình nhớ được fact chứ không chỉ một câu chữ.</td><td>FR-24</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-24</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy điểm RAG baseline cạnh điểm mô hình đã train để biết bỏ RAG mất bao nhiêu chất lượng.</td><td>FR-25</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-blue">Could</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-gray">Could</span></td><td>1</td></tr>
   <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-27</span></td><td>Là <b>người dùng cuối</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời tiếng Việt, kèm nguồn dạng mã tiếng Anh bấm ra được tài liệu gốc, để dùng bằng ngôn ngữ của mình mà vẫn kiểm chứng được.</td><td>FR-28</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
 </table>

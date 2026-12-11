@@ -13,14 +13,14 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Viết sau cùng, đặt lên đầu. 3–4 câu đủ để nhà tài trợ quyết định: vấn đề, giải pháp, lợi ích, điều cần duyệt.</p>
 </div>
-<div class="callout">Doanh nghiệp muốn một mô hình ngôn ngữ (LLM) biết kiến thức nội bộ, cắm vào ứng dụng nào cũng hỏi đáp được. Yêu cầu khó nhất: <b>câu trả lời phải đúng, không bịa, và chứng minh được bằng nguồn</b>, giống NotebookLM. Dự án R&amp;D này xây quy trình làm ra mô hình đó: nhận kiến thức ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu), làm sạch và gắn nguồn cho từng đoạn, nạp kiến thức vào mô hình mở bằng pretrain tiếp rồi train hỏi-đáp (LoRA) trên Kaggle, đo bằng bộ kiểm tra nguồn tự động, nén (quantization) rồi phục vụ qua một endpoint. <b>Kiến thức nằm sẵn trong mô hình; lúc trả lời không dùng RAG hay cơ sở dữ liệu vector.</b> Dữ liệu mẫu là GitLab Handbook công khai. Mục đích là nắm vững cách làm, không cần mô hình tốt nhất. Chi phí ở mục 7. <b>Cần duyệt:</b> phạm vi đợt 1 (mục 5) và phương án B (mục 6).</div>
+<div class="callout">Doanh nghiệp muốn một mô hình ngôn ngữ (LLM) biết kiến thức nội bộ, cắm vào ứng dụng nào cũng hỏi đáp được. Theo yêu cầu giao việc (EL-2), <b>phần khó nhất là dữ liệu doanh nghiệp và việc làm sạch đầu vào/đầu ra</b>, không phải code train. Dự án R&amp;D này xây quy trình làm ra mô hình đó: nhận kiến thức ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu), làm sạch và gắn nguồn cho từng đoạn, nạp kiến thức vào mô hình mở bằng pretrain tiếp rồi train hỏi-đáp bằng LoRA (chỉ train thêm một lớp phụ nhỏ) trên Kaggle, nén (quantization) rồi phục vụ qua một endpoint (địa chỉ API để ứng dụng gọi). <b>Phân vai (D-20):</b> mô hình chỉ cần nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt; lớp ứng dụng kiểm trích dẫn, từ chối câu ngoài phạm vi và áp quy tắc. <b>Kiến thức nằm sẵn trong mô hình; lúc trả lời không dùng RAG (tra tài liệu rồi mới trả lời) hay cơ sở dữ liệu vector.</b> Dữ liệu mẫu là GitLab Handbook công khai. Mục đích là nắm vững cách làm, không cần mô hình tốt nhất. Chi phí ở mục 7. Hiện trạng đã đo và kế hoạch tới mô hình dùng được: xem <a href="16-plan-to-real-model.html">16</a>. <b>Cần duyệt:</b> phạm vi đợt 1 (mục 5), phương án B (mục 6), ngưỡng đạt (Q-03), dữ liệu thật (Q-05), MoE (Q-06).</div>
 
 <h2>2. Bối cảnh (Background)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>2–4 câu: khách hàng là ai, vận hành ra sao, vì sao dự án xuất hiện lúc này. Chưa nêu giải pháp.</p>
 </div>
 <p>Doanh nghiệp muốn có một mô hình LLM riêng, trả lời được câu hỏi về kiến thức của doanh nghiệp khi cắm vào các ứng dụng. Người được giao nghiên cứu cần hiểu tường tận cách xây dựng mô hình đó.</p>
-<p>Kiến thức của doanh nghiệp nằm ở nhiều dạng: văn bản, tệp markdown, PDF, bảng và cơ sở dữ liệu. Báo cáo này dùng <b>GitLab Handbook</b> (công khai, giấy phép CC BY-SA 4.0) làm dữ liệu mẫu để chứng minh quy trình.</p>
+<p>Kiến thức của doanh nghiệp nằm ở nhiều dạng: văn bản, tệp markdown, PDF, bảng và cơ sở dữ liệu. Báo cáo này dùng <b>GitLab Handbook</b> (công khai; giấy phép ghi là CC BY-SA 4.0 nhưng <b>chưa xác nhận từ nguồn chính thức</b>, chỉ dùng nội bộ cho tới khi xác nhận, xem <a href="12-decision-log.html#rui-ro">12 · Rủi ro</a>) làm dữ liệu mẫu để chứng minh quy trình.</p>
 
 <h2>3. Vấn đề (Problem statement)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -31,8 +31,8 @@
   <li><b>Ai gặp:</b> người dùng ứng dụng nội bộ cần hỏi đáp về quy định, quy trình, sản phẩm của doanh nghiệp; người được giao R&amp;D.</li>
   <li><b>Đang xoay xở:</b> chưa có. Giả định: hiện hỏi người hoặc tra tài liệu thủ công.</li>
   <li><b>Cái giá:</b> trả lời sai hoặc bịa dẫn tới làm sai quy định. Chưa đo được; cần xác nhận với người giao việc.</li>
-  <li><b>Khó nhất 1:</b> mô hình phải trả lời đúng, không bịa, và mọi câu trả lời phải chỉ ra được nguồn để người dùng tự kiểm tra.</li>
-  <li><b>Khó nhất 2:</b> dữ liệu doanh nghiệp ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu) và việc làm sạch đầu vào, đầu ra để train. Phần chạy train có công cụ mã nguồn mở hỗ trợ sẵn.</li>
+  <li><b>Khó nhất 1 (theo EL-2):</b> dữ liệu doanh nghiệp ở nhiều định dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu) và việc làm sạch đầu vào, đầu ra để train, kể cả lọc dữ liệu cá nhân và bỏ trùng lặp (BRL-17). Phần chạy train có công cụ mã nguồn mở hỗ trợ sẵn.</li>
+  <li><b>Khó nhất 2:</b> mô hình phải nhớ đúng kiến thức và trả lời tự nhiên. Việc chỉ ra nguồn và từ chối câu ngoài phạm vi do lớp ứng dụng kiểm (D-20).</li>
 </ul>
 
 <h2>4. Mục tiêu kinh doanh (Business objectives)</h2>
@@ -41,13 +41,13 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Mục tiêu (Objective)</th><th>Thước đo (Measure)</th><th>Hiện tại (Baseline)</th><th>Chỉ tiêu (Target)</th></tr>
-  <tr><td><span class="id">OBJ-1</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp</td><td>Tỷ lệ câu đúng trên bộ eval giữ riêng (cỡ và cách chấm ở BRL-03, BRL-13)</td><td>Chưa đo; đo trên mô hình gốc ở bước đầu</td><td>Theo BRL-04 (đề xuất, chờ duyệt)</td></tr>
-  <tr><td><span class="id">OBJ-2</span></td><td>Câu trả lời chứng minh được bằng nguồn</td><td>Tỷ lệ câu trả lời có nguồn trích dẫn tồn tại trong tài liệu và đoạn đó thật sự ủng hộ câu trả lời (kiểm tra tự động bằng kho tài liệu chỉ lúc đánh giá, không dùng khi trả lời; duyệt mẫu bằng tay)</td><td>0% (mô hình gốc không trích nguồn)</td><td>Theo BRL-05 (đề xuất)</td></tr>
-  <tr><td><span class="id">OBJ-3</span></td><td>Không bịa</td><td>(a) Tỷ lệ câu ngoài phạm vi được trả lời "không có thông tin"; (b) tỷ lệ câu trả lời chứa khẳng định không có trong nguồn</td><td>Chưa đo</td><td>Theo BRL-06 (đề xuất)</td></tr>
-  <tr><td><span class="id">OBJ-4</span></td><td>Chứng minh mô hình học từ dữ liệu của mình</td><td>Tỷ lệ đúng trên các fact bịa (số lượng ở BRL-07; mô hình gốc chưa từng thấy), đặt ở cả 4 dạng nguồn</td><td>Khoảng 0% (ước tính)</td><td>Theo BRL-07 (đề xuất)</td></tr>
-  <tr><td><span class="id">OBJ-5</span></td><td>Nhận được nhiều định dạng nguồn</td><td>Số định dạng nạp vào pipeline và gắn được nguồn (tệp, trang/mục, dòng/bản ghi)</td><td>0</td><td>4: văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
+  <tr><td><span class="id">OBJ-1</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp</td><td><b>Chỉ số chính (D-21):</b> tỷ lệ câu đúng trên các cách hỏi giữ riêng về Handbook thật (cỡ và cách chấm ở BRL-03, BRL-13); kèm tỷ lệ trả lời bằng tiếng Việt (BRL-15) và phép thử trò chuyện (BRL-16)</td><td>Chưa đo trên Handbook thật. Mọi số đã có chỉ trên 100 fact bịa theo mẫu (xem OBJ-4)</td><td>Theo BRL-04 (đề xuất ≥70%, chờ Q-03)</td></tr>
+  <tr><td><span class="id">OBJ-2</span></td><td>Câu trả lời chứng minh được bằng nguồn</td><td><b>Chỉ số theo dõi, không chặn nghiệm thu (D-21).</b> Tỷ lệ câu trả lời có nguồn trích dẫn tồn tại trong tài liệu và đoạn đó thật sự ủng hộ câu trả lời. Lớp ứng dụng kiểm mã trích dẫn lúc chạy (tra mã đoạn, không đưa tài liệu vào câu hỏi nên không phải RAG, D-20); eval đo để báo cáo; duyệt mẫu bằng tay</td><td>0% (mô hình gốc không trích nguồn)</td><td>Theo BRL-05 (theo dõi)</td></tr>
+  <tr><td><span class="id">OBJ-3</span></td><td>Không bịa</td><td><b>Chỉ số theo dõi, không chặn (D-21); lớp ứng dụng xử lý từ chối (D-20).</b> (a) Tỷ lệ câu ngoài phạm vi được trả lời "không có thông tin"; (b) tỷ lệ câu trả lời chứa khẳng định không có trong nguồn</td><td>Chưa đo</td><td>Theo BRL-06 (theo dõi)</td></tr>
+  <tr><td><span class="id">OBJ-4</span></td><td>Chứng minh mô hình học từ dữ liệu của mình</td><td>Tỷ lệ đúng trên các fact bịa (số lượng ở BRL-07; mô hình gốc chưa từng thấy), đặt ở cả 4 dạng nguồn</td><td>Đo: mô hình gốc 5% (spike 1, 20 fact); mức may rủi (đoán bừa) 16,4%; train 1 đạt 12%; cấu hình tốt nhất tới nay 93,3% (curve-1, 120 câu, 1 seed). Chi tiết ở 14 và 16</td><td>Theo BRL-07 (đề xuất)</td></tr>
+  <tr><td><span class="id">OBJ-5</span></td><td>Nhận được nhiều định dạng nguồn</td><td>Số định dạng nạp vào pipeline và gắn được nguồn (tệp, trang/mục, dòng/bản ghi)</td><td>4 trên dữ liệu mẫu (613 đoạn, 477 dùng được); dữ liệu thật chưa có (Q-05)</td><td>4: văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
   <tr><td><span class="id">OBJ-6</span></td><td>Nắm và tái dùng được quy trình</td><td>Số lần người khác chạy lại pipeline từ tài liệu và ra kết quả tương đương</td><td>0</td><td>1 lần thành công</td></tr>
-  <tr><td><span class="id">OBJ-7</span></td><td>Nén mô hình mà giữ chất lượng</td><td>Chênh điểm eval giữa bản INT4 và bản gốc</td><td>Chưa đo</td><td>Theo BRL-08 (đề xuất)</td></tr>
+  <tr><td><span class="id">OBJ-7</span></td><td>Nén mô hình mà giữ chất lượng</td><td>Chênh điểm eval giữa các mức nén (Q8_0, Q4_K_M, Q2_K) và bản FP16 (D-25, chờ SH-01)</td><td>Chưa đo; mới có bản Q4_K_M</td><td>Theo BRL-08 (đề xuất)</td></tr>
 </table>
 
 <h2 id="pham-vi">5. Phạm vi (Scope)</h2>
@@ -62,9 +62,10 @@
       <li>Làm sạch, chuẩn hóa đầu vào/đầu ra, sinh và duyệt cặp hỏi-đáp có kèm nguồn, tách bộ eval</li>
       <li>Dữ liệu mẫu: GitLab Handbook (mảng HR và chính sách), một phần xuất sang PDF và bảng, cộng fact bịa đặt ở cả 4 dạng nguồn</li>
       <li>Nạp kiến thức vào mô hình: pretrain tiếp (continued pretraining) trên kho tài liệu sạch, rồi train cặp hỏi-đáp (SFT). Dùng LoRA/QLoRA và công cụ mở có sẵn (đã chốt Unsloth, xem 6b), chạy trên Kaggle</li>
-      <li>Mô hình học cách trả lời kèm nguồn và từ chối khi không biết</li>
-      <li>Bộ kiểm tra nguồn tự động, chỉ dùng lúc đánh giá: tra nguồn mô hình trích trong kho tài liệu và kiểm tra đoạn đó ủng hộ câu trả lời. Lúc chạy thật, mô hình tự trả lời, không tra tài liệu</li>
-      <li>Quantization sau train: INT8 và INT4 (GPTQ hoặc AWQ cho 4-bit; GGUF cho Ollama, ví dụ Q8_0 và Q4_K_M), so chất lượng với bản gốc</li>
+      <li>Mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-19, D-20)</li>
+      <li>Bộ kiểm tra nguồn tự động: tra mã trích dẫn trong kho đoạn và kiểm tra đoạn đó ủng hộ câu trả lời. Dùng lúc đánh giá (chỉ số theo dõi) và ở lớp ứng dụng lúc chạy, cùng việc từ chối câu ngoài phạm vi và áp quy tắc (D-20). Không đưa tài liệu vào câu hỏi</li>
+      <li>Lọc dữ liệu cá nhân (PII) và bỏ trùng lặp trước khi train (BRL-17, chưa làm)</li>
+      <li>Quantization sau train: so chất lượng các mức GGUF Q8_0, Q4_K_M, Q2_K với bản FP16 (D-25, chờ SH-01; hiện mới có Q4_K_M, chưa so). GPTQ/AWQ để sau (D-15)</li>
       <li>Đánh giá, endpoint kiểu OpenAI (Ollama hoặc vLLM), system prompt RULES và POLICY</li>
       <li>Bảng thử nghiệm (W-03): trang web cục bộ để người thử hỏi, so sánh với mô hình gốc và chạy bộ thử nhanh</li>
       <li>Tài liệu pipeline</li>
@@ -75,7 +76,7 @@
     <ul class="mb-0">
       <li>Dữ liệu thật của doanh nghiệp (chạy lại pipeline)</li>
       <li>OCR cho PDF dạng ảnh quét</li>
-      <li>Nghiên cứu fine-tune MoE trên một mô hình MoE nhỏ có sẵn</li>
+      <li>Nghiên cứu MoE: đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4 (D-26, chờ SH-01, Q-06)</li>
       <li>Nghiên cứu BitNet 1.58-bit (cần train theo kiểu riêng, không nén thẳng từ mô hình có sẵn)</li>
       <li>Pretrain bản thu nhỏ để hiểu quy trình</li>
     </ul>
@@ -88,7 +89,7 @@
       <li>Train MoE từ đầu</li>
       <li>Mô hình đặc (dense) trên 8 tỷ tham số</li>
       <li>Giao diện ứng dụng cho người dùng cuối (task riêng, chỉ cần endpoint). Ngoại lệ: bảng thử nghiệm W-03 cho người thử (D-16)</li>
-      <li>Đưa dữ liệu nhạy cảm của doanh nghiệp lên Kaggle</li>
+      <li>Đưa dữ liệu nhạy cảm của doanh nghiệp lên Kaggle hay Colab</li>
     </ul>
   </div>
 </div>
@@ -100,7 +101,7 @@
 <table>
   <tr><th>Phương án (Option)</th><th>Mô tả (Description)</th><th>Chi phí (Cost)</th><th>Mức phù hợp (Fit)</th><th>Kết luận (Outcome)</th></tr>
   <tr><td>A. Giữ nguyên: dùng mô hình gốc + system prompt</td><td>Không train, chỉ viết prompt</td><td>Không</td><td>Mô hình không biết kiến thức riêng, không đạt mục tiêu</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
-  <tr><td>B. Mô hình mở + pretrain kiến thức doanh nghiệp + LoRA, trả lời kèm nguồn</td><td>Chuỗi: mô hình gốc → pretrain tiếp trên kho tài liệu → train hỏi-đáp → system prompt (RULES + POLICY). Kiến thức nằm trong mô hình. Mô hình trích nguồn; bộ kiểm tra tự động đối chiếu nguồn trích với kho tài liệu lúc đánh giá. Nén INT8/INT4 để chạy nhẹ</td><td>Xem mục 7</td><td>Đúng yêu cầu "tự trả lời", làm được trên Kaggle. Hạn chế: mô hình vẫn có thể trích nguồn sai và không thể đảm bảo tuyệt đối; mức sai được đo và báo cáo ở OBJ-2 và OBJ-3</td><td><span class="b b-amber">Đề xuất chọn (Proposed)</span></td></tr>
+  <tr><td>B. Mô hình mở + pretrain kiến thức doanh nghiệp + LoRA, trả lời kèm nguồn</td><td>Chuỗi: mô hình gốc → pretrain tiếp trên kho tài liệu → train hỏi-đáp → system prompt (RULES + POLICY). Kiến thức nằm trong mô hình. Mô hình nhớ và trả lời tự nhiên; lớp ứng dụng kiểm mã trích dẫn với kho đoạn, từ chối câu ngoài phạm vi và áp quy tắc (D-20). Nén (Q8_0, Q4_K_M, Q2_K) để chạy nhẹ</td><td>Xem mục 7</td><td>Đúng yêu cầu "tự trả lời", làm được trên Kaggle. Hạn chế: mô hình vẫn có thể nhớ sai hoặc trích nguồn sai và không thể đảm bảo tuyệt đối; mức sai được đo và báo cáo ở OBJ-2 và OBJ-3 (chỉ số theo dõi)</td><td><span class="b b-amber">Đề xuất chọn (Proposed)</span></td></tr>
   <tr><td>C. RAG (mô hình + truy xuất tài liệu)</td><td>Tìm đoạn tài liệu liên quan rồi trả lời từ đoạn đó</td><td>Xem mục 7</td><td>Chứng minh nguồn chắc hơn, nhưng kiến thức không nằm trong mô hình, trái yêu cầu của người giao việc</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
   <tr><td>D. Pretrain từ đầu</td><td>Train mô hình mới từ dữ liệu thô</td><td>Rất cao</td><td>Quá sức với Kaggle miễn phí</td><td><span class="b b-red">Loại (Rejected)</span></td></tr>
 </table>
@@ -112,25 +113,26 @@
 <pre class="mermaid" data-alt="Công nghệ dùng ở từng bước từ tài liệu đến endpoint">
 flowchart LR
   A["Tài liệu doanh nghiệp<br/>markdown, PDF, bảng, SQLite"] --> B["Làm sạch và gắn nguồn<br/>Python: pdfplumber, csv, sqlite3"]
-  B --> C["Sinh hỏi-đáp và bộ eval<br/>mô hình mở ~14B chạy bằng vLLM"]
-  C --> D["Train trên Kaggle (GPU T4, miễn phí)<br/>Unsloth + LoRA trên Qwen3-4B-Base"]
-  D --> E["Đổi định dạng và nén<br/>llama.cpp: GGUF Q8_0, Q4_K_M"]
+  B --> C["Sinh hỏi-đáp và bộ eval<br/>Qwen3-14B 4-bit qua Unsloth"]
+  C --> D["Train trên Kaggle hoặc Colab (GPU T4, miễn phí)<br/>Unsloth + LoRA trên Qwen3-4B-Base"]
+  D --> E["Đổi định dạng và nén<br/>llama.cpp: GGUF Q8_0, Q4_K_M, Q2_K"]
   E --> F["Phục vụ trên máy bạn<br/>Ollama: API kiểu OpenAI"]
-  F --> G["Bảng thử nghiệm W-03<br/>trang web cục bộ"]
+  F --> G["Bảng thử nghiệm W-03<br/>app Next.js cục bộ"]
   F --> H["Ứng dụng nội bộ<br/>gọi API"]
 </pre>
 <table>
   <tr><th>Việc cần làm</th><th>Công nghệ</th><th>Chạy ở đâu</th><th>Chi phí</th></tr>
   <tr><td>Nạp và làm sạch dữ liệu</td><td>Python (pdfplumber, csv, sqlite3)</td><td>Máy bạn hoặc Kaggle</td><td>Miễn phí</td></tr>
   <tr><td>Mô hình để dạy</td><td>Qwen3-4B-Base (Apache 2.0)</td><td>—</td><td>Miễn phí</td></tr>
-  <tr><td>Train (pretrain tiếp và SFT)</td><td>Unsloth + LoRA/QLoRA, fp16</td><td><b>Kaggle</b>, GPU Tesla T4</td><td>Miễn phí, có hạn mức giờ mỗi tuần</td></tr>
-  <tr><td>Sinh hỏi-đáp, chấm</td><td>Mô hình mở cỡ 14B chạy bằng vLLM</td><td>Kaggle (2 GPU)</td><td>Miễn phí</td></tr>
-  <tr><td>Đổi định dạng và nén</td><td>llama.cpp (qua Unsloth): GGUF Q8_0, Q4_K_M</td><td>Kaggle</td><td>Miễn phí</td></tr>
-  <tr><td>Chạy mô hình để hỏi đáp</td><td><b>Ollama</b> (mở file GGUF, tạo API kiểu OpenAI)</td><td><b>Máy bạn</b> (laptop 8 GB RAM, không GPU, chậm nhưng đủ thử)</td><td>Miễn phí</td></tr>
-  <tr><td>Giao diện thử</td><td>Trang web tĩnh (HTML, JavaScript), gọi API của Ollama</td><td>Máy bạn, trình duyệt</td><td>Miễn phí</td></tr>
+  <tr><td>Train (pretrain tiếp và SFT)</td><td>Unsloth + LoRA/QLoRA, fp16</td><td><b>Kaggle</b>, GPU Tesla T4; Colab T4 làm nơi chạy thêm (D-22)</td><td>Miễn phí; hạn mức giờ mỗi tuần <b>chưa kiểm</b></td></tr>
+  <tr><td>Sinh hỏi-đáp, chấm</td><td>Qwen3-14B (mô hình mở, D-13) nén 4-bit, chạy qua Unsloth (D-23)</td><td>Tiếng Anh trên Kaggle, tiếng Việt trên Colab</td><td>Miễn phí</td></tr>
+  <tr><td>Đổi định dạng và nén</td><td>llama.cpp (qua Unsloth): GGUF Q8_0, Q4_K_M, Q2_K (D-25)</td><td>Kaggle</td><td>Miễn phí</td></tr>
+  <tr><td>Chạy mô hình để hỏi đáp</td><td><b>Ollama</b> (mở file GGUF, tạo API kiểu OpenAI)</td><td><b>Máy bạn</b> (laptop 8 GB RAM, không GPU; tốc độ chưa đo)</td><td>Miễn phí</td></tr>
+  <tr><td>Giao diện thử</td><td>App Next.js (giao diện và API cùng dự án) gọi Ollama, tách và kiểm trích dẫn (D-18)</td><td>Máy bạn, trình duyệt</td><td>Miễn phí</td></tr>
   <tr><td>Lưu dữ liệu và adapter ngoài phiên</td><td>Kaggle Dataset, Hugging Face</td><td>Kaggle, Hugging Face</td><td>Miễn phí</td></tr>
 </table>
-<p><b>Ba điều dễ nhầm:</b> (1) Qwen là <i>mô hình</i>, Ollama là <i>phần mềm chạy mô hình</i>, hai thứ tách rời. (2) Kaggle chỉ dùng để <i>train</i>, không dùng để phục vụ hỏi đáp. (3) Không có API trả phí nào: mọi thứ chạy trên máy bạn hoặc Kaggle miễn phí. Lý do chọn và dự phòng ở <a href="14-tech-spike.html">14</a>; quyết định ở <a href="12-decision-log.html">12</a> (D-12 → D-15).</p>
+<p><b>Ba điều dễ nhầm:</b> (1) Qwen là <i>mô hình</i>, Ollama là <i>phần mềm chạy mô hình</i>, hai thứ tách rời. (2) Kaggle và Colab chỉ dùng để <i>train</i>, sinh hỏi-đáp và nén, không dùng để phục vụ hỏi đáp. (3) Không có API trả phí nào: mọi thứ chạy trên máy bạn, Kaggle hoặc Colab miễn phí. Lý do chọn và dự phòng ở <a href="14-tech-spike.html">14</a>; quyết định ở <a href="12-decision-log.html">12</a> (D-12 → D-18, D-22, D-23).</p>
+<p><b>Giới hạn GPU đã đo (D-22):</b> Kaggle cho tối đa 2 phiên GPU chạy cùng lúc mỗi tài khoản (lỗi đo được: "Maximum batch GPU session count of 2 reached"); hộp thoại xác minh của Kaggle ghi mỗi người một tài khoản, nên không dùng nhiều tài khoản; Colab T4 miễn phí dùng làm nơi chạy thêm. Thời gian chờ hàng đợi đo được từ 4 phút đến khoảng 1 giờ. Tốc độ train đo được khoảng 1,06 giây mỗi bước (lô 16 chuỗi ngắn); train 1 mất 30 phút, curve-1 mất 94 phút.</p>
 
 <h2 id="luong-cong-nghe">6c. Luồng từng giai đoạn: công nghệ và việc nó làm (Flow with technical terms)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -140,24 +142,33 @@ flowchart LR
 <div class="scroll"><table>
   <tr><th>Giai đoạn</th><th>Việc làm (nói thường)</th><th>Kỹ thuật và nó làm gì</th><th>Chạy ở</th><th>Cho ra</th></tr>
   <tr><td><b>0. Chuẩn bị nguồn</b></td><td>Lấy tài liệu mẫu, tự bịa thêm 100 thông tin mà mô hình chắc chắn chưa biết</td><td><b>Fact bịa</b>: thông tin tự đặt để chứng minh mô hình học từ dữ liệu của mình. Tên chương trình đặt kiểu lạ ("Zephyr wellness fund") để không trùng kiến thức sẵn có</td><td>Máy bạn</td><td>Tệp nguồn 4 dạng: markdown, PDF, bảng CSV, SQLite</td></tr>
-  <tr><td><b>1. Nạp và làm sạch</b></td><td>Cắt tài liệu thành đoạn nhỏ, ghi mỗi đoạn lấy từ đâu, bỏ rác và trùng</td><td><b>pdfplumber</b> đọc PDF kèm bảng; <b>chunk</b> (đoạn) mang <b>trích dẫn</b> dạng <span class="mono">[pdf:hb-pto#p4]</span>; làm sạch bằng quy tắc ghi lại</td><td>Máy bạn</td><td><span class="mono">chunks.jsonl</span> (613 đoạn)</td></tr>
-  <tr><td><b>2. Hỏi-đáp và bộ đề</b></td><td>Tạo bài tập có đáp án, giữ riêng một phần làm đề thi</td><td><b>Cặp hỏi-đáp</b> sinh từ mỗi đoạn, mỗi thông tin hỏi nhiều cách (<b>diễn đạt lại</b>). <b>Bộ eval</b>: cách hỏi giữ riêng, mô hình không được học trước. Câu <b>ngoài phạm vi</b> có đáp án "không có thông tin" để dạy không bịa</td><td>Máy bạn; với tài liệu thật cần mô hình ~14B chạy bằng <b>vLLM</b> trên Kaggle</td><td><span class="mono">qa.jsonl</span> (810 cặp, 355 câu thi), <span class="mono">pretrain.jsonl</span></td></tr>
+  <tr><td><b>1. Nạp và làm sạch</b></td><td>Cắt tài liệu thành đoạn nhỏ, ghi mỗi đoạn lấy từ đâu, bỏ rác</td><td><b>pdfplumber</b> đọc PDF kèm bảng; <b>chunk</b> (đoạn) mang <b>trích dẫn</b> dạng <span class="mono">[pdf:hb-pto#p4]</span>; làm sạch bằng quy tắc ghi lại. <b>Chưa có</b> bước lọc dữ liệu cá nhân (PII) và bỏ trùng lặp (dedup) (BRL-17)</td><td>Máy bạn</td><td><span class="mono">chunks.jsonl</span> (613 đoạn, 477 dùng được để sinh hỏi-đáp)</td></tr>
+  <tr><td><b>2. Hỏi-đáp và bộ đề</b></td><td>Tạo bài tập có đáp án, giữ riêng một phần làm đề thi</td><td><b>Cặp hỏi-đáp</b> sinh từ mỗi đoạn, mỗi thông tin hỏi nhiều cách (<b>diễn đạt lại</b>). <b>Bộ eval</b>: cách hỏi giữ riêng, mô hình không được học trước. Câu <b>ngoài phạm vi</b> giữ trong bộ eval để theo dõi; việc từ chối do lớp ứng dụng (D-20)</td><td>Fact bịa: máy bạn. Handbook thật: <b>Qwen3-14B</b> nén 4-bit qua Unsloth, tiếng Anh trên Kaggle, tiếng Việt trên Colab (D-23)</td><td><span class="mono">qa.jsonl</span> (fact bịa của train 1: 810 cặp, 355 câu thi), <span class="mono">pretrain.jsonl</span>; Handbook thật: hỏi-đáp từ 477 đoạn (P1 ở 16)</td></tr>
   <tr><td><b>3. Đo mốc</b></td><td>Cho mô hình gốc chưa học làm đề thi để biết điểm xuất phát</td><td><b>Mô hình gốc (base model)</b> = Qwen3-4B-Base, 4 tỷ tham số. <b>RAG baseline</b> chỉ để so sánh lúc chấm, không dùng khi trả lời (D-07)</td><td>Kaggle</td><td>Điểm mốc</td></tr>
-  <tr><td><b>4a. Pretrain tiếp</b></td><td>Cho mô hình đọc tài liệu công ty để nạp kiến thức</td><td><b>Continued pretraining</b>: học tiếp trên văn bản thô. Dùng <b>LoRA/QLoRA</b>: không sửa 4 tỷ tham số gốc mà gắn thêm một lớp nhỏ (<b>adapter</b>) để học, nên GPU nhỏ chịu được; QLoRA nén mô hình gốc xuống 4-bit trong lúc học. Công cụ <b>Unsloth</b>, độ chính xác <b>fp16</b> (T4 không có BF16)</td><td>Kaggle, GPU <b>Tesla T4</b></td><td>Adapter (khoảng 540 MB)</td></tr>
-  <tr><td><b>4b. SFT</b></td><td>Luyện trả lời bằng bài tập: có đáp án đúng, có trích dẫn, có câu từ chối</td><td><b>SFT (supervised fine-tuning)</b>: học từ cặp câu hỏi và đáp án mẫu. Cùng adapter LoRA, học tiếp</td><td>Kaggle</td><td>Adapter cập nhật</td></tr>
-  <tr><td><b>5. Đánh giá</b></td><td>Cho làm đề thi chưa từng thấy, chấm điểm, so với mốc</td><td>Các tỷ lệ: <b>đúng</b>, <b>từ chối đúng</b>, <b>từ chối nhầm</b>, <b>bịa</b>, <b>nguồn kiểm chứng được</b>; kèm <b>khoảng tin cậy</b> vì mẫu nhỏ. Bộ <b>kiểm nguồn</b>: tra mã trích dẫn trong kho đoạn</td><td>Kaggle</td><td>Báo cáo eval (JSON, HTML)</td></tr>
-  <tr><td><b>6. Nén</b></td><td>Gộp phần học thêm vào mô hình gốc rồi nén cho nhẹ</td><td><b>Gộp adapter (merge)</b>; <b>quantization</b> xuống INT8 và INT4; <b>llama.cpp</b> xuất định dạng <b>GGUF</b> (Q8_0, Q4_K_M) mà Ollama đọc được</td><td>Kaggle</td><td>Một tệp GGUF, khoảng 2–3 GB</td></tr>
-  <tr><td><b>7. Phục vụ</b></td><td>Mở mô hình thành dịch vụ để ứng dụng gọi vào</td><td><b>Ollama</b>: phần mềm chạy tệp GGUF và mở <b>API kiểu OpenAI</b> (<span class="mono">/v1/chat/completions</span>). <b>System prompt</b> (RULES và POLICY) gắn sẵn vào mọi câu hỏi</td><td>Máy bạn (CPU, 8 GB RAM)</td><td>Endpoint chạy được</td></tr>
-  <tr><td><b>Giao diện thử</b></td><td>Trang web để hỏi, rê chuột vào số trích dẫn xem nguyên văn đoạn nguồn</td><td>Trang web tĩnh (HTML, JavaScript) gọi API của Ollama; tra <span class="mono">chunks.jsonl</span> để hiển thị đoạn gốc (W-03)</td><td>Máy bạn, trình duyệt</td><td>Bảng thử nghiệm</td></tr>
+  <tr><td><b>4a. Pretrain tiếp</b></td><td>Cho mô hình đọc tài liệu công ty để nạp kiến thức</td><td><b>Continued pretraining</b>: học tiếp trên văn bản thô. Dùng <b>LoRA/QLoRA</b>: không sửa 4 tỷ tham số gốc mà gắn thêm một lớp nhỏ (<b>adapter</b>) để học, nên GPU nhỏ chịu được; QLoRA nén mô hình gốc xuống 4-bit trong lúc học. Công cụ <b>Unsloth</b>, độ chính xác <b>fp16</b> (T4 không có BF16)</td><td>Kaggle hoặc Colab, GPU <b>Tesla T4</b></td><td>Adapter (khoảng 540 MB, ước tính)</td></tr>
+  <tr><td><b>4b. SFT</b></td><td>Luyện trả lời bằng bài tập: có đáp án đúng, trả lời tự nhiên bằng tiếng Việt</td><td><b>SFT (supervised fine-tuning)</b>: học từ cặp câu hỏi và đáp án mẫu. Cùng adapter LoRA, học tiếp</td><td>Kaggle</td><td>Adapter cập nhật</td></tr>
+  <tr><td><b>5. Đánh giá</b></td><td>Cho làm đề thi chưa từng thấy, chấm điểm, so với mốc</td><td><b>Chỉ số chính (D-21):</b> <b>đúng</b> trên cách hỏi giữ riêng về Handbook, tỷ lệ trả lời <b>tiếng Việt</b>, phép thử <b>trò chuyện</b> (BRL-16). <b>Theo dõi, không chặn:</b> <b>từ chối đúng</b>, <b>từ chối nhầm</b>, <b>bịa</b>, <b>nguồn kiểm chứng được</b>. Kèm <b>khoảng tin cậy</b> vì mẫu nhỏ. Bộ <b>kiểm nguồn</b>: tra mã trích dẫn trong kho đoạn</td><td>Kaggle</td><td>Báo cáo eval (JSON, HTML)</td></tr>
+  <tr><td><b>6. Nén</b></td><td>Gộp phần học thêm vào mô hình gốc rồi nén cho nhẹ</td><td><b>Gộp adapter (merge)</b>; <b>quantization</b> xuống các mức Q8_0 (8-bit), Q4_K_M (~4-bit), Q2_K (~2-bit); <b>llama.cpp</b> xuất định dạng <b>GGUF</b> mà Ollama đọc được. So chất lượng các mức với FP16 (D-25, chờ SH-01)</td><td>Kaggle</td><td>Tệp GGUF; bản Q4_K_M khoảng 2–3 GB (ước tính)</td></tr>
+  <tr><td><b>7. Phục vụ</b></td><td>Mở mô hình thành dịch vụ để ứng dụng gọi vào</td><td><b>Ollama</b>: phần mềm chạy tệp GGUF và mở <b>API kiểu OpenAI</b> (<span class="mono">/v1/chat/completions</span>). <b>System prompt</b> (RULES và POLICY) gắn sẵn vào mọi câu hỏi; kiểm trích dẫn, từ chối và quy tắc do lớp ứng dụng (D-20)</td><td>Máy bạn (CPU, 8 GB RAM)</td><td>Endpoint chạy được</td></tr>
+  <tr><td><b>Giao diện thử</b></td><td>Trang web để hỏi, rê chuột vào số trích dẫn xem nguyên văn đoạn nguồn</td><td>App Next.js gọi API của Ollama, tách và kiểm trích dẫn; tra <span class="mono">chunks.jsonl</span> để hiển thị đoạn gốc (W-03, D-18)<td>Máy bạn, trình duyệt</td><td>Bảng thử nghiệm</td></tr>
 </table></div>
-<p><b>Chỉ có giai đoạn 3 đến 6 cần GPU</b> nên chạy trên Kaggle; giai đoạn 0 đến 2 và 7 chạy trên máy bạn. Kết quả đo ở <a href="14-tech-spike.html">14 · mục 7b</a> (spike 1: nhớ được fact mới, từ 5% lên 85% trên 20 fact, 852 token/giây).</p>
+<p><b>Giai đoạn 2 với Handbook thật (sinh hỏi-đáp bằng Qwen3-14B) và giai đoạn 3 đến 6 cần GPU</b> nên chạy trên Kaggle hoặc Colab; giai đoạn 0, 1 và 7 chạy trên máy bạn.</p>
+<p><b>Kết quả đã đo</b> (chi tiết ở <a href="14-tech-spike.html">14 · mục 7b</a> và <a href="16-plan-to-real-model.html">16</a>):</p>
+<ul>
+  <li>Spike 1: nhớ được fact mới, từ 5% lên 85% trên 20 fact, 852 token/giây.</li>
+  <li>Train 1 (100 fact bịa + Handbook): <b>12%</b>, thấp hơn mức may rủi 16,4%.</li>
+  <li>Thí nghiệm tách từng yếu tố (ablation): chỉ đổi sang ít bước tối ưu (16 so với 336) cho 11,7% (E1); thêm Handbook, nhiều bước cho 85,8% (E2); ~26 lần nhìn mỗi fact, nhiều bước cho 60,8% (E4); Handbook, ít bước, ~26 lần nhìn cho 10,0% (E3b; đối chứng train 1: 12%). E3, E5, E6 đang chạy.</li>
+  <li>Curve-1: ~51 lần nhìn mỗi fact, nhiều bước cho 93,3% (120 câu chấm). Tốc độ học cố định 5e-4 làm train hỏng (3,3%).</li>
+  <li>Nhãn tiếng Việt và nhãn tiếng Anh: chưa thấy khác biệt rõ. 100% câu trả lời có tiếng Việt.</li>
+</ul>
+<p><b>Giới hạn:</b> mọi số trên chỉ đo trên 100 fact bịa theo mẫu, 1 seed (khoảng tin cậy khoảng ±4 đến 9 điểm). Kiến thức Handbook thật <b>chưa đo</b>. Train 2 đã hủy; cấu hình chọn theo curve và ablation (D-24).</p>
 
 <h2>7. Chi phí và lợi ích (Cost and benefit)</h2>
 <table>
   <tr><th>Hạng mục (Item)</th><th>Ước tính (Estimate)</th></tr>
-  <tr><td>Nền tảng train: Kaggle miễn phí (GPU 2×T4, hạn mức theo tuần, mỗi phiên tối đa 12 giờ)</td><td>0 đ. Hạn mức cần kiểm tra lại khi bắt đầu.</td></tr>
+  <tr><td>Nền tảng train: Kaggle miễn phí (GPU T4, 1 tài khoản, tối đa 2 phiên GPU cùng lúc, mỗi phiên tối đa 12 giờ) và Colab T4 miễn phí làm nơi chạy thêm (D-22)</td><td>0 đ. Hạn mức giờ mỗi tuần của Kaggle <b>chưa kiểm</b>.</td></tr>
   <tr><td>Công sức: 1 người, từ chọn mảng dữ liệu đến tài liệu pipeline</td><td>Chưa ước tính; cần người giao việc chốt thời gian</td></tr>
-  <tr><td>Dữ liệu mẫu: GitLab Handbook (CC BY-SA 4.0)</td><td>0 đ</td></tr>
+  <tr><td>Dữ liệu mẫu: GitLab Handbook (giấy phép ghi là CC BY-SA 4.0, chưa xác nhận từ nguồn chính thức)</td><td>0 đ</td></tr>
   <tr><td><b>Lợi ích (Benefit)</b></td><td><b>Không quy ra tiền.</b> Có quy trình và năng lực làm mô hình riêng cho doanh nghiệp.</td></tr>
 </table>
 
@@ -170,8 +181,8 @@ flowchart LR
   <tr><td>Duyệt proposal và phạm vi</td><td>Chưa chốt</td><td>Người giao việc trả lời các câu hỏi ở 03 và ký duyệt</td></tr>
   <tr><td>Chọn mảng dữ liệu, nạp 4 định dạng và gắn nguồn</td><td>Chưa chốt (đề xuất 1–2 tuần sau duyệt)</td><td>Mỗi đoạn tài liệu có mã nguồn truy được về tệp, trang/mục, dòng/bản ghi; quy tắc làm sạch được ghi lại</td></tr>
   <tr><td>Bộ cặp hỏi-đáp và bộ eval</td><td>Chưa chốt</td><td>Q&amp;A đã duyệt mẫu; bộ eval tách riêng, chưa lẫn vào dữ liệu train</td></tr>
-  <tr><td>Train LoRA, bộ kiểm tra nguồn và đánh giá</td><td>Chưa chốt</td><td>Có adapter, kết quả eval so với mô hình gốc, và tỷ lệ câu trả lời có nguồn kiểm chứng được</td></tr>
-  <tr><td>Quantization và phục vụ qua endpoint</td><td>Chưa chốt</td><td>Bản INT8 và INT4 chạy được; so chất lượng với bản gốc</td></tr>
+  <tr><td>Train LoRA, bộ kiểm tra nguồn và đánh giá</td><td>Chưa chốt</td><td>Có adapter, kết quả eval so với mô hình gốc theo chỉ số chính (D-21); tỷ lệ nguồn kiểm chứng được và từ chối ghi để theo dõi</td></tr>
+  <tr><td>Quantization và phục vụ qua endpoint</td><td>Chưa chốt</td><td>Các bản Q8_0, Q4_K_M, Q2_K chạy được; so chất lượng với bản FP16 (D-25)</td></tr>
   <tr><td>Tài liệu pipeline</td><td>Chưa chốt</td><td>Người khác chạy lại được</td></tr>
 </table>
 
@@ -201,6 +212,7 @@ flowchart LR
 <h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Cập nhật theo phân vai mô hình/lớp ứng dụng (D-20) và chỉ số (D-21): sửa tóm tắt, vấn đề (khó nhất là dữ liệu, theo EL-2), OBJ-1 đến OBJ-5, OBJ-7, phạm vi (PII/dedup BRL-17, mức nén D-25, MoE D-26), công nghệ (Qwen3-14B D-23, Next.js D-18, Kaggle/Colab D-22), kết quả đã đo (train 1, ablation, curve-1), giấy phép Handbook chưa xác nhận; liên kết tới 16. Mục 9 giữ nguyên là ảnh chụp lúc khởi động</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm mục 6c: luồng từng giai đoạn với tên kỹ thuật và việc nó làm</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm mục 6b: công nghệ sử dụng (sơ đồ và bảng, đã chốt ở 14)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Phạm vi: thêm bảng thử nghiệm W-03 (D-16); giao diện người dùng cuối vẫn ngoài phạm vi</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

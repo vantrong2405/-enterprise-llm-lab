@@ -73,3 +73,16 @@ def test_language_compliance_counts_only_vietnamese_questions(world):
     en = evaluate.metrics(evaluate.run(qa[:10], chunks, lambda q: "unknown"))
     assert "vi_language" not in en  # no Vietnamese questions, no language metric
     assert evaluate.is_vietnamese("Tôi không có thông tin. [md:abc#d]") and not evaluate.is_vietnamese("I don't have information. [md:abc#d]")
+
+
+def test_monitoring_metrics_do_not_gate_and_chat_sanity(world):
+    chunks, qa, _ = world
+    m = evaluate.metrics(evaluate.run(qa, chunks, lambda q: "It is about 12 days per year."))
+    assert {n for n, v in m.items() if not v["gate"]} == {"refusal_ok", "source_verifiable", "fabricated"}
+    assert m["accuracy"]["gate"] and "chat_sanity" not in m  # no chat questions, no chat metric
+    chat = [{"qa_id": f"c{i}", "qtype": "chat", "question": q, "answer": ""} for i, q in enumerate(["Xin chào!", "LoRA là gì?"])]
+    good = evaluate.metrics(evaluate.run(qa + chat, chunks, lambda q: "Chào bạn, tôi có thể giúp gì?" if q in ("Xin chào!", "LoRA là gì?") else "x"))
+    bad = evaluate.metrics(evaluate.run(qa + chat, chunks, lambda q: "250 USD per trip. [md:fab-handbook#x-y]"))
+    assert good["chat_sanity"]["value"] == 1 and bad["chat_sanity"]["value"] == 0 and not bad["chat_sanity"]["pass"]
+    assert good["accuracy"]["n"] == bad["accuracy"]["n"] == m["accuracy"]["n"]  # chat rows stay out of the other metrics
+    assert evaluate.chat_ok("Tôi có 2 câu hỏi", "Bạn cứ hỏi 2 câu.") and not evaluate.chat_ok("Chào", "")

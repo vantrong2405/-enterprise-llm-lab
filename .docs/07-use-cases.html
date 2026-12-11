@@ -77,8 +77,8 @@ flowchart LR
     <li>Người thực hiện chọn kho đoạn sạch.</li>
     <li>Hệ thống giữ riêng một số cách hỏi của mỗi thông tin làm bộ eval (BRL-03).</li>
     <li>Hệ thống sinh cặp hỏi-đáp kèm nguồn, nhiều cách hỏi cho mỗi thông tin.</li>
-    <li>Hệ thống sinh câu ngoài phạm vi kèm đáp án "không có thông tin".</li>
-    <li>Hệ thống thêm fact bịa ở văn bản, PDF và bảng (BRL-07).</li>
+    <li>Hệ thống sinh câu ngoài phạm vi kèm đáp án "không có thông tin", dùng để đo theo dõi và kiểm thử quy tắc từ chối của lớp ứng dụng (D-20).</li>
+    <li>Hệ thống thêm fact bịa ở cả 4 dạng: văn bản, markdown, PDF và bảng (BRL-07).</li>
     <li>Người thực hiện duyệt một mẫu cặp: chấp nhận hoặc loại (BRL-12).</li>
     <li>Hệ thống lưu tập train gồm các cặp đã chấp nhận.</li>
   </ol></td></tr>
@@ -101,53 +101,54 @@ flowchart LR
     <li>Người thực hiện chọn tập train và cấu hình, bấm chạy.</li>
     <li>Hệ thống chạy eval trên mô hình gốc để làm mốc.</li>
     <li>Hệ thống pretrain tiếp trên kho đoạn sạch (LoRA hoặc QLoRA).</li>
-    <li>Hệ thống train hỏi-đáp để mô hình học cách trả lời kèm nguồn và từ chối.</li>
+    <li>Hệ thống train hỏi-đáp để mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20).</li>
     <li>Hệ thống lưu checkpoint và adapter ra ngoài phiên (BRL-10).</li>
-    <li>Hệ thống chạy eval trên mô hình đã train và kiểm tra nguồn.</li>
-    <li>Hệ thống lập báo cáo so với ngưỡng BRL-04 đến BRL-07.</li>
+    <li>Hệ thống chạy eval trên mô hình đã train, phép thử trò chuyện (FR-30) và kiểm tra nguồn.</li>
+    <li>Hệ thống lập báo cáo: chỉ số chính so với ngưỡng (BRL-04, BRL-07, BRL-15, BRL-16); nguồn kiểm chứng được (BRL-05) và từ chối (BRL-06) ghi để theo dõi, không chặn (D-21).</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Chưa đạt ngưỡng:</b> tại bước 7, người thực hiện quay lại UC-02 để sửa dữ liệu hoặc đổi cấu hình, rồi chạy lại.</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Chỉ số chính chưa đạt ngưỡng:</b> tại bước 7, người thực hiện quay lại UC-02 để sửa dữ liệu hoặc đổi cấu hình, rồi chạy lại.</td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
     <p class="mb-2"><b>UC-03.EX.1 Phiên Kaggle hết 12 giờ giữa chừng:</b> tải checkpoint gần nhất ở bước 5 và tiếp tục ở phiên mới.</p>
     <p class="mb-0"><b>UC-03.EX.2 Hết bộ nhớ GPU:</b> giảm kích thước batch hoặc chọn mô hình nhỏ hơn; ghi lý do vào sổ chạy.</p></td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-21</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-21, FR-28, FR-30</td></tr>
 </table>
 
 <h2>5. UC-04: Hỏi đáp qua endpoint (Ask through the endpoint)</h2>
 <table class="meta">
   <tr><th>Actor</th><td><b>Chính (Primary):</b> Ứng dụng nội bộ (SH-04). <b>Khác (Other):</b> người dùng cuối (SH-05) hỏi qua ứng dụng.</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Ứng dụng gửi câu hỏi tới mô hình đã train và nhận câu trả lời kèm nguồn.</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Endpoint đang chạy với mô hình đã nạp.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Người dùng nhận câu trả lời kèm nguồn, hoặc câu "không có thông tin".</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Ứng dụng gửi câu hỏi tới mô hình đã train và nhận câu trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn và từ chối (D-20).</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Endpoint đang chạy với mô hình đã nạp; lớp ứng dụng có kho đoạn để tra mã trích dẫn.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Người dùng nhận câu trả lời tiếng Việt, trích dẫn (nếu có) đã được kiểm, hoặc câu "không có thông tin".</td></tr>
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
   <tr><th>Tần suất (Frequency)</th><td>Mỗi câu hỏi của người dùng</td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người dùng gõ câu hỏi trong ứng dụng.</li>
+    <li>Người dùng gõ câu hỏi tiếng Việt trong ứng dụng.</li>
     <li>Ứng dụng gửi câu hỏi tới endpoint kiểu OpenAI.</li>
     <li>Hệ thống gắn system prompt RULES và POLICY.</li>
-    <li>Mô hình trả lời từ kiến thức đã học, không tra tài liệu (BRL-01).</li>
-    <li>Hệ thống trả về câu trả lời kèm nguồn.</li>
+    <li>Mô hình trả lời tự nhiên bằng tiếng Việt từ kiến thức đã học, không tra tài liệu (BRL-01, D-19).</li>
+    <li>Lớp ứng dụng kiểm từng trích dẫn với kho đoạn (định dạng [type:doc_id#loc], BRL-14) và đánh dấu trích dẫn không có trong kho (FR-29).</li>
+    <li>Ứng dụng hiển thị câu trả lời cho người dùng.</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Câu hỏi ngoài phạm vi:</b> tại bước 4, mô hình trả lời "không có thông tin" theo POLICY, không bịa.</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Câu hỏi ngoài phạm vi:</b> tại bước 5, lớp ứng dụng nhận ra câu ngoài phạm vi và trả lời "không có thông tin" theo POLICY, không hiển thị câu bịa (FR-29, D-20).</td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-04.EX.1 Endpoint không phản hồi:</b> ứng dụng báo lỗi cho người dùng; không tự trả lời thay.</td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-18, FR-19, FR-20</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>FR-18, FR-19, FR-20, FR-28, FR-29</td></tr>
 </table>
 
 <h2>6. UC-05: Nén mô hình (Quantize the model)</h2>
 <table class="meta">
   <tr><th>Actor</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Chuyển trọng số xuống INT8 và INT4 rồi so chất lượng với bản gốc.</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có mô hình đã train và đạt ngưỡng ở UC-03.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có bản INT8 và INT4 kèm bảng so sánh điểm eval và dung lượng.</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Xuất cùng một mô hình ở FP16, Q8_0, Q4_K_M, Q2_K rồi so dung lượng, tốc độ và độ đúng (D-25).</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có mô hình đã train (không cần đạt ngưỡng: mục đích là so các mức nén với nhau).</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có bản FP16, Q8_0, Q4_K_M, Q2_K kèm bảng so sánh dung lượng, tốc độ và độ đúng.</td></tr>
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-amber">Should</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Sau mỗi lần có mô hình đạt ngưỡng</td></tr>
+  <tr><th>Tần suất (Frequency)</th><td>Sau mỗi lần có mô hình mới cần đưa vào ứng dụng</td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người thực hiện chọn mô hình và công cụ nén (GPTQ hoặc AWQ cho 4-bit; GGUF cho Ollama).</li>
-    <li>Hệ thống nén xuống INT8 và INT4.</li>
-    <li>Hệ thống chạy lại bộ eval trên từng bản nén.</li>
-    <li>Hệ thống lập bảng so sánh điểm và dung lượng, đối chiếu BRL-08.</li>
+    <li>Người thực hiện chọn mô hình; công cụ là GGUF (định dạng tệp mô hình cho Ollama) theo D-15.</li>
+    <li>Hệ thống xuất FP16 và nén xuống Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit), Q2_K (khoảng 2 bit).</li>
+    <li>Hệ thống chạy cùng bộ đề trên từng mức.</li>
+    <li>Hệ thống lập bảng so sánh dung lượng, tốc độ, độ đúng, đối chiếu BRL-08.</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 INT4 chênh vượt ngưỡng:</b> tại bước 4, người thực hiện giữ INT8 làm bản chạy.</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 Q4_K_M chênh vượt ngưỡng:</b> tại bước 4, người thực hiện giữ Q8_0 làm bản chạy.</td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Công cụ nén không hỗ trợ mô hình:</b> ghi lý do vào sổ chạy và thử công cụ khác.</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>FR-17, FR-21</td></tr>
 </table>
@@ -155,6 +156,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-11</td><td>Theo D-19 đến D-25: UC-03 train để nhớ và trả lời tự nhiên, báo cáo tách chỉ số chính và chỉ số theo dõi; UC-04 hỏi đáp tiếng Việt, lớp ứng dụng kiểm trích dẫn và từ chối (FR-29); UC-05 so sánh FP16, Q8_0, Q4_K_M, Q2_K; UC-02 fact bịa đủ 4 dạng</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: UC-01 đến UC-05 từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 

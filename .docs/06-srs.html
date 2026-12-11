@@ -14,21 +14,23 @@
   <p>Chỉ ghi điều riêng của đặc tả phần mềm. Phạm vi, người dùng, giả định, ràng buộc kinh doanh đã có ở 01, 02, 05: liên kết, không chép lại.</p>
 </div>
 <h3>1.1 Vị trí sản phẩm (Product perspective)</h3>
-<p>"Sản phẩm" ở đây gồm hai phần: (1) <b>pipeline</b> chuẩn bị dữ liệu, train và đánh giá chạy trên Kaggle; (2) <b>dịch vụ phục vụ</b> mô hình qua endpoint kiểu OpenAI. Không có giao diện người dùng riêng. Phạm vi ở <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>.</p>
+<p>"Sản phẩm" ở đây gồm hai phần: (1) <b>pipeline</b> chuẩn bị dữ liệu, train và đánh giá chạy trên Kaggle; (2) <b>dịch vụ phục vụ</b> mô hình qua endpoint kiểu OpenAI. Không có giao diện cho người dùng cuối; có một bảng thử nghiệm Next.js cho người thử (W-03, D-16, D-18). Chia việc theo D-20: mô hình chỉ nhớ kiến thức và trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn, từ chối câu ngoài phạm vi và áp quy tắc. Phạm vi ở <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>.</p>
 <h3>1.2 Người dùng (Users)</h3>
 <p>Chân dung người dùng ở <a href="02-stakeholders-raci.html">02</a>. Riêng cho phần mềm: người thực hiện R&amp;D chạy pipeline bằng notebook; ứng dụng nội bộ gọi dịch vụ qua HTTP.</p>
 <h3>1.3 Ràng buộc &amp; giả định (Constraints &amp; assumptions)</h3>
-<p>Theo <a href="05-brd.html#gia-dinh">05 · Giả định và ràng buộc</a>. Thêm cho phần mềm: tài liệu nguồn đợt 1 bằng tiếng Anh (D-11); hỏi và trả lời bằng tiếng Việt, trích dẫn tiếng Anh (D-19).</p>
+<p>Theo <a href="05-brd.html#gia-dinh">05 · Giả định và ràng buộc</a>. Thêm cho phần mềm: tài liệu nguồn đợt 1 bằng tiếng Anh (D-11); hỏi và trả lời bằng tiếng Việt, trích dẫn tiếng Anh (D-19); mỗi người một tài khoản Kaggle, tối đa 2 phiên GPU đồng thời, Colab T4 miễn phí là nơi chạy thêm (D-22). Chỉ số chính và chỉ số theo dõi theo D-21.</p>
 
 <h2>2. Yêu cầu chức năng (Functional requirements)</h2>
 <h3>2.1 Giao diện bên ngoài (External interfaces)</h3>
 <table>
   <tr><th>Hệ thống (System)</th><th>Mục đích (Purpose)</th><th>Dữ liệu trao đổi (Data exchanged)</th></tr>
-  <tr><td>Kaggle (notebook và Dataset)</td><td>Chạy train bằng GPU miễn phí, lưu dữ liệu và checkpoint</td><td>Dữ liệu train, checkpoint, adapter</td></tr>
+  <tr><td>Kaggle (notebook và Dataset)</td><td>Chạy train bằng GPU miễn phí, lưu dữ liệu và checkpoint (D-22)</td><td>Dữ liệu train, checkpoint, adapter</td></tr>
+  <tr><td>Colab (T4 miễn phí)</td><td>Nơi chạy thêm, ví dụ sinh hỏi-đáp tiếng Việt (D-22, D-23)</td><td>Dữ liệu train, cặp hỏi-đáp</td></tr>
   <tr><td>Hugging Face</td><td>Tải mô hình gốc; lưu adapter ra ngoài phiên Kaggle</td><td>Trọng số mô hình, adapter</td></tr>
-  <tr><td>Công cụ train mở (Unsloth, Axolotl, LLaMA-Factory hoặc TRL)</td><td>Chạy pretrain tiếp và LoRA/QLoRA</td><td>Cấu hình train, dữ liệu train</td></tr>
-  <tr><td>Ollama hoặc vLLM</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI</td><td>Câu hỏi và câu trả lời</td></tr>
-  <tr><td>Ứng dụng nội bộ</td><td>Gọi endpoint để hỏi đáp</td><td>Câu hỏi, câu trả lời kèm nguồn</td></tr>
+  <tr><td>Unsloth (D-12)</td><td>Chạy pretrain tiếp và LoRA/QLoRA trên Qwen3-4B-Base; sinh hỏi-đáp bằng Qwen3-14B 4-bit (D-23)</td><td>Cấu hình train, dữ liệu train</td></tr>
+  <tr><td>Ollama, tệp GGUF (D-15); vLLM để sau</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI</td><td>Câu hỏi và câu trả lời</td></tr>
+  <tr><td>Bảng thử nghiệm Next.js (W-03, D-18)</td><td>Server gọi Ollama, tách và kiểm trích dẫn cho người thử</td><td>Câu hỏi, câu trả lời, đoạn nguồn</td></tr>
+  <tr><td>Ứng dụng nội bộ</td><td>Gọi endpoint để hỏi đáp; lớp ứng dụng kiểm trích dẫn và từ chối (D-20)</td><td>Câu hỏi, câu trả lời, trích dẫn nếu có</td></tr>
 </table>
 
 <h3>2.2 Chức năng (Functions)</h3>
@@ -43,28 +45,31 @@
   <tr><td><span class="id">FR-04</span></td><td>Hệ thống phải làm sạch và chuẩn hóa: bỏ phần thừa, thống nhất định dạng, loại đoạn trùng, đánh dấu đoạn mâu thuẫn nhau, theo quy tắc làm sạch được ghi lại.</td><td>BR-01</td><td><span class="b b-red">Must</span></td><td>Có báo cáo số đoạn bị bỏ, trùng, mâu thuẫn; mâu thuẫn được phát hiện bằng so khớp nội dung và duyệt tay theo quy tắc làm sạch ghi lại</td></tr>
   <tr><td><span class="id">FR-05</span></td><td>Hệ thống phải cho đánh dấu nguồn nhạy cảm và loại chúng khỏi dữ liệu gửi lên Kaggle (BRL-11).</td><td>BR-05</td><td><span class="b b-red">Must</span></td><td>Nguồn bị đánh dấu không có trong gói dữ liệu gửi đi</td></tr>
   <tr><td><span class="id">FR-06</span></td><td>Hệ thống phải sinh cặp hỏi-đáp từ từng đoạn, kèm nguồn và nhiều cách hỏi khác nhau cho cùng một thông tin.</td><td>BR-01, BR-02</td><td><span class="b b-red">Must</span></td><td>Mỗi cặp có mã nguồn; mỗi thông tin có từ 5 cách hỏi trở lên</td></tr>
-  <tr><td><span class="id">FR-07</span></td><td>Hệ thống phải sinh câu hỏi ngoài phạm vi kèm đáp án "không có thông tin".</td><td>BR-03</td><td><span class="b b-red">Must</span></td><td>Có tập câu ngoài phạm vi riêng cho cả train và eval</td></tr>
+  <tr><td><span class="id">FR-07</span></td><td>Hệ thống phải sinh câu hỏi ngoài phạm vi kèm đáp án "không có thông tin", để đo (theo dõi) tỷ lệ từ chối và để kiểm thử quy tắc từ chối của lớp ứng dụng (D-20, D-21).</td><td>BR-03</td><td><span class="b b-amber">Should</span></td><td>Có tập câu ngoài phạm vi riêng cho eval</td></tr>
   <tr><td><span class="id">FR-08</span></td><td>Hệ thống phải thêm fact bịa ở cả 4 dạng nguồn theo BRL-07.</td><td>BR-04</td><td><span class="b b-red">Must</span></td><td>Fact bịa có trong văn bản, markdown, PDF và bảng</td></tr>
   <tr><td><span class="id">FR-09</span></td><td>Hệ thống phải cho duyệt mẫu cặp hỏi-đáp, đánh dấu chấp nhận hoặc loại (BRL-12).</td><td>BR-01</td><td><span class="b b-red">Must</span></td><td>Chỉ cặp đã chấp nhận vào tập train; cỡ mẫu và ngưỡng chấp nhận theo BRL-12</td></tr>
   <tr><td><span class="id">FR-10</span></td><td>Hệ thống phải tách bộ eval theo nhóm cách hỏi: mọi đoạn nguồn vẫn vào pretrain và train, còn một số cách hỏi và câu hỏi tổ hợp của mỗi thông tin được giữ riêng; chặn cách hỏi của eval lọt vào tập train (BRL-03).</td><td>BR-01</td><td><span class="b b-red">Must</span></td><td>Kiểm tra tự động: không nhóm cách hỏi nào ở cả hai tập</td></tr>
   <tr><td><span class="id">FR-11</span></td><td>Hệ thống phải pretrain tiếp mô hình gốc trên kho tài liệu sạch bằng LoRA hoặc QLoRA (BRL-09).</td><td>BR-01</td><td><span class="b b-red">Must</span></td><td>Có adapter lưu được; độ khó hiểu văn bản (perplexity) trên kho giảm so với trước khi train; điểm bộ đo kiến thức chung nhỏ không giảm quá mức chốt khi lập kế hoạch</td></tr>
-  <tr><td><span class="id">FR-12</span></td><td>Hệ thống phải train hỏi-đáp (SFT) bằng LoRA hoặc QLoRA để mô hình học trả lời kèm nguồn và từ chối khi không biết.</td><td>BR-01, BR-02, BR-03</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ câu trả lời đúng định dạng nguồn (BRL-14) trên bộ eval đạt mức chốt khi lập kế hoạch</td></tr>
+  <tr><td><span class="id">FR-12</span></td><td>Hệ thống phải train hỏi-đáp (SFT, tức train trên cặp hỏi-đáp mẫu) bằng LoRA hoặc QLoRA để mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20). Cấu hình chọn theo đường cong và thí nghiệm tách biến (D-24).</td><td>BR-01, BR-02</td><td><span class="b b-red">Must</span></td><td>Độ đúng trên cách hỏi mới (giữ riêng) về Handbook đạt ngưỡng BRL-04 (đề xuất từ 70%, chờ Q-03) (D-21); tỷ lệ trích dẫn đúng định dạng (BRL-14) chỉ ghi để theo dõi</td></tr>
   <tr><td><span class="id">FR-13</span></td><td>Hệ thống phải lưu checkpoint và adapter ra ngoài phiên Kaggle sau mỗi giai đoạn (BRL-10).</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Có thể tải lại sau khi phiên hết</td></tr>
   <tr><td><span class="id">FR-14</span></td><td>Hệ thống phải chạy bộ eval trên mô hình gốc để làm mốc so sánh.</td><td>BR-01</td><td><span class="b b-red">Must</span></td><td>Có điểm mô hình gốc trên cùng bộ eval</td></tr>
-  <tr><td><span class="id">FR-15</span></td><td>Hệ thống phải chạy bộ eval trên mô hình đã train và ghi tỷ lệ đúng, tỷ lệ đúng trên fact bịa, tỷ lệ từ chối câu ngoài phạm vi (BRL-04, BRL-06, BRL-07).</td><td>BR-01, BR-03, BR-04</td><td><span class="b b-red">Must</span></td><td>Có báo cáo ba tỷ lệ so với ngưỡng</td></tr>
-  <tr><td><span class="id">FR-16</span></td><td>Hệ thống phải có bộ kiểm tra nguồn: tra nguồn mô hình trích trong kho tài liệu, kiểm tra nguồn tồn tại và đoạn đó ủng hộ câu trả lời. Chỉ dùng lúc đánh giá (BRL-01, BRL-05).</td><td>BR-02</td><td><span class="b b-red">Must</span></td><td>Có tỷ lệ nguồn kiểm chứng được theo BRL-05; kiểm tra bộ chấm "ủng hộ" bằng người trên một mẫu (BRL-13)</td></tr>
-  <tr><td><span class="id">FR-17</span></td><td>Hệ thống phải nén mô hình xuống INT8 và INT4, chạy lại eval và ghi mức chênh so với bản gốc (BRL-08).</td><td>BR-07</td><td><span class="b b-amber">Should</span></td><td>Có bảng so sánh điểm và dung lượng</td></tr>
+  <tr><td><span class="id">FR-15</span></td><td>Hệ thống phải chạy bộ eval trên mô hình đã train và ghi chỉ số chính: độ đúng trên cách hỏi mới về Handbook (BRL-04), độ đúng trên fact bịa (BRL-07), tỷ lệ trả lời bằng tiếng Việt (BRL-15), phép thử trò chuyện (BRL-16); và chỉ số theo dõi: tỷ lệ từ chối câu ngoài phạm vi (BRL-06) (D-21).</td><td>BR-01, BR-03, BR-04</td><td><span class="b b-red">Must</span></td><td>Có báo cáo chỉ số chính so với ngưỡng; chỉ số theo dõi ghi số, không chặn</td></tr>
+  <tr><td><span class="id">FR-16</span></td><td>Hệ thống phải có bộ kiểm tra nguồn: tra nguồn mô hình trích trong kho tài liệu, kiểm tra nguồn tồn tại và đoạn đó ủng hộ câu trả lời. Dùng ở bước đánh giá; lớp ứng dụng dùng cùng quy tắc lúc trả lời (FR-29, D-20). Không đưa tài liệu vào câu hỏi (BRL-01).</td><td>BR-02</td><td><span class="b b-amber">Should</span></td><td>Có tỷ lệ nguồn kiểm chứng được (BRL-05), là chỉ số theo dõi, không chặn (D-21); kiểm tra bộ chấm "ủng hộ" bằng người trên một mẫu (BRL-13)</td></tr>
+  <tr><td><span class="id">FR-17</span></td><td>Hệ thống phải xuất cùng một mô hình ở FP16, Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit) và Q2_K (khoảng 2 bit) dạng GGUF, chạy cùng bộ đề trên từng mức và ghi mức chênh so với FP16 (BRL-08, D-25, chờ SH-01).</td><td>BR-07</td><td><span class="b b-amber">Should</span></td><td>Có bảng so sánh dung lượng, tốc độ và độ đúng cho đủ bốn mức</td></tr>
   <tr><td><span class="id">FR-18</span></td><td>Hệ thống phải phục vụ mô hình (gốc cộng adapter, hoặc bản nén) qua endpoint kiểu OpenAI.</td><td>BR-08</td><td><span class="b b-red">Must</span></td><td>Gọi bằng một ứng dụng thử nhận được câu trả lời</td></tr>
-  <tr><td><span class="id">FR-19</span></td><td>Hệ thống phải gắn system prompt cố định (RULES và POLICY) vào mọi yêu cầu.</td><td>BR-03</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ từ chối câu ngoài phạm vi theo BRL-06</td></tr>
-  <tr><td><span class="id">FR-20</span></td><td>Hệ thống phải trả lời kèm nguồn theo định dạng nhất quán; nếu không có thông tin thì nói rõ. Không tra tài liệu lúc trả lời (BRL-01).</td><td>BR-01, BR-02, BR-03</td><td><span class="b b-red">Must</span></td><td>Mọi câu trả lời có phần nguồn hoặc câu "không có thông tin"</td></tr>
+  <tr><td><span class="id">FR-19</span></td><td>Hệ thống phải gắn system prompt cố định (RULES và POLICY) vào mọi yêu cầu; việc áp quy tắc và từ chối do lớp ứng dụng bảo đảm (FR-29, D-20).</td><td>BR-03</td><td><span class="b b-red">Must</span></td><td>Mọi yêu cầu tới endpoint có system prompt; tỷ lệ từ chối đúng (BRL-06) ghi để theo dõi, không chặn (D-21)</td></tr>
+  <tr><td><span class="id">FR-20</span></td><td>Mô hình phải trả lời tự nhiên từ kiến thức đã học, không tra tài liệu lúc trả lời (BRL-01). Khi có trích dẫn thì đúng định dạng BRL-14; không ép mọi câu phải có số hay trích dẫn (D-20).</td><td>BR-01, BR-02, BR-03</td><td><span class="b b-red">Must</span></td><td>Đạt phép thử trò chuyện (FR-30, BRL-16) và chỉ số chính (BRL-04)</td></tr>
   <tr><td><span class="id">FR-21</span></td><td>Hệ thống phải ghi lại mỗi lần chạy: phiên bản dữ liệu, tham số, công cụ, kết quả eval, để chạy lại được.</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Có sổ chạy cho từng lần</td></tr>
-  <tr><td><span class="id">FR-22</span></td><td>Hệ thống phải có báo cáo nghiên cứu về train MoE và nén BitNet 1.58-bit (Q-06).</td><td>BR-09</td><td><span class="b b-gray">Could</span></td><td>Có tài liệu nêu cách làm, điều kiện và giới hạn</td></tr>
+  <tr><td><span class="id">FR-22</span></td><td>Hệ thống phải có báo cáo nghiên cứu: đo thử một mô hình MoE (Mixture of Experts, nhiều "chuyên gia" con, mỗi lần chỉ chạy vài cái) nhỏ có sẵn, không tự train MoE trên T4; và ghi vì sao BitNet 1.58-bit cần train theo kiểu riêng, không nén thẳng được (D-26, Q-06 chờ SH-01).</td><td>BR-09</td><td><span class="b b-gray">Could</span></td><td>Có tài liệu nêu cách làm, số đo của mô hình MoE đã thử, điều kiện và giới hạn</td></tr>
   <tr><td><span class="id">FR-23</span></td><td>Hệ thống phải cố định định dạng trích nguồn cho 4 dạng nguồn (BRL-14) và dùng cùng định dạng trong dữ liệu train, RULES và bộ kiểm tra.</td><td>BR-02</td><td><span class="b b-red">Must</span></td><td>Bộ kiểm tra đọc được 100% nguồn đúng định dạng trong mẫu</td></tr>
   <tr><td><span class="id">FR-24</span></td><td>Hệ thống phải diễn đạt lại mỗi đoạn nguồn nhiều lần (khoảng 5–10) để làm corpus pretrain tiếp (D-08); biến thể giữ mã nguồn của đoạn gốc và tuân BRL-03.</td><td>BR-01, BR-04</td><td><span class="b b-amber">Should</span></td><td>Mỗi đoạn có số biến thể theo cấu hình; không biến thể nào của đoạn eval nằm trong tập train</td></tr>
   <tr><td><span class="id">FR-25</span></td><td>Hệ thống phải có RAG baseline chỉ chạy lúc đánh giá, trên cùng bộ eval, để so sánh với mô hình đã train (D-07). Không gắn vào endpoint.</td><td>BR-01</td><td><span class="b b-amber">Should</span></td><td>Báo cáo eval có điểm RAG baseline trên cùng bộ câu hỏi; endpoint không gọi RAG</td></tr>
-  <tr><td><span class="id">FR-26</span></td><td>Hệ thống phải hỗ trợ thí nghiệm cập nhật: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại (D-09).</td><td>BR-06</td><td><span class="b b-blue">Could</span></td><td>Sổ chạy ghi thời gian train lại và tỷ lệ fact cũ còn được trả lời</td></tr>
-  <tr><td><span class="id">FR-27</span></td><td>Hệ thống phải có bảng thử nghiệm chạy cục bộ (W-03): gửi câu hỏi tới endpoint, hiển thị câu trả lời với số trích dẫn đặt tại câu mà nguồn ủng hộ (rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc trong kho đoạn), so sánh với mô hình gốc, và chạy bộ thử nhanh. Chỉ phục vụ người thử, không nằm trong đường trả lời của mô hình (D-16, D-10).</td><td>BR-08</td><td><span class="b b-amber">Should</span></td><td>Gửi câu hỏi nhận được trả lời; rê chuột vào số trích dẫn hiện thẻ đọc ra nguyên văn đoạn gốc từ kho đoạn cùng vị trí của nó; bấm thẻ nguồn mở tài liệu gốc đã tải về, đúng trang, mục hoặc dòng được trích; mở tài liệu gốc đúng chỗ ở panel phải, hoặc báo "không có trong kho"; bộ thử nhanh báo đạt hoặc trượt từng câu</td></tr>
-  <tr><td><span class="id">FR-28</span></td><td>Hệ thống phải trả lời bằng tiếng Việt khi câu hỏi bằng tiếng Việt, giữ trích dẫn đúng định dạng BRL-14, và đo tỷ lệ trả lời đúng ngôn ngữ ở bước đánh giá (BRL-15, D-19).</td><td>BR-01, BR-02</td><td><span class="b b-red">Must</span></td><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt</td></tr>
+  <tr><td><span class="id">FR-26</span></td><td>Hệ thống phải hỗ trợ thí nghiệm cập nhật: sửa khoảng 10 fact, train lại, đo kiến thức cũ còn sót và thời gian train lại (D-09).</td><td>BR-06</td><td><span class="b b-gray">Could</span></td><td>Sổ chạy ghi thời gian train lại và tỷ lệ fact cũ còn được trả lời</td></tr>
+  <tr><td><span class="id">FR-27</span></td><td>Hệ thống phải có bảng thử nghiệm chạy cục bộ (W-03): gửi câu hỏi tới endpoint, hiển thị câu trả lời với số trích dẫn đặt tại câu mà nguồn ủng hộ (rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc trong kho đoạn), so sánh với mô hình gốc, và chạy bộ thử nhanh. Chỉ phục vụ người thử, không nằm trong đường trả lời của mô hình (D-16, D-10).</td><td>BR-08</td><td><span class="b b-amber">Should</span></td><td>Gửi câu hỏi nhận được trả lời; rê chuột vào số trích dẫn hiện thẻ đọc ra nguyên văn đoạn gốc từ kho đoạn cùng vị trí của nó; bấm thẻ nguồn mở tài liệu gốc đã tải về ở panel phải, đúng trang, mục hoặc dòng được trích, hoặc báo "không có trong kho"; bộ thử nhanh báo đạt hoặc trượt từng câu</td></tr>
+  <tr><td><span class="id">FR-28</span></td><td>Hệ thống phải trả lời bằng tiếng Việt khi câu hỏi bằng tiếng Việt, giữ trích dẫn đúng định dạng BRL-14, và đo tỷ lệ trả lời đúng ngôn ngữ ở bước đánh giá (BRL-15, D-19).</td><td>BR-10, BR-02</td><td><span class="b b-red">Must</span></td><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt từ 95% (BRL-15, D-21)</td></tr>
+  <tr><td><span class="id">FR-29</span></td><td>Lớp ứng dụng phải kiểm mọi trích dẫn trong câu trả lời với kho đoạn (mã có tồn tại không) và từ chối câu hỏi ngoài phạm vi theo POLICY, không đưa tài liệu vào câu hỏi gửi mô hình (D-20, BRL-01).</td><td>BR-02, BR-03</td><td><span class="b b-red">Must</span></td><td>Trích dẫn không có trong kho được đánh dấu cho người dùng; câu ngoài phạm vi nhận câu "không có thông tin"; tỷ lệ ghi để theo dõi (D-21)</td></tr>
+  <tr><td><span class="id">FR-30</span></td><td>Hệ thống phải có phép thử trò chuyện bình thường: 50 câu hỏi đơn giản, mô hình trả lời tự nhiên, không ép số hay trích dẫn (BRL-16, D-21).</td><td>BR-01, BR-08</td><td><span class="b b-red">Must</span></td><td>Báo cáo eval có kết quả 50 câu theo ngưỡng BRL-16</td></tr>
+  <tr><td><span class="id">FR-31</span></td><td>Hệ thống phải che dữ liệu cá nhân (PII) trong nội dung đoạn và loại đoạn trùng trước khi train (BRL-17). Chưa làm; chờ dữ liệu thật (Q-05).</td><td>BR-05</td><td><span class="b b-amber">Should</span></td><td>Báo cáo số trường PII đã che và số đoạn trùng đã bỏ; mẫu kiểm tay không còn PII</td></tr>
 </table>
 
 <h3 id="so-do-trang-thai">2.3 Sơ đồ trạng thái đoạn dữ liệu (Data chunk state diagram)</h3>
@@ -79,12 +84,12 @@ stateDiagram-v2
   DaNap --> Loai: FR-04 trùng hoặc thừa
   DaNap --> NhayCam: FR-05 đánh dấu
   DaLamSach --> DaSinhQA: FR-06 sinh hỏi-đáp
+  DaLamSach --> TrongTrain: FR-11, FR-24 mọi đoạn vào pretrain
   DaSinhQA --> DaDuyet: FR-09 chấp nhận
   DaSinhQA --> Loai: FR-09 loại
-  DaDuyet --> TrongTrain: FR-11, FR-12
-  DaDuyet --> GiuEval: FR-10 giữ cách hỏi cho eval
+  DaDuyet --> TrongTrain: FR-12, FR-10 cặp của cách hỏi không giữ riêng
   TrongTrain --> [*]
-  GiuEval --> [*]
+  note right of DaDuyet : FR-10 giữ riêng một số cách hỏi (cặp hỏi-đáp) cho eval; đoạn nguồn vẫn vào train (BRL-03)
   Loai --> [*]
   NhayCam --> [*]
   Tho: Thô (Raw)
@@ -93,7 +98,6 @@ stateDiagram-v2
   DaSinhQA: Đã sinh hỏi-đáp (Q&amp;A drafted)
   DaDuyet: Đã duyệt (Approved)
   TrongTrain: Trong tập train (Train)
-  GiuEval: Cách hỏi giữ cho eval (Held-out)
   Loai: Loại (Dropped)
   NhayCam: Nhạy cảm, không gửi đi (Sensitive)
 </pre>
@@ -111,6 +115,14 @@ stateDiagram-v2
   <tr><td>Nén mô hình</td><td>FR-17</td><td>✓</td><td>–</td><td>–</td></tr>
   <tr><td>Nghiệm thu kết quả</td><td>Mục 4 của 01</td><td>–</td><td>✓</td><td>–</td></tr>
   <tr><td>Gọi endpoint hỏi đáp</td><td>FR-18 đến FR-20</td><td>✓</td><td>✓</td><td>✓</td></tr>
+  <tr><td>Ghi sổ chạy</td><td>FR-21</td><td>✓</td><td>xem</td><td>–</td></tr>
+  <tr><td>Viết báo cáo nghiên cứu MoE, BitNet</td><td>FR-22</td><td>✓</td><td>xem</td><td>–</td></tr>
+  <tr><td>Cố định định dạng trích nguồn</td><td>FR-23</td><td>✓</td><td>–</td><td>–</td></tr>
+  <tr><td>Diễn đạt lại, RAG baseline, thí nghiệm cập nhật</td><td>FR-24 đến FR-26</td><td>✓</td><td>xem</td><td>–</td></tr>
+  <tr><td>Dùng bảng thử nghiệm</td><td>FR-27</td><td>✓</td><td>✓</td><td>–</td></tr>
+  <tr><td>Đo tiếng Việt, phép thử trò chuyện</td><td>FR-28, FR-30</td><td>✓</td><td>xem</td><td>–</td></tr>
+  <tr><td>Kiểm trích dẫn và từ chối ở lớp ứng dụng</td><td>FR-29</td><td>✓</td><td>–</td><td>✓</td></tr>
+  <tr><td>Che PII, loại trùng</td><td>FR-31</td><td>✓</td><td>–</td><td>–</td></tr>
 </table>
 
 <h3 id="su-kien-thong-bao">2.5 Sự kiện thông báo (Notification events)</h3>
@@ -120,8 +132,8 @@ stateDiagram-v2
 <table>
   <tr><th>Sự kiện (Event)</th><th>Người nhận (Recipient)</th><th>Kênh (Channel)</th></tr>
   <tr><td>Chạy eval xong (FR-15)</td><td>SH-02, SH-01</td><td>Báo cáo eval</td></tr>
-  <tr><td>Tỷ lệ nguồn kiểm chứng được dưới BRL-05 (FR-16)</td><td>SH-02</td><td>Sổ chạy (FR-21)</td></tr>
-  <tr><td>Bản INT4 chênh vượt BRL-08 (FR-17)</td><td>SH-02</td><td>Sổ chạy (FR-21)</td></tr>
+  <tr><td>Tỷ lệ nguồn kiểm chứng được dưới BRL-05 (FR-16; chỉ số theo dõi, không chặn)</td><td>SH-02</td><td>Sổ chạy (FR-21)</td></tr>
+  <tr><td>Một mức nén (Q8_0, Q4_K_M, Q2_K) chênh vượt BRL-08 so với FP16 (FR-17)</td><td>SH-02</td><td>Sổ chạy (FR-21)</td></tr>
   <tr><td>Lưu checkpoint không thành công (FR-13)</td><td>SH-02</td><td>Thông báo trong notebook</td></tr>
 </table>
 
@@ -131,18 +143,19 @@ stateDiagram-v2
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Loại (Type)</th><th>Ngưỡng (Threshold)</th><th>Từ BR (From BR)</th><th>Ưu tiên (Priority)</th><th>Cách kiểm (Verification)</th></tr>
-  <tr><td><span class="id">NFR-01</span></td><td>Tái lập (Reproducibility)</td><td>Chạy lại từ cùng dữ liệu, cùng hạt giống và phiên bản công cụ cho điểm eval chênh nằm trong khoảng tin cậy của bộ eval (BRL-13)</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Kiểm thử: chạy lại một lần</td></tr>
-  <tr><td><span class="id">NFR-02</span></td><td>Tài nguyên (Resources)</td><td>Chạy trong GPU 2×T4 của Kaggle; mỗi phiên không quá 12 giờ</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Trình diễn: một lần train hoàn chỉnh</td></tr>
+  <tr><td><span class="id">NFR-01</span></td><td>Tái lập (Reproducibility)</td><td>Chạy lại từ cùng dữ liệu, cùng hạt giống và phiên bản công cụ cho điểm eval chênh nằm trong khoảng tin cậy của bộ eval (BRL-13). Chưa kiểm: các kết quả hiện có chạy một hạt giống</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Kiểm thử: chạy lại một lần</td></tr>
+  <tr><td><span class="id">NFR-02</span></td><td>Tài nguyên (Resources)</td><td>Chạy trên 1 GPU T4 (Kaggle hoặc Colab); mỗi phiên Kaggle không quá 12 giờ; tối đa 2 phiên GPU đồng thời mỗi tài khoản, mỗi người một tài khoản Kaggle (D-22). Hạn mức GPU theo tuần chưa kiểm</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Trình diễn: một lần train hoàn chỉnh</td></tr>
   <tr><td><span class="id">NFR-03</span></td><td>Truy vết (Traceability)</td><td>Mỗi cặp train truy được về đoạn nguồn; kiểm tra mẫu không có cặp mất nguồn</td><td>BR-02</td><td><span class="b b-red">Must</span></td><td>Kiểm tra: lấy mẫu ngẫu nhiên</td></tr>
   <tr><td><span class="id">NFR-04</span></td><td>Giấy phép (Licensing)</td><td>Mọi dữ liệu và mô hình dùng đúng giấy phép; có danh sách nguồn kèm giấy phép</td><td>BR-05</td><td><span class="b b-red">Must</span></td><td>Kiểm tra: danh sách nguồn</td></tr>
   <tr><td><span class="id">NFR-05</span></td><td>Bảo mật dữ liệu (Data security)</td><td>0 nguồn nhạy cảm nằm trong gói dữ liệu gửi lên Kaggle (BRL-11)</td><td>BR-05</td><td><span class="b b-red">Must</span></td><td>Kiểm tra: đối chiếu gói gửi đi với danh sách đánh dấu</td></tr>
-  <tr><td><span class="id">NFR-06</span></td><td>Độ trễ phục vụ (Serving latency)</td><td>Ghi lại độ trễ trung bình và p95 của bản INT4; ngưỡng chốt sau khi có số đo (chưa xác định)</td><td>BR-07</td><td><span class="b b-amber">Should</span></td><td>Phân tích: đo trên 30 câu hỏi</td></tr>
+  <tr><td><span class="id">NFR-06</span></td><td>Độ trễ phục vụ (Serving latency)</td><td>Ghi lại độ trễ trung bình và p95 (95% câu trả lời nhanh hơn mức này) của bản Q4_K_M; ngưỡng chốt sau khi có số đo (chưa xác định)</td><td>BR-07</td><td><span class="b b-amber">Should</span></td><td>Phân tích: đo trên 30 câu hỏi</td></tr>
   <tr><td><span class="id">NFR-07</span></td><td>Tài liệu (Documentation)</td><td>Một người khác chạy lại pipeline theo tài liệu và ra kết quả tương đương</td><td>BR-06</td><td><span class="b b-red">Must</span></td><td>Trình diễn: một lần chạy lại</td></tr>
 </table>
 
 <h2>4. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: mô hình chỉ nhớ và trả lời tự nhiên, lớp ứng dụng kiểm trích dẫn và từ chối; trích dẫn và từ chối thành chỉ số theo dõi (FR-12, FR-15, FR-16, FR-19, FR-20); hạ FR-07, FR-16 xuống Should; mở rộng FR-17 (so sánh FP16, Q8_0, Q4_K_M, Q2_K) và FR-22 (MoE chỉ nghiên cứu); thêm FR-29 đến FR-31; FR-28 nối BR-10; sửa sơ đồ trạng thái, ma trận quyền, NFR-02</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm FR-28: trả lời tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm FR-27 cho bảng thử nghiệm W-03 (D-16)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm FR-24 → FR-26 cho D-07, D-08, D-09</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

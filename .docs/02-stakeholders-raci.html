@@ -18,7 +18,7 @@
   <tr><td><span class="id">SH-01</span></td><td>Người giao việc R&amp;D</td><td>Nhà tài trợ (sponsor), duyệt hướng đi và nghiệm thu</td><td>Có một mô hình đã train cho doanh nghiệp; cắm vào ứng dụng thì hỏi kiến thức doanh nghiệp là tự trả lời. Không cần mô hình xuất sắc</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
   <tr><td><span class="id">SH-02</span></td><td>Người thực hiện R&amp;D</td><td>Nghiên cứu, làm pipeline dữ liệu, train, đánh giá, viết tài liệu</td><td>Nắm tường tận cách xây dựng mô hình; quy trình tái chạy được; phạm vi vừa sức</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
   <tr><td><span class="id">SH-03</span></td><td>Nguyễn Hoàng Vũ</td><td>Được nêu tên trong yêu cầu giao việc (EL-1) là đang tìm hiểu cùng chủ đề. Vai trò chính thức chưa xác định (Q-07)</td><td>Chưa rõ. Cần phối hợp để khỏi làm trùng</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
-  <tr><td><span class="id">SH-04</span></td><td>Nhóm phát triển ứng dụng nội bộ</td><td>Cắm mô hình vào ứng dụng qua endpoint</td><td>Endpoint chuẩn (kiểu OpenAI), ổn định, trả lời có định dạng nhất quán</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
+  <tr><td><span class="id">SH-04</span></td><td>Nhóm phát triển ứng dụng nội bộ</td><td>Cắm mô hình vào ứng dụng qua endpoint</td><td>Endpoint chuẩn (kiểu OpenAI), ổn định, trả lời có định dạng nhất quán. Từ 2026-12-11 lớp ứng dụng chịu phần kiểm trích dẫn, từ chối câu ngoài phạm vi và áp quy tắc (D-20)</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
   <tr><td><span class="id">SH-05</span></td><td>Người dùng cuối của ứng dụng nội bộ</td><td>Hỏi kiến thức doanh nghiệp</td><td>Câu trả lời đúng, không bịa, biết nguồn để tự kiểm tra</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
   <tr><td><span class="id">SH-06</span></td><td>Chủ sở hữu dữ liệu doanh nghiệp</td><td>Cung cấp và duyệt dữ liệu thật ở đợt sau. Chưa xác định là ai (Q-05)</td><td>Dữ liệu nhạy cảm không bị lộ; kiến thức đúng và cập nhật</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
 </table>
@@ -53,7 +53,7 @@ quadrantChart
     <p class="text-xs text-stone-500 mb-3">SH-05 · Chính (Primary) · giả định, chưa khảo sát</p>
     <ul class="mb-0 text-sm">
       <li><b>Thiết bị:</b> do ứng dụng nội bộ quyết định, nằm ngoài phạm vi</li>
-      <li><b>Kỹ năng:</b> hỏi bằng câu tự nhiên, tiếng Việt hoặc tiếng Anh</li>
+      <li><b>Kỹ năng:</b> hỏi bằng câu tự nhiên, tiếng Việt (D-19, BR-10)</li>
       <li><b>Cần:</b> câu trả lời đúng, kèm nguồn; được nói "không có thông tin" thay vì bịa</li>
     </ul>
   </div>
@@ -69,7 +69,7 @@ quadrantChart
     <p class="font-semibold mb-1">Người thực hiện R&amp;D</p>
     <p class="text-xs text-stone-500 mb-3">SH-02 · Chính (Primary)</p>
     <ul class="mb-0 text-sm">
-      <li><b>Môi trường:</b> notebook Kaggle (GPU 2×T4), máy cá nhân</li>
+      <li><b>Môi trường:</b> notebook Kaggle (1 tài khoản, tối đa 2 phiên GPU cùng lúc) và Colab T4 (D-22), máy cá nhân</li>
       <li><b>Cần:</b> công cụ mở có sẵn, quy trình chạy lại được, báo cáo đo lường rõ</li>
     </ul>
   </div>
@@ -86,6 +86,7 @@ quadrantChart
   <tr><td>Sinh và duyệt cặp hỏi-đáp, tách bộ eval</td><td>C</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>C</td></tr>
   <tr><td>Train (pretrain tiếp, LoRA) và đánh giá</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
   <tr><td>Quantization và phục vụ qua endpoint</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>–</td></tr>
+  <tr><td>Kiểm trích dẫn, từ chối câu ngoài phạm vi, áp quy tắc ở lớp ứng dụng (D-20)</td><td>A</td><td>C</td><td>–</td><td>R</td><td>I</td><td>–</td></tr>
   <tr><td>Nghiên cứu MoE và BitNet</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
   <tr><td>Viết tài liệu pipeline</td><td>I</td><td>A/R</td><td>C</td><td>I</td><td>–</td><td>–</td></tr>
   <tr><td>Nghiệm thu mô hình</td><td>A</td><td>R</td><td>C</td><td>C</td><td>I</td><td>–</td></tr>
@@ -103,6 +104,7 @@ quadrantChart
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-11</td><td>SH-04 chịu phần kiểm trích dẫn và từ chối (D-20), thêm dòng RACI tương ứng; người dùng cuối hỏi tiếng Việt (D-19); môi trường Kaggle/Colab (D-22)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên, theo thông tin người giao việc đã nêu</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 
