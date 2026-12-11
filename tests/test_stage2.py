@@ -58,7 +58,7 @@ def test_pretrain_corpus_has_all_chunks_and_five_wordings(built):
 
 
 def test_qa_gen_parse_forces_own_citation_and_drops_garbage():
-    chunk = {"cite": "[md:hb-pto#intro]", "chunk_id": "hb-pto:intro:01", "text": "x"}
+    chunk = {"cite": "[md:hb-pto#intro]", "chunk_id": "hb-pto:intro:01", "text": "Team members receive 17 days of paid time off each year. " * 6}
     reply = 'junk line\n{"question": "How many days?", "answer": "17 days [pdf:other#p9]"}\n{"question": "", "answer": "x"}\nnot json {oops}'
     out = qa_gen.parse(chunk, reply)
     assert len(out) == 1 and out[0]["answer"] == "17 days [md:hb-pto#intro]"  # model's citation replaced by the known source
@@ -104,3 +104,12 @@ def test_vietnamese_question_keeps_english_program_name_case(built):
     chunks, facts = built
     q = next(x for x in stage2.build(chunks, facts, vi=True) if x["qtype"] == "paraphrase-vi")
     assert facts[0]["name"] in q["question"]  # "Oxbow travel allowance", not lower-cased
+
+
+def test_qa_gen_drops_invented_numbers_and_short_chunks_and_marks_vi():
+    long_ = {"cite": "[md:d#a]", "chunk_id": "d:a:01", "text": "Team members get 25 days of paid leave per year. " * 6}
+    short = {"cite": "[md:d#b]", "chunk_id": "d:b:01", "text": "Heading"}
+    replies = ['{"question": "Bao nhieu ngay?", "answer": "25 ngay"}\n{"question": "q2", "answer": "99 ngay"}']
+    out = qa_gen.generate_pairs([long_, short], lambda ps: replies * len(ps), lang="vi")
+    assert len(out) == 1 and out[0]["qtype"] == "paraphrase-vi" and out[0]["answer"].endswith("[md:d#a]")
+    assert "Vietnamese" in qa_gen.build_prompt(long_, 3, "vi") and "Vietnamese" not in qa_gen.build_prompt(long_, 3, "en")

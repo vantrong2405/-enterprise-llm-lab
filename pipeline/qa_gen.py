@@ -14,8 +14,24 @@ different wording. Answer ONLY from the passage. Reply as JSON lines, one object
 {{"question": "...", "answer": "..."}}"""
 
 
-def build_prompt(chunk, n=3):
-    return PROMPT.format(cite=chunk["cite"], text=chunk["text"], n=n)
+VI_NOTE = """
+Write both the questions and the answers in Vietnamese. Keep proper names, product names, code identifiers and every number exactly as written in the passage; do not translate them."""
+MIN_CHARS = 200  # shorter chunks are headings or link lists: no question can be answered from them
+
+
+def usable(chunk):
+    return not chunk.get("is_fabricated") and len(chunk["text"]) >= MIN_CHARS
+
+
+def build_prompt(chunk, n=3, lang="en"):
+    p = PROMPT.format(cite=chunk["cite"], text=chunk["text"], n=n)
+    return p.replace("Reply as JSON", VI_NOTE.strip() + "\nReply as JSON") if lang == "vi" else p
+
+
+def grounded(pair, chunk):
+    """Every number in the answer must occur in the chunk (same rule the scorer uses); drops invented figures."""
+    from .evaluate import _nums
+    return _nums(pair["answer"]) <= _nums(chunk["text"])
 
 
 def parse(chunk, reply):
@@ -37,14 +53,18 @@ def parse(chunk, reply):
     return out
 
 
-def generate_pairs(chunks, generate, n=3, start=1):
-    """generate: list[str] prompts -> list[str] replies. Returns qa dicts with review pending (BRL-12)."""
-    replies = generate([build_prompt(c, n) for c in chunks])
+def generate_pairs(chunks, generate, n=3, start=1, lang="en"):
+    """generate: list[str] prompts -> list[str] replies. Returns qa dicts with review pending (BRL-12).
+    Only usable chunks are asked; ungrounded pairs (numbers not in the chunk) are dropped."""
+    chunks = [c for c in chunks if usable(c)]
+    replies = generate([build_prompt(c, n, lang) for c in chunks])
     qa, i = [], start
     for c, r in zip(chunks, replies):
         for p in parse(c, r):
+            if not grounded(p, c):
+                continue
             qa.append({"qa_id": f"qa-g{i:05d}", "fact_id": None, "chunk_ids": [p["chunk_id"]], "question": p["question"],
-                       "answer": p["answer"], "cites": [p["cite"]], "qtype": "paraphrase",
+                       "answer": p["answer"], "cites": [p["cite"]], "qtype": "paraphrase-vi" if lang == "vi" else "paraphrase",
                        "phrasing_group": f"{p['chunk_id']}-g{i}", "split": "train",
                        "generator": {"model": "llm", "prompt_ver": "1"}, "review": {"status": "pending", "reviewer": ""}})
             i += 1
