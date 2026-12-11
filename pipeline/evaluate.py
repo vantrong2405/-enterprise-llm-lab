@@ -56,8 +56,11 @@ not no yes do does did has have had if then than also which who whom what when w
 của và là các những một có không được cho với trong để khi này đó các đã sẽ bị từ theo về như thì mà hay hoặc cũng rất nên cần""".split())
 
 
+URL = re.compile(r"\]\((?:https?://|/|#)[^)\s]*\)|https?://\S+")
+
+
 def _key_words(text, exclude=()):
-    ws = {w.lower() for w in WORD.findall(CITE_STRIP(text))}
+    ws = {w.lower() for w in WORD.findall(URL.sub(" ", CITE_STRIP(text)))}
     return {w for w in ws if len(w) >= 3 and w not in STOP and not w.isdigit() and w not in exclude}
 
 

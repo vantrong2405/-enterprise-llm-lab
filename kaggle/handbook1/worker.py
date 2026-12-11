@@ -10,6 +10,7 @@ MODEL = os.environ.get("MODEL", "unsloth/Qwen3-1.7B-Base")
 FRAC = float(os.environ.get("FRAC", "1.0"))
 SEGS = [int(x) for x in os.environ.get("SEGS", "6,6").split(",")]
 EMB = os.environ.get("EMB", "0") == "1"
+CLEAN = os.environ.get("CLEAN", "0") == "1"  # strip link targets / bare URLs from the teaching text (10% of Handbook characters)
 EMB_DIV = float(os.environ.get("EMB_DIV", "10"))
 SEED = int(os.environ.get("SEED", "3407"))
 LR = float(os.environ.get("LR", "2e-4"))
@@ -50,6 +51,14 @@ try:
                and (q["source"] != "handbook" or q["chunk_ids"][0] in use)]
     train_q += [q for q in qa if q["split"] == "train" and q["qtype"] == "oos" and q["review"]["status"] in ok]
     pending = sum(1 for q in qa if q["source"] == "handbook" and q["review"]["status"] not in ok)
+    import re
+    def strip_links(t):
+        t = re.sub(r"\[([^\]]*)\]\((?:https?://|/|#)[^)\s]*\)", r"\1", t)
+        return re.sub(r"https?://\S+", "", t)
+    if CLEAN:
+        fab_txt, hb_txt = [strip_links(x) for x in fab_txt], [strip_links(x) for x in hb_txt]
+        for q in train_q:
+            q["answer"] = strip_links(q["answer"])
     EOS = "<|endoftext|>"
     corpus = [t + EOS for t in fab_txt + hb_txt] + ["Question: %s\nAnswer: %s" % (q["question"], q["answer"]) + EOS for q in train_q]
     rnd = random.Random(7)
@@ -62,7 +71,7 @@ try:
         "oos": pick([q for q in ev if q["qtype"] == "oos"], 30),
         "chat": [q for q in ev if q["qtype"] == "chat"],
     }
-    step("corpus", cfg=dict(MODEL=MODEL, FRAC=FRAC, SEGS=SEGS, EMB=EMB, SEED=SEED, LR=LR), handbook_chunks_used=len(use), core_chunks=len(core),
+    step("corpus", cfg=dict(CLEAN=CLEAN, MODEL=MODEL, FRAC=FRAC, SEGS=SEGS, EMB=EMB, SEED=SEED, LR=LR), handbook_chunks_used=len(use), core_chunks=len(core),
          texts=len(corpus), train_pairs=len(train_q), handbook_pairs_pending_review=pending, approx_tokens=sum(len(t) for t in corpus) // 4,
          steps_per_epoch=-(-len(corpus) // BATCH), exam={k: len(v) for k, v in groups.items()})
     if DRY:
