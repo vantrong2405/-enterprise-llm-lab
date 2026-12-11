@@ -7,6 +7,7 @@ INP = os.environ.get("INPUT_DIR", "/kaggle/input")
 DRY = os.environ.get("DRY") == "1"
 MODEL = os.environ.get("QA_MODEL", "unsloth/Qwen3-14B-unsloth-bnb-4bit")
 BATCH = int(os.environ.get("QA_BATCH", 8))
+LANGS = os.environ.get("LANGS", "en").split(",")  # Kaggle: en. Colab sets LANGS=vi (split of the work, same script)
 R = {"steps": []}
 
 
@@ -66,10 +67,10 @@ try:
         step(f"gen_{tag}_{lang}", chunks=len(chs), pairs=len(qa), seconds=round(time.time() - t0))
         return qa
 
-    for lang in ("en", "vi"):  # spike: 8 chunks, print some pairs so they can be read in the log
+    for lang in LANGS:  # spike: 8 chunks, print some pairs so they can be read in the log
         for q in run(todo[:8], lang, "spike")[:4]:
             print("SAMPLE", lang, json.dumps({"q": q["question"], "a": q["answer"]}, ensure_ascii=False), flush=True)
-    for lang in ("en", "vi"):
+    for lang in LANGS:
         run(todo, lang, "real")
     R["done"] = True
 except SystemExit:
