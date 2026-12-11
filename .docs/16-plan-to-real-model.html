@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+</head>
+<body>
+<main class="doc">
+
+<h2>1. Mục đích (Purpose)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Kế hoạch từ hiện trạng đến một mô hình dùng được để bạn test trên UI: đầu vào là gì, đầu ra cuối là gì, đã chắc điều gì, chưa biết điều gì, từng bước kiểm ra sao để <b>không phải chạy đi chạy lại</b>. Mỗi con số ghi rõ là <b>đã đo</b> hay <b>ước tính</b>. Phần nào chưa đo thì không coi là sự thật.</p>
+</div>
+
+<h2>2. Đầu vào và đầu ra cuối (Input → Output)</h2>
+<table>
+  <tr><th></th><th>Là gì</th><th>Trạng thái</th></tr>
+  <tr><td><b>Đầu vào</b></td><td>(a) GitLab Handbook: 12 trang → 613 đoạn (chunk), khoảng 100k token. (b) 100 fact bịa ở 4 dạng (md, pdf, csv, sqlite) để kiểm vì không có trong dữ liệu gốc của mô hình. (c) Mô hình nền Qwen3-4B-Base tải về. Kiến thức doanh nghiệp thật: vòng 2, chưa có.</td><td>(a)(b)(c) có đủ, nằm ở <span class="mono">customers/gitlab-sample/</span></td></tr>
+  <tr><td><b>Đầu ra cuối (vật lý)</b></td><td>1 tệp GGUF khoảng 2,5 GB (Qwen3-4B đã học thêm, nén Q4_K_M) chạy trong Ollama, gọi qua API kiểu OpenAI; kèm UI test (hover xem đoạn gốc, bấm mở tài liệu gốc) và 1 báo cáo đánh giá.</td><td>Chưa có bản học đủ. Bản thử spike (20 fact) đã chạy được trong Ollama, UI đã nối được.</td></tr>
+  <tr><td><b>Cách bạn kiểm tra</b></td><td>Hỏi bằng tiếng Việt trên UI, mô hình trả lời tiếng Việt kèm trích dẫn <span class="mono">[loại:tài liệu#vị trí]</span> bằng tiếng Anh; hover ra đoạn gốc đúng; câu ngoài phạm vi phải từ chối.</td><td>Khung UI xong</td></tr>
+</table>
+
+<h2>3. Hiện trạng đã đo (Measured status)</h2>
+<table>
+  <tr><th>Mục</th><th>Kết quả</th><th>Độ tin cậy</th></tr>
+  <tr><td>Nhớ fact bịa (curve-1)</td><td>93,3% (51 lần nhìn) đến 98,3% (397 lần), 120 câu chấm điểm. Một hạt giống, một lần chạy</td><td>Sai số khoảng ±4 đến 6 điểm; chỉ là fact bịa sinh từ khuôn mẫu</td></tr>
+  <tr><td>Train 1 hỏng vì sao</td><td>E1: cùng dữ liệu, chỉ đổi sang cách tối ưu của train 1 (16 bước thay vì 336): <b>11,7%</b>. Ít bước cập nhật <b>đủ</b> làm hỏng. Các ô còn lại (Handbook, bản sao train 1, 2 epoch, hạt giống khác) đang chạy</td><td>Mới 1 ô; chờ đủ 7 ô để chốt</td></tr>
+  <tr><td>Tiếng Việt</td><td>100% câu trả lời có tiếng Việt, câu hỏi tiếng Việt đúng 40/40 (curve-1)</td><td>Trên fact bịa khuôn mẫu</td></tr>
+  <tr><td>Câu ngoài phạm vi</td><td>Từ chối đúng chỉ 20 đến 80%, dao động mạnh (30 câu); 5 đến 22% trích dẫn không khớp nội dung</td><td><b>Điểm yếu thật</b></td></tr>
+  <tr><td>Kiến thức Handbook thật</td><td><b>Chưa đo</b></td><td>Khoảng trống lớn nhất</td></tr>
+  <tr><td>LR 5e-4</td><td>Sụp đổ (3,3%)</td><td>Loại</td></tr>
+  <tr><td>Tốc độ / thời gian</td><td>Khoảng 1,06 giây mỗi bước (batch 16 câu ngắn); hàng đợi Kaggle 4 phút (lần gần nhất) đến khoảng 1 giờ (curve-1)</td><td>Đã đo</td></tr>
+</table>
+
+<h2>4. Các bước và cổng kiểm (Phases and gates)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi bước có một <b>cổng</b>: điều kiện phải đạt mới sang bước sau. Cổng chặn việc đốt giờ GPU lên một cấu hình đã biết là sai.</p>
+</div>
+<table>
+  <tr><th>#</th><th>Việc</th><th>Cổng (qua mới đi tiếp)</th><th>Thời gian</th></tr>
+  <tr><td>P0</td><td>Chờ đủ 7 ô ablation, đọc kết quả, chốt cấu hình train (số bước, có gộp chuỗi hay không, có trộn Handbook thế nào)</td><td>Có ô tái hiện được lỗi train 1 (dưới 50%) và ô sửa được. Nếu không ô nào tái hiện: ghi rõ nguyên nhân chưa biết, không đoán</td><td>Còn khoảng 40 phút (ước tính, từ 08:48)</td></tr>
+  <tr><td>P1</td><td>Sinh cặp hỏi–đáp cho 613 đoạn Handbook thật (FR-06): mô hình mở khoảng 14B đọc từng đoạn, viết 3 câu hỏi tiếng Anh và 3 câu tiếng Việt kèm đáp án; trích dẫn do hệ thống gắn, không để mô hình tự viết</td><td>(1) Mọi cặp có trích dẫn tồn tại. (2) Số trong đáp án phải xuất hiện trong đoạn nguồn (cùng kiểm tra tự động như bộ chấm). (3) Tiếng Việt: kiểm ký tự và tên riêng không bị dịch sai. (4) Người xem mẫu 30 cặp (BRL-12). Cặp trượt (1) hoặc (2) bị loại</td><td>Ước tính khoảng 1 giờ GPU; <b>chưa đo</b></td></tr>
+  <tr><td>P2</td><td>Chia dữ liệu: mỗi đoạn có nhóm cách hỏi để giữ riêng cho eval (BRL-03), cộng 100 fact bịa, cộng nhiều mẫu từ chối hơn (hiện 58 mẫu, eval chỉ 30)</td><td>Kiểm tự động: không cách hỏi eval nào lọt vào train; eval ngoài phạm vi từ 100 câu trở lên để sai số nhỏ hơn</td><td>Cục bộ, vài phút</td></tr>
+  <tr><td>P3</td><td>Chạy train thật theo cấu hình P0, chia đoạn có đo giữa chừng</td><td>Chốt chặn: sau đoạn đầu, nếu độ đúng cách hỏi đã học dưới 30% thì dừng và báo, không chạy hết</td><td>Ước tính 1 đến 2 giờ</td></tr>
+  <tr><td>P4</td><td>Đánh giá trên Handbook thật + fact bịa; so với mô hình gốc (FR-14)</td><td>Ngưỡng đề xuất (Q-03 chờ SH-01): đúng ≥70% cách hỏi mới; nguồn kiểm chứng ≥90%; từ chối đúng ≥80%; tiếng Việt ≥95%</td><td>Khoảng 10 phút</td></tr>
+  <tr><td>P5</td><td>Gộp adapter, nén GGUF, chạy trong Ollama, thử trên UI</td><td>Câu trả lời trong Ollama giống câu trả lời trong Kaggle (cùng câu hỏi mẫu); hover và mở nguồn đúng</td><td>Khoảng 30 phút (spike 2 đã làm được với bản nhỏ)</td></tr>
+  <tr><td>P6</td><td>Báo cáo: số đo, điểm yếu, việc phải làm lại cho doanh nghiệp khác</td><td>Mọi thông số có số đo hoặc ghi "chưa biết"</td><td>Khoảng nửa ngày</td></tr>
+</table>
+
+<h2>5. Làm sao tránh chạy đi chạy lại (Avoiding rework)</h2>
+<table>
+  <tr><th>Cách</th><th>Chặn được gì</th><th>Đã làm?</th></tr>
+  <tr><td>Chạy thử khô trên máy: dựng dữ liệu và đếm số bước, không cần GPU</td><td>Lỗi mã ở nhánh chưa từng chạy; cấu hình chạy khác kế hoạch (đã bắt được lỗi này một lần)</td><td>Đã làm cho ablation</td></tr>
+  <tr><td>Nhờ agent độc lập rà soát kế hoạch và mã trước khi đẩy</td><td>Thí nghiệm không trả lời được câu hỏi; yếu tố gây nhiễu không khai báo</td><td>Đã làm; agent chỉ ra thiếu ô "bản sao train 1" nên đã thêm</td></tr>
+  <tr><td>Gói nhiều ô vào một kernel, mỗi ô một tiến trình riêng</td><td>Chờ hàng đợi nhiều lần; một ô lỗi làm mất cả lượt</td><td>Đã làm</td></tr>
+  <tr><td>In log từng tiến trình ra log chung, xem bằng <span class="mono">kaggle kernels logs -f</span></td><td>Chạy mù hàng giờ</td><td>Đã làm</td></tr>
+  <tr><td>Chốt chặn dừng sớm (P3)</td><td>Chạy hết 2 giờ một cấu hình hỏng</td><td>Chưa; làm trước P3</td></tr>
+  <tr><td>Chỉ tải tệp nhỏ (json, log), không tải adapter 528 MB</td><td>Mất hơn 5 phút mỗi lần tải</td><td>Đã làm từ curve-1</td></tr>
+  <tr><td>Ghim phiên bản thư viện (Unsloth 2026.12.5)</td><td>Bản mới đổi hành vi mà không báo lỗi</td><td>Đã làm trong ablation</td></tr>
+</table>
+
+<h2>6. Rủi ro và điều chưa biết (Risks and unknowns)</h2>
+<table>
+  <tr><th>Rủi ro</th><th>Vì sao đáng lo</th><th>Cách xử lý</th></tr>
+  <tr><td>Mô hình 14B sinh hỏi–đáp có chạy được trên T4 không</td><td>Chưa thử. Thư viện suy luận nhanh (vLLM) có thể không hỗ trợ T4; dự phòng là sinh bằng transformers hoặc llama.cpp, chậm hơn</td><td>Chạy thử 5 đoạn trước khi chạy cả 613 đoạn</td></tr>
+  <tr><td>Kiến thức Handbook thật khó nhớ hơn fact bịa</td><td>Fact bịa ngắn và khuôn mẫu; Handbook dài, nhiều ý, câu hỏi tự do hơn</td><td>Đây là điều P4 đo; không hứa trước con số</td></tr>
+  <tr><td>Từ chối câu ngoài phạm vi yếu</td><td>Mô hình hay bịa số kèm trích dẫn</td><td>Thêm mẫu từ chối nhiều và đa dạng, đo trên 100 câu</td></tr>
+  <tr><td>Chất lượng tiếng Việt trên nội dung thật</td><td>Đã đo chỉ trên fact bịa; dịch thuật ngữ có thể sai</td><td>Kiểm tên riêng, số và thuật ngữ trong cổng P1; xem mẫu</td></tr>
+  <tr><td>Giấy phép Handbook (CC BY-SA) chưa xác minh từ nguồn chính thức</td><td>Ảnh hưởng việc dùng và phân phối mô hình</td><td>Để SH-01 xác nhận trước khi phân phối ra ngoài</td></tr>
+  <tr><td>Hạn mức GPU hàng tuần của Kaggle</td><td>Chưa kiểm chứng với tài khoản này</td><td>Xem số giờ đã dùng trên trang Settings trước P3</td></tr>
+  <tr><td>Cách đo vẫn là khuôn mẫu</td><td>Cách hỏi mới trong eval vẫn cùng họ với cách hỏi đã học</td><td>Thêm bộ câu hỏi viết tay 30 câu khác phong cách làm kiểm chứng độc lập</td></tr>
+</table>
+
+<h2>7. Cần ai quyết (Decisions needed)</h2>
+<table>
+  <tr><th>Việc</th><th>Của ai</th><th>Chặn gì</th></tr>
+  <tr><td>Q-03 ngưỡng đạt; Q-05 dữ liệu thật; duyệt D-04/05/06</td><td>SH-01</td><td>Không chặn P0 đến P5; chặn kết luận cuối và vòng 2</td></tr>
+  <tr><td>Hướng mô hình nhỏ gọn (anh lead nói): đo thang 0,6B / 1,7B / 4B sau P5</td><td>SH-01 và SH-02</td><td>Không chặn vòng này; giữ nguyên Qwen3-4B</td></tr>
+  <tr><td>Một người dùng một tài khoản Kaggle (Kaggle ghi rõ trong hộp thoại xác minh)</td><td>Đã chốt</td><td>Không dùng nhiều tài khoản để chạy song song</td></tr>
+</table>
+
+<h2>8. Lịch sử phiên bản (Revision history)</h2>
+<table>
+  <tr><th>Phiên bản</th><th>Ngày</th><th>Thay đổi</th><th>Phê duyệt</th></tr>
+  <tr><td>0.1</td><td>2026-12-11</td><td>Bản nháp: kế hoạch từ hiện trạng đến mô hình dùng được, có cổng kiểm và nguồn số liệu</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+</table>
+
+</main>
+<script src="assets/docs.js"></script>
+</body>
+</html>

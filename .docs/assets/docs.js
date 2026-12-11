@@ -46,6 +46,8 @@ const DOCS = [
     q: 'Dùng mô hình, công cụ nào, định dạng trích nguồn, ước tính tài nguyên, lược đồ dữ liệu, spike cần chạy trước.' },
   { f: '15-implementation-flow.html', n: '15', p: 'design', vi: 'Cấu trúc mã, luồng xử lý & đầu ra kiểm thử', en: 'Code structure, flow & acceptance output',
     q: 'Mã tổ chức ra sao, luồng 8 giai đoạn, và bạn sẽ kiểm thử đầu ra cuối bằng cách nào.' },
+  { f: '16-plan-to-real-model.html', n: '16', p: 'design', vi: 'Kế hoạch tới mô hình dùng được', en: 'Plan to a usable model',
+    q: 'Đầu vào, đầu ra cuối, hiện trạng đã đo, các bước và cổng kiểm, cách tránh chạy lại, rủi ro.' },
   { f: '11-requirements-register.html', n: '11', p: 'track', living: true, vi: 'Sổ đăng ký, truy vết & thay đổi', en: 'Register, traceability & change requests',
     q: 'Trạng thái của mọi mã yêu cầu, ma trận truy vết duy nhất, và mọi yêu cầu thay đổi.' },
   { f: '12-decision-log.html', n: '12', p: 'track', living: true, vi: 'Nhật ký quyết định & rủi ro', en: 'Decision & risk log',
