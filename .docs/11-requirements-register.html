@@ -9,13 +9,16 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là sổ theo dõi mọi yêu cầu của dự án, giống sổ điểm danh của lớp. Mục 1 cho biết từng yêu cầu đang ở trạng thái nào và được sửa lần cuối ở bản nào. Mục 2 nối mỗi mục tiêu kinh doanh với việc cần làm, câu chuyện người dùng, tình huống sử dụng và màn hình, để không mục tiêu nào bị bỏ sót. Hiện mọi yêu cầu vẫn là đề xuất, chưa ai duyệt.</div>
+
 <h2>1. Sổ đăng ký yêu cầu (Requirements register)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <ul>
-    <li>Nơi duy nhất ghi <b>trạng thái</b> của yêu cầu. Tiêu đề, cha, ưu tiên xem ở định nghĩa (bấm mã).</li>
-    <li>Trạng thái theo tài liệu gốc: tài liệu đã duyệt thì "Đã duyệt", còn nháp hoặc đang review thì "Đề xuất". Bỏ yêu cầu thì "Hủy", không xóa dòng.</li>
-    <li>"Phiên bản" là phiên bản tài liệu gốc lần cuối sửa yêu cầu đó; "CR" là yêu cầu thay đổi đã sửa nó.</li>
-    <li>Gộp các mã liền nhau có cùng trạng thái, phiên bản, CR vào một dòng.</li>
+    <li>Nơi duy nhất ghi <b>trạng thái</b> của yêu cầu. Tên, yêu cầu cha, mức ưu tiên xem ở nơi định nghĩa (bấm vào mã).</li>
+    <li>Các loại mã: BR = yêu cầu nghiệp vụ, BRL = quy tắc nghiệp vụ (ngưỡng, giới hạn), TR = việc chuyển tiếp sang dữ liệu thật (cả ba ở 05); FR = yêu cầu chức năng, NFR = yêu cầu chất lượng (ở 06); US = câu chuyện người dùng (ở 08).</li>
+    <li>Trạng thái đi theo tài liệu gốc: tài liệu đã duyệt thì "Đã duyệt", còn nháp hoặc đang xem xét thì "Đề xuất". Bỏ yêu cầu thì ghi "Hủy", không xóa dòng.</li>
+    <li>"Phiên bản" là bản tài liệu gốc lần cuối sửa nội dung yêu cầu đó; "CR" là yêu cầu thay đổi chính thức đã sửa nó.</li>
+    <li>Các mã liền nhau có cùng trạng thái, phiên bản, CR thì gộp vào một dòng.</li>
   </ul>
 </div>
 <table>
@@ -68,7 +71,7 @@
 
 <h2>2. Ma trận truy vết (Requirements traceability matrix)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Nơi duy nhất ghi truy vết nhiều tầng. Ở tài liệu khác, mỗi mục chỉ nối với cha trực tiếp (story → FR, màn → FR, use case → FR). Mỗi BR phải có FR, story và màn hình hoặc lý do không có màn. Khi bắt đầu kiểm thử, thêm cột "Ca kiểm thử (Test case)".</p>
+  <p>Nơi duy nhất nối các tầng với nhau (truy vết). Ở tài liệu khác, mỗi mục chỉ nối với tầng ngay trên nó (câu chuyện người dùng → FR, màn hình → FR, tình huống sử dụng UC → FR). Mỗi BR phải có FR, câu chuyện người dùng và màn hình, hoặc ghi lý do không có màn. Khi bắt đầu kiểm thử, thêm cột "Ca kiểm thử (Test case)".</p>
 </div>
 <table>
   <tr><th>BR</th><th>FR / NFR</th><th>User story</th><th>Use case</th><th>Màn hình (Screen)</th></tr>
@@ -86,14 +89,14 @@
 
 <h2>3. Yêu cầu thay đổi (Change requests)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mỗi thay đổi sau khi BRD có mốc chuẩn là một CR. Ghi trước / sau và mọi mã bị ảnh hưởng ở mọi tài liệu. CR chỉ có hiệu lực khi có quyết định ở 12; sau đó cập nhật mục 1.</p>
+  <p>Sau khi tài liệu yêu cầu nghiệp vụ (BRD, tài liệu 05) được chốt thành bản chuẩn, mỗi thay đổi là một yêu cầu thay đổi (CR). Ghi trước / sau và mọi mã bị ảnh hưởng ở mọi tài liệu. CR chỉ có hiệu lực khi có quyết định ở 12; sau đó cập nhật mục 1.</p>
 </div>
-<p>Chưa có yêu cầu thay đổi nào, vì BRD chưa có mốc chuẩn (phiên bản 1.0). Các thay đổi ngày 2026-12-11 (D-20 đến D-27) sửa thẳng vào bản nháp, ghi ở lịch sử phiên bản của 05 đến 10.</p>
+<p>Chưa có yêu cầu thay đổi nào, vì tài liệu 05 chưa được chốt thành bản chuẩn (phiên bản 1.0). Các thay đổi ngày 2026-12-11 (D-20 đến D-27) sửa thẳng vào bản nháp, ghi ở lịch sử phiên bản của 05 đến 10.</p>
 
 <h2>4. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.2</td><td>2026-12-11</td><td>Tách dòng sổ đăng ký theo phiên bản lần cuối sửa; thêm BR-10, BRL-16, BRL-17, FR-29 đến FR-31, US-28 đến US-30 và truy vết; thêm tổng số</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.2</td><td>2026-12-11</td><td>Tách dòng sổ đăng ký theo phiên bản lần cuối sửa; thêm BR-10, BRL-16, BRL-17, FR-29 đến FR-31, US-28 đến US-30 và truy vết; thêm tổng số. Viết lại hướng dẫn bằng lời dễ hiểu, thêm tóm tắt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản đầu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 

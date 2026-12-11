@@ -9,48 +9,68 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu</b>
+<ul class="mb-0">
+  <li>Hôm nay: kiến thức công ty nằm rải rác, chưa ai soạn thành sách; trợ lý máy chưa học nên hay đoán bừa.</li>
+  <li>Mong muốn: soạn sách sạch (tài liệu công ty), ghi rõ mỗi trang lấy từ đâu, soạn bài tập (câu hỏi kèm đáp án).</li>
+  <li>Dạy trợ lý bằng sách và bài tập, rồi cho thi bằng đề giữ riêng mà nó chưa từng thấy.</li>
+  <li>Thi đạt thì làm gọn trợ lý cho nhẹ và đưa vào dùng; chưa đạt thì sửa bài tập và dạy lại.</li>
+  <li>Khi dùng thật, trợ lý trả lời bằng tiếng Việt; phần mềm bên ngoài kiểm nguồn và từ chối câu hỏi lạc đề.</li>
+</ul>
+</div>
+
 <h2>1. Quy trình 1: Làm ra mô hình biết kiến thức doanh nghiệp (Model building)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Mỗi quy trình chính một mục. Vẽ hiện trạng đúng như đang diễn ra (kể cả "nhắn Zalo"), rồi vẽ mong muốn bằng ngôn ngữ nghiệp vụ. Tô đỏ điểm đau, xanh bước mới. Mọi nhánh phải đi tới một kết thúc.</p>
 </div>
+<p>"Mô hình" ở đây là mô hình ngôn ngữ: chương trình máy đọc câu hỏi và viết câu trả lời. "Mô hình gốc" là mô hình miễn phí có sẵn, chưa biết kiến thức doanh nghiệp.</p>
 <h3>Hiện trạng (As-is)</h3>
 <pre class="mermaid">
 flowchart LR
-  A[Kiến thức doanh nghiệp<br/>nhiều dạng, rải rác] --> B[Không có quy trình biến thành dữ liệu train]
-  C[Mô hình mở có sẵn] --> D[Dùng nguyên bản + system prompt]
+  A[Kiến thức doanh nghiệp<br/>nhiều dạng, rải rác] --> B[Không có quy trình biến thành dữ liệu để dạy mô hình]
+  C[Mô hình miễn phí có sẵn] --> D[Dùng nguyên bản<br/>kèm chỉ dẫn cố định]
   D --> E{Câu hỏi về kiến thức riêng?}
   E -- Có --> F[Mô hình không biết, đoán hoặc bịa]
   style B fill:#ffe4e6,stroke:#e11d48
   style F fill:#ffe4e6,stroke:#e11d48
 </pre>
-<p><b>Điểm đau (Pain points):</b> chưa có quy trình làm sạch và gắn nguồn dữ liệu; mô hình gốc không biết kiến thức riêng và bịa khi không biết; không đo được mức đúng.</p>
+<p><b>Điểm đau (Pain points):</b> chưa có quy trình làm sạch dữ liệu và ghi nguồn cho từng đoạn; mô hình gốc không biết kiến thức riêng và bịa khi không biết; không đo được mô hình trả lời đúng bao nhiêu.</p>
 
 <h3>Mong muốn (To-be)</h3>
 <pre class="mermaid">
 flowchart LR
-  A[Kiến thức: văn bản, markdown,<br/>PDF, bảng/cơ sở dữ liệu] --> B[Nạp và gắn nguồn từng đoạn]
-  B --> C[Làm sạch, chuẩn hóa,<br/>lọc dữ liệu cá nhân, bỏ trùng]
-  C --> D[Sinh và duyệt cặp hỏi-đáp kèm nguồn]
-  D --> E[Tách bộ eval giữ riêng]
-  C --> F[Pretrain tiếp trên Kaggle]
-  D --> G[Train hỏi-đáp bằng LoRA]
+  A[Kiến thức: văn bản, markdown,<br/>PDF, bảng/cơ sở dữ liệu] --> B[Đọc vào và ghi nguồn từng đoạn]
+  B --> C[Làm sạch, chuẩn hóa,<br/>lọc thông tin cá nhân, bỏ trùng lặp]
+  C --> D[Tạo và duyệt cặp câu hỏi – đáp án kèm nguồn]
+  D --> E[Tách riêng bộ đề thi]
+  C --> F[Cho mô hình đọc tài liệu<br/>trên máy mượn Kaggle]
+  D --> G[Luyện câu hỏi – đáp án<br/>bằng cách dạy nhẹ LoRA]
   F --> G
-  G --> H{Đạt chỉ số chính?<br/>đúng trên cách hỏi mới về Handbook,<br/>tiếng Việt, phép thử trò chuyện}
+  G --> H{Đạt điều kiện bắt buộc?<br/>đúng trên cách hỏi mới về Handbook,<br/>trả lời tiếng Việt, trò chuyện thường}
   H -- Chưa --> D
-  H -- Đạt --> I[Nén Q8_0 / Q4_K_M / Q2_K, so chất lượng]
-  I --> J[Phục vụ qua endpoint]
+  H -- Đạt --> I[Nén mô hình ở 3 mức, so chất lượng]
+  I --> J[Mở địa chỉ hỏi đáp cho ứng dụng]
   style B fill:#dcfce7,stroke:#16a34a
   style D fill:#dcfce7,stroke:#16a34a
   style H fill:#dcfce7,stroke:#16a34a
   style I fill:#dcfce7,stroke:#16a34a
 </pre>
-<p>Cổng H chỉ xét chỉ số chính (D-21). Trích dẫn hợp lệ và từ chối câu ngoài phạm vi vẫn đo nhưng chỉ để theo dõi, không chặn; lớp ứng dụng xử lý hai việc này (D-20).</p>
+<p>Giải nghĩa các bước trong sơ đồ:</p>
+<ul>
+  <li><b>Markdown:</b> văn bản thường có thêm vài ký hiệu định dạng đơn giản.</li>
+  <li><b>Kaggle:</b> trang web cho mượn máy có card đồ họa (linh kiện tính toán nhanh, cần để dạy mô hình) miễn phí.</li>
+  <li><b>LoRA:</b> cách dạy nhẹ, chỉ học thêm một phần nhỏ, không sửa cả mô hình.</li>
+  <li><b>Handbook:</b> GitLab Handbook, sổ tay nội bộ công khai của công ty GitLab, dùng làm dữ liệu mẫu.</li>
+  <li><b>Nén mô hình:</b> lưu mô hình gọn hơn (càng nén càng nhỏ, nhanh nhưng có thể kém hơn). Ba mức là Q8_0 (nén nhẹ), Q4_K_M (vừa) và Q2_K (mạnh); so với bản chưa nén FP16.</li>
+  <li><b>Địa chỉ hỏi đáp</b> (endpoint): địa chỉ mạng mà ứng dụng gửi câu hỏi tới.</li>
+</ul>
+<p>Ô hỏi H chỉ xét chỉ số chính (D-21). Việc trích dẫn đúng và việc từ chối câu hỏi ngoài phạm vi vẫn được đo, nhưng đó là chỉ số chỉ để theo dõi, không quyết định đạt hay không. Phần ứng dụng bên ngoài mô hình lo hai việc này (D-20).</p>
 
 <h2>2. Quy trình 2: Hỏi và trả lời trong ứng dụng (Question answering)</h2>
 <h3>Hiện trạng (As-is)</h3>
-<p>Người dùng hỏi người khác hoặc tìm trong tài liệu thủ công. Nếu hỏi mô hình gốc thì nó không biết kiến thức riêng và có thể bịa, không có nguồn để kiểm tra.</p>
+<p>Người dùng hỏi người khác hoặc tự tìm trong tài liệu. Nếu hỏi mô hình gốc thì nó không biết kiến thức riêng, có thể bịa, và không có nguồn để kiểm tra.</p>
 <h3>Mong muốn (To-be)</h3>
-<p>Ứng dụng gửi câu hỏi tiếng Việt tới endpoint. Mô hình (gốc cộng adapter, đã nén) trả lời tự nhiên bằng tiếng Việt từ kiến thức đã học (D-19). Lớp ứng dụng kiểm mã trích dẫn với kho đoạn, áp quy tắc và từ chối câu ngoài phạm vi (D-20). Không đưa tài liệu vào câu hỏi và không dùng cơ sở dữ liệu vector (D-01).</p>
+<p>Ứng dụng gửi câu hỏi tiếng Việt tới địa chỉ hỏi đáp. Mô hình (mô hình gốc cộng phần học thêm, tức file nhỏ gắn vào mô hình gốc, đã nén) trả lời tự nhiên bằng tiếng Việt từ kiến thức đã học (D-19). Phần ứng dụng bên ngoài mô hình kiểm mã trích dẫn với kho đoạn tài liệu, áp quy tắc và từ chối câu hỏi ngoài phạm vi (D-20). Hệ thống không đưa tài liệu vào câu hỏi và không dùng kho tìm kiếm theo nghĩa (cơ sở dữ liệu vector) (D-01).</p>
 
 <h2 data-optional>3. Nguyên nhân gốc (Root cause · 5 Whys)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -58,10 +78,10 @@ flowchart LR
 </div>
 <ol>
   <li>Vì sao ứng dụng trả lời sai về kiến thức doanh nghiệp? → Vì mô hình gốc chưa từng học kiến thức đó.</li>
-  <li>Vì sao chưa học? → Vì chưa có bộ dữ liệu train được chuẩn bị từ tài liệu doanh nghiệp.</li>
-  <li>Vì sao chưa có? → Vì tài liệu ở nhiều định dạng, lẫn nội dung thừa và mâu thuẫn, chưa có quy tắc làm sạch.</li>
-  <li>Vì sao khó kiểm tra đúng sai? → Vì chưa gắn nguồn cho từng đoạn và chưa có bộ eval riêng.</li>
-  <li><b>Nguyên nhân gốc:</b> thiếu quy trình biến tài liệu nhiều định dạng thành dữ liệu sạch có nguồn, kèm bộ đo mức đúng.</li>
+  <li>Vì sao chưa học? → Vì chưa có bộ dữ liệu để dạy, soạn từ tài liệu doanh nghiệp.</li>
+  <li>Vì sao chưa có? → Vì tài liệu ở nhiều dạng tệp, lẫn nội dung thừa và mâu thuẫn, chưa có quy tắc làm sạch.</li>
+  <li>Vì sao khó kiểm tra đúng sai? → Vì chưa ghi nguồn cho từng đoạn và chưa có bộ đề thi riêng.</li>
+  <li><b>Nguyên nhân gốc:</b> thiếu quy trình biến tài liệu nhiều dạng thành dữ liệu sạch có nguồn, kèm cách đo mô hình trả lời đúng bao nhiêu.</li>
 </ol>
 
 <h2>4. Phân tích khoảng trống (Gap analysis)</h2>
@@ -70,23 +90,24 @@ flowchart LR
 </div>
 <table>
   <tr><th>Năng lực (Capability)</th><th>Hiện trạng (As-is)</th><th>Mong muốn (To-be)</th></tr>
-  <tr><td>Nạp nhiều định dạng kiến thức</td><td>Không có</td><td>Nạp văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
-  <tr><td>Gắn nguồn cho từng đoạn</td><td>Không có</td><td>Mỗi đoạn truy được về tệp, trang hoặc mục, dòng hoặc bản ghi</td></tr>
-  <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được; lọc dữ liệu cá nhân và bỏ trùng lặp trước khi train</td></tr>
-  <tr><td>Tạo dữ liệu hỏi-đáp</td><td>Không có</td><td>Cặp hỏi-đáp kèm nguồn, đã duyệt mẫu, đủ biến thể câu hỏi</td></tr>
-  <tr><td>Đo mức đúng</td><td>Không đo</td><td>Bộ eval giữ riêng, fact bịa, câu ngoài phạm vi</td></tr>
-  <tr><td>Nạp kiến thức vào mô hình</td><td>Mô hình gốc không biết</td><td>Pretrain tiếp và LoRA trên Kaggle bằng công cụ mở</td></tr>
-  <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn</td><td>Lớp ứng dụng kiểm mã trích dẫn với kho đoạn lúc chạy; eval đo để theo dõi</td></tr>
-  <tr><td>Không bịa</td><td>Mô hình bịa khi không biết</td><td>Lớp ứng dụng từ chối câu ngoài phạm vi, theo POLICY; eval đo để theo dõi</td></tr>
-  <tr><td>Trả lời bằng tiếng Việt</td><td>Không có</td><td>Hỏi và trả lời tiếng Việt, trả lời tự nhiên như trò chuyện</td></tr>
-  <tr><td>Chạy nhẹ</td><td>Mô hình đầy đủ nặng</td><td>Các mức nén Q8_0, Q4_K_M, Q2_K đã so chất lượng với FP16</td></tr>
-  <tr><td>Cắm vào ứng dụng</td><td>Không có endpoint</td><td>Endpoint kiểu OpenAI</td></tr>
-  <tr><td>Hiểu MoE và BitNet</td><td>Không có</td><td>Có báo cáo nghiên cứu; MoE đo thử trên mô hình có sẵn</td></tr>
+  <tr><td>Đọc được nhiều dạng tệp kiến thức</td><td>Không có.</td><td>Đọc được văn bản, markdown, PDF, bảng/cơ sở dữ liệu.</td></tr>
+  <tr><td>Ghi nguồn cho từng đoạn</td><td>Không có.</td><td>Mỗi đoạn tài liệu truy ngược được về tệp, trang hoặc mục, dòng hoặc bản ghi.</td></tr>
+  <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc.</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được; lọc thông tin cá nhân và loại bỏ nội dung trùng lặp trước khi dạy.</td></tr>
+  <tr><td>Tạo bài tập câu hỏi – đáp án</td><td>Không có.</td><td>Cặp câu hỏi – đáp án kèm nguồn, đã được người xem mẫu, mỗi thông tin được hỏi theo đủ nhiều cách.</td></tr>
+  <tr><td>Đo mô hình trả lời đúng bao nhiêu</td><td>Không đo.</td><td>Bộ đề thi giữ riêng (mô hình chưa từng gặp), có thông tin tự bịa (để chắc mô hình chưa biết trước) và câu hỏi ngoài phạm vi.</td></tr>
+  <tr><td>Đưa kiến thức vào mô hình</td><td>Mô hình gốc không biết.</td><td>Cho mô hình đọc tài liệu, rồi dạy bằng LoRA trên Kaggle với công cụ miễn phí có sẵn.</td></tr>
+  <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn.</td><td>Phần ứng dụng bên ngoài mô hình kiểm mã trích dẫn với kho đoạn tài liệu lúc chạy; bài thi đo để theo dõi.</td></tr>
+  <tr><td>Không bịa</td><td>Mô hình bịa khi không biết.</td><td>Phần ứng dụng bên ngoài mô hình từ chối câu hỏi ngoài phạm vi, theo quy định được và không được nói gì (POLICY); bài thi đo để theo dõi.</td></tr>
+  <tr><td>Trả lời bằng tiếng Việt</td><td>Không có.</td><td>Hỏi và trả lời bằng tiếng Việt, tự nhiên như trò chuyện.</td></tr>
+  <tr><td>Chạy nhẹ</td><td>Mô hình đầy đủ thì nặng.</td><td>Đã so chất lượng của ba mức nén Q8_0, Q4_K_M, Q2_K với bản chưa nén FP16.</td></tr>
+  <tr><td>Gắn vào ứng dụng</td><td>Không có địa chỉ hỏi đáp.</td><td>Có địa chỉ hỏi đáp theo cách gọi của OpenAI (ứng dụng đã gọi ChatGPT chỉ cần đổi địa chỉ).</td></tr>
+  <tr><td>Hiểu MoE và BitNet</td><td>Không có.</td><td>Có báo cáo tìm hiểu về mô hình nhiều chuyên gia nhỏ (MoE), đo thử trên một mô hình có sẵn, và về BitNet (mô hình nén cực mạnh, phải dạy từ đầu theo kiểu riêng).</td></tr>
 </table>
 
 <h2>5. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-11</td><td>Viết lại bằng lời thường: thêm "Tóm tắt dễ hiểu"; sơ đồ dùng lời thường, thêm phần giải nghĩa dưới sơ đồ; bảng viết thành câu. Không đổi số liệu, mã hay quyết định</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-11</td><td>Theo phân vai (D-20) và chỉ số (D-21): cổng eval chỉ xét chỉ số chính; lớp ứng dụng kiểm trích dẫn và từ chối; thêm lọc dữ liệu cá nhân và bỏ trùng, năng lực tiếng Việt, MoE/BitNet; mức nén Q8_0, Q4_K_M, Q2_K</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
