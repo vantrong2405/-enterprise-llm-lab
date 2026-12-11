@@ -9,9 +9,47 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Coi mô hình như một học sinh: sách giáo khoa là tài liệu, bài tập là các cặp câu hỏi và đáp án, bài thi là câu hỏi đặt khác đi mà học sinh chưa từng gặp. Tài liệu này ghi ta chọn học sinh nào, học ở đâu, chấm bài ra sao. Nó cũng ghi kết quả các lần thử nhanh. Học sinh nhớ được bài bịa khi được ôn đủ nhiều lần. Lần học đầu hỏng vì được sửa bài quá ít lần. Chưa biết học sinh có nhớ được sách thật không, và học sinh nhỏ hơn (đang dùng) học tốt đến đâu.</div>
+
+<h2>0. Giải nghĩa từ dùng trong tài liệu này (Plain glossary)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Tài liệu này có nhiều tên công cụ và từ kỹ thuật. Mỗi từ được giải nghĩa một lần ở đây, trước khi xuất hiện ở các mục sau. Phần sau dùng lời thường khi có thể.</p>
+</div>
+<table>
+  <tr><th>Từ</th><th>Nghĩa bằng lời thường</th></tr>
+  <tr><td>Lần thử nhanh (spike)</td><td>Một lần chạy nhỏ, ngắn, chỉ để biết một cách làm có chạy được không trước khi làm thật</td></tr>
+  <tr><td>Mô hình gốc, tham số (B = tỷ)</td><td>Mô hình có sẵn mà ta dạy thêm. "4B" nghĩa là có khoảng 4 tỷ con số bên trong; càng nhiều thì càng giỏi nhưng càng nặng và chậm. Bản <b>Base</b> là bản mới học ngôn ngữ, chưa được dạy trò chuyện</td></tr>
+  <tr><td>Dạy nhẹ (LoRA, QLoRA)</td><td>Cách dạy chỉ học thêm một phần nhỏ, không sửa cả mô hình. QLoRA là cùng cách đó nhưng nén mô hình gốc trong lúc dạy cho đỡ tốn bộ nhớ. Con số <span class="mono">r=64</span> là độ lớn của phần học thêm</td></tr>
+  <tr><td>Phần học thêm (adapter)</td><td>File nhỏ chứa những gì mô hình mới học, gắn vào mô hình gốc khi dùng</td></tr>
+  <tr><td>Đọc tài liệu nền (pretrain tiếp) và học hỏi-đáp (SFT)</td><td>Hai giai đoạn dạy: trước cho mô hình đọc tài liệu, sau cho mô hình học từ các cặp câu hỏi và đáp án mẫu</td></tr>
+  <tr><td>Mảnh chữ (token)</td><td>Đơn vị chữ mà mô hình đọc, thường ngắn hơn một từ. "0,1M token" là khoảng 100 nghìn mảnh chữ</td></tr>
+  <tr><td>Vòng học (epoch)</td><td>Một lượt đọc hết toàn bộ dữ liệu học</td></tr>
+  <tr><td>Lần chỉnh mô hình (bước, step)</td><td>Mỗi lần mô hình đọc một nhóm câu (batch, ví dụ 16 câu) rồi tự sửa một chút. Ít lần chỉnh thì học được ít</td></tr>
+  <tr><td>Tốc độ học (learning rate, LR)</td><td>Mỗi lần chỉnh, mô hình sửa mạnh hay nhẹ. Ví dụ 2e-4 là 0,0002. Quá cao thì mô hình có thể hỏng hẳn</td></tr>
+  <tr><td>Gộp câu (packing)</td><td>Ghép nhiều câu ngắn thành một chuỗi dài (ví dụ 2048 mảnh chữ), nên cả bộ dữ liệu cần ít lần chỉnh hơn</td></tr>
+  <tr><td>Độ sai khi học (loss); lỗi số học (NaN)</td><td>Loss đo mô hình còn đoán sai bài học bao nhiêu, càng thấp càng thuộc. NaN là khi phép tính hỏng, ra giá trị vô nghĩa</td></tr>
+  <tr><td>Điểm lưu giữa chừng (checkpoint)</td><td>Bản lưu mô hình đang học dở, để chạy tiếp hoặc dùng lại</td></tr>
+  <tr><td>GPU, chip T4, bộ nhớ chip (VRAM)</td><td>GPU là chip tính toán dùng để dạy và chạy mô hình. T4 là loại GPU miễn phí trên Kaggle và Colab, đời cũ (đời 7.5). VRAM là bộ nhớ riêng của chip</td></tr>
+  <tr><td>FP16, BF16, FP32, FP8</td><td>Cách lưu mỗi con số bằng 16, 32 hoặc 8 bit. Chip T4 không hỗ trợ BF16 và FP8, nên phải dùng FP16</td></tr>
+  <tr><td>Kaggle, Colab, Hugging Face</td><td>Kaggle và Colab là dịch vụ cho mượn máy có GPU miễn phí (Kaggle thuộc Google, Colab cũng của Google). Một "lần chạy trên Kaggle" (kernel) là một lần gửi mã lên đó chạy. Hugging Face là trang lưu và chia sẻ mô hình</td></tr>
+  <tr><td>Unsloth, TRL, Accelerate, DeepSpeed, DDP</td><td>Unsloth là thư viện giúp dạy và chạy mô hình nhanh, ít bộ nhớ. TRL là thư viện dạy mô hình khác. Accelerate, DeepSpeed, DDP là cách chia việc dạy ra nhiều GPU</td></tr>
+  <tr><td>vLLM</td><td>Phần mềm chạy mô hình rất nhanh trên máy chủ, để trả lời nhiều câu hỏi cùng lúc</td></tr>
+  <tr><td>llama.cpp, Ollama</td><td>llama.cpp là công cụ chuyển và nén mô hình thành file chạy trên máy cá nhân. Ollama là phần mềm chạy file đó trên máy bạn và mở một địa chỉ (endpoint) để ứng dụng gửi câu hỏi tới, theo cùng kiểu với API của OpenAI</td></tr>
+  <tr><td>File mô hình nén (GGUF) và các mức nén</td><td>GGUF là file mô hình đã nén để chạy trên máy cá nhân. Càng nén càng nhỏ, nhanh, nhưng có thể kém hơn. Q8_0 nén nhẹ (gần 8 bit, gần INT8), Q4_K_M nén vừa (khoảng 4 bit, không phải INT4 thuần), Q2_K nén mạnh (khoảng 2 bit). AWQ, GPTQ là các cách nén 4 bit khác</td></tr>
+  <tr><td>Đoạn tài liệu (chunk)</td><td>Tài liệu được cắt thành đoạn ngắn; mỗi đoạn có một mã nguồn riêng</td></tr>
+  <tr><td>Đề thi (eval), câu diễn đạt khác (giữ riêng), câu đối chứng</td><td>Đề thi là bộ câu hỏi để chấm. Câu diễn đạt khác được giữ riêng, mô hình chưa từng gặp lúc học. Câu đối chứng là câu y hệt lúc học, để biết mô hình "chưa nhớ" hay "chỉ nhớ nguyên câu"</td></tr>
+  <tr><td>Khoảng sai số (khoảng tin cậy)</td><td>Kết quả thật có thể lệch bao nhiêu so với con số đo được, vì số câu hỏi có hạn. Chênh lệch nhỏ hơn khoảng này thì không kết luận được</td></tr>
+  <tr><td>Số lần được xem lại</td><td>Số lần mô hình được xem lại cùng một thông tin trong lúc học</td></tr>
+  <tr><td>Số khởi tạo ngẫu nhiên (seed)</td><td>Con số quyết định các lựa chọn ngẫu nhiên khi dạy; đổi nó để biết kết quả dao động bao nhiêu giữa hai lần chạy</td></tr>
+  <tr><td>Thí nghiệm đổi từng thứ một (ablation)</td><td>Chạy nhiều lần thử, mỗi lần chỉ đổi một hoặc vài thứ so với một lần học tốt, để tìm nguyên nhân</td></tr>
+  <tr><td>pdfplumber, PyMuPDF, stdlib, csv, sqlite3</td><td>Thư viện Python để đọc PDF và bảng. stdlib là bộ thư viện có sẵn của Python, không cần cài thêm</td></tr>
+  <tr><td>Manifest, mã băm (sha1, sha256)</td><td>Manifest là danh sách mọi tệp nguồn kèm thông tin. Mã băm là "dấu vân tay" của một tệp, đổi một chữ là mã đổi</td></tr>
+  <tr><td>Mã tất định</td><td>Chương trình cố định, cùng đầu vào luôn ra cùng kết quả (khác với dùng một mô hình để chấm)</td></tr>
+</table>
+
 <h2>1. Mục đích (Purpose)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Chốt các lựa chọn kỹ thuật mà <a href="09-solution-data.html">09</a> để ngỏ ("chốt khi bắt đầu") để dev bắt đầu được. Quyết định ghi ở <a href="12-decision-log.html">12</a> (D-12 → D-15); tài liệu này giữ chi tiết. Giấy phép và điều khoản đã được kiểm ở mục 1 (kèm nguồn). Mọi con số tài nguyên vẫn là <b>ước tính</b>, chỉ được tin sau khi spike ở mục 7 chạy thật. Số đo thật ở mục 7b đến 7e.</p>
+  <p>Chốt các lựa chọn kỹ thuật mà <a href="09-solution-data.html">09</a> để ngỏ ("chốt khi bắt đầu") để người lập trình bắt đầu được. Quyết định ghi ở <a href="12-decision-log.html">12</a> (D-12 → D-15); tài liệu này giữ chi tiết. Giấy phép và điều khoản đã được kiểm ở mục 1 (kèm nguồn). Mọi con số tài nguyên vẫn là <b>ước tính</b>, chỉ được tin sau khi các lần thử nhanh ở mục 7 chạy thật. Số đo thật ở mục 7b đến 7e.</p>
 </div>
 <h3>Kết quả kiểm chứng (Verification, 2026-12-10)</h3>
 <table>
@@ -29,7 +67,7 @@
   <tr><td>Giấy phép nội dung GitLab Handbook</td><td><b>Chưa xác nhận từ nguồn chính thức.</b> Bài blog GitLab 2016 nói Handbook theo giấy phép Creative Commons; một bản sao của bài đó ghi CC BY-SA 4.0. Tệp LICENSE của kho chỉ nói về phần mềm. Trang handbook-usage đọc được không nêu giấy phép. Với R&amp;D nội bộ không phát hành lại dữ liệu thì rủi ro thấp; trước khi công bố mô hình hoặc dữ liệu phải xác nhận. Manifest ghi "unverified"</td><td><a href="https://about.gitlab.com/blog/our-handbook-is-open-source-heres-why/">GitLab blog</a>, <a href="https://handbook.gitlab.com/handbook/about/handbook-usage/">handbook-usage</a></td></tr>
   <tr><td>Điều khoản API thương mại về dùng đầu ra để train</td><td><b>Đã xác nhận có hạn chế:</b> OpenAI cấm dùng đầu ra để phát triển mô hình cạnh tranh (có ngoại lệ trong điều khoản doanh nghiệp). Anthropic cấm truy cập dịch vụ để huấn luyện mô hình cạnh tranh trừ khi được cho phép. Phiên bản điều khoản thay đổi, đọc lại bản hiện hành trước khi dùng</td><td><a href="https://openai.com/policies/terms-of-use/">OpenAI</a>, <a href="https://www.anthropic.com/legal/commercial-terms">Anthropic</a></td></tr>
 </table>
-<p><b>Chưa kiểm chứng được và để spike trả lời:</b> tốc độ train thật trên T4, hạn mức Kaggle thật của tài khoản, cỡ thật của mảng HR/policy, và kiến thức có "ăn" không (phép thử 2).</p>
+<p><b>Chưa kiểm chứng được và để lần thử nhanh trả lời:</b> tốc độ dạy thật trên chip T4, hạn mức Kaggle thật của tài khoản, cỡ thật của mảng HR/policy, và kiến thức có "ăn" không (phép thử 2).</p>
 
 <h2>1b. Bức tranh tổng (Overview)</h2>
 <pre class="mermaid" data-alt="Công nghệ dùng ở từng bước từ tài liệu đến endpoint">
@@ -104,7 +142,7 @@ loc    := md: slug-heading
 
 <h2>5. Lược đồ dữ liệu (Data schemas)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Tập trường tối thiểu để dev bắt đầu. Từ điển đầy đủ của CHUNK và QA_PAIR ở <a href="09-solution-data.html">09</a>; bốn đối tượng còn lại (SOURCE_FILE, RUN, MODEL_VERSION, EVAL_RESULT) lấy mục này làm bản đầu, chuyển vào 09 khi chốt.</p>
+  <p>Mục này dành cho người lập trình: tên các trường dữ liệu tối thiểu trong từng tệp. Người đọc không lập trình có thể bỏ qua. Tập trường tối thiểu để bắt đầu. Từ điển đầy đủ của CHUNK và QA_PAIR ở <a href="09-solution-data.html">09</a>; bốn đối tượng còn lại (SOURCE_FILE, RUN, MODEL_VERSION, EVAL_RESULT) lấy mục này làm bản đầu, chuyển vào 09 khi chốt.</p>
 </div>
 <table>
   <tr><th>Đối tượng / tệp</th><th>Trường tối thiểu</th></tr>
@@ -121,11 +159,11 @@ loc    := md: slug-heading
   <li>Qwen3-4B fp16 trên T4 có tràn số hoặc loss NaN không (T4 không có BF16).</li>
   <li>Unsloth có chạy được 2 GPU không; nếu không thì dùng 1 GPU cho train, 1 GPU cho việc khác.</li>
   <li>Mô hình ~14B bản lượng tử hóa có nạp và đủ nhanh trên T4 không (nay chạy qua Unsloth thay vì vLLM, D-23; tốc độ chưa đo).</li>
-  <li>Kiến thức bơm bằng LoRA có "ăn" không, tức là cách đo ở mục 7 phép thử 2.</li>
+  <li>Dạy nhẹ (LoRA) có làm mô hình nhớ được kiến thức mới không, tức là cách đo ở mục 7 phép thử 2.</li>
   <li>Hạn mức tuần thật của Kaggle và cỡ thật của mảng dữ liệu.</li>
 </ul>
 
-<h2>7. Spike 1–2 ngày (Spike checklist)</h2>
+<h2>7. Các lần thử nhanh trong 1–2 ngày (Spike checklist)</h2>
 <table>
   <tr><th>#</th><th>Phép thử</th><th>Đạt khi</th></tr>
   <tr><td>1</td><td>QLoRA Qwen3-4B fp16 trên T4, chuỗi 2048, ~300 bước; lưu rồi nạp lại checkpoint từ Kaggle Dataset (FR-13)</td><td>Không tràn bộ nhớ, không NaN, loss giảm, có số token/giây đo thật</td></tr>
@@ -134,120 +172,126 @@ loc    := md: slug-heading
   <tr><td>4</td><td>pdfplumber trên 10 bảng của PDF xuất ra (FR-02)</td><td>Không mất cột; số trang đúng 100%</td></tr>
   <tr><td>5</td><td>Gộp → GGUF Q4_K_M → Ollama, hỏi 50 câu (FR-17, FR-18)</td><td>Endpoint trả lời; nguồn đọc được; có mức điểm giảm so với bản gốc</td></tr>
 </table>
-<p>Kết quả spike ghi vào sổ chạy (FR-21). Phép thử nào trượt thì dùng phương án dự phòng ở mục 2 và ghi quyết định mới ở 12; không sửa D-12 → D-15.</p>
+<p>Kết quả các lần thử nhanh ghi vào sổ chạy (FR-21: mỗi lần chạy ghi lại dữ liệu, cài đặt, kết quả). Phép thử nào trượt thì dùng phương án dự phòng ở mục 2 và ghi quyết định mới ở 12; không sửa D-12 → D-15.</p>
 
-<div class="callout"><b>Đọc trước mục 7b–7e:</b> mọi số đo dưới đây là <b>đo trên Qwen3-4B-Base</b>. Từ 2026-12-11 mô hình gốc là Qwen3-1.7B-Base (D-27) và <b>chưa có số đo nào trên 1.7B</b>. Không giả định 93% hay tốc độ chuyển sang 1.7B; "nhanh khoảng 2 lần" và "GGUF Q4 khoảng 1,1 GB" cho 1.7B chỉ là <b>ước tính</b>.</div>
-<h2>7b. Kết quả spike 1 (Spike 1 results · đã chạy 2026-12-10, đo trên 4B)</h2>
-<div class="callout"><b>Đo thật trên Kaggle (2 GPU Tesla T4, 15 GB mỗi GPU)</b>, một lần chạy duy nhất, 20 fact bịa. Mẫu nhỏ nên khoảng tin cậy rộng. Kết quả thô: <span class="mono">kaggle/spike1/out/spike_result.json</span>; mã chạy: <span class="mono">kaggle/spike1/spike.py</span>.</div>
+<div class="callout"><b>Đọc trước mục 7b–7e:</b> mọi số đo dưới đây là <b>đo trên mô hình gốc cỡ lớn Qwen3-4B-Base</b>. Từ ngày 2026-12-11, mô hình gốc là bản nhỏ hơn Qwen3-1.7B-Base (D-27) và <b>chưa có số đo nào trên bản 1.7B</b>. Không được coi kết quả 93% hay tốc độ của bản 4B là đúng cho bản 1.7B. "Học nhanh khoảng gấp 2" và "file nén mức vừa khoảng 1,1 GB" cho bản 1.7B chỉ là <b>ước tính</b>.</div>
+
+<h2>7b. Kết quả lần thử nhanh 1 (Spike 1 results · đã chạy 2026-12-10, đo trên 4B)</h2>
+<div class="callout"><b>Đo thật trên Kaggle</b> (máy có 2 chip GPU Tesla T4, mỗi chip 15 GB bộ nhớ), chạy một lần duy nhất, với 20 thông tin bịa. Vì mẫu nhỏ nên khoảng sai số rộng. Kết quả gốc: <span class="mono">kaggle/spike1/out/spike_result.json</span>; mã chạy: <span class="mono">kaggle/spike1/spike.py</span>.</div>
 <table>
-  <tr><th>Phép thử</th><th>Đo được</th><th>Kết luận</th></tr>
-  <tr><td>1. QLoRA Qwen3-4B-Base fp16 trên T4</td><td>Cài Unsloth 37 giây; nạp mô hình 54 giây, 3,3 GB VRAM; train 150 bước trong 2.884 giây (48 phút) ở <b>852 token/giây</b>, đỉnh VRAM <b>10,5 GB</b>; loss 3,21 → 0,047; <b>không NaN</b>. <span class="mono">bf16_supported = False</span>, compute capability 7.5, fp16 chạy bình thường</td><td><span class="b b-green">Đạt</span>. Tốc độ đúng với giả định 500–1000 token/giây. Máy thấy 2 GPU nhưng chỉ dùng 1 (D-12)</td></tr>
-  <tr><td>1. Lưu và nạp lại checkpoint</td><td>Adapter <b>528 MB</b> (r=64, mọi lớp linear; cả thư mục kèm tokenizer khoảng 540 MB). Nạp lại cho cùng điểm (85%)</td><td><span class="b b-green">Đạt</span>. Adapter lớn hơn ước tính 50–300 MB</td></tr>
-  <tr><td>2. Kiến thức có "ăn" không</td><td>20 fact bịa, hỏi bằng cách hỏi chưa từng thấy. Trước train: <b>5% (1/20)</b>. Sau train: <b>85% (17/20)</b>, khoảng tin cậy 95% khoảng 64–95%</td><td><span class="b b-green">Đạt</span> ngưỡng ≥70% với mẫu nhỏ. Xem giới hạn bên dưới</td></tr>
-  <tr><td>4. pdfplumber đọc bảng trong PDF</td><td>Kiểm thử tự động tạo PDF có bảng, không mất cột, số trang đúng (chạy cục bộ)</td><td><span class="b b-green">Đạt</span> với PDF tự xuất; PDF thật chưa thử</td></tr>
-  <tr><td>3. Sinh hỏi-đáp bằng 14B</td><td>Thay bằng Qwen3-14B qua Unsloth (D-23). Đang chạy trên Handbook (16 · P1); tốc độ chưa đo</td><td><span class="b b-gray">Chưa</span></td></tr>
-  <tr><td>5. GGUF Q4_K_M qua Ollama</td><td><b>Spike 2 (2026-12-10, đo trên 4B):</b> gộp adapter spike 1 và xuất GGUF Q4_K_M trong 379 giây, tệp <b>2,50 GB</b> (1.7B: ước tính khoảng 1,1 GB, chưa đo); chạy được trong Ollama và nối với UI. Chưa hỏi 50 câu, chưa có Q8_0. Kết quả thô: <span class="mono">kaggle/spike2/out/</span></td><td><span class="b b-amber">Một phần</span></td></tr>
+  <tr><th>Phép thử</th><th>Đo được, nói bằng lời</th><th>Kết luận</th></tr>
+  <tr><td>1. Dạy nhẹ bản 4B trên chip T4, lưu số ở dạng 16 bit</td><td>Cài thư viện Unsloth mất 37 giây; nạp mô hình 54 giây, chiếm 3,3 GB bộ nhớ chip. Học 150 lần chỉnh trong 2.884 giây (48 phút), tốc độ <b>852 mảnh chữ mỗi giây</b>; bộ nhớ chip dùng nhiều nhất <b>10,5 GB</b>. Độ sai khi học (loss, càng thấp càng thuộc bài) giảm từ 3,21 xuống 0,047; <b>không có lỗi số học</b> (NaN). Chip không hỗ trợ dạng 16 bit kiểu BF16 (<span class="mono">bf16_supported = False</span>, đời chip 7.5), dạng FP16 chạy bình thường</td><td><span class="b b-green">Đạt</span>. Tốc độ nằm trong khoảng giả định 500–1000 mảnh chữ mỗi giây. Máy có 2 chip nhưng chỉ dùng 1 (D-12)</td></tr>
+  <tr><td>1. Lưu và nạp lại điểm lưu giữa chừng</td><td>Phần học thêm (file nhỏ gắn vào mô hình gốc) nặng <b>528 MB</b> (cả thư mục kèm bảng mảnh chữ khoảng 540 MB). Nạp lại cho đúng điểm cũ (85%)</td><td><span class="b b-green">Đạt</span>. File lớn hơn ước tính 50–300 MB</td></tr>
+  <tr><td>2. Mô hình có nhớ được kiến thức mới không</td><td>20 thông tin bịa, hỏi bằng câu diễn đạt khác chưa từng gặp. Trước khi học: đúng <b>1/20</b> câu (5%). Sau khi học: đúng <b>17/20</b> câu (85%); khoảng sai số 95% là từ 64% đến 95%</td><td><span class="b b-green">Đạt</span> ngưỡng 70% với mẫu nhỏ. Xem giới hạn bên dưới</td></tr>
+  <tr><td>4. Đọc bảng trong PDF bằng thư viện pdfplumber</td><td>Phép kiểm tự động tạo một PDF có bảng: không mất cột, số trang đúng (chạy trên máy)</td><td><span class="b b-green">Đạt</span> với PDF tự tạo; PDF thật chưa thử</td></tr>
+  <tr><td>3. Viết câu hỏi bằng mô hình 14B</td><td>Đổi sang Qwen3-14B chạy bằng Unsloth (D-23). Đang chạy trên Handbook (16 · P1); tốc độ chưa đo</td><td><span class="b b-gray">Chưa</span></td></tr>
+  <tr><td>5. File nén mức vừa chạy trong Ollama</td><td><b>Lần thử nhanh 2 (2026-12-10, đo trên 4B):</b> gắn phần học thêm của lần thử 1 vào mô hình gốc rồi nén mức vừa (Q4_K_M) trong 379 giây; file nặng <b>2,50 GB</b> (bản 1.7B: ước tính khoảng 1,1 GB, chưa đo). File chạy được trong Ollama và đã nối với giao diện. Chưa hỏi 50 câu, chưa có bản nén nhẹ Q8_0. Kết quả gốc: <span class="mono">kaggle/spike2/out/</span></td><td><span class="b b-amber">Một phần</span></td></tr>
 </table>
 <h3>Giới hạn của kết quả này (đọc trước khi tin)</h3>
 <ul>
-  <li><b>Chỉ 20 fact, cùng một mẫu câu.</b> 85% không có nghĩa mô hình nhớ được thông tin đa dạng như tài liệu thật.</li>
-  <li><b>Quá khớp có chủ đích:</b> corpus nhỏ lặp lại hàng trăm lượt (loss cuối 0,047). Đây là phép thử "có nhớ được không", không phải mô hình dùng được.</li>
-  <li><b>Chưa thử trích nguồn hay từ chối.</b> Chỉ kiểm tra đáp số.</li>
-  <li>Mô hình gốc đoán bừa con số ("$1000 per year") thay vì từ chối, đúng như rủi ro đã nêu ở BRL-06.</li>
-  <li>Tiêu tốn khoảng 52 phút trong hạn mức GPU tuần. Hạn mức còn lại: bạn xem trên trang Kaggle.</li>
+  <li><b>Chỉ 20 thông tin, cùng một kiểu câu.</b> Đúng 17/20 không có nghĩa mô hình nhớ được thông tin đa dạng như tài liệu thật.</li>
+  <li><b>Cố tình cho học thuộc lòng:</b> dữ liệu nhỏ được đọc lại hàng trăm lượt (độ sai cuối 0,047). Đây là phép thử "có nhớ được không", chưa phải mô hình dùng được.</li>
+  <li><b>Chưa thử ghi nguồn hay từ chối.</b> Chỉ kiểm con số trong câu trả lời.</li>
+  <li>Mô hình gốc chưa học thì đoán bừa con số ("$1000 per year") thay vì nói không biết, đúng như rủi ro đã nêu ở BRL-06 (quy tắc không bịa).</li>
+  <li>Tốn khoảng 52 phút trong số giờ GPU miễn phí mỗi tuần. Số giờ còn lại: bạn xem trên trang Kaggle.</li>
 </ul>
-<h3>Cập nhật ước tính tài nguyên từ số đo</h3>
-<p>Với 852 token/giây: corpus pretrain khoảng 0,5M token × 3 epoch ≈ 30 phút; SFT khoảng 810 cặp × 3 epoch dưới 10 phút. Vậy <b>bước train rẻ hơn ước tính 7–11 giờ rất nhiều</b>; phần tốn thời gian còn lại là sinh hỏi-đáp bằng mô hình 14B và chấm (chưa đo, phép thử 3).</p>
+<h3>Cập nhật ước tính thời gian từ số đo</h3>
+<p>Với 852 mảnh chữ mỗi giây: đọc dữ liệu nền khoảng 0,5 triệu mảnh chữ × 3 vòng học mất khoảng 30 phút; học khoảng 810 cặp câu hỏi và đáp án × 3 vòng học mất dưới 10 phút. Vậy <b>bước dạy rẻ hơn ước tính 7–11 giờ rất nhiều</b>. Phần còn tốn thời gian là viết câu hỏi bằng mô hình 14B và chấm điểm (chưa đo, phép thử 3).</p>
 
-<h2>7c. Train lần 1 (đầy đủ stage 3–5): chưa đạt và vì sao (2026-12-10, đo trên 4B)</h2>
-<div class="callout"><b>Kết quả không đạt, ghi lại có chủ đích.</b> Chạy trên Kaggle T4, bộ eval 355 câu (300 trong phạm vi, 55 ngoài phạm vi). Dữ liệu thô: <span class="mono">kaggle/train1/out/</span> (<span class="mono">eval_report.json</span>, <span class="mono">eval_rows_*.json</span>).</div>
+<h2>7c. Lần học đầy đủ thứ nhất (train 1): chưa đạt và vì sao (2026-12-10, đo trên 4B)</h2>
+<div class="callout"><b>Kết quả không đạt, ghi lại có chủ đích.</b> Chạy trên Kaggle, chip T4. Đề thi có 355 câu: 300 câu trong phạm vi tài liệu, 55 câu ngoài phạm vi. Dữ liệu gốc: <span class="mono">kaggle/train1/out/</span> (<span class="mono">eval_report.json</span>, <span class="mono">eval_rows_*.json</span>).</div>
 <table>
-  <tr><th>Chỉ số</th><th>Mô hình gốc</th><th>Sau train</th><th>Ngưỡng đề xuất</th></tr>
-  <tr><td>Đúng (BRL-04)</td><td>0%</td><td><b>12%</b> (khoảng tin cậy 9–16%)</td><td>≥70%</td></tr>
-  <tr><td>Từ chối đúng câu ngoài phạm vi (BRL-06)</td><td>0%</td><td><b>0%</b></td><td>≥80%</td></tr>
-  <tr><td>Từ chối nhầm (BRL-06)</td><td>0%</td><td>0%</td><td>≤10%</td></tr>
-  <tr><td>Nguồn kiểm chứng được (BRL-05)</td><td>0%</td><td><b>0%</b></td><td>≥90%</td></tr>
-  <tr><td>Bịa (BRL-06)</td><td>100%</td><td><b>100%</b></td><td>≤5%</td></tr>
+  <tr><th>Chỉ số</th><th>Mô hình gốc chưa học</th><th>Sau khi học</th><th>Ngưỡng đề xuất lúc đó</th></tr>
+  <tr><td>Trả lời đúng (BRL-04)</td><td>0%</td><td><b>12%</b>, tức đúng khoảng 36 trên 300 câu (khoảng sai số 9–16%)</td><td>Từ 70%</td></tr>
+  <tr><td>Từ chối đúng câu ngoài phạm vi (BRL-06)</td><td>0%</td><td><b>0%</b>: không từ chối câu nào</td><td>Từ 80%</td></tr>
+  <tr><td>Từ chối nhầm câu trong phạm vi (BRL-06)</td><td>0%</td><td>0%</td><td>Tối đa 10%</td></tr>
+  <tr><td>Nguồn ghi ra có thật và khớp (BRL-05)</td><td>0%</td><td><b>0%</b>: không nguồn nào khớp</td><td>Từ 90%</td></tr>
+  <tr><td>Câu trả lời có chi tiết bịa (BRL-06)</td><td>100%</td><td><b>100%</b>: mọi câu trả lời đều có chi tiết không có trong nguồn</td><td>Tối đa 5%</td></tr>
 </table>
+<p>Từ D-21 (2026-12-11), từ chối và nguồn chỉ là chỉ số để theo dõi, không quyết định đạt hay không. Bảng trên giữ ngưỡng cũ như lúc chạy.</p>
 <h3>Phân tích bằng số đo (không phỏng đoán)</h3>
-<p>Mọi số dưới đây tính từ <span class="mono">eval_rows_trained.json</span> (300 câu trong phạm vi, 55 ngoài phạm vi) và từ dữ liệu, mã train.</p>
+<p>Mọi số dưới đây tính từ <span class="mono">eval_rows_trained.json</span> (300 câu trong phạm vi, 55 ngoài phạm vi) và từ dữ liệu, mã dạy.</p>
 <table>
   <tr><th>Câu hỏi</th><th>Đo được</th><th>Điều nó cho biết</th></tr>
-  <tr><td>Mô hình có nhớ fact không?</td><td>Đúng <b>12,0%</b>. Nếu chỉ đoán một giá trị trong đúng tập giá trị thì kỳ vọng <b>16,4%</b> (USD có 7 giá trị, tuần có 4). Trên USD: 9,2%</td><td>Bằng hoặc dưới mức đoán ngẫu nhiên: <b>chưa học thuộc fact nào</b></td></tr>
-  <tr><td>Nó học được gì?</td><td>Đúng đơn vị 97%, đúng cụm chu kỳ ("per year"...) 86%; trích dẫn đúng cú pháp 100%</td><td>Học được <b>khuôn trả lời</b> (suy từ đuôi tên chương trình), không học nội dung</td></tr>
-  <tr><td>Câu trả lời có ổn định không?</td><td>Chỉ <b>3/100 fact</b> cho cùng một con số khi hỏi các cách khác nhau. Có con số rác ("4800", "010")</td><td>Số là đoán ngẫu nhiên theo từng lần hỏi</td></tr>
-  <tr><td>Trích dẫn</td><td>321 trích dẫn: hợp cú pháp 100%, <b>tồn tại trong kho 0%</b>, đúng chính xác <b>0/300</b>. Gần như chỉ ra dạng <span class="mono">tbl</span> (212), không bao giờ ra <span class="mono">pdf</span></td><td>Bịa mã nguồn nghe hợp lý. Ngay cả vài câu "đúng" cũng dẫn nguồn sai, tức là đúng do may</td></tr>
-  <tr><td>Từ chối</td><td>54/55 câu ngoài phạm vi vẫn trả lời bằng con số kèm trích dẫn</td><td>Chưa học từ chối</td></tr>
-  <tr><td>Bộ chấm có lỗi không?</td><td>0 chấm sai âm tính, 0 chấm sai dương tính (đối chiếu số trong đáp án)</td><td>Kết quả thấp là thật, không do bộ chấm</td></tr>
-  <tr><td>Số lần mỗi fact được "nhìn thấy"</td><td>Spike 1: <b>khoảng 909</b> lần mỗi fact (91 vòng, 5 cách viết x 2 bản). Train 1: <b>khoảng 27</b> lần (pretrain 21 bước + SFT 6 bước). Chênh khoảng <b>34 lần</b></td><td>Từng coi là giải thích tốt nhất cho khác biệt. <b>Đã bác ở 7d và 7e:</b> 51 lần nhìn đã đạt 93%; chế độ tối ưu của train 1 mới là nguyên nhân chính</td></tr>
-  <tr><td>SFT có học không?</td><td>6 bước, và chỉ ghi được <b>một</b> điểm loss (2,66) vì ghi log mỗi 10 bước, nên <b>không thể nói loss có giảm hay không</b> (nhận xét trước đây "không giảm" là sai). Gộp chuỗi biến 455 cặp thành khoảng 15 chuỗi mỗi vòng</td><td>Chưa đo được SFT học tới đâu; chỉ biết mô hình ra đúng khuôn trích dẫn (100% hợp cú pháp)</td></tr>
+  <tr><td>Mô hình có nhớ thông tin không?</td><td>Đúng <b>12,0%</b>. Nếu chỉ đoán bừa một giá trị trong đúng nhóm giá trị có thể (tiền USD có 7 giá trị, số tuần có 4) thì đã đúng khoảng <b>16,4%</b>. Riêng câu về tiền USD: 9,2%</td><td>Bằng hoặc kém đoán bừa: <b>chưa thuộc thông tin nào</b></td></tr>
+  <tr><td>Nó học được gì?</td><td>Ghi đúng đơn vị 97%, đúng cụm chu kỳ ("per year"...) 86%; nguồn đúng hình thức 100%</td><td>Học được <b>khuôn câu trả lời</b> (đoán từ đuôi tên chương trình), không học nội dung</td></tr>
+  <tr><td>Câu trả lời có nhất quán không?</td><td>Chỉ <b>3 trong 100 thông tin</b> cho cùng một con số khi hỏi theo các cách khác nhau. Có cả con số vô nghĩa ("4800", "010")</td><td>Con số là đoán bừa theo từng lần hỏi</td></tr>
+  <tr><td>Nguồn ghi ra</td><td>321 nguồn: đúng hình thức 100%, <b>có thật trong kho 0%</b>, đúng chính xác <b>0/300</b>. Gần như chỉ ghi dạng bảng <span class="mono">tbl</span> (212 lần), không bao giờ ghi dạng <span class="mono">pdf</span></td><td>Bịa mã nguồn nghe hợp lý. Ngay cả vài câu "đúng" cũng ghi nguồn sai, tức là đúng do may</td></tr>
+  <tr><td>Từ chối</td><td>54/55 câu ngoài phạm vi vẫn được trả lời bằng con số kèm nguồn</td><td>Chưa học từ chối</td></tr>
+  <tr><td>Bộ chấm có chấm sai không?</td><td>0 câu đúng bị chấm sai, 0 câu sai bị chấm đúng (đối chiếu con số trong đáp án)</td><td>Điểm thấp là thật, không do bộ chấm</td></tr>
+  <tr><td>Mỗi thông tin được xem lại bao nhiêu lần</td><td>Lần thử nhanh 1: <b>khoảng 909</b> lần mỗi thông tin (91 vòng học, 5 cách viết × 2 bản). Train 1: <b>khoảng 27</b> lần (21 lần chỉnh ở giai đoạn đọc tài liệu + 6 lần chỉnh ở giai đoạn học hỏi-đáp). Chênh khoảng <b>34 lần</b></td><td>Từng coi là giải thích tốt nhất. <b>Đã bác ở 7d và 7e:</b> xem lại 51 lần đã đúng 93%; cách học của train 1 mới là nguyên nhân chính</td></tr>
+  <tr><td>Giai đoạn học hỏi-đáp (SFT) có học được gì không?</td><td>Chỉ 6 lần chỉnh, và chỉ ghi được <b>một</b> giá trị độ sai (2,66) vì cứ 10 lần chỉnh mới ghi một lần, nên <b>không thể nói độ sai có giảm hay không</b> (nhận xét trước đây "không giảm" là sai). Việc gộp câu biến 455 cặp hỏi-đáp thành khoảng 15 chuỗi dài mỗi vòng học</td><td>Chưa đo được giai đoạn này học tới đâu; chỉ biết mô hình ghi nguồn đúng hình thức (100%)</td></tr>
 </table>
 <h3>Kết luận và những điều chưa biết</h3>
 <ul>
-  <li><b>Kết luận đã có bằng chứng:</b> train 1 thiếu bước học nghiêm trọng, mô hình chỉ học khuôn. Không do bộ chấm, không do khác biệt định dạng giữa lúc train và lúc chấm (khuôn học được đúng).</li>
-  <li><b>Lúc viết chưa biết</b> cần bao nhiêu lần "nhìn thấy" để đạt 70%, nên cấu hình lần 2 (khoảng 70 đến 100 lần) là <b>phỏng đoán</b> và đã <b>hủy</b> lần chạy 2 (D-24). <b>Nay đã đo</b> (7d, 7e): ~51 lần → 93,3%, ~26 lần → 60,8% trên fact bịa khuôn mẫu.</li>
-  <li><b>Chưa kiểm:</b> độ đúng trên <i>cách hỏi đã học</i> (train) để tách "chưa nhớ" khỏi "nhớ câu chữ nhưng không tổng quát hóa". Lần chạy sau phải đo thêm chỉ số này.</li>
-  <li><b>Chưa kiểm:</b> kiến thức Handbook thật. Bộ hỏi-đáp chỉ có fact bịa (chưa chạy bước sinh hỏi-đáp bằng mô hình 14B), nên điều khẳng định "mô hình biết Handbook" chưa có bằng chứng.</li>
-  <li><b>Điểm yếu của thiết kế thử nghiệm:</b> 100 fact cùng một mẫu câu và con số lấy từ tập nhỏ (4 hoặc 7 giá trị) nên rất dễ lẫn nhau. Dữ liệu doanh nghiệp thật đa dạng hơn, nên kết quả trên dữ liệu này khó suy rộng.</li>
+  <li><b>Kết luận đã có bằng chứng:</b> train 1 học quá ít, mô hình chỉ học được khuôn câu. Không do bộ chấm, không do câu hỏi lúc chấm khác dạng lúc học (khuôn học được là đúng).</li>
+  <li><b>Lúc viết chưa biết</b> mỗi thông tin cần được xem lại bao nhiêu lần để đạt 70%, nên cách học cho lần 2 (khoảng 70 đến 100 lần) chỉ là <b>đoán</b>, và đã <b>hủy</b> lần 2 (D-24). <b>Nay đã đo</b> (7d, 7e): xem lại khoảng 51 lần thì đúng 93,3%, khoảng 26 lần thì đúng 60,8%, trên thông tin bịa theo khuôn.</li>
+  <li><b>Chưa kiểm ở train 1:</b> độ đúng trên đúng câu đã học, để tách "chưa nhớ" khỏi "nhớ nguyên câu nhưng không hiểu khi hỏi khác". Các lần sau đã đo thêm chỉ số này (câu đối chứng ở 7d).</li>
+  <li><b>Chưa kiểm:</b> kiến thức Handbook thật. Bộ câu hỏi lúc đó chỉ có thông tin bịa (chưa chạy bước viết câu hỏi bằng mô hình 14B), nên chưa có bằng chứng "mô hình biết Handbook".</li>
+  <li><b>Điểm yếu của cách thử:</b> 100 thông tin cùng một kiểu câu, con số lấy từ nhóm nhỏ (4 hoặc 7 giá trị) nên rất dễ lẫn. Dữ liệu doanh nghiệp thật đa dạng hơn, nên khó suy rộng từ kết quả này.</li>
 </ul>
-<p><b>Cách làm kế tiếp:</b> đã chạy đường cong số lần nhìn (7d) và ablation (7e).</p>
+<p><b>Đã làm tiếp:</b> đo đường cong số lần xem lại (7d) và thí nghiệm đổi từng thứ một (7e).</p>
 
-<h3>Yêu cầu ngôn ngữ tiếng Việt: hiện trạng bằng số đo (D-19)</h3>
+<h3>Yêu cầu trả lời tiếng Việt: đã đo được gì (D-19)</h3>
 <table>
   <tr><th>Phép đo</th><th>Kết quả</th><th>Ý nghĩa</th></tr>
-  <tr><td>Mô hình spike (chỉ học tiếng Anh, 20 fact), 8 câu hỏi tiếng Việt, chạy Q4 trên máy bạn</td><td>Đúng con số <b>6/8</b>; trả lời có tiếng Việt <b>6/8</b>. Hai lần lệch: dịch nhầm "nhà thiết kế" thành "home designer", và một câu chỉ trả "2400 USD per quarter."</td><td>Khi fact đã được nhớ thì chuyển sang hỏi tiếng Việt khá tốt (tiếng Anh cùng 20 fact: 16/20). Mẫu rất nhỏ</td></tr>
-  <tr><td>Train lần 1 trên câu hỏi tiếng Việt</td><td>Chưa đo (lần 1 chưa có dữ liệu tiếng Việt)</td><td>Chưa có bằng chứng về tiếng Việt sau train đầy đủ</td></tr>
-  <tr><td>Curve 1–2 (100 fact bịa, có câu tiếng Việt trong train)</td><td>40 câu hỏi tiếng Việt: đúng <b>40/40</b> và trả lời bằng tiếng Việt <b>40/40</b> ở mọi mốc, cả nhãn tiếng Anh lẫn tiếng Việt</td><td>Trên fact bịa khuôn mẫu. Cả 40 câu đều trong phạm vi: từ chối bằng tiếng Việt chưa đo</td></tr>
+  <tr><td>Mô hình của lần thử nhanh 1 (chỉ học tiếng Anh, 20 thông tin), 8 câu hỏi tiếng Việt, chạy bản nén mức vừa trên máy bạn</td><td>Đúng con số <b>6/8</b> câu; trả lời có tiếng Việt <b>6/8</b> câu. Hai câu lệch: dịch nhầm "nhà thiết kế" thành "home designer", và một câu chỉ trả "2400 USD per quarter."</td><td>Khi đã nhớ thông tin thì hỏi bằng tiếng Việt vẫn khá ổn (hỏi tiếng Anh cùng 20 thông tin: đúng 16/20). Mẫu rất nhỏ</td></tr>
+  <tr><td>Train 1 với câu hỏi tiếng Việt</td><td>Chưa đo (lần 1 chưa có dữ liệu tiếng Việt)</td><td>Chưa có bằng chứng về tiếng Việt sau khi học đầy đủ</td></tr>
+  <tr><td>Curve 1–2 (100 thông tin bịa, có câu tiếng Việt trong dữ liệu học)</td><td>40 câu hỏi tiếng Việt: đúng cả <b>40/40</b> và trả lời bằng tiếng Việt cả <b>40/40</b> ở mọi lần đo, dù nhãn trong dữ liệu là tiếng Anh hay tiếng Việt</td><td>Trên thông tin bịa theo khuôn. Cả 40 câu đều trong phạm vi, nên chưa biết mô hình từ chối bằng tiếng Việt ra sao</td></tr>
 </table>
-<p><b>Chưa biết, cần đo trước khi quyết:</b> (1) Qwen3-4B có đủ tốt tiếng Việt, hay cần mô hình gốc khác (chưa đo các mô hình khác); (2) chất lượng cặp hỏi-đáp tiếng Việt do mô hình 14B sinh cho tài liệu Handbook thật; (3) nhãn <span class="mono">Question/Answer</span> hay <span class="mono">Câu hỏi/Trả lời</span>: <b>đã thử ở curve-2</b>, 98,3% so với 95,8%, nằm trong sai số, giữ nhãn tiếng Anh (D-24). Bộ chấm đã có chỉ số trả lời đúng ngôn ngữ (BRL-15).</p>
+<p><b>Chưa biết, cần đo trước khi quyết:</b> (1) Qwen3-4B có đủ giỏi tiếng Việt không, hay cần mô hình gốc khác (chưa đo mô hình khác); (2) câu hỏi và đáp án tiếng Việt do mô hình 14B viết cho Handbook thật có tốt không; (3) trong dữ liệu học nên dùng nhãn <span class="mono">Question/Answer</span> hay <span class="mono">Câu hỏi/Trả lời</span>: <b>đã thử ở curve-2</b>, đúng 118/120 so với 115/120 (98,3% so với 95,8%), chênh nằm trong sai số, nên giữ nhãn tiếng Anh (D-24). Bộ chấm đã đo việc trả lời đúng ngôn ngữ (BRL-15).</p>
 
-<h2>7d. Đường cong số lần nhìn (Curve 1–2 · đã chạy 2026-12-10/11, đo trên 4B)</h2>
-<p>Thí nghiệm: chỉ 100 fact bịa (không có đoạn Handbook), một kho gộp (câu khẳng định + cặp hỏi–đáp, tiếng Anh và tiếng Việt), LoRA r64, learning rate không đổi, đo sau 4/12/31/62 epoch (≈51/154/397/794 lần nhìn mỗi fact). Mỗi lần đo: 150 câu cách hỏi mới (có 30 câu ngoài phạm vi) cộng 50 câu đúng cách hỏi đã học làm đối chứng. Một hạt giống (seed), một lần chạy mỗi cấu hình. Số câu nhỏ nên sai số khoảng ±4–6 điểm phần trăm, các chênh lệch nhỏ hơn mức đó không đáng tin.</p>
+<h2>7d. Mỗi thông tin cần xem lại bao nhiêu lần (Curve 1–2 · đã chạy 2026-12-10/11, đo trên 4B)</h2>
+<p><b>Câu hỏi:</b> mô hình phải được xem lại một thông tin bao nhiêu lần thì mới nhớ? <b>Cách làm:</b> chỉ dạy 100 thông tin bịa (không có tài liệu Handbook). Dữ liệu học gộp chung câu khẳng định và cặp câu hỏi–đáp án, cả tiếng Anh và tiếng Việt. Dùng cách dạy nhẹ, giữ tốc độ học không đổi. Dừng lại chấm điểm sau 4, 12, 31 và 62 vòng học, tương ứng mỗi thông tin được xem lại khoảng 51, 154, 397 và 794 lần.</p>
+<p><b>Mỗi lần chấm dùng:</b> 120 câu hỏi diễn đạt khác (mô hình chưa từng gặp), 30 câu hỏi ngoài phạm vi (phải từ chối), và 50 câu đối chứng (hỏi y hệt lúc học, để biết mô hình "chưa nhớ" hay "chỉ nhớ nguyên câu"). Mỗi cách học chỉ chạy một lần. Với 120 câu, sai số khoảng ±4–6 điểm phần trăm: chênh nhỏ hơn mức đó thì không kết luận được.</p>
+<p><b>Ba cách học được so:</b> (1) <b>Chuẩn</b>: nhãn tiếng Anh "Question/Answer", tốc độ học 2e-4. (2) <b>Nhãn tiếng Việt</b>: giống chuẩn nhưng nhãn "Câu hỏi/Trả lời". (3) <b>Tốc độ học cao</b>: giống chuẩn nhưng tốc độ học 5e-4 (gấp 2,5 lần).</p>
 <table>
-<tr><th>Cấu hình</th><th>≈51 lần</th><th>≈154</th><th>≈397</th><th>≈794</th></tr>
-<tr><td>Chuẩn (nhãn Question/Answer, LR 2e-4): độ đúng</td><td>93,3%</td><td>91,7%</td><td>98,3%</td><td>95,8%</td></tr>
-<tr><td>— đối chứng (cách hỏi đã học)</td><td>88%</td><td>90%</td><td>100%</td><td>100%</td></tr>
-<tr><td>— từ chối đúng câu ngoài phạm vi</td><td>80%</td><td>70%</td><td>20%</td><td>50%</td></tr>
-<tr><td>— nguồn kiểm chứng được</td><td>78%</td><td>93%</td><td>89%</td><td>95%</td></tr>
-<tr><td>Nhãn tiếng Việt (Câu hỏi/Trả lời): độ đúng</td><td>90,0%</td><td>77,5%</td><td>96,7%</td><td>98,3%</td></tr>
-<tr><td>— nguồn kiểm chứng được</td><td>74%</td><td>91%</td><td>90%</td><td>97%</td></tr>
-<tr><td>LR 5e-4: độ đúng</td><td>81,7%</td><td>98,3%</td><td><b>3,3% (hỏng)</b></td><td><b>3,3% (hỏng)</b></td></tr>
+<tr><th>Cách học và chỉ số</th><th>Xem lại ≈51 lần</th><th>≈154 lần</th><th>≈397 lần</th><th>≈794 lần</th></tr>
+<tr><td>Chuẩn: đúng bao nhiêu trên 120 câu diễn đạt khác</td><td>112 (93,3%)</td><td>110 (91,7%)</td><td>118 (98,3%)</td><td>115 (95,8%)</td></tr>
+<tr><td>— đúng bao nhiêu trên 50 câu y hệt lúc học</td><td>44 (88%)</td><td>45 (90%)</td><td>50 (100%)</td><td>50 (100%)</td></tr>
+<tr><td>— từ chối đúng bao nhiêu trên 30 câu ngoài phạm vi</td><td>24 (80%)</td><td>21 (70%)</td><td>6 (20%)</td><td>15 (50%)</td></tr>
+<tr><td>— trong các câu đã trả lời, tỉ lệ câu có mọi con số nằm trong đoạn nguồn đã ghi</td><td>78%</td><td>93%</td><td>89%</td><td>95%</td></tr>
+<tr><td>Nhãn tiếng Việt: đúng bao nhiêu trên 120 câu diễn đạt khác</td><td>108 (90,0%)</td><td>93 (77,5%)</td><td>116 (96,7%)</td><td>118 (98,3%)</td></tr>
+<tr><td>— tỉ lệ câu có con số khớp nguồn</td><td>74%</td><td>91%</td><td>90%</td><td>97%</td></tr>
+<tr><td>Tốc độ học cao: đúng bao nhiêu trên 120 câu</td><td>98 (81,7%)</td><td>118 (98,3%)</td><td><b>4 (3,3%), hỏng</b></td><td><b>4 (3,3%), hỏng</b></td></tr>
 </table>
-<p><b>Đọc kết quả (chỉ nêu điều số liệu cho phép):</b></p>
+<p><b>Đọc kết quả (chỉ nói điều số liệu cho phép):</b></p>
 <ul>
-<li><b>Lời giải thích trước đây ở 7c cho train 1 là chưa đủ.</b> 7c từng nói nguyên nhân tốt nhất là số lần nhìn (27 so với 909). Nhưng chỉ ≈51 lần nhìn trong kho tập trung đã cho 93% độ đúng, trong khi train 1 với 27 lần chỉ 12%. Khác biệt còn lại giữa hai lần chạy: train 1 trộn cả 613 đoạn Handbook (loãng fact), dùng gói chuỗi (packing), chỉ 21+6 bước tối ưu (so với 336 bước ở đoạn đầu của lần này), và tách hai giai đoạn. Lúc viết chưa tách được yếu tố nào; <b>ablation ở 7e</b> (3/7 ô có kết quả lúc đó) cho thấy chế độ tối ưu của train 1 là nguyên nhân chính, số lần nhìn cũng ảnh hưởng.</li>
-<li>Với fact bịa dạng khuôn mẫu, mô hình nhớ khá nhanh và <b>tiếng Việt đạt 100% câu trả lời có tiếng Việt</b>, độ đúng câu hỏi tiếng Việt 40/40 ở mọi mốc của cấu hình chuẩn.</li>
-<li>Nhãn tiếng Việt không rõ ràng tốt hơn hay kém hơn nhãn tiếng Anh (cuối cùng 98,3% so với 95,8%, nằm trong sai số). Chưa có lý do để đổi.</li>
-<li><b>LR 5e-4 không dùng được:</b> sau 31 epoch mô hình sụp đổ (3,3%). Loại bỏ.</li>
-<li><b>Câu ngoài phạm vi:</b> mô hình hay trả lời có con số kèm trích dẫn thay vì từ chối (từ chối đúng chỉ 20–80%, dao động mạnh vì chỉ 30 câu, sai số khoảng ±15 điểm), và 5–22% câu trả lời có con số không tìm thấy trong đoạn được trích. Từ D-20, D-21 đây là chỉ số theo dõi: lớp ứng dụng kiểm trích dẫn và từ chối.</li>
-<li><b>Giới hạn của phép đo:</b> 100 fact bịa sinh từ khuôn mẫu, cách hỏi mới vẫn cùng họ khuôn mẫu với cách hỏi đã học, nên 93–98% <i>không</i> chứng minh mô hình nhớ kiến thức Handbook thật hay hiểu cách hỏi tự do. Kiến thức Handbook thật vẫn chưa được đo.</li>
+<li><b>Lời giải thích trước đây ở 7c cho train 1 là chưa đủ.</b> 7c từng cho rằng nguyên nhân chính là số lần xem lại (27 lần ở train 1, so với 909 lần ở lần thử nhanh 1). Nhưng ở đây chỉ cần xem lại khoảng 51 lần đã đúng 112/120 câu, trong khi train 1 xem lại 27 lần chỉ đúng 12%. Train 1 còn khác ở bốn chỗ: trộn cả 613 đoạn Handbook nên thông tin bị pha loãng; gộp câu; chỉ có 21 + 6 lần chỉnh mô hình (lần này có 336 lần chỉnh ngay trong 4 vòng học đầu); và học tách hai giai đoạn. Lúc viết chưa tách được yếu tố nào. <b>Thí nghiệm đổi từng thứ một ở 7e</b> (lúc đó có 3 trên 7 lần thử) cho thấy cách học của train 1 là nguyên nhân chính, và số lần xem lại cũng có ảnh hưởng.</li>
+<li>Với thông tin bịa theo khuôn, mô hình nhớ khá nhanh. <b>Mọi câu hỏi tiếng Việt đều được trả lời bằng tiếng Việt</b>, và đúng cả 40/40 câu hỏi tiếng Việt ở mọi lần đo của cách học chuẩn.</li>
+<li>Nhãn tiếng Việt không rõ tốt hơn hay kém hơn nhãn tiếng Anh (lần đo cuối: 118/120 so với 115/120, chênh nằm trong sai số). Chưa có lý do để đổi.</li>
+<li><b>Tốc độ học cao không dùng được:</b> sau 31 vòng học, mô hình hỏng hẳn, chỉ đúng 4/120 câu. Bỏ cách này.</li>
+<li><b>Câu ngoài phạm vi:</b> mô hình hay trả lời bằng con số kèm nguồn thay vì nói không biết. Số câu từ chối đúng dao động từ 6 đến 24 trên 30 câu; vì chỉ có 30 câu nên sai số khoảng ±15 điểm. Ngoài ra 5–22% câu trả lời có con số không có trong đoạn nguồn đã ghi. Từ D-20 và D-21, đây là chỉ số chỉ để theo dõi: phần ứng dụng bên ngoài mô hình kiểm nguồn và từ chối.</li>
+<li><b>Giới hạn của phép đo:</b> 100 thông tin bịa được tạo theo khuôn, và câu hỏi diễn đạt khác vẫn cùng kiểu với câu đã học. Vì vậy đúng 93–98% <i>không</i> chứng minh mô hình nhớ được Handbook thật hay hiểu câu hỏi tự do. Kiến thức Handbook thật vẫn chưa được đo.</li>
 </ul>
-<p><b>Cách chấm "nguồn kiểm chứng được" ở bảng trên:</b> mã tất định, mọi con số trong câu trả lời phải có trong đoạn được trích (<span class="mono">evaluate.supported</span>). Chưa dùng mô hình chấm, nên đây là "nguồn khớp số", không phải kiểm ý nghĩa.</p>
-<p>Số liệu thô: <code>kaggle/curve1/out/</code>, <code>kaggle/curve2/out/</code> (json và log; adapter không đưa vào git).</p>
+<p><b>"Con số khớp nguồn" được chấm thế nào:</b> một chương trình cố định (luôn cho cùng kết quả) kiểm xem mọi con số trong câu trả lời có xuất hiện trong đoạn nguồn mô hình đã ghi hay không (<span class="mono">evaluate.supported</span>). Chưa dùng mô hình khác để chấm ý nghĩa, nên đây chỉ là "con số khớp nguồn", không phải "nội dung đúng với nguồn".</p>
+<p>Số liệu gốc: <code>kaggle/curve1/out/</code>, <code>kaggle/curve2/out/</code> (kết quả và nhật ký; phần học thêm không đưa vào kho mã).</p>
 
-<h2>7e. Ablation: train 1 hỏng vì yếu tố nào (Ablation · đang chạy, cập nhật 2026-12-11, đo trên 4B)</h2>
-<p><b>Ablation</b> nghĩa là chạy nhiều <b>ô</b> (cấu hình), mỗi ô chỉ đổi một hoặc vài yếu tố so với mốc, để tìm yếu tố gây ra kết quả. Mốc là curve-1 ở 4 epoch (93,3%). Cùng bộ eval với 7d: 120 câu chấm điểm + 30 câu ngoài phạm vi + 50 câu đối chứng (cách hỏi đã học). Sai số khoảng ±4,6 điểm ở mức 93%, khoảng ±9 điểm ở mức 50%. Kế hoạch: <span class="mono">kaggle/ablate1/PLAN.md</span>. Log ablate-1 chưa đưa vào git.</p>
+<h2>7e. Vì sao train 1 hỏng: thí nghiệm đổi từng thứ một (Ablation · đang chạy, cập nhật 2026-12-11, đo trên 4B)</h2>
+<p><b>Câu hỏi:</b> train 1 khác lần học tốt (93%) ở nhiều chỗ cùng lúc. Chỗ nào làm nó hỏng? <b>Cách làm:</b> lấy lần học tốt ở 7d (cách học chuẩn, 4 vòng học, đúng 112/120 câu) làm mốc. Mỗi <b>lần thử</b> (đặt tên E1, E2...) chỉ đổi một hoặc vài thứ so với mốc rồi chấm bằng cùng bộ đề như 7d: 120 câu diễn đạt khác, 30 câu ngoài phạm vi, 50 câu y hệt lúc học. Sai số khoảng ±4,6 điểm khi kết quả quanh 93%, khoảng ±9 điểm khi kết quả quanh 50%. Kế hoạch: <span class="mono">kaggle/ablate1/PLAN.md</span>. Nhật ký lần chạy ablate-1 chưa đưa vào kho mã.</p>
+<p><b>"Cách học của train 1"</b> ở dưới gồm bốn thứ đi cùng nhau: ít lần chỉnh mô hình; gộp nhiều câu thành một chuỗi dài; mỗi lần chỉnh dựa trên 2 × 4 câu (thay vì 16 câu); và tốc độ học giảm dần (thay vì giữ nguyên).</p>
 <table>
-  <tr><th>Ô</th><th>Thay đổi so với mốc</th><th>Độ đúng (cách hỏi mới)</th><th>Đọc ra</th></tr>
-  <tr><td>E1</td><td>Chế độ tối ưu của train 1 (ít bước + gộp chuỗi + batch 2×4 + LR giảm dần), chỉ fact bịa: 16 bước thay vì 336</td><td><b>11,7%</b></td><td>Riêng chế độ này đã tái hiện lỗi train 1. Chưa tách được số bước khỏi gộp chuỗi (hai thứ đi cùng nhau)</td></tr>
-  <tr><td>E2</td><td>Thêm đoạn Handbook (loãng fact), vẫn nhiều bước</td><td><b>85,8%</b></td><td>Handbook làm giảm nhẹ, sát sai số; không phải nguyên nhân chính</td></tr>
-  <tr><td>E4</td><td>Chỉ ~26 lần nhìn mỗi fact, nhiều bước (số bước cũng giảm một nửa)</td><td><b>60,8%</b></td><td>Số lần nhìn cũng ảnh hưởng: dưới ngưỡng 70%</td></tr>
-  <tr><td>E3b</td><td>Handbook + chế độ tối ưu train 1, một giai đoạn, ~26 lần nhìn</td><td><b>10,0%</b> (đối chứng 12%)</td><td>Tái hiện lỗi; đối chứng cũng thấp nên mô hình chưa nhớ cả cách hỏi đã học</td></tr>
-  <tr><td>E3</td><td>Như E3b nhưng ~51 lần nhìn</td><td colspan="2">Đang chạy</td></tr>
-  <tr><td>E5</td><td>Mốc chạy lại với hạt giống (seed) khác: đo độ dao động giữa hai lần chạy</td><td colspan="2">Đang chạy</td></tr>
-  <tr><td>E6</td><td>Bản sao gần nhất của train 1 (hai giai đoạn)</td><td colspan="2">Hủy: không cần nữa sau E1 và E3b</td></tr>
+  <tr><th>Lần thử</th><th>Đổi gì so với mốc</th><th>Kết quả, nói bằng lời</th><th>Đọc ra</th></tr>
+  <tr><td>E1</td><td>Chỉ đổi sang cách học của train 1, vẫn chỉ có thông tin bịa. Tổng cộng 16 lần chỉnh thay vì 336</td><td>Đúng <b>14/120</b> câu (11,7%)</td><td>Riêng cách học này đã hỏng giống train 1. Chưa tách được "ít lần chỉnh" khỏi "gộp câu" vì hai thứ luôn đi cùng nhau</td></tr>
+  <tr><td>E2</td><td>Trộn thêm tài liệu Handbook (thông tin bị pha loãng), vẫn nhiều lần chỉnh</td><td>Đúng <b>103/120</b> câu (85,8%)</td><td>Handbook làm kém đi một chút, sát mức sai số; không phải nguyên nhân chính</td></tr>
+  <tr><td>E4</td><td>Mỗi thông tin chỉ được xem lại khoảng 26 lần (một nửa), vẫn cách học tốt; số lần chỉnh cũng giảm một nửa</td><td>Đúng <b>73/120</b> câu (60,8%)</td><td>Số lần xem lại cũng ảnh hưởng: tụt dưới ngưỡng 70%</td></tr>
+  <tr><td>E3b</td><td>Có Handbook, cách học của train 1, học một giai đoạn, xem lại khoảng 26 lần</td><td>Đúng <b>12/120</b> câu (10,0%); câu y hệt lúc học cũng chỉ đúng 6/50 (12%)</td><td>Hỏng giống train 1; mô hình chưa nhớ được cả câu đã học</td></tr>
+  <tr><td>E3</td><td>Giống E3b nhưng xem lại khoảng 51 lần</td><td colspan="2">Đang chạy</td></tr>
+  <tr><td>E5</td><td>Chạy lại đúng mốc, chỉ đổi số khởi tạo ngẫu nhiên, để biết hai lần chạy giống hệt nhau thì kết quả chênh bao nhiêu</td><td colspan="2">Đang chạy</td></tr>
+  <tr><td>E6</td><td>Làm lại gần y hệt train 1 (học hai giai đoạn)</td><td colspan="2">Đã hủy: E1 và E3b đã trả lời câu hỏi này</td></tr>
 </table>
-<p><b>Kết luận tạm (4/7 ô):</b> chế độ tối ưu của train 1 đủ làm hỏng, có hay không có Handbook; cần nhiều bước cập nhật và khoảng 51 lần nhìn trở lên. Tất cả vẫn trên fact bịa khuôn mẫu. Cấu hình chốt ở 16 · P0 sau khi có E3 và E5.</p>
-<h3>Giới hạn Kaggle và việc đang xếp hàng</h3>
+<p><b>Kết luận tạm (4 trên 7 lần thử):</b> cách học của train 1 tự nó đủ làm hỏng, dù có hay không có Handbook. Muốn nhớ, mô hình cần nhiều lần chỉnh và mỗi thông tin cần được xem lại khoảng 51 lần trở lên. Tất cả vẫn là trên thông tin bịa theo khuôn. Cách học cho Handbook sẽ chốt ở 16 · P0 sau khi có E3 và E5.</p>
+<h3>Giới hạn của Kaggle và việc đang chờ chạy</h3>
 <ul>
-  <li>Kaggle cho tối đa <b>2 phiên GPU đồng thời</b> mỗi tài khoản, mỗi người một tài khoản (D-22). Colab T4 làm chỗ chạy thêm.</li>
-  <li>Sinh hỏi-đáp Handbook (16 · P1) đang chạy: tiếng Anh trên Kaggle (208/477 đoạn lúc 09:31), tiếng Việt trên Colab.</li>
-  <li>Kernel <span class="mono">sample-1</span> đang xếp hàng trước lần chạy Handbook: train <b>Qwen3-1.7B-Base</b> (D-27) theo công thức đã dùng cho 4B (20 epoch, LR 2e-4 không đổi) trên 100 fact bịa, eval, rồi xuất GGUF ở Q4_K_M, Q8_0, Q2_K. Đây là số đo đầu tiên trên 1.7B; chưa có kết quả. Mô hình thử trong Ollama trên máy bạn vẫn là bản spike 4B cho tới khi sample-1 ra tệp 1.7B.</li>
+  <li>Kaggle cho mỗi tài khoản tối đa <b>2 chỗ chạy có GPU cùng lúc</b>, và mỗi người chỉ được một tài khoản (D-22). Colab (dịch vụ máy GPU miễn phí của Google, chip T4) là chỗ chạy thêm.</li>
+  <li>Viết câu hỏi cho Handbook (16 · P1) đang chạy: phần tiếng Anh trên Kaggle (xong 208/477 đoạn lúc 09:31), phần tiếng Việt trên Colab.</li>
+  <li>Lần chạy <span class="mono">sample-1</span> trên Kaggle đang chờ đến lượt, sẽ chạy trước lần học Handbook. Nó dạy bản <b>Qwen3-1.7B-Base</b> (D-27) theo đúng cách đã dùng cho bản 4B (20 vòng học, tốc độ học 2e-4 giữ nguyên) trên 100 thông tin bịa, chấm điểm, rồi xuất file nén ở ba mức: vừa (Q4_K_M), nhẹ (Q8_0), mạnh (Q2_K). Đây sẽ là số đo đầu tiên trên bản 1.7B; chưa có kết quả. Mô hình thử trong Ollama trên máy bạn vẫn là bản 4B của lần thử nhanh cho tới khi sample-1 tạo ra file bản 1.7B.</li>
 </ul>
 
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật, viết lại 7b–7e, nói rõ ý nghĩa từng con số. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-11</td><td>Thêm 7d (curve 1–2) và 7e (ablation, giới hạn Kaggle, sample-1); sửa nhận xét sai về loss SFT; ghi kết quả spike 2 (GGUF 2,50 GB); đổi sinh hỏi-đáp sang Qwen3-14B qua Unsloth (D-23); giao diện thử là Next.js (D-18); đổi mô hình gốc sang Qwen3-1.7B-Base (D-27), ghi rõ mọi số đo cũ là trên 4B</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Ghi kết quả train lần 1 (chưa đạt) kèm phân tích bằng số đo; hủy lần 2 vì cấu hình chỉ là phỏng đoán</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm kết quả spike 1 (đo thật trên Kaggle T4)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

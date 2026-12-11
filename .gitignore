@@ -17,3 +17,6 @@ kaggle/*/out/**/adapter/
 kaggle/*/out/**/unsloth_compiled_cache/
 kaggle/*/out/**/huggingface_tokenizers_cache/
 kaggle/*/out/huggingface_tokenizers_cache/
+kaggle/**/adapter/
+kaggle/**/ckpt_*/
+kaggle/**/data/

@@ -9,6 +9,31 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Coi mô hình như một học sinh: sách giáo khoa là tài liệu, bài tập là câu hỏi và đáp án, bài thi là câu hỏi đặt khác đi. Tài liệu này kể từng bước: soạn sách sạch, viết bài tập, dạy, chấm thi, nén lại cho gọn rồi đặt lên máy bạn để hỏi thử. Cuối cùng bạn nhận một mô hình chạy trên máy, một trang web để hỏi thử, và một báo cáo điểm. Bạn kiểm bằng ba câu: một câu có trong tài liệu, một câu về thông tin bịa, một câu ngoài phạm vi.</div>
+
+<h2>0. Giải nghĩa từ dùng trong tài liệu này (Plain glossary)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Mỗi từ kỹ thuật được giải nghĩa một lần ở đây, trước khi xuất hiện ở các mục sau.</p>
+</div>
+<table>
+  <tr><th>Từ</th><th>Nghĩa bằng lời thường</th></tr>
+  <tr><td>Mã như D-01, Q-03, SH-01, BR-, FR-</td><td>Mã trỏ tới định nghĩa ở tài liệu khác (bấm vào để xem). SH-01 là người giao việc, SH-02 là người thực hiện. D- là quyết định, Q- là câu hỏi mở, BR-/BRL- là yêu cầu và quy tắc nghiệp vụ, FR- là yêu cầu chức năng</td></tr>
+  <tr><td>Tra tài liệu lúc trả lời (RAG)</td><td>Cách khác: mỗi lần hỏi, phần mềm tìm đoạn tài liệu liên quan rồi đưa cho mô hình đọc. Dự án này không dùng cách đó (D-01); kiến thức phải nằm trong mô hình</td></tr>
+  <tr><td>Dạy nhẹ (LoRA, QLoRA)</td><td>Chỉ học thêm một phần nhỏ, không sửa cả mô hình. QLoRA là cùng cách đó nhưng nén mô hình gốc trong lúc dạy cho đỡ tốn bộ nhớ</td></tr>
+  <tr><td>Phần học thêm (adapter)</td><td>File nhỏ chứa những gì mô hình mới học, gắn vào mô hình gốc khi dùng</td></tr>
+  <tr><td>Đọc tài liệu nền (pretrain tiếp) và học hỏi-đáp (SFT)</td><td>Hai giai đoạn dạy: trước cho mô hình đọc tài liệu, sau cho mô hình học từ các cặp câu hỏi và đáp án mẫu</td></tr>
+  <tr><td>File mô hình nén (GGUF), mức nén Q8_0, Q4_K_M, Q2_K, INT8, INT4, AWQ</td><td>File mô hình đã nén để chạy trên máy cá nhân. Càng nén càng nhỏ, nhanh nhưng có thể kém hơn. Q8_0 nén nhẹ (gần INT8, 8 bit), Q4_K_M nén vừa (khoảng INT4, 4 bit), Q2_K nén mạnh (khoảng 2 bit). AWQ là một cách nén 4 bit khác</td></tr>
+  <tr><td>Kaggle, Colab, GPU, T4</td><td>Kaggle và Colab là dịch vụ cho mượn máy có GPU miễn phí. GPU là chip tính toán dùng để dạy mô hình; T4 là loại GPU miễn phí, đời cũ</td></tr>
+  <tr><td>Unsloth, vLLM, llama.cpp, Ollama</td><td>Unsloth là thư viện giúp dạy và chạy mô hình nhanh, ít bộ nhớ. vLLM là phần mềm chạy mô hình rất nhanh trên máy chủ. llama.cpp chuyển và nén mô hình thành file chạy trên máy cá nhân. Ollama chạy file đó trên máy bạn và mở một địa chỉ (endpoint, API kiểu OpenAI) để ứng dụng gửi câu hỏi tới</td></tr>
+  <tr><td>Đoạn tài liệu (chunk); mảnh chữ (token)</td><td>Tài liệu được cắt thành đoạn ngắn, mỗi đoạn có mã nguồn riêng. Mảnh chữ là đơn vị chữ mô hình đọc, thường ngắn hơn một từ</td></tr>
+  <tr><td>Đề thi (eval); câu diễn đạt khác; mốc so sánh (baseline)</td><td>Đề thi là bộ câu hỏi để chấm. Câu diễn đạt khác hỏi cùng thông tin nhưng đặt câu khác, mô hình chưa từng gặp. Mốc so sánh là kết quả của cách làm khác (ví dụ mô hình gốc chưa học) để so</td></tr>
+  <tr><td>Thông tin bịa (fact bịa)</td><td>Thông tin do dự án tự đặt ra, mô hình gốc chắc chắn chưa biết. Nếu mô hình trả lời đúng thì đó là nhờ học</td></tr>
+  <tr><td>Điều kiện bắt buộc đạt; chỉ số chỉ để theo dõi</td><td>Điều kiện bắt buộc đạt quyết định mô hình đạt hay không. Chỉ số chỉ để theo dõi thì được báo cáo nhưng không quyết định</td></tr>
+  <tr><td>Phần ứng dụng bên ngoài mô hình (lớp ứng dụng)</td><td>Phần mềm đứng giữa người dùng và mô hình; nó kiểm nguồn mô hình ghi, từ chối câu ngoài phạm vi và áp quy tắc</td></tr>
+  <tr><td>Notebook, lần chạy trên Kaggle (kernel), sổ chạy</td><td>Notebook là tệp chứa mã chạy từng ô. Một lần chạy trên Kaggle là một lần gửi mã lên máy Kaggle chạy. Sổ chạy ghi lại mỗi lần dạy: dữ liệu, cài đặt, kết quả</td></tr>
+  <tr><td>Next.js, TanStack Query, CORS</td><td>Next.js là bộ công cụ làm trang web có cả phần giao diện và phần máy chủ. TanStack Query là thư viện giúp trang web lấy dữ liệu. CORS là luật của trình duyệt chặn trang web gọi sang địa chỉ khác nếu không được phép</td></tr>
+</table>
+
 <h2>1. Mục đích (Purpose)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Mô tả bằng lời cách tổ chức mã, luồng xử lý và đầu ra cuối để bạn kiểm thử, <b>không có mã</b>. Giả định bạn đã có tài khoản và GPU Kaggle. Bạn kiểm thử bằng một giao diện web cục bộ (W-03). Công nghệ chọn ở <a href="14-tech-spike.html">14</a>; yêu cầu ở <a href="06-srs.html">06</a>; ngưỡng ở <a href="05-brd.html">05</a>.</p>

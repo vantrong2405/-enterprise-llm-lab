@@ -9,281 +9,284 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là danh sách việc cần làm, mỗi việc viết thành một câu "Là ai, tôi muốn gì, để được gì". Ví như dạy một học sinh: tài liệu công ty là sách giáo khoa, cặp hỏi-đáp là bài tập, đề kiểm tra gồm câu hỏi học sinh chưa từng gặp. Với vài việc quan trọng, có ví dụ cụ thể "cho trước… khi… thì…" để ai cũng kiểm được là đã làm xong hay chưa. Học sinh chỉ cần nhớ và trả lời tự nhiên bằng tiếng Việt; kiểm trích dẫn và từ chối là việc của phần ứng dụng bên ngoài.</div>
+
 <h2>1. Nhóm tính năng (Epics)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Epic = một mục tiêu lớn của người dùng, gồm nhiều story, nối về BR để không có tính năng "mồ côi".</p>
+  <p>Mỗi nhóm (epic) là một mục tiêu lớn của người dùng, gồm nhiều story (câu "Là … tôi muốn … để …"), nối về yêu cầu nghiệp vụ (BR ở 05) để không có tính năng nào "mồ côi".</p>
 </div>
 <table>
-  <tr><th>Epic</th><th>Mục tiêu (Goal)</th><th>Stories</th><th>Yêu cầu nghiệp vụ (BR)</th></tr>
-  <tr><td><span class="id">EP-1</span> Dữ liệu</td><td>Nhận kiến thức nhiều định dạng thành kho đoạn sạch có nguồn</td><td>US-01 → US-05</td><td>BR-05, BR-01</td></tr>
-  <tr><td><span class="id">EP-2</span> Hỏi-đáp và bộ eval</td><td>Tạo tập train tốt và bộ eval giữ riêng</td><td>US-06 → US-10</td><td>BR-01, BR-02, BR-03, BR-04</td></tr>
-  <tr><td><span class="id">EP-3</span> Train và đánh giá</td><td>Nạp kiến thức vào mô hình và đo chỉ số chính (đúng, tiếng Việt, trò chuyện) cùng chỉ số theo dõi (nguồn, từ chối)</td><td>US-11 → US-15, US-23, US-24, US-27, US-28</td><td>BR-01, BR-02, BR-03, BR-04, BR-06, BR-10</td></tr>
-  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời tự nhiên; lớp ứng dụng kiểm trích dẫn và từ chối</td><td>US-16 → US-19, US-22, US-26, US-29, US-30</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
-  <tr><td><span class="id">EP-5</span> Tái dùng và nghiên cứu</td><td>Chạy lại được và hiểu thêm MoE, BitNet</td><td>US-20 → US-21, US-25</td><td>BR-06, BR-09</td></tr>
+  <tr><th>Nhóm (Epic)</th><th>Mục tiêu (Goal)</th><th>Stories</th><th>Yêu cầu nghiệp vụ (BR)</th></tr>
+  <tr><td><span class="id">EP-1</span> Dữ liệu</td><td>Biến kiến thức ở nhiều định dạng thành kho đoạn tài liệu sạch, đoạn nào cũng ghi nguồn</td><td>US-01 → US-05</td><td>BR-05, BR-01</td></tr>
+  <tr><td><span class="id">EP-2</span> Hỏi-đáp và đề kiểm tra</td><td>Soạn bài tập tốt và đề kiểm tra để riêng</td><td>US-06 → US-10</td><td>BR-01, BR-02, BR-03, BR-04</td></tr>
+  <tr><td><span class="id">EP-3</span> Dạy và chấm điểm</td><td>Dạy kiến thức cho mô hình và đo chỉ số chính (đúng, tiếng Việt, trò chuyện thường) cùng các chỉ số chỉ để theo dõi (nguồn, từ chối)</td><td>US-11 → US-15, US-23, US-24, US-27, US-28</td><td>BR-01, BR-02, BR-03, BR-04, BR-06, BR-10</td></tr>
+  <tr><td><span class="id">EP-4</span> Nén và phục vụ</td><td>Mô hình chạy nhẹ, cắm vào ứng dụng, trả lời tự nhiên; phần ứng dụng bên ngoài mô hình kiểm trích dẫn và từ chối</td><td>US-16 → US-19, US-22, US-26, US-29, US-30</td><td>BR-07, BR-08, BR-02, BR-03</td></tr>
+  <tr><td><span class="id">EP-5</span> Dùng lại và nghiên cứu</td><td>Chạy lại được, và tìm hiểu thêm mô hình nhiều chuyên gia nhỏ cùng mô hình nén cực mạnh</td><td>US-20 → US-21, US-25</td><td>BR-06, BR-09</td></tr>
 </table>
 
 <h2 data-optional>2. Bản đồ story (Story map)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mỗi cột là một epic theo thứ tự người dùng đi qua; dưới mỗi cột là story của epic đó, story đợt sau ở cuối cột.</p>
+  <p>Mỗi cột là một nhóm theo thứ tự người dùng đi qua; dưới mỗi cột là các story của nhóm đó, story đợt sau ở cuối cột.</p>
 </div>
 <pre class="mermaid">
 flowchart LR
   subgraph S1["EP-1 Dữ liệu"]
     direction TB
-    a1["US-01 Nạp văn bản, markdown"] ~~~ a2["US-02 Nạp PDF"] ~~~ a3["US-03 Nạp bảng/DB"] ~~~ a4["US-04 Làm sạch"] ~~~ a5["US-05 Đánh dấu nhạy cảm"]
+    a1["US-01 Đọc văn bản, markdown"] ~~~ a2["US-02 Đọc PDF"] ~~~ a3["US-03 Đọc bảng, cơ sở dữ liệu"] ~~~ a4["US-04 Làm sạch"] ~~~ a5["US-05 Đánh dấu nhạy cảm"]
   end
-  subgraph S2["EP-2 Hỏi-đáp và eval"]
+  subgraph S2["EP-2 Hỏi-đáp và đề kiểm tra"]
     direction TB
-    b1["US-10 Tách eval"] ~~~ b2["US-06 Sinh hỏi-đáp"] ~~~ b3["US-07 Ngoài phạm vi"] ~~~ b4["US-08 Fact bịa"] ~~~ b5["US-09 Duyệt mẫu"]
+    b1["US-10 Tách đề kiểm tra"] ~~~ b2["US-06 Tạo hỏi-đáp"] ~~~ b3["US-07 Câu ngoài phạm vi"] ~~~ b4["US-08 Fact bịa"] ~~~ b5["US-09 Duyệt mẫu"]
   end
-  subgraph S3["EP-3 Train và đánh giá"]
+  subgraph S3["EP-3 Dạy và chấm điểm"]
     direction TB
-    c0["US-23 Diễn đạt lại"] ~~~ c1["US-11 Pretrain tiếp"] ~~~ c2["US-12 Train hỏi-đáp"] ~~~ c3["US-13 Lưu checkpoint"] ~~~ c4["US-14 Chạy eval"] ~~~ c6["US-27 Tiếng Việt"] ~~~ c7["US-28 Phép thử trò chuyện"] ~~~ c5["US-15 Kiểm tra nguồn"] ~~~ c8["US-24 RAG baseline"]
+    c0["US-23 Diễn đạt lại"] ~~~ c1["US-11 Đọc thêm tài liệu"] ~~~ c2["US-12 Làm bài tập hỏi-đáp"] ~~~ c3["US-13 Cất điểm lưu"] ~~~ c4["US-14 Chấm điểm"] ~~~ c6["US-27 Tiếng Việt"] ~~~ c7["US-28 Thử trò chuyện thường"] ~~~ c5["US-15 Kiểm nguồn"] ~~~ c8["US-24 Mốc tra rồi trả lời"]
   end
   subgraph S4["EP-4 Nén và phục vụ"]
     direction TB
-    d1["US-16 Nén"] ~~~ d6["US-30 Bảng so sánh nén"] ~~~ d2["US-17 Endpoint"] ~~~ d3["US-18 System prompt"] ~~~ d4["US-19 Trả lời"] ~~~ d7["US-29 Kiểm trích dẫn, từ chối"] ~~~ d5["US-22 Định dạng nguồn"] ~~~ d8["US-26 Bảng thử nghiệm"]
+    d1["US-16 Nén"] ~~~ d6["US-30 Bảng so sánh nén"] ~~~ d2["US-17 Địa chỉ gọi mô hình"] ~~~ d3["US-18 Lời dặn cố định"] ~~~ d4["US-19 Trả lời"] ~~~ d7["US-29 Kiểm trích dẫn, từ chối"] ~~~ d5["US-22 Định dạng nguồn"] ~~~ d8["US-26 Trang thử nghiệm"]
   end
-  subgraph S5["EP-5 Tái dùng và nghiên cứu"]
+  subgraph S5["EP-5 Dùng lại và nghiên cứu"]
     direction TB
-    e1["US-20 Sổ chạy"] ~~~ e3["US-25 Chi phí cập nhật"] ~~~ e2["US-21 Báo cáo MoE, BitNet · đợt 2"]
+    e1["US-20 Sổ chạy"] ~~~ e3["US-25 Chi phí cập nhật"] ~~~ e2["US-21 Báo cáo nhiều chuyên gia, BitNet · đợt 2"]
   end
   S1 --> S2 --> S3 --> S4 --> S5
 </pre>
 
 <h2 id="backlog">3. Danh sách công việc (Backlog)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mẫu câu: <b>Là</b> [vai trò], <b>tôi muốn</b> [việc] <b>để</b> [lợi ích]. Lợi ích là của người dùng. Cột "Đợt" là nơi duy nhất ghi story nào ở đợt nào; trạng thái ghi ở 11.</p>
+  <p>Mẫu câu: <b>Là</b> [vai trò], <b>tôi muốn</b> [việc] <b>để</b> [lợi ích]. Lợi ích là của người dùng. Cột FR là yêu cầu chức năng ở 06. Cột "Đợt" là nơi duy nhất ghi story nào làm ở đợt nào; trạng thái ghi ở 11. Ưu tiên: Must = bắt buộc, Should = nên có, Could = có thì tốt.</p>
+  <p>Vài từ dùng nhiều: <b>đoạn tài liệu</b> = mẩu nhỏ cắt từ tài liệu, kèm nơi nó nằm; <b>fact bịa</b> = thông tin cố tình bịa ra, cài vào tài liệu để chắc mô hình học từ dữ liệu của mình chứ không phải biết sẵn; <b>đề kiểm tra</b> (eval) = câu hỏi dùng để chấm điểm, giữ riêng, mô hình chưa từng gặp.</p>
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Câu chuyện (User story)</th><th>FR</th><th>Ưu tiên (Priority)</th><th>Đợt (Release)</th></tr>
-  <tr><td><span class="id">US-01</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nạp văn bản và markdown mà vẫn giữ nguồn để mọi câu trả lời truy được về tài liệu.</td><td>FR-01</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-02</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nạp PDF có chữ, kể cả bảng, giữ số trang để dùng được tài liệu doanh nghiệp dạng PDF.</td><td>FR-02</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-03</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nạp bảng hoặc cơ sở dữ liệu thành đoạn văn bản có khóa bản ghi để mô hình học được dữ liệu có cấu trúc.</td><td>FR-03</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-04</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn làm sạch và chuẩn hóa theo quy tắc ghi lại để dữ liệu train không có rác và mâu thuẫn.</td><td>FR-04</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-05</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đánh dấu nguồn nhạy cảm để chúng không bị gửi lên Kaggle.</td><td>FR-05</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-06</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn sinh cặp hỏi-đáp kèm nguồn và nhiều cách hỏi để mô hình nhớ thông tin chứ không nhớ một câu hỏi.</td><td>FR-06</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-07</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có câu hỏi ngoài phạm vi kèm đáp án "không có thông tin" để đo tỷ lệ từ chối và kiểm thử quy tắc từ chối của lớp ứng dụng (D-20).</td><td>FR-07</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-08</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy mô hình trả lời đúng các fact bịa ở cả 4 dạng nguồn để tin rằng nó học từ dữ liệu của mình.</td><td>FR-08</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-09</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn duyệt mẫu cặp hỏi-đáp để cặp sai không vào tập train.</td><td>FR-09</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-10</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn tách bộ eval theo nhóm cách hỏi để điểm đo được khả năng nhớ thông tin chứ không đo việc mô hình đoán.</td><td>FR-10</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-11</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn pretrain tiếp trên kho tài liệu sạch để mô hình nạp kiến thức doanh nghiệp.</td><td>FR-11</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-12</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn train hỏi-đáp để mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20).</td><td>FR-12</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-13</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn lưu checkpoint và adapter ra ngoài phiên để không mất công khi phiên Kaggle hết.</td><td>FR-13</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-14</span></td><td>Là <b>người giao việc</b>, tôi muốn xem điểm mô hình gốc và mô hình đã train trên cùng bộ eval để biết training có tác dụng.</td><td>FR-14, FR-15</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-15</span></td><td>Là <b>người giao việc</b>, tôi muốn theo dõi tỷ lệ câu trả lời có nguồn kiểm chứng được để biết mô hình trích nguồn tốt đến đâu (chỉ số theo dõi, D-21).</td><td>FR-16</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-16</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nén mô hình xuống Q8_0, Q4_K_M và Q2_K và so chất lượng với FP16 để chọn bản chạy nhẹ mà vẫn đủ tốt (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-17</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn gọi mô hình qua endpoint kiểu OpenAI để cắm vào ứng dụng mà không viết mã riêng.</td><td>FR-18</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-18</span></td><td>Là <b>người giao việc</b>, tôi muốn mọi yêu cầu có RULES và POLICY, và lớp ứng dụng áp các quy tắc đó (D-20), để câu trả lời nhất quán và an toàn.</td><td>FR-19</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-01</span></td><td>Là <b>người thực hiện R&amp;D</b> (nghiên cứu và phát triển), tôi muốn đọc vào văn bản và markdown (văn bản có đánh dấu tiêu đề) mà vẫn ghi nguồn, để mọi câu trả lời lần ngược được về tài liệu.</td><td>FR-01</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-02</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đọc vào PDF có chữ, kể cả bảng, ghi số trang, để dùng được tài liệu doanh nghiệp dạng PDF.</td><td>FR-02</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-03</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn biến bảng hoặc cơ sở dữ liệu thành đoạn văn có mã của từng dòng, để mô hình học được cả dữ liệu dạng bảng.</td><td>FR-03</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-04</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn làm sạch và thống nhất dữ liệu theo quy tắc ghi lại, để dữ liệu dạy không có rác và không mâu thuẫn.</td><td>FR-04</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-05</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đánh dấu tài liệu nhạy cảm, để chúng không bị gửi lên Kaggle (dịch vụ cho mượn máy tính miễn phí).</td><td>FR-05</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-06</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn tạo cặp hỏi-đáp kèm nguồn và nhiều cách hỏi, để mô hình nhớ thông tin chứ không chỉ nhớ một câu hỏi.</td><td>FR-06</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-07</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có câu hỏi ngoài phạm vi kèm đáp án "không có thông tin", để đo tỷ lệ từ chối và thử quy tắc từ chối của phần ứng dụng bên ngoài mô hình (D-20).</td><td>FR-07</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-08</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy mô hình trả lời đúng các fact bịa ở cả 4 dạng tài liệu, để tin rằng nó học từ dữ liệu của mình.</td><td>FR-08</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-09</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn duyệt một mẫu cặp hỏi-đáp, để cặp sai không vào dữ liệu dạy.</td><td>FR-09</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-10</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn tách đề kiểm tra theo nhóm cách hỏi, để điểm số đo đúng khả năng nhớ thông tin chứ không đo việc mô hình học thuộc lòng câu hỏi.</td><td>FR-10</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-11</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn cho mô hình đọc thêm kho tài liệu sạch (học tiếp), để mô hình nạp kiến thức doanh nghiệp.</td><td>FR-11</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-12</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn cho mô hình làm bài tập hỏi-đáp, để nó nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20).</td><td>FR-12</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-13</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn cất điểm lưu giữa chừng và phần học thêm (file nhỏ gắn vào mô hình gốc) ra ngoài phiên, để không mất công khi phiên Kaggle hết giờ.</td><td>FR-13</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-14</span></td><td>Là <b>người giao việc</b>, tôi muốn xem điểm của mô hình gốc và mô hình đã học trên cùng đề kiểm tra, để biết việc dạy có tác dụng.</td><td>FR-14, FR-15</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-15</span></td><td>Là <b>người giao việc</b>, tôi muốn theo dõi tỷ lệ câu trả lời có nguồn kiểm chứng được, để biết mô hình trích nguồn tốt đến đâu (chỉ số chỉ để theo dõi, không quyết định đạt hay không, D-21).</td><td>FR-16</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-16</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn nén mô hình (càng nén càng nhỏ, nhanh nhưng có thể kém hơn) xuống các mức Q8_0, Q4_K_M và Q2_K và so với bản đầy đủ FP16, để chọn bản chạy nhẹ mà vẫn đủ tốt (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-17</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn gọi mô hình qua một địa chỉ theo cùng kiểu với OpenAI, để cắm vào ứng dụng mà không viết mã riêng.</td><td>FR-18</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-18</span></td><td>Là <b>người giao việc</b>, tôi muốn mọi câu hỏi gửi mô hình đều kèm lời dặn cố định (RULES là quy tắc trả lời, POLICY là chính sách từ chối), và phần ứng dụng bên ngoài mô hình áp các quy tắc đó (D-20), để câu trả lời nhất quán và an toàn.</td><td>FR-19</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
   <tr><td><span class="id">US-19</span></td><td>Là <b>người dùng cuối</b>, tôi muốn nhận câu trả lời tự nhiên, kèm trích dẫn khi có, hoặc được báo "không có thông tin", để dùng được ngay mà không bị đánh lừa.</td><td>FR-20</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-20</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có sổ ghi mỗi lần chạy để người khác chạy lại được.</td><td>FR-21</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-21</span></td><td>Là <b>người giao việc</b>, tôi muốn có báo cáo đo thử một mô hình MoE nhỏ có sẵn (không tự train) và về BitNet 1.58 để biết hướng mở rộng (D-26, chờ Q-06).</td><td>FR-22</td><td><span class="b b-gray">Could</span></td><td>2</td></tr>
-  <tr><td><span class="id">US-22</span></td><td>Là <b>người dùng cuối</b>, tôi muốn nguồn luôn có định dạng cố định để tìm lại được tài liệu gốc.</td><td>FR-23</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-23</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn diễn đạt lại mỗi đoạn nguồn nhiều lần trước khi pretrain để mô hình nhớ được fact chứ không chỉ một câu chữ.</td><td>FR-24</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-24</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy điểm RAG baseline cạnh điểm mô hình đã train để biết bỏ RAG mất bao nhiêu chất lượng.</td><td>FR-25</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-gray">Could</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-27</span></td><td>Là <b>người dùng cuối</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời tiếng Việt, kèm nguồn dạng mã tiếng Anh bấm ra được tài liệu gốc, để dùng bằng ngôn ngữ của mình mà vẫn kiểm chứng được.</td><td>FR-28</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-28</span></td><td>Là <b>người giao việc</b>, tôi muốn mô hình trả lời tự nhiên 50 câu hỏi đơn giản, không bị ép số hay trích dẫn, để biết nó dùng được khi cắm vào ứng dụng.</td><td>FR-30</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-29</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn lớp ứng dụng kiểm mọi trích dẫn với kho đoạn và từ chối câu ngoài phạm vi để người dùng không nhận trích dẫn giả hay câu bịa (D-20).</td><td>FR-29</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
-  <tr><td><span class="id">US-30</span></td><td>Là <b>người giao việc</b>, tôi muốn một bảng so sánh cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K (dung lượng, tốc độ, độ đúng) để chọn mức nén cho ứng dụng (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-20</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn có sổ ghi mỗi lần chạy, để người khác chạy lại được.</td><td>FR-21</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-21</span></td><td>Là <b>người giao việc</b>, tôi muốn có báo cáo đo thử một mô hình nhiều chuyên gia nhỏ (MoE) có sẵn, không tự dạy, và về mô hình nén cực mạnh BitNet 1.58 (phải dạy từ đầu theo kiểu riêng), để biết hướng mở rộng (D-26, chờ Q-06).</td><td>FR-22</td><td><span class="b b-gray">Could</span></td><td>2</td></tr>
+  <tr><td><span class="id">US-22</span></td><td>Là <b>người dùng cuối</b>, tôi muốn trích dẫn luôn viết theo một kiểu cố định, để tìm lại được tài liệu gốc.</td><td>FR-23</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-23</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn diễn đạt lại mỗi đoạn tài liệu nhiều lần trước khi cho mô hình đọc thêm, để mô hình nhớ được thông tin chứ không chỉ nhớ một câu chữ.</td><td>FR-24</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-24</span></td><td>Là <b>người giao việc</b>, tôi muốn thấy điểm của cách "tra tài liệu rồi trả lời" (RAG, dùng làm mốc so sánh) cạnh điểm mô hình đã học, để biết bỏ cách tra tài liệu thì mất bao nhiêu chất lượng.</td><td>FR-25</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo công sức cập nhật khi tài liệu đổi, để biết lúc nào nên chuyển sang cách tra tài liệu rồi trả lời.</td><td>FR-26</td><td><span class="b b-gray">Could</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang web để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh, để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-27</span></td><td>Là <b>người dùng cuối</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời tiếng Việt, kèm trích dẫn dạng mã tiếng Anh bấm vào là mở được tài liệu gốc, để dùng bằng ngôn ngữ của mình mà vẫn kiểm chứng được.</td><td>FR-28</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-28</span></td><td>Là <b>người giao việc</b>, tôi muốn mô hình trả lời tự nhiên 50 câu hỏi đơn giản (thử trò chuyện thường), không bị ép đưa con số hay trích dẫn, để biết nó dùng được khi cắm vào ứng dụng.</td><td>FR-30</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-29</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn phần ứng dụng bên ngoài mô hình kiểm mọi trích dẫn với kho đoạn và từ chối câu ngoài phạm vi, để người dùng không nhận trích dẫn giả hay câu bịa (D-20).</td><td>FR-29</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-30</span></td><td>Là <b>người giao việc</b>, tôi muốn một bảng so sánh cùng mô hình ở bốn mức nén FP16, Q8_0, Q4_K_M, Q2_K (dung lượng, tốc độ, tỷ lệ đúng), để chọn mức nén cho ứng dụng (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
 </table>
 
 <h2>4. Tiêu chí chấp nhận (Acceptance criteria)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Gherkin: <b>Given</b> (bối cảnh) · <b>When</b> (hành động) · <b>Then</b> (kết quả). Mỗi story ít nhất 1 kịch bản thuận và 1 kịch bản lỗi hoặc biên. Kịch bản phủ nhánh nào của use case thì ghi mã nhánh đó, không viết lại nhánh. Các fact trong ví dụ là <b>fact bịa</b> dùng để minh họa.</p>
+  <p>Mỗi kịch bản (Scenario) viết ba phần: <b>Given</b> = cho trước tình huống gì · <b>When</b> = khi làm gì · <b>Then</b> = thì phải thấy gì (<b>And</b> = và). Mỗi story có ít nhất 1 kịch bản suôn sẻ và 1 kịch bản lỗi hoặc tình huống ở rìa. Kịch bản ứng với nhánh nào của tình huống sử dụng ở 07 thì ghi mã nhánh đó sau dấu #. Các thông tin trong ví dụ là <b>fact bịa</b> dùng để minh họa.</p>
 </div>
-<h3>US-02 · Nạp PDF</h3>
-<pre class="code"><span class="kw">Scenario:</span> Nạp PDF có chữ                                    <span class="kw">#</span> UC-01 luồng chính
+<h3>US-02 · Đọc PDF</h3>
+<pre class="code"><span class="kw">Scenario:</span> Đọc PDF có chữ                                    <span class="kw">#</span> UC-01 luồng chính
   <span class="kw">Given</span> tệp policy.pdf có 12 trang chữ và 2 bảng
-  <span class="kw">When</span>  người thực hiện nạp tệp
-  <span class="kw">Then</span>  mỗi đoạn có tên tệp và số trang
+  <span class="kw">When</span>  người thực hiện đọc tệp vào
+  <span class="kw">Then</span>  mỗi đoạn ghi tên tệp và số trang
   <span class="kw">And</span>   2 bảng giữ đủ số cột
 
-<span class="kw">Scenario:</span> PDF dạng ảnh quét                                 <span class="kw">#</span> UC-01.EX.1
-  <span class="kw">Given</span> tệp scan.pdf không có lớp chữ
-  <span class="kw">When</span>  người thực hiện nạp tệp
-  <span class="kw">Then</span>  hệ thống báo "không có chữ để trích" và ghi vào sổ chạy</pre>
+<span class="kw">Scenario:</span> PDF là ảnh chụp                                   <span class="kw">#</span> UC-01.EX.1
+  <span class="kw">Given</span> tệp scan.pdf chỉ là ảnh chụp, không có chữ
+  <span class="kw">When</span>  người thực hiện đọc tệp vào
+  <span class="kw">Then</span>  hệ thống báo "không có chữ để lấy ra" và ghi vào sổ chạy</pre>
 
-<h3>US-05 · Đánh dấu nguồn nhạy cảm</h3>
-<pre class="code"><span class="kw">Scenario:</span> Loại nguồn nhạy cảm khỏi gói gửi đi              <span class="kw">#</span> UC-01.AF.1
+<h3>US-05 · Đánh dấu tài liệu nhạy cảm</h3>
+<pre class="code"><span class="kw">Scenario:</span> Không gửi tài liệu nhạy cảm đi                   <span class="kw">#</span> UC-01.AF.1
   <span class="kw">Given</span> tệp luong.csv được đánh dấu nhạy cảm
   <span class="kw">When</span>  người thực hiện đóng gói dữ liệu gửi lên Kaggle
-  <span class="kw">Then</span>  gói không chứa luong.csv
+  <span class="kw">Then</span>  gói không có luong.csv
 
-<span class="kw">Scenario:</span> Nguồn không nhạy cảm vẫn được gửi                <span class="kw">#</span> UC-01 luồng chính
+<span class="kw">Scenario:</span> Tài liệu không nhạy cảm vẫn được gửi             <span class="kw">#</span> UC-01 luồng chính
   <span class="kw">Given</span> tệp policy.md không bị đánh dấu nhạy cảm
   <span class="kw">When</span>  người thực hiện đóng gói dữ liệu gửi lên Kaggle
-  <span class="kw">Then</span>  gói chứa policy.md</pre>
+  <span class="kw">Then</span>  gói có policy.md</pre>
 
-<h3>US-10 · Tách bộ eval theo nhóm cách hỏi</h3>
-<pre class="code"><span class="kw">Scenario:</span> Không lẫn cách hỏi của eval vào train            <span class="kw">#</span> UC-02 luồng chính
-  <span class="kw">Given</span> thông tin "số ngày phép" có 6 cách hỏi, nhóm g-017
-  <span class="kw">When</span>  hệ thống giữ 2 cách hỏi làm eval và sinh phần còn lại cho train
-  <span class="kw">Then</span>  không cách hỏi nào nằm ở cả hai tập
-  <span class="kw">And</span>   đoạn nguồn của thông tin đó vẫn có trong dữ liệu pretrain
+<h3>US-10 · Tách đề kiểm tra theo nhóm cách hỏi</h3>
+<pre class="code"><span class="kw">Scenario:</span> Câu hỏi trong đề không lẫn vào bài tập          <span class="kw">#</span> UC-02 luồng chính
+  <span class="kw">Given</span> thông tin "số ngày phép" có 6 cách hỏi, thuộc nhóm g-017
+  <span class="kw">When</span>  hệ thống giữ 2 cách hỏi làm đề và dùng 4 cách còn lại làm bài tập
+  <span class="kw">Then</span>  không cách hỏi nào vừa ở đề vừa ở bài tập
+  <span class="kw">And</span>   đoạn tài liệu nói về thông tin đó vẫn có trong phần mô hình được đọc
 
-<span class="kw">Scenario:</span> Cách hỏi của eval lọt vào train bị chặn              <span class="kw">#</span> UC-02.EX.1
-  <span class="kw">Given</span> một cách hỏi có mặt ở cả bộ eval và tập train
-  <span class="kw">When</span>  người thực hiện lưu tập train
-  <span class="kw">Then</span>  hệ thống chặn và báo cách hỏi trùng</pre>
+<span class="kw">Scenario:</span> Câu trong đề lọt vào bài tập thì bị chặn          <span class="kw">#</span> UC-02.EX.1
+  <span class="kw">Given</span> một cách hỏi có mặt ở cả đề kiểm tra lẫn bài tập
+  <span class="kw">When</span>  người thực hiện lưu dữ liệu dạy
+  <span class="kw">Then</span>  hệ thống chặn và báo cách hỏi bị trùng</pre>
 
-<h3>US-15 · Kiểm tra nguồn</h3>
-<pre class="code"><span class="kw">Scenario:</span> Nguồn tồn tại và ủng hộ câu trả lời               <span class="kw">#</span> UC-03 luồng chính
-  <span class="kw">Given</span> mô hình trả lời về số ngày phép và trích nguồn [pdf:policy#p3]
-  <span class="kw">When</span>  bộ kiểm tra nguồn đối chiếu
-  <span class="kw">Then</span>  trang 3 tồn tại và bộ chấm xác nhận nội dung trang ủng hộ câu trả lời, dù diễn đạt khác
+<h3>US-15 · Kiểm nguồn</h3>
+<pre class="code"><span class="kw">Scenario:</span> Nguồn có thật và nói đúng điều câu trả lời nói    <span class="kw">#</span> UC-03 luồng chính
+  <span class="kw">Given</span> mô hình trả lời về số ngày phép và trích [pdf:policy#p3] (tệp policy.pdf, trang 3)
+  <span class="kw">When</span>  bộ kiểm nguồn đối chiếu
+  <span class="kw">Then</span>  trang 3 có thật và máy chấm xác nhận nội dung trang ủng hộ câu trả lời, dù câu chữ khác
 
-<span class="kw">Scenario:</span> Nguồn không tồn tại                                <span class="kw">#</span> UC-03 bước 6, trường hợp lỗi
-  <span class="kw">Given</span> mô hình trích nguồn [pdf:policy#p99] nhưng tệp chỉ có 12 trang
-  <span class="kw">When</span>  bộ kiểm tra nguồn đối chiếu
-  <span class="kw">Then</span>  câu trả lời tính là không có nguồn kiểm chứng được</pre>
+<span class="kw">Scenario:</span> Nguồn không có thật                              <span class="kw">#</span> UC-03 bước 6, trường hợp lỗi
+  <span class="kw">Given</span> mô hình trích [pdf:policy#p99] nhưng tệp chỉ có 12 trang
+  <span class="kw">When</span>  bộ kiểm nguồn đối chiếu
+  <span class="kw">Then</span>  câu trả lời bị tính là không có nguồn kiểm chứng được</pre>
 
 <h3>US-19 · Trả lời tự nhiên hoặc từ chối</h3>
 <pre class="code"><span class="kw">Scenario:</span> Câu hỏi trong phạm vi                              <span class="kw">#</span> UC-04 luồng chính
-  <span class="kw">Given</span> mô hình đã train trên policy.pdf
+  <span class="kw">Given</span> mô hình đã học tệp policy.pdf
   <span class="kw">When</span>  người dùng hỏi "Nhân viên có bao nhiêu ngày phép?"
   <span class="kw">Then</span>  câu trả lời bằng tiếng Việt, đúng con số
-  <span class="kw">And</span>   nếu có trích dẫn thì đúng định dạng [pdf:policy#p3] (BRL-14)
+  <span class="kw">And</span>   nếu có trích dẫn thì viết đúng kiểu [pdf:policy#p3] (BRL-14)
 
 <span class="kw">Scenario:</span> Câu hỏi ngoài phạm vi                              <span class="kw">#</span> UC-04.AF.1
-  <span class="kw">Given</span> kho tài liệu không có nội dung về giá cổ phiếu
+  <span class="kw">Given</span> tài liệu không nói gì về giá cổ phiếu
   <span class="kw">When</span>  người dùng hỏi "Giá cổ phiếu hôm nay là bao nhiêu?"
-  <span class="kw">Then</span>  ứng dụng trả lời "không có thông tin" và không đưa con số (FR-29)
+  <span class="kw">Then</span>  ứng dụng trả lời "không có thông tin" và không đưa con số nào (FR-29)
 
-<span class="kw">Scenario:</span> Đo theo lô vì mô hình có tính ngẫu nhiên          <span class="kw">#</span> UC-04
-  <span class="kw">Given</span> các câu hỏi trong phạm vi của bộ eval
-  <span class="kw">When</span>  chạy toàn bộ bộ eval
-  <span class="kw">Then</span>  tỷ lệ câu trả lời có nguồn đúng định dạng và đúng nội dung được ghi vào báo cáo để theo dõi (BRL-05), không phải điều kiện đạt (D-21)</pre>
+<span class="kw">Scenario:</span> Đo trên cả bộ câu, vì mỗi lần hỏi mô hình có thể trả lời hơi khác  <span class="kw">#</span> UC-04
+  <span class="kw">Given</span> các câu hỏi trong phạm vi của đề kiểm tra
+  <span class="kw">When</span>  chạy hết đề
+  <span class="kw">Then</span>  tỷ lệ câu trả lời có nguồn đúng kiểu và đúng nội dung được ghi vào báo cáo để theo dõi (BRL-05), không quyết định đạt hay không (D-21)</pre>
 
-<h3>US-23 · Diễn đạt lại trước khi pretrain</h3>
-<pre class="code"><span class="kw">Scenario:</span> Mỗi đoạn có nhiều biến thể, giữ nguồn
-  <span class="kw">Given</span> đoạn policy-pdf-p3-01 và cấu hình 5 biến thể
-  <span class="kw">When</span>  hệ thống diễn đạt lại để làm corpus pretrain
-  <span class="kw">Then</span>  có 5 biến thể, mỗi biến thể mang mã nguồn policy-pdf-p3-01
+<h3>US-23 · Diễn đạt lại trước khi cho mô hình đọc</h3>
+<pre class="code"><span class="kw">Scenario:</span> Mỗi đoạn có nhiều bản diễn đạt lại, vẫn ghi nguồn
+  <span class="kw">Given</span> đoạn policy-pdf-p3-01 và thiết lập 5 bản diễn đạt lại
+  <span class="kw">When</span>  hệ thống diễn đạt lại để mô hình đọc khi học tiếp
+  <span class="kw">Then</span>  có 5 bản, bản nào cũng mang mã nguồn policy-pdf-p3-01
 
-<span class="kw">Scenario:</span> Biến thể của đoạn eval bị chặn
-  <span class="kw">Given</span> một biến thể sinh từ đoạn đã giữ cho eval
-  <span class="kw">When</span>  người thực hiện lưu corpus pretrain
-  <span class="kw">Then</span>  hệ thống chặn và báo biến thể trùng với eval (BRL-03)</pre>
+<span class="kw">Scenario:</span> Bản diễn đạt lại của câu thuộc đề bị chặn
+  <span class="kw">Given</span> một bản diễn đạt lại sinh ra từ phần đã giữ riêng làm đề
+  <span class="kw">When</span>  người thực hiện lưu phần tài liệu cho mô hình đọc
+  <span class="kw">Then</span>  hệ thống chặn và báo bản đó trùng với đề kiểm tra (BRL-03)</pre>
 
-<h3>US-24 · RAG baseline lúc đánh giá</h3>
-<pre class="code"><span class="kw">Scenario:</span> Báo cáo có điểm RAG baseline
-  <span class="kw">Given</span> bộ eval và kho đoạn đã gắn nguồn
-  <span class="kw">When</span>  chạy eval
-  <span class="kw">Then</span>  báo cáo có điểm mô hình gốc, mô hình đã train và RAG baseline trên cùng bộ câu hỏi
+<h3>US-24 · Mốc so sánh "tra tài liệu rồi trả lời" khi chấm điểm</h3>
+<pre class="code"><span class="kw">Scenario:</span> Báo cáo có điểm của cách tra tài liệu rồi trả lời
+  <span class="kw">Given</span> đề kiểm tra và kho đoạn đã ghi nguồn
+  <span class="kw">When</span>  chấm điểm
+  <span class="kw">Then</span>  báo cáo có điểm mô hình gốc, mô hình đã học và cách tra rồi trả lời, trên cùng bộ câu hỏi
 
-<span class="kw">Scenario:</span> RAG không lọt vào endpoint
-  <span class="kw">Given</span> endpoint phục vụ mô hình đã train
-  <span class="kw">When</span>  kiểm tra cấu hình và nhật ký gọi
-  <span class="kw">Then</span>  không có lệnh gọi truy xuất tài liệu nào lúc trả lời (BRL-01)</pre>
+<span class="kw">Scenario:</span> Mô hình thật không tra tài liệu
+  <span class="kw">Given</span> địa chỉ trả lời thật đang chạy mô hình đã học
+  <span class="kw">When</span>  kiểm thiết lập và nhật ký các lần gọi
+  <span class="kw">Then</span>  không có lần tra tài liệu nào lúc trả lời (BRL-01)</pre>
 
-<h3>US-25 · Đo chi phí cập nhật</h3>
-<pre class="code"><span class="kw">Scenario:</span> Sửa 10 fact và train lại
-  <span class="kw">Given</span> mô hình đã train và 10 fact được sửa trong kho đoạn
-  <span class="kw">When</span>  chạy lại pipeline
-  <span class="kw">Then</span>  sổ chạy ghi thời gian train lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời
+<h3>US-25 · Đo công sức cập nhật</h3>
+<pre class="code"><span class="kw">Scenario:</span> Sửa 10 fact và dạy lại
+  <span class="kw">Given</span> mô hình đã học và 10 fact được sửa trong kho đoạn
+  <span class="kw">When</span>  chạy lại toàn bộ dây chuyền
+  <span class="kw">Then</span>  sổ chạy ghi thời gian dạy lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời
 
 <span class="kw">Scenario:</span> Không có fact nào đổi
-  <span class="kw">Given</span> kho đoạn giống hệt lần train trước
-  <span class="kw">When</span>  chạy lại pipeline
-  <span class="kw">Then</span>  hệ thống báo "không có thay đổi" và không train lại</pre>
+  <span class="kw">Given</span> kho đoạn giống hệt lần dạy trước
+  <span class="kw">When</span>  chạy lại toàn bộ dây chuyền
+  <span class="kw">Then</span>  hệ thống báo "không có thay đổi" và không dạy lại</pre>
 
-<h3>US-26 · Bảng thử nghiệm</h3>
-<pre class="code"><span class="kw">Scenario:</span> Hỏi và tra nguồn
-  <span class="kw">Given</span> endpoint đang chạy và kho đoạn đã nạp vào bảng
-  <span class="kw">When</span>  người thử hỏi "Nhân viên có bao nhiêu ngày phép?" rồi bấm trích dẫn trong câu trả lời
-  <span class="kw">Then</span>  bảng hiện đoạn gốc của trích dẫn đó
+<h3>US-26 · Trang thử nghiệm</h3>
+<pre class="code"><span class="kw">Scenario:</span> Hỏi rồi xem nguồn
+  <span class="kw">Given</span> mô hình đang chạy và kho đoạn đã nạp vào trang
+  <span class="kw">When</span>  người thử hỏi "Nhân viên có bao nhiêu ngày phép?" rồi bấm vào trích dẫn trong câu trả lời
+  <span class="kw">Then</span>  trang hiện đoạn gốc của trích dẫn đó
 
 <span class="kw">Scenario:</span> Trích dẫn không có trong kho
   <span class="kw">Given</span> mô hình trả lời với một trích dẫn không khớp đoạn nào
   <span class="kw">When</span>  người thử bấm trích dẫn
-  <span class="kw">Then</span>  bảng tô đỏ thẻ và ghi "không có trong kho"
+  <span class="kw">Then</span>  trang tô đỏ thẻ nguồn và ghi "không có trong kho"
 
-<span class="kw">Scenario:</span> Endpoint chưa chạy
-  <span class="kw">Given</span> Ollama chưa khởi động
-  <span class="kw">When</span>  người thử mở bảng
-  <span class="kw">Then</span>  bảng báo "chưa nối" kèm địa chỉ đang dùng và nút thử lại</pre>
+<span class="kw">Scenario:</span> Mô hình chưa chạy
+  <span class="kw">Given</span> Ollama (chương trình chạy mô hình) chưa bật
+  <span class="kw">When</span>  người thử mở trang
+  <span class="kw">Then</span>  trang báo "chưa nối" kèm địa chỉ đang dùng và nút thử lại</pre>
 
 <h3>US-27 · Hỏi và đáp tiếng Việt</h3>
-<pre class="code"><span class="kw">Scenario:</span> Hỏi tiếng Việt, đáp tiếng Việt, nguồn tiếng Anh
-  <span class="kw">Given</span> mô hình đã train trên tài liệu tiếng Anh và cặp hỏi-đáp tiếng Việt
+<pre class="code"><span class="kw">Scenario:</span> Hỏi tiếng Việt, đáp tiếng Việt, trích dẫn tiếng Anh
+  <span class="kw">Given</span> mô hình đã học tài liệu tiếng Anh và bài tập hỏi-đáp tiếng Việt
   <span class="kw">When</span>  người dùng hỏi "Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?"
   <span class="kw">Then</span>  câu trả lời bằng tiếng Việt và đúng con số
-  <span class="kw">And</span>   nếu có trích dẫn <span class="mono">[md:fab-handbook#...]</span> thì bảng thử nghiệm mở đúng đoạn gốc tiếng Anh
+  <span class="kw">And</span>   nếu có trích dẫn <span class="mono">[md:fab-handbook#...]</span> thì trang thử nghiệm mở đúng đoạn gốc tiếng Anh
 
-<span class="kw">Scenario:</span> Trả lời nhầm ngôn ngữ bị đo
+<span class="kw">Scenario:</span> Trả lời sai ngôn ngữ thì bị tính
   <span class="kw">Given</span> một câu hỏi tiếng Việt mà mô hình trả lời bằng tiếng Anh
-  <span class="kw">When</span>  chạy bộ eval
-  <span class="kw">Then</span>  câu đó tính vào phần "không trả lời đúng ngôn ngữ"; tỷ lệ tiếng Việt phải từ 95% (BRL-15, D-21)</pre>
+  <span class="kw">When</span>  chấm đề kiểm tra
+  <span class="kw">Then</span>  câu đó tính vào phần "không trả lời đúng ngôn ngữ"; tỷ lệ trả lời tiếng Việt phải từ 95% (BRL-15, D-21)</pre>
 
-<h3>US-28 · Phép thử trò chuyện bình thường</h3>
+<h3>US-28 · Thử trò chuyện thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Trả lời tự nhiên câu đơn giản                     <span class="kw">#</span> UC-03 bước 6
   <span class="kw">Given</span> bộ 50 câu hỏi đơn giản, ví dụ "Chào bạn, bạn giúp được gì?"
-  <span class="kw">When</span>  chạy phép thử trò chuyện
-  <span class="kw">Then</span>  mỗi câu được trả lời tự nhiên bằng tiếng Việt, không chèn số hay trích dẫn không cần
+  <span class="kw">When</span>  chạy phần thử trò chuyện thường
+  <span class="kw">Then</span>  câu nào cũng được trả lời tự nhiên bằng tiếng Việt, không chèn con số hay trích dẫn không cần
   <span class="kw">And</span>   báo cáo ghi số câu đạt so với ngưỡng BRL-16
 
-<span class="kw">Scenario:</span> Câu trả lời bị ép định dạng                       <span class="kw">#</span> UC-03 bước 6
-  <span class="kw">Given</span> mô hình trả lời "Chào bạn" kèm một con số và trích dẫn không liên quan
-  <span class="kw">When</span>  chấm phép thử trò chuyện
+<span class="kw">Scenario:</span> Câu trả lời bị gò ép                              <span class="kw">#</span> UC-03 bước 6
+  <span class="kw">Given</span> mô hình đáp "Chào bạn" mà lại kèm một con số và một trích dẫn không liên quan
+  <span class="kw">When</span>  chấm phần thử trò chuyện thường
   <span class="kw">Then</span>  câu đó tính là trượt</pre>
 
-<h3>US-29 · Lớp ứng dụng kiểm trích dẫn và từ chối</h3>
+<h3>US-29 · Phần ứng dụng kiểm trích dẫn và từ chối</h3>
 <pre class="code"><span class="kw">Scenario:</span> Trích dẫn có trong kho                            <span class="kw">#</span> UC-04 bước 5
   <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p4] và đoạn đó có trong kho
-  <span class="kw">When</span>  lớp ứng dụng kiểm trích dẫn
-  <span class="kw">Then</span>  trích dẫn được hiển thị bình thường
+  <span class="kw">When</span>  phần ứng dụng kiểm trích dẫn
+  <span class="kw">Then</span>  trích dẫn được hiện bình thường
 
 <span class="kw">Scenario:</span> Trích dẫn không có trong kho                      <span class="kw">#</span> UC-04 bước 5
   <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p99] không khớp đoạn nào
-  <span class="kw">When</span>  lớp ứng dụng kiểm trích dẫn
-  <span class="kw">Then</span>  trích dẫn bị đánh dấu "không có trong kho" và được ghi để theo dõi
+  <span class="kw">When</span>  phần ứng dụng kiểm trích dẫn
+  <span class="kw">Then</span>  trích dẫn bị đánh dấu "không có trong kho" và được ghi lại để theo dõi
 
-<span class="kw">Scenario:</span> Câu ngoài phạm vi                                <span class="kw">#</span> UC-04.AF.1
+<span class="kw">Scenario:</span> Câu hỏi ngoài phạm vi                             <span class="kw">#</span> UC-04.AF.1
   <span class="kw">Given</span> người dùng hỏi "Giá cổ phiếu hôm nay là bao nhiêu?"
-  <span class="kw">When</span>  lớp ứng dụng áp POLICY
-  <span class="kw">Then</span>  người dùng nhận câu "không có thông tin", không có con số</pre>
+  <span class="kw">When</span>  phần ứng dụng áp chính sách từ chối (POLICY)
+  <span class="kw">Then</span>  người dùng nhận câu "không có thông tin", không có con số nào</pre>
 
-<h3>US-30 · Bảng so sánh nén</h3>
+<h3>US-30 · Bảng so sánh các mức nén</h3>
 <pre class="code"><span class="kw">Scenario:</span> Đủ bốn mức nén                                    <span class="kw">#</span> UC-05 luồng chính
-  <span class="kw">Given</span> một mô hình đã train
-  <span class="kw">When</span>  xuất FP16, Q8_0, Q4_K_M, Q2_K và chạy cùng bộ đề
-  <span class="kw">Then</span>  bảng có dung lượng, tốc độ và độ đúng cho cả bốn mức
+  <span class="kw">Given</span> một mô hình đã học
+  <span class="kw">When</span>  xuất bốn bản FP16, Q8_0, Q4_K_M, Q2_K và cho cả bốn làm cùng đề
+  <span class="kw">Then</span>  bảng có dung lượng, tốc độ và tỷ lệ đúng của cả bốn bản
 
-<span class="kw">Scenario:</span> Mức nén chênh vượt ngưỡng                         <span class="kw">#</span> UC-05.AF.1
-  <span class="kw">Given</span> Q4_K_M chênh độ đúng vượt BRL-08 so với FP16
+<span class="kw">Scenario:</span> Một mức nén kém quá ngưỡng                         <span class="kw">#</span> UC-05.AF.1
+  <span class="kw">Given</span> bản Q4_K_M có tỷ lệ đúng kém bản đầy đủ FP16 quá mức BRL-08
   <span class="kw">When</span>  lập bảng so sánh
-  <span class="kw">Then</span>  dòng Q4_K_M được tô nổi và Q8_0 được đề xuất làm bản chạy</pre>
-<p class="ph">[Mới 13/30 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
+  <span class="kw">Then</span>  dòng Q4_K_M được tô nổi và bản Q8_0 được đề xuất để chạy</pre>
+<p class="ph">[Mới 13/30 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi được coi là "Sẵn sàng" (mục 6).]</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p><b>I</b>ndependent · <b>N</b>egotiable · <b>V</b>aluable · <b>E</b>stimable · <b>S</b>mall · <b>T</b>estable. Story trượt tiêu chí nào thì tách hoặc viết lại trước khi duyệt.</p>
+  <p>Sáu tiêu chí cho một story tốt (viết tắt INVEST): <b>I</b> làm riêng được · <b>N</b> còn thương lượng được · <b>V</b> có giá trị cho người dùng · <b>E</b> ước lượng được công sức · <b>S</b> đủ nhỏ · <b>T</b> kiểm được. Story trượt tiêu chí nào thì tách hoặc viết lại trước khi duyệt.</p>
 </div>
 <table>
   <tr><th>Story</th><th>I</th><th>N</th><th>V</th><th>E</th><th>S</th><th>T</th><th>Ghi chú (Notes)</th></tr>
   <tr><td>US-10</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td></td></tr>
-  <tr><td>US-15</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>Phụ thuộc có mô hình đã train (US-12); dùng mô hình mẫu để kiểm riêng</td></tr>
+  <tr><td>US-15</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>Cần có mô hình đã học (US-12); dùng một mô hình mẫu để kiểm riêng</td></tr>
 </table>
 
 <h2>6. Định nghĩa sẵn sàng &amp; hoàn thành (Definition of Ready &amp; Done)</h2>
 <div class="grid-cards">
   <div class="card mb-0">
-    <p class="font-semibold mb-2">Sẵn sàng (Definition of Ready)</p>
+    <p class="font-semibold mb-2">Sẵn sàng để làm (Definition of Ready)</p>
     <ul class="mb-0 text-sm">
-      <li>Story nối về FR</li>
-      <li>Có ít nhất 2 kịch bản Gherkin</li>
-      <li>Không còn câu hỏi chặn ở 03 (Q-03 không chặn P0 đến P5; cần đóng trước kết luận cuối và vòng 2, xem 16)</li>
+      <li>Story nối về một yêu cầu chức năng (FR)</li>
+      <li>Có ít nhất 2 kịch bản "cho trước / khi / thì"</li>
+      <li>Không còn câu hỏi nào ở 03 đang chặn (Q-03 không chặn các bước P0 đến P5; cần chốt trước kết luận cuối và vòng 2, xem 16)</li>
       <li>Biết rõ dữ liệu vào và kết quả ra</li>
     </ul>
   </div>
   <div class="card mb-0">
     <p class="font-semibold mb-2">Hoàn thành (Definition of Done)</p>
     <ul class="mb-0 text-sm">
-      <li>Mọi kịch bản Gherkin chạy đạt</li>
-      <li>Chạy được trong giới hạn Kaggle (NFR-02)</li>
-      <li>Kết quả và tham số được ghi vào sổ chạy (FR-21)</li>
+      <li>Mọi kịch bản chạy đạt</li>
+      <li>Chạy được trong giới hạn máy của Kaggle (NFR-02)</li>
+      <li>Kết quả và thiết lập được ghi vào sổ chạy (FR-21)</li>
       <li>Người giao việc xem kết quả và đồng ý</li>
       <li>Trạng thái ở 11 đã cập nhật</li>
     </ul>
@@ -293,10 +296,10 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: thêm US-28 đến US-30 kèm kịch bản; hạ US-07, US-15 xuống Should; viết lại US-12, US-16, US-18, US-19, US-21; kịch bản US-19, US-27 không ép trích dẫn, BRL-05 chỉ theo dõi; thêm kịch bản thứ hai cho US-25; trích dẫn theo định dạng D-14; sửa epic và bản đồ story; DoR theo 16</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: thêm US-28 đến US-30 kèm kịch bản; hạ US-07, US-15 xuống Should; viết lại US-12, US-16, US-18, US-19, US-21; kịch bản US-19, US-27 không ép trích dẫn, BRL-05 chỉ để theo dõi; thêm kịch bản thứ hai cho US-25; trích dẫn theo định dạng D-14; sửa nhóm và bản đồ story; điều kiện sẵn sàng theo 16. Viết lại bằng lời dễ hiểu, thêm tóm tắt; không đổi nội dung</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm US-27: hỏi đáp tiếng Việt (FR-28)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho bảng thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản Gherkin</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho trang thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: US-10 tách theo cách hỏi, thêm US-22, kịch bản kiểm theo lô và kịch bản thứ hai cho US-05</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>

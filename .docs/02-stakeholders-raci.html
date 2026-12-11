@@ -9,16 +9,27 @@
 <body>
 <main class="doc">
 
+<div class="callout"><b>Tóm tắt dễ hiểu</b>
+<ul class="mb-0">
+  <li>Trang này ghi ai liên quan tới việc dạy trợ lý máy và ai làm việc gì.</li>
+  <li>Người giao việc quyết hướng đi và chấm điểm cuối, giống thầy hiệu trưởng.</li>
+  <li>Người thực hiện soạn sách (tài liệu), soạn bài tập (câu hỏi kèm đáp án), dạy và tổ chức thi.</li>
+  <li>Nhóm làm ứng dụng nhận trợ lý về dùng; họ lo việc kiểm nguồn và từ chối câu hỏi lạc đề.</li>
+  <li>Người dùng cuối hỏi bằng tiếng Việt và cần câu trả lời đúng, không bịa.</li>
+  <li>Người giữ dữ liệu thật của công ty chưa xác định là ai.</li>
+</ul>
+</div>
+
 <h2>1. Danh sách bên liên quan (Stakeholder register)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Mọi người hoặc nhóm bị ảnh hưởng hay có quyền với dự án, kể cả bên ngoài. Ảnh hưởng (influence) = quyền thay đổi dự án; Quan tâm (interest) = mức bị dự án tác động. Đây là nơi duy nhất ghi nhu cầu của từng bên.</p>
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Bên liên quan (Stakeholder)</th><th>Vai trò trong dự án (Role)</th><th>Mối quan tâm, nhu cầu (Interests)</th><th>Ảnh hưởng (Influence)</th><th>Quan tâm (Interest)</th></tr>
-  <tr><td><span class="id">SH-01</span></td><td>Người giao việc R&amp;D</td><td>Nhà tài trợ (sponsor), duyệt hướng đi và nghiệm thu</td><td>Có một mô hình đã train cho doanh nghiệp; cắm vào ứng dụng thì hỏi kiến thức doanh nghiệp là tự trả lời. Không cần mô hình xuất sắc</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
-  <tr><td><span class="id">SH-02</span></td><td>Người thực hiện R&amp;D</td><td>Nghiên cứu, làm pipeline dữ liệu, train, đánh giá, viết tài liệu</td><td>Nắm tường tận cách xây dựng mô hình; quy trình tái chạy được; phạm vi vừa sức</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
+  <tr><td><span class="id">SH-01</span></td><td>Người giao việc nghiên cứu (R&amp;D)</td><td>Nhà tài trợ: duyệt hướng đi và nghiệm thu kết quả</td><td>Có một mô hình ngôn ngữ (chương trình máy đọc câu hỏi và viết câu trả lời) đã được dạy kiến thức doanh nghiệp; gắn vào ứng dụng thì hỏi là tự trả lời. Không cần mô hình xuất sắc</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
+  <tr><td><span class="id">SH-02</span></td><td>Người thực hiện nghiên cứu</td><td>Nghiên cứu, làm quy trình xử lý dữ liệu (pipeline), dạy mô hình, chấm bài, viết tài liệu</td><td>Nắm tường tận cách làm ra mô hình; quy trình chạy lại được; phạm vi vừa sức</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
   <tr><td><span class="id">SH-03</span></td><td>Nguyễn Hoàng Vũ</td><td>Được nêu tên trong yêu cầu giao việc (EL-1) là đang tìm hiểu cùng chủ đề. Vai trò chính thức chưa xác định (Q-07)</td><td>Chưa rõ. Cần phối hợp để khỏi làm trùng</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
-  <tr><td><span class="id">SH-04</span></td><td>Nhóm phát triển ứng dụng nội bộ</td><td>Cắm mô hình vào ứng dụng qua endpoint</td><td>Endpoint chuẩn (kiểu OpenAI), ổn định, trả lời có định dạng nhất quán. Từ 2026-12-11 lớp ứng dụng chịu phần kiểm trích dẫn, từ chối câu ngoài phạm vi và áp quy tắc (D-20)</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
+  <tr><td><span class="id">SH-04</span></td><td>Nhóm phát triển ứng dụng nội bộ</td><td>Gắn mô hình vào ứng dụng qua một địa chỉ hỏi đáp (endpoint)</td><td>Địa chỉ hỏi đáp theo cách gọi phổ biến của OpenAI (ứng dụng đã gọi ChatGPT chỉ cần đổi địa chỉ), chạy ổn định, câu trả lời có dạng nhất quán. Từ 2026-12-11, phần ứng dụng bên ngoài mô hình chịu việc kiểm trích dẫn, từ chối câu hỏi ngoài phạm vi và áp quy tắc (D-20)</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
   <tr><td><span class="id">SH-05</span></td><td>Người dùng cuối của ứng dụng nội bộ</td><td>Hỏi kiến thức doanh nghiệp</td><td>Câu trả lời đúng, không bịa, biết nguồn để tự kiểm tra</td><td><span class="b b-gray">Thấp (Low)</span></td><td><span class="b b-red">Cao (High)</span></td></tr>
   <tr><td><span class="id">SH-06</span></td><td>Chủ sở hữu dữ liệu doanh nghiệp</td><td>Cung cấp và duyệt dữ liệu thật ở đợt sau. Chưa xác định là ai (Q-05)</td><td>Dữ liệu nhạy cảm không bị lộ; kiến thức đúng và cập nhật</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td></tr>
 </table>
@@ -36,7 +47,7 @@ quadrantChart
   quadrant-3 "Theo dõi"
   quadrant-4 "Giữ thông tin"
   "SH-01 Người giao việc": [0.88, 0.9]
-  "SH-02 Thực hiện R&D": [0.92, 0.75]
+  "SH-02 Người thực hiện": [0.92, 0.75]
   "SH-03 Hoàng Vũ": [0.55, 0.5]
   "SH-06 Chủ dữ liệu": [0.5, 0.55]
   "SH-05 Người dùng cuối": [0.8, 0.2]
@@ -45,7 +56,7 @@ quadrantChart
 
 <h2>3. Chân dung người dùng (Personas)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Một thẻ cho mỗi nhóm trực tiếp dùng hệ thống. Ghi thiết bị và hoàn cảnh thật, vì chúng quyết định thiết kế màn hình (10) và ngưỡng phi chức năng (06).</p>
+  <p>Một thẻ cho mỗi nhóm trực tiếp dùng hệ thống. Ghi thiết bị và hoàn cảnh thật, vì chúng quyết định thiết kế màn hình (10) và các yêu cầu về tốc độ, độ ổn định (06).</p>
 </div>
 <div class="grid-cards">
   <div class="card mb-0">
@@ -61,16 +72,16 @@ quadrantChart
     <p class="font-semibold mb-1">Nhà phát triển ứng dụng</p>
     <p class="text-xs text-stone-500 mb-3">SH-04 · Chính (Primary)</p>
     <ul class="mb-0 text-sm">
-      <li><b>Môi trường:</b> gọi API qua HTTP</li>
-      <li><b>Cần:</b> endpoint kiểu OpenAI, tài liệu cách gọi, độ trễ chấp nhận được</li>
+      <li><b>Môi trường:</b> chương trình gửi câu hỏi tới mô hình qua mạng (gọi API)</li>
+      <li><b>Cần:</b> địa chỉ hỏi đáp theo cách gọi của OpenAI, tài liệu cách gọi, thời gian chờ trả lời chấp nhận được</li>
     </ul>
   </div>
   <div class="card mb-0">
-    <p class="font-semibold mb-1">Người thực hiện R&amp;D</p>
+    <p class="font-semibold mb-1">Người thực hiện nghiên cứu</p>
     <p class="text-xs text-stone-500 mb-3">SH-02 · Chính (Primary)</p>
     <ul class="mb-0 text-sm">
-      <li><b>Môi trường:</b> notebook Kaggle (1 tài khoản, tối đa 2 phiên GPU cùng lúc) và Colab T4 (D-22), máy cá nhân</li>
-      <li><b>Cần:</b> công cụ mở có sẵn, quy trình chạy lại được, báo cáo đo lường rõ</li>
+      <li><b>Môi trường:</b> sổ lệnh trên Kaggle (trang cho mượn máy có card đồ họa miễn phí; 1 tài khoản, tối đa 2 phiên dùng card cùng lúc), Colab (trang tương tự của Google, card T4) (D-22), và máy cá nhân</li>
+      <li><b>Cần:</b> công cụ miễn phí có sẵn, quy trình chạy lại được, báo cáo kết quả đo rõ ràng</li>
     </ul>
   </div>
 </div>
@@ -79,31 +90,33 @@ quadrantChart
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p><b>R</b> (Responsible) làm việc · <b>A</b> (Accountable) chịu trách nhiệm cuối, <b>mỗi dòng đúng 1 A</b> · <b>C</b> (Consulted) được hỏi ý kiến · <b>I</b> (Informed) được báo kết quả. Mỗi cột là một mã ở mục 1.</p>
 </div>
+<p>Bảng dưới ghi mỗi việc ai làm (R), ai chịu trách nhiệm cuối (A), ai được hỏi ý kiến (C) và ai chỉ cần được báo (I). "A/R" nghĩa là vừa làm vừa chịu trách nhiệm.</p>
 <table>
   <tr><th>Hoạt động (Activity)</th><th>SH-01</th><th>SH-02</th><th>SH-03</th><th>SH-04</th><th>SH-05</th><th>SH-06</th></tr>
   <tr><td>Phương án và phạm vi</td><td>A</td><td>R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
-  <tr><td>Chọn, làm sạch và gắn nguồn dữ liệu</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>C</td></tr>
-  <tr><td>Sinh và duyệt cặp hỏi-đáp, tách bộ eval</td><td>C</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>C</td></tr>
-  <tr><td>Train (pretrain tiếp, LoRA) và đánh giá</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
-  <tr><td>Quantization và phục vụ qua endpoint</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>–</td></tr>
-  <tr><td>Kiểm trích dẫn, từ chối câu ngoài phạm vi, áp quy tắc ở lớp ứng dụng (D-20)</td><td>A</td><td>C</td><td>–</td><td>R</td><td>I</td><td>–</td></tr>
-  <tr><td>Nghiên cứu MoE và BitNet</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
-  <tr><td>Viết tài liệu pipeline</td><td>I</td><td>A/R</td><td>C</td><td>I</td><td>–</td><td>–</td></tr>
+  <tr><td>Chọn dữ liệu, làm sạch và ghi nguồn cho từng đoạn</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>C</td></tr>
+  <tr><td>Tạo và duyệt cặp câu hỏi – đáp án, tách riêng bộ đề thi</td><td>C</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>C</td></tr>
+  <tr><td>Dạy mô hình (cho đọc tài liệu, rồi dạy bằng LoRA: cách dạy nhẹ, chỉ học thêm một phần nhỏ) và chấm bài</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Nén mô hình (càng nén càng nhỏ, nhanh nhưng có thể kém hơn) và mở địa chỉ hỏi đáp</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>–</td></tr>
+  <tr><td>Kiểm trích dẫn, từ chối câu hỏi ngoài phạm vi, áp quy tắc ở phần ứng dụng bên ngoài mô hình (D-20)</td><td>A</td><td>C</td><td>–</td><td>R</td><td>I</td><td>–</td></tr>
+  <tr><td>Tìm hiểu mô hình nhiều chuyên gia nhỏ (MoE) và BitNet (mô hình nén cực mạnh, phải dạy từ đầu theo kiểu riêng)</td><td>I</td><td>A/R</td><td>C</td><td>–</td><td>–</td><td>–</td></tr>
+  <tr><td>Viết tài liệu hướng dẫn quy trình</td><td>I</td><td>A/R</td><td>C</td><td>I</td><td>–</td><td>–</td></tr>
   <tr><td>Nghiệm thu mô hình</td><td>A</td><td>R</td><td>C</td><td>C</td><td>I</td><td>–</td></tr>
-  <tr><td>Chạy lại pipeline với dữ liệu thật (đợt sau)</td><td>A</td><td>R</td><td>C</td><td>I</td><td>–</td><td>R</td></tr>
+  <tr><td>Chạy lại quy trình với dữ liệu thật (đợt sau)</td><td>A</td><td>R</td><td>C</td><td>I</td><td>–</td><td>R</td></tr>
 </table>
 
 <h2 data-optional>5. Kế hoạch giao tiếp (Communication plan)</h2>
 <table>
   <tr><th>Với ai (Audience)</th><th>Nội dung (Content)</th><th>Kênh (Channel)</th><th>Tần suất (Frequency)</th></tr>
-  <tr><td>SH-01</td><td>Tiến độ, kết quả eval, quyết định cần chốt</td><td>Chưa xác định (Q-02)</td><td>Chưa xác định</td></tr>
-  <tr><td>SH-03</td><td>Phân chia việc để khỏi làm trùng</td><td>Chưa xác định</td><td>Khi bắt đầu mỗi giai đoạn</td></tr>
-  <tr><td>SH-04</td><td>Cách gọi endpoint, thay đổi định dạng trả lời</td><td>Tài liệu pipeline</td><td>Khi có thay đổi</td></tr>
+  <tr><td>SH-01 (người giao việc)</td><td>Tiến độ, kết quả thi, các quyết định cần chốt</td><td>Chưa xác định (Q-02)</td><td>Chưa xác định</td></tr>
+  <tr><td>SH-03 (Nguyễn Hoàng Vũ)</td><td>Phân chia việc để khỏi làm trùng</td><td>Chưa xác định</td><td>Khi bắt đầu mỗi giai đoạn</td></tr>
+  <tr><td>SH-04 (nhóm làm ứng dụng)</td><td>Cách gọi địa chỉ hỏi đáp, thay đổi về dạng câu trả lời</td><td>Tài liệu hướng dẫn quy trình</td><td>Khi có thay đổi</td></tr>
 </table>
 
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-11</td><td>Viết lại bằng lời thường: thêm "Tóm tắt dễ hiểu", giải nghĩa thuật ngữ, ghi rõ tên bên liên quan cạnh mã. Không đổi vai trò hay quyết định</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-11</td><td>SH-04 chịu phần kiểm trích dẫn và từ chối (D-20), thêm dòng RACI tương ứng; người dùng cuối hỏi tiếng Việt (D-19); môi trường Kaggle/Colab (D-22)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên, theo thông tin người giao việc đã nêu</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
