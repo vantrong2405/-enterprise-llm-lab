@@ -1,17 +1,20 @@
 """Ablation 1: which difference between train 1 (12%) and curve-1 (93%) matters? One kernel, 2 GPUs, one queue wait.
 Every cell = a fresh subprocess of ablate_worker.py (clean GPU state; a crash only loses that cell). 4 epochs (~51 exposures) unless noted.
-GPU0: E1 fab only, few steps (train-1 optimizer: packing, batch 2x4, linear LR) -> E3 + Handbook, few steps (= train-1 recipe, 1 stage)
-GPU1: E2 + Handbook, many steps (curve-1 optimizer) -> E5 curve-1 again, other seed (noise) -> E4 curve-1 at 2 epochs (~26 exposures)
+see QUEUES and PLAN.md
 Reference already measured: curve-1 = fab only, many steps, 4 epochs: 93.3% (150 q)."""
 import glob, json, os, shutil, subprocess, sys, threading, time
 
-subprocess.run("pip install -q unsloth 2>&1 | tail -3", shell=True)
+subprocess.run("pip install -q unsloth==2026.12.5 2>&1 | tail -3", shell=True)
 shutil.copy(glob.glob("/kaggle/input/**/ablate_worker.py", recursive=True)[0], "/kaggle/working/ablate_worker.py")
 FEW = {"PACK": "1", "BATCH": "2", "ACCUM": "4", "SCHED": "linear"}
 MANY = {"PACK": "0", "BATCH": "16", "ACCUM": "1", "SCHED": "constant"}
 QUEUES = {
-    "0": [("E1_fab_fewsteps", {**FEW, "HB": "0"}), ("E3_hb_fewsteps", {**FEW, "HB": "1"})],
-    "1": [("E2_hb_manysteps", {**MANY, "HB": "1"}), ("E5_seed_rerun", {**MANY, "HB": "0", "SEED": "1234"}), ("E4_two_epochs", {**MANY, "HB": "0", "SEGS": "2"})],
+    "0": [("E1_fab_fewsteps", {**FEW, "HB": "0"}),
+          ("E6_train1_replica", {**FEW, "HB": "1", "TWO": "1", "SEGS": "3", "SFT_EP": "3"}),
+          ("E3b_hb_fewsteps_2ep", {**FEW, "HB": "1", "SEGS": "2"}),
+          ("E3_hb_fewsteps", {**FEW, "HB": "1"}),
+          ("E5_seed_rerun", {**MANY, "HB": "0", "SEED": "1234"})],
+    "1": [("E2_hb_manysteps", {**MANY, "HB": "1"}), ("E4_two_epochs", {**MANY, "HB": "0", "SEGS": "2"})],
 }
 
 
@@ -39,6 +42,6 @@ for n in [c[0] for q in QUEUES.values() for c in q]:
         co = [s for s in r["steps"] if s["name"].startswith("control_")]
         tr = [s for s in r["steps"] if s["name"].startswith("train_")]
         print(n, "steps", [t["steps"] for t in tr], "acc", [e["metrics"]["accuracy"] for e in ev], "control", [c["accuracy"] for c in co],
-              "error" if "error" in r else "", flush=True)
+              "error" if "error" in r else "", r["steps"][[s["name"] for s in r["steps"]].index("corpus")].get("cfg"), flush=True)
     except Exception as e:
         print(n, "NO RESULT", repr(e), flush=True)

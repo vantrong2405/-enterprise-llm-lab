@@ -12,6 +12,8 @@ PACK = os.environ.get("PACK", "0") == "1"        # sequence packing (train 1 use
 BATCH, ACCUM = int(os.environ.get("BATCH", 16)), int(os.environ.get("ACCUM", 1))
 SCHED = os.environ.get("SCHED", "constant")      # train 1 used the default linear decay
 SEED = int(os.environ.get("SEED", 3407))
+TWO = os.environ.get("TWO", "0") == "1"       # train-1 recipe: stage 1 = statements (+Handbook) , stage 2 = Q&A pairs
+SFT_EP = int(os.environ.get("SFT_EP", 3))
 SEGS = [int(x) for x in os.environ.get("SEGS", "4").split(",")]  # cumulative epochs are the running sum
 INP = os.environ.get("INPUT_DIR", "/kaggle/input")  # local dry run points this at kaggle/train1-data
 DRY = os.environ.get("DRY") == "1"               # build the corpus, print the numbers, no model
@@ -66,7 +68,7 @@ try:
     corpus = [t + EOS for t in fab + hbt] + [f"{LQ}: {q['question']}\n{LA}: {q['answer']}" + EOS for q in tr]
     per_epoch = (len(fab) + len(trq)) / len({q["fact_id"] for q in trq})
     step("corpus", texts=len(corpus), fab=len(fab), handbook=len(hbt), sft=len(tr), exposures_per_fact_per_epoch=round(per_epoch, 1),
-         approx_tokens=sum(len(t) for t in corpus) // 4, cfg=dict(HB=HB, PACK=PACK, BATCH=BATCH, ACCUM=ACCUM, SCHED=SCHED, LR=LR, SEED=SEED, SEGS=SEGS))
+         approx_tokens=sum(len(t) for t in corpus) // 4, cfg=dict(TWO=TWO, SFT_EP=SFT_EP, HB=HB, PACK=PACK, BATCH=BATCH, ACCUM=ACCUM, SCHED=SCHED, LR=LR, SEED=SEED, SEGS=SEGS))
     import random
     rnd = random.Random(7)
     pick = lambda xs, n: rnd.sample(xs, min(n, len(xs)))
@@ -132,10 +134,17 @@ try:
         step(f"control_{label}", epochs=cum, exposures=round(cum * per_epoch), accuracy=round(m["accuracy"]["value"], 3))
 
     done = 0
-    for seg in SEGS:
-        train(corpus, seg, f"seg{done + seg}", packing=PACK, batch=BATCH, accum=ACCUM)
-        done += seg
-        point(f"ep{done}", done)
+    if TWO:  # same two stages as train 1 (it had 3 epochs each), on the current data
+        cpt = [t + EOS for t in fab + hbt]
+        sft = [f"{LQ}: {q['question']}\n{LA}: {q['answer']}" + EOS for q in tr]
+        train(cpt, SEGS[0], "cpt", packing=PACK, batch=BATCH, accum=ACCUM)
+        train(sft, SFT_EP, "sft", packing=PACK, batch=BATCH, accum=ACCUM)
+        point("two_stage", SEGS[0])
+    else:
+        for seg in SEGS:
+            train(corpus, seg, f"seg{done + seg}", packing=PACK, batch=BATCH, accum=ACCUM)
+            done += seg
+            point(f"ep{done}", done)
     model.save_pretrained(f"{OUT}/adapter")
     tok.save_pretrained(f"{OUT}/adapter")
     step("adapter_saved")
