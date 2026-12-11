@@ -47,6 +47,7 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
+  <tr><td>D-28</td><td>2026-12-11</td><td>Cách dạy bằng Handbook thật được chốt bằng đo (theo lượng dữ liệu, thử một thay đổi mỗi lần) và học theo hướng dẫn công khai, không đoán. Ba việc cần đo trước khi dạy bản đầy đủ: dạy với 25%, 50%, 100% Handbook; thêm việc học hai phần đầu vào và đầu ra với tốc độ học nhỏ hơn; khoảng cách so với tra cứu (D-07)</td><td>SH-02</td><td>16 · 4b, D-07, D-24</td><td>— (bổ sung D-24)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-27</td><td>2026-12-11</td><td>Mô hình gốc là <b>Qwen3-1.7B-Base</b>: dạy nhanh hơn, file nhỏ hơn, đúng hướng mô hình nhỏ gọn (Q-11). Công cụ dạy (Unsloth, 1 GPU) và mô hình viết câu hỏi 14B giữ nguyên</td><td>SH-02 (đã báo SH-01, SH-01 có thể bác)</td><td>Q-11, D-12, 14 · mục 7</td><td>D-12</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-26</td><td>2026-12-11</td><td>MoE: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4. BitNet 1.58 chỉ nghiên cứu (cần train theo kiểu riêng). Đề xuất trả lời Q-06</td><td>Chưa có (SH-01 duyệt)</td><td>Q-06, D-04, 16 · 2b</td><td>— (làm rõ D-04)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-25</td><td>2026-12-11</td><td>Thêm bảng so sánh nén làm đầu ra: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K, mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề (16 · P5b)</td><td>Chưa có (đề xuất SH-02, SH-01 duyệt)</td><td>EL-2, D-15, 16 · 2b</td><td>— (mở rộng D-15)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
@@ -80,6 +81,15 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Theo mẫu ghi quyết định phổ biến (ADR, bản MADR): kết quả, hệ quả, cách xác nhận. Bối cảnh và phương án đã có ở nguồn (câu hỏi, CR, điều lệ) thì chỉ liên kết; chỉ ghi phương án ở đây khi nguồn chưa có.</p>
 </div>
+
+<h3>D-28 · Chốt cách dạy bằng đo và hướng dẫn công khai</h3>
+<table class="meta">
+  <tr><th>Bối cảnh (Context)</th><td>Mới đo trên 100 thông tin bịa. Dạy bằng cả Handbook có nhiều dữ liệu hơn hẳn.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Dùng ngay cách dạy đã chạy được · B. Đo theo lượng dữ liệu và thử các cải tiến công khai khuyên, mỗi lần một thay đổi</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Thêm khoảng 1 đến 2 giờ chạy (ước tính) trước khi dạy bản đầy đủ; đổi lại biết trước mức đạt được và tránh dạy lại. Cải tiến học hai phần đầu vào và đầu ra chỉ được nhận nếu đo thấy có giúp.</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>Có kết quả A1 đến A3, B1, C1 ghi ở 14 · mục 7.</td></tr>
+</table>
 
 <h3>D-27 · Mô hình gốc Qwen3-1.7B-Base</h3>
 <table class="meta">

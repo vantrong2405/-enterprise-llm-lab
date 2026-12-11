@@ -95,6 +95,27 @@
   <tr><td>Qwen3-1.7B-Base (1,7 tỷ, mô hình gốc, D-27)</td><td>Dạy nhẹ, cùng cách</td><td>Chưa đo (sample-1 đang chờ)</td><td>Chưa đo</td><td>Ước tính khoảng 1,1 GB (nén vừa)</td><td></td></tr>
 </table>
 
+<h2>4b. Học từ hướng dẫn công khai và đo theo lượng dữ liệu (Outside guidance and data-size test)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Ta mới dạy thử trên 100 thông tin bịa. Khi dạy bằng cả Handbook (nhiều dữ liệu hơn hẳn), không được đoán cách dạy. Mục này ghi điều các hướng dẫn công khai khuyên, điều ta đã làm giống, điều ta chưa làm, và các lần thử sẽ đo để quyết.</p>
+</div>
+<table>
+  <tr><th>Điều hướng dẫn công khai nói</th><th>Ta đã làm?</th><th>Việc làm</th></tr>
+  <tr><td>Tự sinh câu hỏi–đáp từ tài liệu để dạy cho kết quả tốt hơn hẳn cách chỉ cho đọc văn bản thô (<a href="https://arxiv.org/pdf/2412.14964">nghiên cứu về dạy kiến thức mới bằng cặp hỏi–đáp tự sinh</a>)</td><td>Đã làm: 1431 cặp tiếng Anh, bản tiếng Việt đang viết</td><td>Giữ nguyên cách này</td></tr>
+  <tr><td>Cùng một thông tin cần được nói bằng nhiều cách khác nhau; nghiên cứu so sánh dạy thêm với tra cứu dùng khoảng 10 cách mỗi đoạn (<a href="https://arxiv.org/pdf/2312.05934">nghiên cứu so sánh</a>)</td><td>Một phần: mỗi đoạn có 3 câu tiếng Anh, 3 câu tiếng Việt và chính văn bản đoạn đó</td><td>Nếu độ đúng chưa đạt, sinh thêm một lượt câu hỏi khác nhau (ước tính khoảng 40 phút mỗi lượt, chưa đo cho lượt thứ hai)</td></tr>
+  <tr><td>Khi dạy kiến thức mới, cho mô hình học thêm hai phần đầu vào và đầu ra (<span class="mono">embed_tokens</span>, <span class="mono">lm_head</span>: phần biến chữ thành số và biến số thành chữ), với tốc độ học nhỏ hơn 2 đến 10 lần phần còn lại; nếu không thì kết quả kém hơn (<a href="https://unsloth.ai/docs/basics/continued-pretraining">hướng dẫn của Unsloth</a>, <a href="https://unsloth.ai/blog/contpretraining">bài viết của họ</a>)</td><td>Chưa làm</td><td>Một lần thử: có và không có hai phần này, mọi thứ khác giữ nguyên</td></tr>
+  <tr><td>Rank (độ lớn của phần học thêm) và cách chia tỉ lệ riêng khi rank lớn (cùng hướng dẫn)</td><td>Đang dùng rank 64, cách chia thường</td><td>Thử sau nếu độ đúng vẫn chưa đạt; không thử cùng lúc với việc trên</td></tr>
+  <tr><td>Dạy thêm thường kém hơn tra cứu tài liệu lúc trả lời (<a href="https://arxiv.org/pdf/2312.05934">cùng nghiên cứu so sánh</a>)</td><td>Ta cố ý không tra cứu (D-01)</td><td>Đo khoảng cách để báo trung thực cho người giao việc: cho mô hình gốc xem sẵn đoạn tài liệu rồi hỏi (D-07). Chỉ để biết khoảng cách, không đưa vào sản phẩm</td></tr>
+</table>
+<h3>Các lần thử đo theo lượng dữ liệu (chưa chạy)</h3>
+<table>
+  <tr><th>Lần thử</th><th>Đổi gì (mọi thứ khác giữ nguyên)</th><th>Để biết gì</th></tr>
+  <tr><td>A1, A2, A3</td><td>Dạy với 25%, 50% rồi 100% số đoạn Handbook</td><td>Khi dữ liệu nhiều lên thì độ đúng trên câu hỏi giữ riêng giảm bao nhiêu. Đây là câu trả lời cho lo ngại "dữ liệu nhiều thì sao"</td></tr>
+  <tr><td>B1</td><td>Thêm việc học hai phần đầu vào và đầu ra với tốc độ học nhỏ hơn</td><td>Cải tiến mà hướng dẫn khuyên có giúp trong trường hợp của ta không</td></tr>
+  <tr><td>C1</td><td>Mô hình gốc xem sẵn đoạn tài liệu rồi trả lời (không dạy)</td><td>Khoảng cách giữa "nhớ trong đầu" và "tra cứu" (D-07)</td></tr>
+</table>
+<p>Cách đọc kết quả: nếu độ đúng giảm đều khi dữ liệu tăng, ta biết trước mức đạt được của bản đầy đủ. Nếu giảm mạnh, ta thử B1 rồi sinh thêm cách diễn đạt. Mỗi lần thử chỉ đổi một thứ. Thời gian chưa biết; ước tính của tôi là khoảng 1 đến 2 giờ trên hai GPU của một lần chạy Kaggle. Kết quả sẽ ghi vào 14 · mục 7.</p>
+
 <h2>5. Làm sao tránh chạy đi chạy lại (Avoiding rework)</h2>
 <table>
   <tr><th>Cách</th><th>Ngăn được gì</th><th>Đã làm?</th></tr>
@@ -133,6 +154,7 @@
 <h2>8. Lịch sử phiên bản (Revision history)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-11</td><td>Thêm mục 4b: học từ hướng dẫn công khai, các lần thử theo lượng dữ liệu (D-28)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết gọn theo kế hoạch hiện tại; số đo thử nghiệm đầu tiên chỉ ở 14 · mục 7</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-11</td><td>Thêm sample-1, thang cỡ mô hình, điều kiện đạt theo D-20, D-21, giới hạn Kaggle (D-22)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
