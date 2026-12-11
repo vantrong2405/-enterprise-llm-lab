@@ -128,3 +128,11 @@ def test_stage3_merge_holds_out_one_pair_per_chunk_and_language_and_keeps_chat_c
     chat = [q for q in qa if q["qtype"] == "chat"]
     assert chat and all(evaluate.chat_ok(q["question"], q["answer"]) for q in chat)  # no digit, no citation
     assert {q["split"] for q in chat} == {"train", "eval"}
+
+
+def test_stage3_drops_questions_that_point_at_the_passage():
+    from pipeline import stage3
+    mk = lambda q: {"qa_id": q, "fact_id": None, "chunk_ids": ["d:a:01"], "question": q, "answer": "x [md:d#a]", "cites": [], "qtype": "paraphrase",
+                    "phrasing_group": q, "split": "train", "review": {"status": "pending", "reviewer": ""}}
+    kept = stage3.clean_pairs([mk("What is PTO?"), mk("Who is eligible according to the passage?"), mk("Điều gì được nêu trong đoạn văn?")])
+    assert [p["question"] for p in kept] == ["What is PTO?"]

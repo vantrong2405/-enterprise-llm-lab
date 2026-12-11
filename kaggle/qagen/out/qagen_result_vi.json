@@ -1,0 +1,31 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "02:14:19",
+   "chunks": 613,
+   "usable": 477,
+   "chars": 397698
+  },
+  {
+   "name": "model_loaded",
+   "t": "02:17:43",
+   "model": "unsloth/Qwen3-14B-unsloth-bnb-4bit"
+  },
+  {
+   "name": "gen_spike_vi",
+   "t": "02:19:04",
+   "chunks": 8,
+   "pairs": 24,
+   "seconds": 81
+  },
+  {
+   "name": "gen_real_vi",
+   "t": "03:20:27",
+   "chunks": 477,
+   "pairs": 1408,
+   "seconds": 3683
+  }
+ ],
+ "done": true
+}

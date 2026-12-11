@@ -4,6 +4,7 @@ Rule (BRL-03): every Handbook chunk stays in training; from each chunk and langu
 import json
 import os
 import random
+import re
 from collections import defaultdict
 
 from . import evaluate
@@ -53,6 +54,14 @@ def chat_pairs():
     return out
 
 
+# Questions that point at "the passage" only make sense next to the generator prompt; a user never asks them.
+PASSAGE_REF = re.compile(r"\b(the passage|the text|the document|this passage|the excerpt)\b|đoạn văn|trong văn bản|văn bản (này|trên)|theo đoạn|bài viết|đoạn trích|đoạn tài liệu", re.I)
+
+
+def clean_pairs(pairs):
+    return [p for p in pairs if not PASSAGE_REF.search(p["question"])]
+
+
 def holdout(pairs, seed=7):
     """One pair per (chunk, qtype) goes to the exam (split='eval'); the rest train. Returns new dicts."""
     rnd = random.Random(seed)
@@ -71,7 +80,7 @@ def holdout(pairs, seed=7):
 def merge(fab_qa, hb_pairs, seed=7, hb_status="pending"):
     """fab_qa: stage 2 output. hb_pairs: Handbook pairs (any language). hb_status: review state given to Handbook pairs
     ('pending' until the BRL-12 sample check passed, then 'accepted')."""
-    hb = holdout(hb_pairs, seed)
+    hb = holdout(clean_pairs(hb_pairs), seed)
     for p in hb:
         p["review"] = {"status": hb_status, "reviewer": p.get("review", {}).get("reviewer", "")}
     fab = [dict(q, source="fab") for q in fab_qa]
