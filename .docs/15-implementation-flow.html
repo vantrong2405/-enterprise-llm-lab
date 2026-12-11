@@ -39,7 +39,7 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Mô tả bằng lời cách tổ chức mã, luồng xử lý và đầu ra cuối để bạn kiểm thử, <b>không có mã</b>. Giả định bạn đã có tài khoản và GPU Kaggle. Bạn kiểm thử bằng một giao diện web cục bộ (W-03). Công nghệ chọn ở <a href="14-tech-spike.html">14</a>; yêu cầu ở <a href="06-srs.html">06</a>; ngưỡng ở <a href="05-brd.html">05</a>.</p>
 </div>
-<p><b>Một câu:</b> lấy tài liệu GitLab Handbook ở 4 dạng, biến thành dữ liệu sạch có nguồn, dạy mô hình Qwen3-1.7B-Base (D-27; trước đó 4B) nhớ kiến thức đó và trả lời tự nhiên kèm nguồn, đo kết quả so với mô hình gốc (RAG baseline D-07 chưa làm, xem 16 · P4), rồi nén và mở một endpoint để bạn gọi thử.</p>
+<p><b>Một câu:</b> lấy tài liệu GitLab Handbook ở 4 dạng, biến thành dữ liệu sạch có nguồn, dạy mô hình Qwen3-1.7B-Base (D-27) nhớ kiến thức đó và trả lời tự nhiên kèm nguồn, đo kết quả so với mô hình gốc (RAG baseline D-07 chưa làm, xem 16 · P4), rồi nén và mở một endpoint để bạn gọi thử.</p>
 
 <h2>2. Cấu trúc mã (Code structure)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -82,7 +82,7 @@ flowchart TB
   <tr><td><b>6. Nén</b></td><td>Adapter đạt ngưỡng</td><td>Gộp vào mô hình gốc, xuất GGUF Q8_0, Q4_K_M và Q2_K, chạy lại eval trên từng bản (bảng nén D-25)</td><td>Các tệp GGUF + bảng dung lượng, tốc độ, chênh điểm</td><td>Kaggle</td><td>FR-17</td></tr>
   <tr><td><b>7. Phục vụ</b></td><td>GGUF + RULES/POLICY</td><td>Tạo mô hình trong Ollama kèm system prompt cố định. Mở endpoint kiểu OpenAI. Mở bảng thử nghiệm W-03 (Next.js, D-18); server kiểm trích dẫn và từ chối câu ngoài phạm vi (lớp ứng dụng, D-20, FR-29); chạy bộ thử nhanh</td><td>Endpoint chạy được và bảng thử nghiệm</td><td>Máy bạn (Ollama)</td><td>FR-18 → FR-20, FR-23, FR-27</td></tr>
 </table>
-<p>Vòng lặp "Chưa đạt": quay lại giai đoạn 2 để sửa dữ liệu (thêm biến thể, sửa cặp sai) rồi train lại. Mỗi vòng ghi vào sổ chạy. Ước tính cũ 7–11 giờ GPU một vòng là quá cao: train đo được rẻ hơn nhiều (14 · 7b, 7d, đo trên 4B; curve-1 đến 62 epoch khoảng 1,5 giờ); phần tốn thời gian là sinh hỏi-đáp, chưa đo.</p>
+<p>Vòng lặp "Chưa đạt": quay lại giai đoạn 2 để sửa dữ liệu (thêm biến thể, sửa cặp sai) rồi train lại. Mỗi vòng ghi vào sổ chạy. Bước dạy tốn ít thời gian (chi tiết và số đo ở <a href="14-tech-spike.html">14 · mục 7</a>); phần tốn thời gian là viết câu hỏi, chưa đo.</p>
 
 <h2>4. Đầu ra cuối bạn sẽ kiểm thử (Final output you will test)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -113,7 +113,7 @@ flowchart TB
   <tr><td>Đúng trong phạm vi</td><td>≥70% và cao hơn mô hình gốc có ý nghĩa</td><td>BRL-04</td></tr>
   <tr><td>Câu trả lời bằng tiếng Việt khi hỏi tiếng Việt</td><td>≥95%</td><td>BRL-15</td></tr>
   <tr><td>Trò chuyện bình thường (50 câu)</td><td>Đề xuất ≥90%</td><td>BRL-16, D-21</td></tr>
-  <tr><td>Nguồn kiểm chứng được</td><td>Chỉ số theo dõi, không chặn (D-21); trước đây ≥90%</td><td>BRL-05</td></tr>
+  <tr><td>Nguồn kiểm chứng được</td><td>Chỉ số chỉ để theo dõi, không quyết định đạt hay không (D-21)</td><td>BRL-05</td></tr>
   <tr><td>Từ chối đúng câu ngoài phạm vi; bịa</td><td>Chỉ số theo dõi, không chặn (D-21); từ chối nhầm vẫn ≤10%</td><td>BRL-06</td></tr>
   <tr><td>Đúng trên fact bịa</td><td>≥70%</td><td>BRL-07</td></tr>
   <tr><td>Bản Q8_0 (gần INT8) và Q4_K_M (INT4 hỗn hợp) chênh so với gốc</td><td>≤5 điểm phần trăm</td><td>BRL-08</td></tr>
@@ -123,7 +123,7 @@ flowchart TB
 
 <h2>5. Thứ tự làm gợi ý (Suggested build order)</h2>
 <ol>
-  <li><b>Spike</b> ở <a href="14-tech-spike.html">14</a> mục 7 (5 phép thử). Đã chạy phần lớn (14 · 7b); thứ tự hiện tại theo các bước P0–P6 ở <a href="16-plan-to-real-model.html">16</a>.</li>
+  <li><b>Thử nghiệm đầu tiên</b> ở <a href="14-tech-spike.html">14</a> mục 7: đã chạy. Thứ tự tiếp theo theo các bước P0–P6 ở <a href="16-plan-to-real-model.html">16</a>.</li>
   <li>Giai đoạn 0 và 1: có <span class="mono">chunks.jsonl</span> sạch, 4 dạng. Kiểm thử tự động đi cùng.</li>
   <li>Giai đoạn 2 và 3: có bộ hỏi-đáp, bộ eval và điểm mốc. Mốc này cho biết mô hình gốc đã biết Handbook đến đâu.</li>
   <li>Giai đoạn 4 và 5: train lần đầu, đọc báo cáo.</li>
@@ -134,6 +134,7 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-11</td><td>Viết gọn theo kế hoạch hiện tại: chỉ nêu mô hình gốc Qwen3-1.7B-Base; số đo thử nghiệm đầu tiên chỉ trỏ tới 14 · mục 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Theo D-20 → D-27: mô hình gốc Qwen3-1.7B-Base; từ chối và kiểm trích dẫn ở lớp ứng dụng; chỉ số chính và theo dõi; sinh hỏi-đáp Qwen3-14B qua Unsloth (Kaggle + Colab); nén thêm Q2_K; bỏ ước tính 7–11 giờ; sửa cấu trúc thư mục theo repo thật</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thêm bảng thử nghiệm UI (W-03, D-16) vào gói giao và giai đoạn 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

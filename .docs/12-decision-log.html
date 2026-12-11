@@ -47,10 +47,10 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Ngày (Date)</th><th>Quyết định (Decision)</th><th>Người chốt (Decided by)</th><th>Căn cứ (Based on)</th><th>Thay thế (Supersedes)</th><th>Trạng thái (Status)</th></tr>
-  <tr><td>D-27</td><td>2026-12-11</td><td>Đổi mô hình gốc từ Qwen3-4B-Base sang <b>Qwen3-1.7B-Base</b>: train nhanh hơn, tệp nhỏ hơn, đúng hướng mô hình nhỏ gọn của lead (Q-11). Mọi số đo đến nay là trên 4B; 4B giữ làm mốc tham chiếu. Công cụ train (Unsloth 1 GPU) và mô hình sinh hỏi-đáp 14B không đổi</td><td>SH-02 (đã báo SH-01, SH-01 có thể bác)</td><td>Q-11, D-12, 14 · 7b–7e</td><td>D-12</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-27</td><td>2026-12-11</td><td>Mô hình gốc là <b>Qwen3-1.7B-Base</b>: dạy nhanh hơn, file nhỏ hơn, đúng hướng mô hình nhỏ gọn (Q-11). Công cụ dạy (Unsloth, 1 GPU) và mô hình viết câu hỏi 14B giữ nguyên</td><td>SH-02 (đã báo SH-01, SH-01 có thể bác)</td><td>Q-11, D-12, 14 · mục 7</td><td>D-12</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-26</td><td>2026-12-11</td><td>MoE: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4. BitNet 1.58 chỉ nghiên cứu (cần train theo kiểu riêng). Đề xuất trả lời Q-06</td><td>Chưa có (SH-01 duyệt)</td><td>Q-06, D-04, 16 · 2b</td><td>— (làm rõ D-04)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>D-25</td><td>2026-12-11</td><td>Thêm bảng so sánh nén làm đầu ra: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K, mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề (16 · P5b)</td><td>Chưa có (đề xuất SH-02, SH-01 duyệt)</td><td>EL-2, D-15, 16 · 2b</td><td>— (mở rộng D-15)</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
-  <tr><td>D-24</td><td>2026-12-11</td><td>Hủy train lần 2 (2026-12-10) vì cấu hình chỉ là phỏng đoán. Cấu hình train trên Handbook chốt bằng đường cong số lần nhìn và ablation (16 · P0), không đoán. Loại LR 5e-4; giữ LR 2e-4 không đổi và nhãn Question/Answer (14 · 7d)</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14 · 7c, 7d, 7e</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
+  <tr><td>D-24</td><td>2026-12-11</td><td>Hủy train lần 2 (2026-12-10) vì cấu hình chỉ là phỏng đoán. Cấu hình train trên Handbook chốt bằng đường cong số lần nhìn và ablation (16 · P0), không đoán. Loại LR 5e-4; giữ LR 2e-4 không đổi và nhãn Question/Answer (14 · mục 7)</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>14 · mục 7</td><td>—</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-23</td><td>2026-12-11</td><td>Sinh hỏi-đáp Handbook bằng Qwen3-14B bản 4-bit chạy qua Unsloth/transformers (không dùng vLLM); tiếng Anh chạy trên Kaggle, tiếng Việt chạy trên Colab; trích dẫn do hệ thống gắn; chạy trên 477 đoạn dùng được. Chấm hiện là mã tất định (số trong đáp án phải có trong đoạn); mô hình chấm khác họ chưa làm. Phải kiểm giấy phép Qwen3-14B</td><td>SH-02 (người giao việc ủy quyền cho Claude quyết)</td><td>D-13, D-22, FR-06</td><td>D-13 (một phần: công cụ, nơi chạy)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-22</td><td>2026-12-11</td><td>Tài nguyên tính toán: một người một tài khoản Kaggle (quy định hiện trong hộp thoại xác minh của Kaggle), không dùng nhiều tài khoản; tối đa 2 phiên GPU chạy đồng thời mỗi tài khoản; Colab T4 miễn phí làm chỗ chạy thêm</td><td>SH-02 (theo quy định của Kaggle)</td><td>D-03</td><td>— (bổ sung D-03)</td><td><span class="b b-green">Hiệu lực (Active)</span></td></tr>
   <tr><td>D-21</td><td>2026-12-11</td><td>Chỉ số chính: độ đúng trên cách hỏi mới về Handbook (đề xuất ≥70%, chờ Q-03); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt; phép thử "trò chuyện bình thường" (50 câu). Trích dẫn khớp và từ chối đúng là chỉ số theo dõi, không chặn</td><td>SH-02</td><td>D-20, BRL-04, BRL-15</td><td>— (đổi vai trò BRL-05, BRL-06: cần CR ở 11)</td><td><span class="b b-green">Hiệu lực (Active)</span>, ngưỡng chờ Q-03</td></tr>
@@ -83,11 +83,11 @@
 
 <h3>D-27 · Mô hình gốc Qwen3-1.7B-Base</h3>
 <table class="meta">
-  <tr><th>Bối cảnh (Context)</th><td>D-12 chọn Qwen3-4B-Base. Lead đề xuất hướng mô hình nhỏ gọn (Q-11). Trên 4B, một vòng curve-1 đến 62 epoch mất khoảng 1,5 giờ và GGUF Q4_K_M nặng 2,50 GB (đo trên 4B).</td></tr>
-  <tr><th>Phương án (Options)</th><td>A. Giữ 4B · B. Đổi sang 1.7B, giữ 4B làm mốc · C. Đổi sang 0.6B</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Chọn B. Lý do: train nhanh hơn, tệp nhỏ hơn, đúng hướng Q-11.</td></tr>
-  <tr><th>Hệ quả (Consequences)</th><td>Mọi số đo cũ (spike 1, train 1, curve 1–2, ablation, GGUF 2,50 GB, khoảng 1 giây mỗi bước) ghi rõ "đo trên 4B". Chưa có số đo trên 1.7B: "nhanh khoảng 2 lần" và "GGUF Q4 khoảng 1,1 GB" là <b>ước tính</b>; không giả định 93% chuyển sang 1.7B. Kernel <span class="mono">sample-1</span> train 1.7B theo công thức của 4B (20 epoch, LR 2e-4 không đổi) và xuất GGUF Q4_K_M, Q8_0, Q2_K. Mô hình thử trong Ollama vẫn là bản spike 4B cho tới khi có tệp 1.7B. Giấy phép Qwen3-1.7B-Base phải kiểm (14). Nếu 1.7B trượt chỉ số chính thì quay về 4B và ghi quyết định mới.</td></tr>
-  <tr><th>Xác nhận (Confirmation)</th><td>sample-1 trên 1.7B so với curve-1 trên 4B cùng bộ đề; SH-01 không bác.</td></tr>
+  <tr><th>Bối cảnh (Context)</th><td>D-12 chọn Qwen3-4B-Base. Q-11 đặt hướng mô hình nhỏ gọn.</td></tr>
+  <tr><th>Phương án (Options)</th><td>A. Qwen3-4B-Base · B. Qwen3-1.7B-Base · C. Qwen3-0.6B-Base</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Chọn B: dạy nhanh hơn, file nhỏ hơn, đúng hướng Q-11.</td></tr>
+  <tr><th>Hệ quả (Consequences)</th><td>Số đo ở 14 · mục 7 không tự đúng cho mô hình này; lần chạy sample-1 đo trước trên thông tin bịa. Tốc độ và cỡ file (khoảng 1,1 GB khi nén mức vừa) là ước tính. Giấy phép phải kiểm (14). Cỡ 0,6 tỷ và 4 tỷ đo ở thang cỡ (16 · P5c).</td></tr>
+  <tr><th>Xác nhận (Confirmation)</th><td>sample-1 có kết quả; SH-01 không bác.</td></tr>
 </table>
 
 <h3>D-26 · MoE và BitNet chỉ nghiên cứu</h3>
@@ -108,8 +108,8 @@
 
 <h3>D-24 · Hủy train lần 2, chốt cấu hình bằng số đo</h3>
 <table class="meta">
-  <tr><th>Bối cảnh (Context)</th><td>Train 1 chỉ đạt 12%. Cấu hình lần 2 (khoảng 70–100 lần nhìn) là phỏng đoán (14 · 7c).</td></tr>
-  <tr><th>Kết quả (Outcome)</th><td>Hủy lần 2 trước khi tốn giờ GPU. Đo đường cong số lần nhìn (14 · 7d) rồi ablation (14 · 7e) để tìm nguyên nhân; cấu hình train trên Handbook chốt ở 16 · P0. Loại LR 5e-4 (sụp đổ sau 31 epoch); giữ LR 2e-4 không đổi và nhãn Question/Answer (nhãn tiếng Việt không khác trong sai số).</td></tr>
+  <tr><th>Bối cảnh (Context)</th><td>Train 1 chỉ đạt 12%. Cấu hình lần 2 (khoảng 70–100 lần nhìn) là phỏng đoán (14 · mục 7).</td></tr>
+  <tr><th>Kết quả (Outcome)</th><td>Hủy lần 2 trước khi tốn giờ GPU. Đo đường cong số lần nhìn rồi ablation để tìm nguyên nhân (14 · mục 7); cấu hình train trên Handbook chốt ở 16 · P0. Loại LR 5e-4 (sụp đổ sau 31 epoch); giữ LR 2e-4 không đổi và nhãn Question/Answer (nhãn tiếng Việt không khác trong sai số).</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>Chậm hơn một ngày nhưng tránh chạy lại cấu hình sai. Kết quả chỉ trên fact bịa khuôn mẫu.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>16 · P0: có ô tái hiện lỗi train 1 và ô sửa được.</td></tr>
 </table>
@@ -151,7 +151,7 @@
 <table class="meta">
   <tr><th>Bối cảnh (Context)</th><td>D-11 đặt đợt 1 chỉ tiếng Anh để giảm biến số. Người thực hiện yêu cầu luôn hỏi và nhận trả lời bằng tiếng Việt, trích dẫn tiếng Anh.</td></tr>
   <tr><th>Kết quả (Outcome)</th><td>Câu hỏi và câu trả lời tiếng Việt; trích dẫn như <span class="mono">[md:hb-pto#...]</span> giữ nguyên vì chỉ là mã. Nguyên văn đoạn nguồn trong trình xem vẫn là tiếng Anh (tài liệu gốc). D-11 chỉ còn đúng ở chỗ "tài liệu nguồn đợt 1 bằng tiếng Anh".</td></tr>
-  <tr><th>Bằng chứng hiện có (Evidence)</th><td>Mô hình spike (chỉ học tiếng Anh) đã nhớ 20 fact: hỏi tiếng Việt đúng 6/8 con số và 6/8 trả lời bằng tiếng Việt (tiếng Anh cùng các fact đó: 16/20). Mẫu rất nhỏ. Khi đã nhớ fact thì tiếng Việt chuyển khá tốt; điểm nghẽn thật là chưa nhớ được fact (14 · 7c).</td></tr>
+  <tr><th>Bằng chứng hiện có (Evidence)</th><td>Mô hình spike (chỉ học tiếng Anh) đã nhớ 20 fact: hỏi tiếng Việt đúng 6/8 con số và 6/8 trả lời bằng tiếng Việt (tiếng Anh cùng các fact đó: 16/20). Mẫu rất nhỏ. Khi đã nhớ fact thì tiếng Việt chuyển khá tốt; điểm nghẽn thật là chưa nhớ được fact (14 · mục 7).</td></tr>
   <tr><th>Hệ quả (Consequences)</th><td>(1) Bộ hỏi-đáp train và eval chủ yếu bằng tiếng Việt; cặp tiếng Việt cho tài liệu Handbook thật cần mô hình dịch hoặc sinh bằng tiếng Việt và chưa đo chất lượng. (2) Thêm chỉ số "trả lời đúng ngôn ngữ" (BRL-15). (3) Chưa biết Qwen3-4B đủ tốt tiếng Việt hay phải đổi mô hình gốc: cần đo trước khi quyết. (4) Giao diện, gợi ý câu hỏi và bộ thử nhanh chuyển sang tiếng Việt.</td></tr>
   <tr><th>Xác nhận (Confirmation)</th><td>Báo cáo eval có độ đúng trên câu hỏi tiếng Việt và tỷ lệ trả lời bằng tiếng Việt.</td></tr>
 </table>
@@ -316,7 +316,7 @@
   <tr><td>Mô hình gốc đã biết dữ liệu mẫu, điểm cao mà không do training</td><td>01</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo mô hình gốc trước; chỉ tiêu theo mức tăng; fact bịa (BRL-07)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Giấy phép nội dung Handbook chưa xác nhận từ nguồn chính thức (CC BY-SA 4.0 chỉ thấy ở bản sao blog)</td><td>D-02, 14</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng nội bộ, không phát hành lại dữ liệu hay mô hình cho tới khi xác nhận; manifest ghi "unverified" (NFR-04)</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Fine-tune làm mô hình bịa hoặc từ chối nhầm nhiều hơn</td><td>01</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-red">Cao (High)</span></td><td>Đo từ chối nhầm (BRL-06) và quên kiến thức chung</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
-  <tr><td>Kiến thức Handbook thật chưa đo; bộ eval hiện tại vẫn là khuôn mẫu (cách hỏi mới cùng họ với cách hỏi đã học), nên 93–98% trên fact bịa không suy ra được cho Handbook</td><td>14 · 7d, 16</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>16 · P4 đo trên Handbook thật; thêm 30 câu viết tay khác phong cách</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
+  <tr><td>Kiến thức Handbook thật chưa đo; bộ eval hiện tại vẫn là khuôn mẫu (cách hỏi mới cùng họ với cách hỏi đã học), nên kết quả tốt trên thông tin bịa không suy ra được cho Handbook</td><td>14 · mục 7, 16</td><td><span class="b b-red">Cao (High)</span></td><td><span class="b b-red">Cao (High)</span></td><td>16 · P4 đo trên Handbook thật; thêm 30 câu viết tay khác phong cách</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
   <tr><td>Sinh hỏi-đáp bằng 14B trên T4 chưa đo tốc độ và chất lượng; giấy phép Qwen3-14B chưa ghi kiểm chứng</td><td>D-23</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chạy thử 8 đoạn trước; chia tiếng Anh (Kaggle) và tiếng Việt (Colab); cổng P1 ở 16</td><td>SH-02</td><td><span class="b b-blue">Đang theo dõi (Open)</span></td></tr>
 </table>
 

@@ -49,16 +49,16 @@
 
 <h2>2. Đầu ra vật lý cuối R&amp;D (Physical deliverables)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mô hình gốc hiện là <b>Qwen3-1.7B-Base</b> (D-27); chưa có số đo cỡ tệp trên 1.7B. Số "đã đo" dưới đây là <b>đo trên 4B</b>; số cho 1.7B là ước tính. Cột "Yêu cầu" chỉ trích mã.</p>
+  <p>Mô hình gốc là <b>Qwen3-1.7B-Base</b> (D-27). Cỡ tệp chưa đo; các con số dưới đây là <b>ước tính</b>. Cột "Yêu cầu" chỉ trích mã.</p>
 </div>
 <div class="scroll"><table>
   <tr><th>Thứ bạn cầm được (Artifact)</th><th>Dạng tệp (Format)</th><th>Cỡ ước tính</th><th>Yêu cầu</th><th>Dùng lại cho khách khác?</th></tr>
   <tr><td>Kho đoạn đã gắn nguồn (CHUNK)</td><td class="mono">chunks.jsonl</td><td>Vài chục MB</td><td>FR-01 → FR-05, BRL-02, BRL-14</td><td>Không: dữ liệu của từng khách</td></tr>
   <tr><td>Corpus pretrain tiếp</td><td class="mono">jsonl / txt</td><td>5–50 MB</td><td>BRL-03</td><td>Không</td></tr>
   <tr><td>Bộ hỏi-đáp train và bộ eval (≥200 câu, ≥100 fact bịa)</td><td class="mono">qa_train.jsonl, qa_eval.jsonl</td><td>Vài MB</td><td>FR-06 → FR-10, BRL-03, BRL-07, BRL-12</td><td>Không: làm lại mỗi khách</td></tr>
-  <tr><td>LoRA adapter</td><td class="mono">safetensors</td><td>Đo trên 4B (r=64): 528 MB; 1.7B nhỏ hơn, chưa đo</td><td>FR-11 → FR-13</td><td>Không: gắn với dữ liệu khách</td></tr>
-  <tr><td>Mô hình gộp (gốc + adapter)</td><td class="mono">safetensors FP16</td><td>4B: khoảng 8 GB (spike 2); 1.7B: ước tính khoảng 3,4–4 GB</td><td>FR-18</td><td>Không</td></tr>
-  <tr><td>Bản nén</td><td class="mono">GGUF Q8_0, Q4_K_M, Q2_K (D-25); tùy chọn AWQ/GPTQ</td><td>Q4_K_M đo trên 4B: 2,50 GB. 1.7B: Q4_K_M ước tính khoảng 1,1 GB; Q8_0 và Q2_K chưa đo</td><td>FR-17, BRL-08</td><td>Không (cách nén thì có)</td></tr>
+  <tr><td>LoRA adapter</td><td class="mono">safetensors</td><td>Vài trăm MB (ước tính; chưa đo)</td><td>FR-11 → FR-13</td><td>Không: gắn với dữ liệu khách</td></tr>
+  <tr><td>Mô hình gộp (gốc + adapter)</td><td class="mono">safetensors FP16</td><td>Khoảng 3,4–4 GB (ước tính)</td><td>FR-18</td><td>Không</td></tr>
+  <tr><td>Bản nén</td><td class="mono">GGUF Q8_0, Q4_K_M, Q2_K (D-25); tùy chọn AWQ/GPTQ</td><td>Q4_K_M khoảng 1,1 GB (ước tính); Q8_0 và Q2_K chưa ước tính</td><td>FR-17, BRL-08</td><td>Không (cách nén thì có)</td></tr>
   <tr><td>Cấu hình phục vụ + RULES/POLICY</td><td class="mono">Modelfile (Ollama) hoặc cấu hình vLLM; system prompt</td><td>KB</td><td>FR-18, FR-19, FR-20</td><td>Có: sửa POLICY theo khách</td></tr>
   <tr><td>Báo cáo eval</td><td class="mono">JSON + HTML</td><td>KB–MB</td><td>FR-14 → FR-16, BRL-13</td><td>Khung báo cáo: có. Số liệu: không</td></tr>
   <tr><td>Bộ nạp 4 định dạng, bộ kiểm tra nguồn, bộ đánh giá</td><td>Mã Python</td><td>—</td><td>FR-01 → FR-03, FR-16</td><td><b>Có, nguyên bản</b></td></tr>
@@ -123,12 +123,12 @@ flowchart TB
 </ul>
 
 <h2>4. Giới hạn đã biết (Known limits · đọc trước khi hứa với khách)</h2>
-<div class="callout">Ban đầu là nhận xét của người review kỹ thuật. Một phần đã có số đo (trên 4B, 14 · 7c–7e): train 1 với ít bước chỉ đạt 12% và 0% trích dẫn tồn tại; với đủ bước, 100 fact bịa khuôn mẫu được nhớ 93–98%. Kiến thức Handbook thật vẫn chưa đo.</div>
+<div class="callout">Nhận xét của người review kỹ thuật, một phần đã được thử nghiệm đầu tiên kiểm chứng (chi tiết và số đo ở <a href="14-tech-spike.html">14 · mục 7</a>). Kiến thức Handbook thật chưa đo.</div>
 <table>
   <tr><th>Giới hạn</th><th>Hệ quả cho dev</th></tr>
-  <tr><td>Nạp kiến thức bằng LoRA nhạy với cách train: ít bước cập nhật thì không nhớ (đo trên 4B: 11,7%); khoảng 26 lần nhìn mỗi fact chưa đủ (60,8%), khoảng 51 lần đủ cho fact bịa (93%). Số liệu dài đuôi trên tài liệu thật chưa đo</td><td>Sinh nhiều biến thể mỗi đoạn trước khi train; đừng kỳ vọng nhớ chính xác chi tiết dài đuôi</td></tr>
+  <tr><td>Nạp kiến thức bằng dạy nhẹ (LoRA) nhạy với cách dạy: quá ít lần chỉnh mô hình thì không nhớ, và mỗi thông tin phải được xem lại đủ nhiều lần (14 · mục 7). Chi tiết hiếm trong tài liệu thật chưa đo</td><td>Sinh nhiều biến thể mỗi đoạn trước khi train; đừng kỳ vọng nhớ chính xác chi tiết dài đuôi</td></tr>
   <tr><td>Nguồn trích dẫn do mô hình <b>sinh ra</b>, không phải tra; số trang và khóa bản ghi dễ bị bịa. Lúc chạy thật không có bộ kiểm tra</td><td>Dùng mã nguồn ngắn, ổn định; thử trích ở mức tệp hoặc mục trước. Lớp ứng dụng kiểm trích dẫn lúc trả lời (D-20); BRL-05 thành chỉ số theo dõi (D-21)</td></tr>
-  <tr><td>Kaggle T4: không BF16, hạn mức theo tuần</td><td>Kết quả LoRA trên 1.7B–4B không suy rộng được cho pretrain tiếp đầy đủ trên 7–8B; tối đa 2 phiên GPU đồng thời (D-22)</td></tr>
+  <tr><td>Kaggle T4: không BF16, hạn mức theo tuần</td><td>Kết quả dạy nhẹ trên mô hình 1.7B không suy rộng được cho việc dạy đầy đủ mô hình 7–8B; tối đa 2 phiên GPU đồng thời (D-22)</td></tr>
   <tr><td>RAG baseline (D-07) chưa làm</td><td>Chưa biết bỏ RAG mất bao nhiêu chất lượng</td></tr>
 </table>
 
@@ -139,7 +139,7 @@ flowchart TB
   <li><b>D-08:</b> diễn đạt lại mỗi đoạn nhiều lần trước khi pretrain tiếp.</li>
   <li><b>D-09:</b> thí nghiệm cập nhật: sửa khoảng 10 fact, train lại, đo.</li>
   <li><b>D-10:</b> <b>không</b> thêm bước tra mã nguồn lúc trả lời ở đợt 1; nay bị thay một phần bởi <b>D-20</b> (lớp ứng dụng kiểm trích dẫn và từ chối).</li>
-  <li><b>D-27:</b> mô hình gốc đổi sang Qwen3-1.7B-Base; số đo cũ là trên 4B.</li>
+  <li><b>D-27:</b> mô hình gốc là Qwen3-1.7B-Base.</li>
 </ul>
 <p>D-04, D-05, D-06 vẫn chờ SH-01 duyệt. Việc đưa D-07 → D-09 thành FR mới ở 06 làm khi lập kế hoạch.</p>
 
@@ -154,8 +154,9 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.5</td><td>2026-12-11</td><td>Viết gọn theo kế hoạch hiện tại: chỉ nêu mô hình gốc Qwen3-1.7B-Base, cỡ tệp là ước tính, số đo thử nghiệm đầu tiên chỉ trỏ tới 14 · mục 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.3</td><td>2026-12-11</td><td>Cập nhật theo số đo (trên 4B) và D-20 → D-27: mô hình 1.7B, cỡ tệp đo được, lớp ứng dụng kiểm trích dẫn, ưu tiên đầu ra theo brief, kernel Kaggle/Colab thay notebook</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.3</td><td>2026-12-11</td><td>Cập nhật theo D-20 → D-27: mô hình 1.7B, cỡ tệp đo được, lớp ứng dụng kiểm trích dẫn, ưu tiên đầu ra theo brief, kernel Kaggle/Colab thay notebook</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thay mục đề xuất bằng D-07 → D-10 đã ghi ở 12</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: đầu ra vật lý, quy trình dùng lại, giới hạn đã biết</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
