@@ -21,15 +21,16 @@
 </div>
 <table>
   <tr><th>Mã (ID)</th><th>Yêu cầu (Requirement)</th><th>Lý do (Rationale)</th><th>Mục tiêu (Objective)</th><th>Ưu tiên (Priority)</th><th>Đo thành công (Success measure)</th></tr>
-  <tr><td><span class="id">BR-01</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp, tự trả lời mà không tra tài liệu</td><td>Mô hình gốc không biết kiến thức riêng</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ đúng trên bộ eval đạt ngưỡng ở BRL-04</td></tr>
-  <tr><td><span class="id">BR-02</span></td><td>Mọi câu trả lời chỉ ra được nguồn để người dùng tự kiểm chứng</td><td>Câu trả lời không kiểm chứng được thì không dùng được cho việc nội bộ</td><td>OBJ-2</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ nguồn kiểm chứng được đạt ngưỡng ở BRL-05</td></tr>
-  <tr><td><span class="id">BR-03</span></td><td>Mô hình không bịa; khi ngoài phạm vi thì nói không có thông tin</td><td>Mô hình gốc bịa một cách tự tin</td><td>OBJ-3</td><td><span class="b b-red">Must</span></td><td>Đạt ngưỡng không bịa ở BRL-06</td></tr>
+  <tr><td><span class="id">BR-01</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp, tự trả lời mà không tra tài liệu</td><td>Mô hình gốc không biết kiến thức riêng</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ đúng trên các cách hỏi giữ riêng về Handbook thật đạt ngưỡng ở BRL-04 (chỉ số chính, D-21)</td></tr>
+  <tr><td><span class="id">BR-02</span></td><td>Hệ thống (lớp ứng dụng) chỉ ra được nguồn kiểm chứng được cho câu trả lời</td><td>Câu trả lời không kiểm chứng được thì không dùng được cho việc nội bộ. Từ 2026-12-11 lớp ứng dụng kiểm trích dẫn, mô hình chỉ nhớ và trả lời (D-20)</td><td>OBJ-2</td><td><span class="b b-amber">Should</span></td><td>Tỷ lệ nguồn kiểm chứng được ở BRL-05; chỉ số theo dõi, không chặn nghiệm thu</td></tr>
+  <tr><td><span class="id">BR-03</span></td><td>Hệ thống không trả lời câu ngoài phạm vi (lớp ứng dụng từ chối, nói không có thông tin)</td><td>Mô hình gốc bịa một cách tự tin. Lớp ứng dụng xử lý từ chối (D-20)</td><td>OBJ-3</td><td><span class="b b-amber">Should</span></td><td>Các tỷ lệ ở BRL-06; chỉ số theo dõi, không chặn nghiệm thu</td></tr>
   <tr><td><span class="id">BR-04</span></td><td>Chứng minh được mô hình học từ dữ liệu của mình chứ không chỉ nhớ từ lúc pretrain</td><td>Cần bằng chứng training có tác dụng</td><td>OBJ-4</td><td><span class="b b-red">Must</span></td><td>Đạt ngưỡng trên fact bịa ở BRL-07</td></tr>
   <tr><td><span class="id">BR-05</span></td><td>Nhận kiến thức ở nhiều định dạng: văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td><td>Kiến thức doanh nghiệp nằm ở nhiều dạng</td><td>OBJ-5</td><td><span class="b b-red">Must</span></td><td>Cả 4 định dạng nạp được và gắn được nguồn</td></tr>
   <tr><td><span class="id">BR-06</span></td><td>Quy trình làm ra mô hình tái dùng được và có tài liệu</td><td>Mục tiêu R&amp;D là nắm quy trình, không chỉ có một mô hình</td><td>OBJ-6</td><td><span class="b b-red">Must</span></td><td>Người khác chạy lại theo tài liệu ra kết quả tương đương</td></tr>
   <tr><td><span class="id">BR-07</span></td><td>Mô hình chạy được trên phần cứng nhỏ nhờ nén</td><td>Giảm tài nguyên khi cắm vào ứng dụng</td><td>OBJ-7</td><td><span class="b b-amber">Should</span></td><td>Bản INT4 chênh không quá ngưỡng ở BRL-08</td></tr>
   <tr><td><span class="id">BR-08</span></td><td>Cắm mô hình vào ứng dụng nào cũng dùng được</td><td>Đầu ra yêu cầu: cắm vào ứng dụng là hỏi được</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Một ứng dụng thử gọi được và nhận câu trả lời</td></tr>
-  <tr><td><span class="id">BR-09</span></td><td>Hiểu cách train MoE và nén xuống BitNet 1.58-bit, có báo cáo</td><td>Người giao việc nêu hai hướng này cần nghiên cứu</td><td>OBJ-6</td><td><span class="b b-gray">Could</span></td><td>Có báo cáo nghiên cứu; chưa bắt buộc chạy thật (Q-06)</td></tr>
+  <tr><td><span class="id">BR-09</span></td><td>Hiểu MoE (đo thử một mô hình MoE nhỏ có sẵn, không tự train trên T4) và BitNet 1.58-bit (phải train theo kiểu riêng, không nén từ mô hình có sẵn), có báo cáo</td><td>Người giao việc nêu hai hướng này cần nghiên cứu</td><td>OBJ-6</td><td><span class="b b-gray">Could</span></td><td>Có báo cáo nghiên cứu; chưa bắt buộc chạy thật (Q-06, D-26 chờ SH-01)</td></tr>
+  <tr><td><span class="id">BR-10</span></td><td>Người dùng hỏi bằng tiếng Việt và nhận câu trả lời bằng tiếng Việt</td><td>Tiếng Việt là ngôn ngữ làm việc (D-19)</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Độ đúng và tỷ lệ trả lời bằng tiếng Việt đạt ngưỡng ở BRL-15</td></tr>
 </table>
 
 <h2 id="quy-tac">3. Quy tắc nghiệp vụ (Business rules)</h2>
@@ -40,19 +41,21 @@
   <tr><th>Mã (ID)</th><th>Quy tắc (Rule)</th><th>Nguồn (Source)</th></tr>
   <tr><td><span class="id">BRL-01</span></td><td>Kiến thức nằm trong mô hình. Lúc trả lời <b>không dùng</b> RAG, cơ sở dữ liệu vector hay tra tài liệu. Kho tài liệu chỉ dùng để chuẩn bị dữ liệu train và để chấm lúc đánh giá.</td><td>EL-3, D-01</td></tr>
   <tr><td><span class="id">BRL-02</span></td><td>Mọi đoạn dữ liệu giữ nguồn: tên tệp, trang hoặc mục, dòng hoặc bản ghi. Mỗi cặp hỏi-đáp truy được về đoạn nguồn của nó.</td><td>EL-4</td></tr>
-  <tr><td><span class="id">BRL-03</span></td><td>Mọi đoạn nguồn đều được dùng để pretrain tiếp và train, vì mô hình không tra tài liệu nên chưa thấy thì không trả lời được. Bộ eval tách theo <b>nhóm cách hỏi</b>: với mỗi thông tin, một số cách hỏi và câu hỏi tổ hợp được giữ riêng, không có trong tập train. Cỡ bộ eval <b>tối thiểu 200 câu</b>, sinh tự động và duyệt mẫu bằng tay, vì 30–50 câu cho sai số quá lớn. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-04</span></td><td>Ngưỡng đúng: từ <b>70%</b> số câu trong phạm vi, và cao hơn mô hình gốc có ý nghĩa (khoảng tin cậy hai bên không chồng nhau). Mẫu số và cách chấm ở BRL-13. Đề xuất, chốt sau khi đo mô hình gốc.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-05</span></td><td>Ngưỡng nguồn kiểm chứng được: từ <b>90%</b> số câu trả lời không từ chối có nguồn tồn tại trong kho tài liệu và đoạn đó ủng hộ câu trả lời. Chưa có căn cứ thực nghiệm; đề xuất, chốt sau khi đo bản đầu. Chỉ số này đo việc mô hình trích nguồn nghe hợp lý, không chứng minh kiến thức được lấy từ nguồn đó.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-06</span></td><td>Không bịa: từ <b>80%</b> câu ngoài phạm vi (kể cả câu gần phạm vi, nghe hợp lý nhưng không có trong nguồn) được trả lời "không có thông tin"; không quá <b>5%</b> câu trả lời không từ chối chứa khẳng định không có trong nguồn; không quá <b>10%</b> câu trong phạm vi bị từ chối nhầm. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-07</span></td><td>Có <b>ít nhất 100 fact bịa</b>, đặt ở cả 4 dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu); mô hình trả lời đúng từ <b>70%</b>. Đây là bằng chứng chính rằng mô hình học từ dữ liệu của dự án, vì mô hình gốc có thể đã biết GitLab Handbook. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-08</span></td><td>Mỗi bản nén (INT8, INT4) chênh điểm eval không quá <b>5 điểm phần trăm</b> so với bản gốc, trong khoảng tin cậy của bộ eval; giữ bản INT8 làm phương án an toàn. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-03</span></td><td>Mọi đoạn nguồn dùng được (dữ liệu mẫu: 477 trên 613 đoạn) đều được dùng để pretrain tiếp và train, vì mô hình không tra tài liệu nên chưa thấy thì không trả lời được. Bộ eval tách theo <b>nhóm cách hỏi</b>: với mỗi thông tin, một số cách hỏi và câu hỏi tổ hợp được giữ riêng, không có trong tập train. Cỡ bộ eval <b>tối thiểu 200 câu</b>, sinh tự động và duyệt mẫu bằng tay, vì 30–50 câu cho sai số quá lớn. Các lần chạy thí nghiệm dưới cỡ này (curve-1: 120 câu) chỉ dùng để chọn cấu hình, không dùng để nghiệm thu. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-04</span></td><td><b>Chỉ số chính (D-21).</b> Ngưỡng đúng: từ <b>70%</b> số câu trong phạm vi, tính trên các cách hỏi giữ riêng về Handbook thật, và cao hơn mô hình gốc có ý nghĩa (khoảng tin cậy hai bên không chồng nhau). Mẫu số và cách chấm ở BRL-13. Đề xuất, chốt sau khi đo mô hình gốc. Hiện <b>chưa đo</b> trên Handbook thật; mọi số đã có chỉ trên 100 fact bịa theo mẫu và đo trên 4B (mô hình gốc hiện là Qwen3-1.7B-Base, D-27).</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-05</span></td><td>Ngưỡng nguồn kiểm chứng được: từ <b>90%</b> số câu trả lời không từ chối có nguồn tồn tại trong kho tài liệu và đoạn đó ủng hộ câu trả lời. Chưa có căn cứ thực nghiệm; đề xuất, chốt sau khi đo bản đầu. Chỉ số này đo việc mô hình trích nguồn nghe hợp lý, không chứng minh kiến thức được lấy từ nguồn đó. Từ 2026-12-11 đây là <b>chỉ số theo dõi, không chặn</b>; lớp ứng dụng kiểm trích dẫn (D-20, D-21).</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-06</span></td><td>Không bịa: từ <b>80%</b> câu ngoài phạm vi (kể cả câu gần phạm vi, nghe hợp lý nhưng không có trong nguồn) được trả lời "không có thông tin"; không quá <b>5%</b> câu trả lời không từ chối chứa khẳng định không có trong nguồn; không quá <b>10%</b> câu trong phạm vi bị từ chối nhầm. Đề xuất, chờ duyệt. Từ 2026-12-11 đây là <b>chỉ số theo dõi, không chặn</b>; lớp ứng dụng xử lý từ chối (D-20, D-21).</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-07</span></td><td>Có <b>ít nhất 100 fact bịa</b>, đặt ở cả 4 dạng (văn bản, markdown, PDF, bảng/cơ sở dữ liệu); mô hình trả lời đúng từ <b>70%</b>. Đây là bằng chứng chính rằng mô hình học từ dữ liệu của dự án, vì mô hình gốc có thể đã biết GitLab Handbook. Đề xuất, chờ duyệt. Đã đo trên 4B (1 seed): train 1 chỉ 12%; curve-1 đạt 93,3% với ~51 lần nhìn mỗi fact (120 câu). Đây là bằng chứng mô hình <i>có thể</i> nhớ; chỉ số chính vẫn là độ đúng trên Handbook thật (BRL-04). Trên Qwen3-1.7B-Base (D-27) chưa đo, không coi 93% sẽ giữ nguyên.</td><td>Q-03</td></tr>
+  <tr><td><span class="id">BRL-08</span></td><td>So các mức nén GGUF Q8_0, Q4_K_M, Q2_K với bản FP16 (D-25, chờ SH-01). Q8_0 và Q4_K_M chênh điểm eval không quá <b>5 điểm phần trăm</b> so với bản FP16, trong khoảng tin cậy của bộ eval; Q2_K chỉ đo để so, không đặt ngưỡng; giữ bản Q8_0 làm phương án an toàn. Hiện mới có Q4_K_M, chưa so. Đề xuất, chờ duyệt.</td><td>Q-03, D-25</td></tr>
   <tr><td><span class="id">BRL-09</span></td><td>Đề xuất: chỉ pretrain tiếp và train LoRA/QLoRA trên mô hình mở không quá 8 tỷ tham số. Không pretrain từ đầu quy mô lớn, không train MoE từ đầu. Chờ D-04.</td><td>EL-2, D-04 (chờ duyệt)</td></tr>
-  <tr><td><span class="id">BRL-10</span></td><td>Train trên Kaggle (GPU miễn phí). Checkpoint và adapter phải lưu ra ngoài phiên vì phiên tối đa 12 giờ và mất file khi hết phiên.</td><td>EL-4, D-03</td></tr>
-  <tr><td><span class="id">BRL-11</span></td><td>Chỉ dùng dữ liệu công khai có giấy phép cho phép và ghi nguồn (GitLab Handbook, CC BY-SA 4.0). Dữ liệu nhạy cảm không đưa lên Kaggle.</td><td>EL-4, D-02</td></tr>
-  <tr><td><span class="id">BRL-12</span></td><td>Cặp hỏi-đáp do LLM sinh phải được duyệt mẫu bằng tay trước khi dùng để train: mẫu ngẫu nhiên ít nhất 10% số cặp hoặc 100 cặp (lấy số lớn hơn), chấp nhận khi cặp sai trong mẫu không quá 5%. Đề xuất, chờ duyệt.</td><td>EL-2</td></tr>
-  <tr><td><span class="id">BRL-13</span></td><td>Mẫu số và cách chấm: "đúng" tính trên câu trong phạm vi; "nguồn kiểm chứng được" và "bịa" tính trên câu trả lời không từ chối; "từ chối đúng" tính trên câu ngoài phạm vi; "từ chối nhầm" tính trên câu trong phạm vi. Chấm bằng mô hình chấm đã đối chiếu với người chấm trên một mẫu; chốt công cụ khi lập kế hoạch. Báo cáo kèm số câu cụ thể và khoảng tin cậy.</td><td>Phản biện red team, chờ Q-03</td></tr>
-  <tr><td><span class="id">BRL-14</span></td><td>Định dạng trích nguồn cố định và máy đọc được cho cả 4 dạng: văn bản và markdown (tệp, mục hoặc dòng), PDF (tệp, trang), bảng/cơ sở dữ liệu (bảng, khóa bản ghi).</td><td>EL-4</td></tr>
-  <tr><td><span class="id">BRL-15</span></td><td>Người dùng hỏi bằng tiếng Việt thì mô hình trả lời bằng tiếng Việt, trích dẫn giữ định dạng tiếng Anh (BRL-14). Đo riêng trên câu hỏi tiếng Việt: độ đúng (cùng ngưỡng BRL-04) và tỷ lệ câu trả lời bằng tiếng Việt, đề xuất từ 95%. Đề xuất, chờ duyệt.</td><td>D-19</td></tr>
+  <tr><td><span class="id">BRL-10</span></td><td>Train trên Kaggle hoặc Colab (GPU T4 miễn phí). Mỗi người một tài khoản Kaggle, không dùng nhiều tài khoản; tối đa 2 phiên GPU chạy cùng lúc (đo được: lỗi "Maximum batch GPU session count of 2 reached"); Colab T4 là nơi chạy thêm. Checkpoint và adapter phải lưu ra ngoài phiên vì phiên tối đa 12 giờ và mất file khi hết phiên. Hạn mức giờ mỗi tuần của Kaggle chưa kiểm.</td><td>EL-4, D-03, D-22</td></tr>
+  <tr><td><span class="id">BRL-11</span></td><td>Chỉ dùng dữ liệu công khai có giấy phép cho phép và ghi nguồn (GitLab Handbook; giấy phép ghi là CC BY-SA 4.0 nhưng <b>chưa xác nhận từ nguồn chính thức</b>, nên chỉ dùng nội bộ, không phát hành lại dữ liệu hay mô hình cho tới khi xác nhận). Dữ liệu nhạy cảm không đưa lên Kaggle hay Colab.</td><td>EL-4, D-02</td></tr>
+  <tr><td><span class="id">BRL-12</span></td><td>Cặp hỏi-đáp do LLM sinh phải được duyệt mẫu bằng tay trước khi dùng để train: mẫu ngẫu nhiên ít nhất 10% số cặp hoặc 100 cặp (lấy số lớn hơn), chấp nhận khi cặp sai trong mẫu không quá 5%. Xem nhanh một mẫu nhỏ hơn (ví dụ 30 cặp) chỉ là kiểm tra sơ bộ, không thay cho mẫu này. Đề xuất, chờ duyệt.</td><td>EL-2</td></tr>
+  <tr><td><span class="id">BRL-13</span></td><td>Mẫu số và cách chấm: "đúng" tính trên câu trong phạm vi; "nguồn kiểm chứng được" và "bịa" tính trên câu trả lời không từ chối; "từ chối đúng" tính trên câu ngoài phạm vi; "từ chối nhầm" tính trên câu trong phạm vi. Chấm bằng mô hình chấm đã đối chiếu với người chấm trên một mẫu; chốt công cụ khi lập kế hoạch. Báo cáo kèm số câu cụ thể và khoảng tin cậy.</td><td>Phản biện (red team: người cố tìm lỗi), chờ Q-03</td></tr>
+  <tr><td><span class="id">BRL-14</span></td><td>Định dạng trích nguồn cố định và máy đọc được, dạng <span class="mono">[type:doc_id#loc]</span> (D-14), cho cả 4 dạng: văn bản và markdown (tệp, mục hoặc dòng), PDF (tệp, trang), bảng/cơ sở dữ liệu (bảng, khóa bản ghi).</td><td>EL-4</td></tr>
+  <tr><td><span class="id">BRL-15</span></td><td>Người dùng hỏi bằng tiếng Việt thì mô hình trả lời bằng tiếng Việt, trích dẫn giữ định dạng tiếng Anh (BRL-14). Đo riêng trên câu hỏi tiếng Việt: độ đúng (cùng ngưỡng BRL-04) và tỷ lệ câu trả lời bằng tiếng Việt, đề xuất từ 95%. Đề xuất, chờ duyệt. Đã đo trên 4B (fact bịa, curve): 100% câu trả lời có tiếng Việt.</td><td>D-19, D-21</td></tr>
+  <tr><td><span class="id">BRL-16</span></td><td>Phép thử trò chuyện: <b>50 câu đơn giản</b>; mô hình trả lời tự nhiên, không chèn số hay trích dẫn vô cớ. Là một phần chỉ số chính. Đề xuất, chờ Q-03.</td><td>EL-5, D-21</td></tr>
+  <tr><td><span class="id">BRL-17</span></td><td>Trước khi train, pipeline phải lọc dữ liệu cá nhân (PII: tên, email, số điện thoại...) và bỏ các đoạn trùng hoặc gần trùng; ghi lại quy tắc và số đoạn bị loại. <b>Chưa làm.</b></td><td>EL-2</td></tr>
 </table>
 
 <h2>4. Yêu cầu theo bên liên quan (Stakeholder requirements)</h2>
@@ -61,19 +64,19 @@
 </div>
 <table>
   <tr><th>Bên liên quan (Stakeholder)</th><th>BR liên quan (Related BR)</th></tr>
-  <tr><td>SH-01</td><td>BR-01, BR-02, BR-03, BR-04, BR-08</td></tr>
+  <tr><td>SH-01</td><td>BR-01, BR-02, BR-03, BR-04, BR-08, BR-10</td></tr>
   <tr><td>SH-02</td><td>BR-05, BR-06, BR-09</td></tr>
-  <tr><td>SH-04</td><td>BR-08</td></tr>
-  <tr><td>SH-05</td><td>BR-01, BR-02, BR-03</td></tr>
+  <tr><td>SH-04</td><td>BR-02, BR-03, BR-08 (lớp ứng dụng, D-20)</td></tr>
+  <tr><td>SH-05</td><td>BR-01, BR-02, BR-03, BR-10</td></tr>
   <tr><td>SH-06</td><td>BR-05</td></tr>
 </table>
 
 <h2 id="gia-dinh">5. Giả định (Assumptions)</h2>
 <ul>
-  <li>Kaggle còn cung cấp GPU 2×T4 miễn phí với hạn mức theo tuần; cần kiểm tra lại khi bắt đầu.</li>
-  <li>Mảng HR và chính sách của GitLab Handbook đủ lớn để sinh vài nghìn cặp hỏi-đáp (chưa đo).</li>
-  <li>Công cụ mở có sẵn (Unsloth, Axolotl, LLaMA-Factory hoặc TRL) đủ cho pretrain tiếp và LoRA trên Kaggle.</li>
-  <li>Một mô hình mở cỡ 3B đủ cho mục tiêu "không cần xuất sắc".</li>
+  <li>Kaggle còn cung cấp GPU T4 miễn phí; hạn mức giờ mỗi tuần <b>chưa kiểm</b>. Giới hạn 2 phiên GPU cùng lúc đã đo (D-22).</li>
+  <li>Dữ liệu mẫu đã đo: 12 trang Handbook → 613 đoạn, 477 dùng được; với 6 câu mỗi đoạn (3 tiếng Anh, 3 tiếng Việt) được khoảng 2.900 cặp hỏi-đáp (ước tính, D-23).</li>
+  <li>Unsloth (đã chọn, D-12) đủ cho pretrain tiếp và LoRA trên T4: đã chạy được trên Kaggle với 4B.</li>
+  <li>Qwen3-1.7B-Base (D-27) đủ cho mục tiêu "không cần xuất sắc" (chưa đo; mọi số hiện có là đo trên 4B, train nhanh hơn và GGUF Q4 khoảng 1,1 GB chỉ là ước tính). Cỡ nào đủ nhớ kiến thức còn mở (Q-11).</li>
   <li>GPU T4 của Kaggle không hỗ trợ BF16 gốc, nên train dùng FP16 hoặc 4-bit (cần kiểm lại khi bắt đầu).</li>
   <li>Mô hình gốc có thể đã biết GitLab Handbook từ lúc pretrain (chưa đo).</li>
 </ul>
@@ -83,7 +86,7 @@
   <li>Hoàn thành theo mốc ở <a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a> (chưa chốt).</li>
   <li>Không dùng RAG (D-01).</li>
   <li>Chi phí GPU bằng 0: chỉ dùng nền miễn phí (D-03).</li>
-  <li>Mỗi phiên Kaggle tối đa 12 giờ (BRL-10).</li>
+  <li>Mỗi phiên Kaggle tối đa 12 giờ; một tài khoản, tối đa 2 phiên GPU cùng lúc; Colab T4 làm nơi chạy thêm (BRL-10, D-22).</li>
   <li>Đề xuất: mô hình không quá 8 tỷ tham số (BRL-09, chờ D-04).</li>
 </ul>
 
@@ -105,6 +108,7 @@
 <h2>9. Lịch sử phiên bản &amp; ký duyệt (Revision history &amp; sign-off)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Theo phân vai (D-20) và chỉ số (D-21): BR-02, BR-03 hạ xuống Should, BRL-05, BRL-06 thành chỉ số theo dõi; BRL-04 là chỉ số chính trên Handbook thật; thêm BR-10 (tiếng Việt), BRL-16 (phép thử trò chuyện), BRL-17 (lọc PII, bỏ trùng); BR-09 sửa MoE/BitNet (D-26); BRL-08 mức nén (D-25); BRL-10, BRL-11 Kaggle/Colab (D-22), giấy phép chưa xác nhận; ghi kết quả đã đo ở BRL-07, BRL-15 (đo trên 4B); mô hình gốc Qwen3-1.7B-Base (D-27); cập nhật giả định và ràng buộc</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm BRL-15: ngôn ngữ tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo nhóm cách hỏi, thêm BRL-13 (mẫu số, cách chấm) và BRL-14 (định dạng nguồn), tăng cỡ eval và fact bịa, thêm từ chối nhầm</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên. Các ngưỡng ở BRL-03 đến BRL-08 là đề xuất, chờ Q-03</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

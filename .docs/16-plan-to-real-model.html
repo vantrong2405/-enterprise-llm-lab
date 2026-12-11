@@ -13,13 +13,15 @@
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Kế hoạch từ hiện trạng đến một mô hình dùng được để bạn test trên UI: đầu vào là gì, đầu ra cuối là gì, đã chắc điều gì, chưa biết điều gì, từng bước kiểm ra sao để <b>không phải chạy đi chạy lại</b>. Mỗi con số ghi rõ là <b>đã đo</b> hay <b>ước tính</b>. Phần nào chưa đo thì không coi là sự thật.</p>
 </div>
+<div class="callout"><b>Mô hình gốc đã đổi (D-27, 2026-12-11):</b> từ Qwen3-4B-Base sang <b>Qwen3-1.7B-Base</b>. Mọi số đo trong tài liệu này là <b>đo trên 4B</b>; chưa có số đo nào trên 1.7B. "Nhanh khoảng 2 lần" và "GGUF Q4 khoảng 1,1 GB" cho 1.7B chỉ là <b>ước tính</b>; không giả định 93% chuyển sang 1.7B.</div>
+<p><b>Thuật ngữ dùng ở đây:</b> <b>ablation</b> là chạy nhiều <b>ô</b> (cấu hình), mỗi ô chỉ đổi một hoặc vài yếu tố so với mốc, để tìm yếu tố gây ra kết quả. <b>Epoch</b> là một lượt đi hết dữ liệu train. <b>Hạt giống (seed)</b> là số khởi tạo ngẫu nhiên; chạy lại với hạt giống khác cho biết kết quả dao động bao nhiêu. <b>Gộp chuỗi (packing)</b> là ghép nhiều câu ngắn vào một chuỗi dài để train ít bước hơn. <b>Q8_0, Q4_K_M, Q2_K</b> là các mức nén GGUF, khoảng 8, 4 và 2 bit mỗi trọng số.</p>
 
 <h2>2. Đầu vào và đầu ra cuối (Input → Output)</h2>
 <table>
   <tr><th></th><th>Là gì</th><th>Trạng thái</th></tr>
-  <tr><td><b>Đầu vào</b></td><td>(a) GitLab Handbook: 12 trang → 613 đoạn (chunk), khoảng 100k token. (b) 100 fact bịa ở 4 dạng (md, pdf, csv, sqlite) để kiểm vì không có trong dữ liệu gốc của mô hình. (c) Mô hình nền Qwen3-4B-Base tải về. Kiến thức doanh nghiệp thật: vòng 2, chưa có.</td><td>(a)(b)(c) có đủ, nằm ở <span class="mono">customers/gitlab-sample/</span></td></tr>
-  <tr><td><b>Đầu ra cuối (vật lý)</b></td><td>1 tệp GGUF khoảng 2,5 GB (Qwen3-4B đã học thêm, nén Q4_K_M) chạy trong Ollama, gọi qua API kiểu OpenAI; kèm UI test (hover xem đoạn gốc, bấm mở tài liệu gốc) và 1 báo cáo đánh giá.</td><td>Chưa có bản học đủ. Bản thử spike (20 fact) đã chạy được trong Ollama, UI đã nối được.</td></tr>
-  <tr><td><b>Cách bạn kiểm tra</b></td><td>Hỏi bằng tiếng Việt trên UI, mô hình trả lời tiếng Việt kèm trích dẫn <span class="mono">[loại:tài liệu#vị trí]</span> bằng tiếng Anh; hover ra đoạn gốc đúng; câu ngoài phạm vi phải từ chối.</td><td>Khung UI xong</td></tr>
+  <tr><td><b>Đầu vào</b></td><td>(a) GitLab Handbook: 12 trang → 532 đoạn (chunk), khoảng 100k token; 477 đoạn đủ dài để sinh hỏi–đáp. (b) 100 fact bịa ở 4 dạng (md, pdf, csv, sqlite), nằm trong 81 đoạn, để kiểm vì không có trong dữ liệu gốc của mô hình. Tổng kho: 613 đoạn. (c) Mô hình nền Qwen3-1.7B-Base (D-27); Qwen3-4B-Base giữ làm mốc. Kiến thức doanh nghiệp thật: vòng 2, chưa có (Q-05).</td><td>(a)(b) có đủ, nằm ở <span class="mono">customers/gitlab-sample/</span>; (c) tải trong kernel</td></tr>
+  <tr><td><b>Đầu ra cuối (vật lý)</b></td><td>1 tệp GGUF (Qwen3-1.7B đã học thêm, nén Q4_K_M; ước tính khoảng 1,1 GB, chưa đo; bản 4B đo được 2,50 GB) chạy trong Ollama, gọi qua API kiểu OpenAI; kèm UI test (hover xem đoạn gốc, bấm mở tài liệu gốc) và 1 báo cáo đánh giá.</td><td>Chưa có bản học đủ. Bản thử spike (4B, 20 fact) đã chạy được trong Ollama, UI đã nối được; đây vẫn là mô hình thử trên máy cho tới khi sample-1 ra tệp 1.7B.</td></tr>
+  <tr><td><b>Cách bạn kiểm tra</b></td><td>Hỏi bằng tiếng Việt trên UI, mô hình trả lời tự nhiên bằng tiếng Việt kèm trích dẫn <span class="mono">[loại:tài liệu#vị trí]</span> bằng tiếng Anh; hover ra đoạn gốc đúng. Câu ngoài phạm vi: lớp ứng dụng từ chối (D-20); mô hình chỉ cần không bịa trong câu trò chuyện bình thường.</td><td>Khung UI xong</td></tr>
 </table>
 
 <h2>2b. Đối chiếu với brief gốc (Check against the brief)</h2>
@@ -28,40 +30,52 @@
 </div>
 <table>
   <tr><th>Brief nói</th><th>Hiện trạng</th><th>Đánh giá</th></tr>
-  <tr><td>1 model train cho doanh nghiệp, cắm vào ứng dụng, tự trả lời</td><td>Bản thử 20 fact chạy trong Ollama + API + UI. Bản học đủ trên Handbook chưa có</td><td>Đúng hướng, chưa xong</td></tr>
-  <tr><td>Khó nhất là dữ liệu doanh nghiệp và làm sạch input/output</td><td>Có pipeline tải, làm sạch, chia đoạn, sinh hỏi–đáp, nhưng chạy trên Handbook công khai; dữ liệu doanh nghiệp thật chưa có (Q-05). Thiếu bước PII và trùng lặp</td><td>Khung đúng; chưa kiểm chứng ở chỗ khó nhất</td></tr>
-  <tr><td>Train LoRA</td><td>Đã làm (Qwen3-4B)</td><td>Xong</td></tr>
-  <tr><td>Train MoE</td><td>Chưa làm; Q-06 chờ SH-01. Đề xuất: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train (khó trên T4)</td><td>Thiếu</td></tr>
-  <tr><td>Nén INT8, INT4, BitNet 1.58</td><td>Mới một mức (GGUF Q4_K_M). Chưa có bảng so sánh các mức (Q8_0, Q4_K_M, Q2_K: dung lượng, tốc độ, độ đúng). BitNet cần train theo kiểu riêng, không nén thẳng</td><td>Thiếu; việc rẻ, đưa vào sau P5</td></tr>
+  <tr><td>1 model train cho doanh nghiệp, cắm vào ứng dụng, tự trả lời</td><td>Bản thử 20 fact (4B) chạy trong Ollama + API + UI. Bản học đủ trên Handbook chưa có</td><td>Đúng hướng, chưa xong</td></tr>
+  <tr><td>Khó nhất là dữ liệu doanh nghiệp và làm sạch input/output</td><td>Có pipeline tải, làm sạch, chia đoạn, sinh hỏi–đáp, nhưng chạy trên Handbook công khai; dữ liệu doanh nghiệp thật chưa có (Q-05). Thiếu bước PII và trùng lặp (BRL-17, FR-31)</td><td>Khung đúng; chưa kiểm chứng ở chỗ khó nhất</td></tr>
+  <tr><td>Train LoRA</td><td>Đã làm trên Qwen3-4B; nay chuyển sang 1.7B (D-27)</td><td>Kỹ thuật xong; bản 1.7B chưa chạy</td></tr>
+  <tr><td>Train MoE</td><td>Chưa làm; Q-06 chờ SH-01. Đề xuất D-26: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train (khó trên T4)</td><td>Thiếu</td></tr>
+  <tr><td>Nén INT8, INT4, BitNet 1.58</td><td>Mới một mức đo được (GGUF Q4_K_M, trên 4B). Chưa có bảng so sánh các mức (D-25, P5b). BitNet cần train theo kiểu riêng, không nén thẳng (D-26)</td><td>Thiếu; ước tính tốn ít công, đưa vào sau P5</td></tr>
 </table>
-<div class="callout">Nhận xét thẳng: phần lớn công sức đang dồn vào đo kiểm chặt (trích dẫn, từ chối) trong khi brief nói rõ "không cần xuất sắc". Hai mục brief nêu mà chưa chạm là so sánh các mức nén và MoE. Đầu ra ưu tiên theo brief: (1) một mô hình dùng được, (2) quy trình làm sạch dữ liệu lặp lại được, (3) bảng so sánh nén, (4) nghiên cứu MoE.</div>
+<div class="callout">Nhận xét thẳng: phần lớn công sức đang dồn vào đo kiểm chặt (trích dẫn, từ chối) trong khi brief nói rõ "không cần xuất sắc". Từ D-20, kiểm trích dẫn và từ chối giao cho lớp ứng dụng. Hai mục brief nêu mà chưa chạm là so sánh các mức nén và MoE. Đầu ra ưu tiên theo brief: (1) một mô hình dùng được, (2) quy trình làm sạch dữ liệu lặp lại được, (3) bảng so sánh nén, (4) nghiên cứu MoE.</div>
 
-<h2>3. Hiện trạng đã đo (Measured status)</h2>
+<h2>3. Hiện trạng đã đo (Measured status · tất cả đo trên 4B)</h2>
 <table>
   <tr><th>Mục</th><th>Kết quả</th><th>Độ tin cậy</th></tr>
-  <tr><td>Nhớ fact bịa (curve-1)</td><td>93,3% (51 lần nhìn) đến 98,3% (397 lần), 120 câu chấm điểm. Một hạt giống, một lần chạy</td><td>Sai số khoảng ±4 đến 6 điểm; chỉ là fact bịa sinh từ khuôn mẫu</td></tr>
-  <tr><td>Train 1 hỏng vì sao</td><td>E1: cùng dữ liệu, chỉ đổi sang cách tối ưu của train 1 (16 bước thay vì 336): <b>11,7%</b>. Ít bước cập nhật <b>đủ</b> làm hỏng. Các ô còn lại (Handbook, bản sao train 1, 2 epoch, hạt giống khác) đang chạy</td><td>Mới 1 ô; chờ đủ 7 ô để chốt</td></tr>
-  <tr><td>Tiếng Việt</td><td>100% câu trả lời có tiếng Việt, câu hỏi tiếng Việt đúng 40/40 (curve-1)</td><td>Trên fact bịa khuôn mẫu</td></tr>
-  <tr><td>Câu ngoài phạm vi</td><td>Từ chối đúng chỉ 20 đến 80%, dao động mạnh (30 câu); 5 đến 22% trích dẫn không khớp nội dung</td><td><b>Điểm yếu thật</b></td></tr>
+  <tr><td>Nhớ fact bịa (curve-1, đo trên 4B)</td><td>93,3% (51 lần nhìn) đến 98,3% (397 lần), 120 câu chấm điểm. Một hạt giống, một lần chạy</td><td>Sai số khoảng ±4 đến 6 điểm; chỉ là fact bịa sinh từ khuôn mẫu. Chưa đo trên 1.7B</td></tr>
+  <tr><td>Train 1 hỏng vì sao (ablation, đo trên 4B)</td><td>E1: chế độ tối ưu của train 1 (ít bước + gộp chuỗi + batch 2×4 + LR giảm dần; 16 bước thay vì 336), chỉ fact bịa: <b>11,7%</b>. E2: thêm Handbook, nhiều bước: <b>85,8%</b>. E4: ~26 lần nhìn, nhiều bước: <b>60,8%</b>. E3b: Handbook + chế độ train 1, ~26 lần nhìn: <b>10,0%</b> (đối chứng 12%). Chế độ tối ưu của train 1 đủ làm hỏng; chưa tách được số bước khỏi gộp chuỗi. Chi tiết ở 14 · 7e</td><td>4/7 ô. E3 và E5 đang chạy; E6 hủy (không cần sau E1 và E3b). Log ablate-1 chưa đưa vào git</td></tr>
+  <tr><td>Tiếng Việt (đo trên 4B)</td><td>100% câu trả lời có tiếng Việt, câu hỏi tiếng Việt đúng 40/40 (curve-1)</td><td>Trên fact bịa khuôn mẫu. Cả 40 câu đều trong phạm vi: từ chối bằng tiếng Việt chưa đo</td></tr>
+  <tr><td>Câu ngoài phạm vi (đo trên 4B)</td><td>Từ chối đúng chỉ 20 đến 80%, dao động mạnh; 5 đến 22% câu trả lời có con số không tìm thấy trong đoạn được trích</td><td>Chỉ số theo dõi (D-21); lớp ứng dụng xử lý từ chối. 30 câu nên sai số khoảng ±15 điểm</td></tr>
   <tr><td>Kiến thức Handbook thật</td><td><b>Chưa đo</b></td><td>Khoảng trống lớn nhất</td></tr>
-  <tr><td>LR 5e-4</td><td>Sụp đổ (3,3%)</td><td>Loại</td></tr>
-  <tr><td>Tốc độ / thời gian</td><td>Khoảng 1,06 giây mỗi bước (batch 16 câu ngắn); hàng đợi Kaggle 4 phút (lần gần nhất) đến khoảng 1 giờ (curve-1)</td><td>Đã đo</td></tr>
+  <tr><td>LR 5e-4 (đo trên 4B)</td><td>Sụp đổ (3,3%)</td><td>Loại (D-24)</td></tr>
+  <tr><td>Tốc độ / thời gian</td><td>Đo trên 4B: khoảng 0,97 đến 1,09 giây mỗi bước (batch 16 câu ngắn, curve-1/2); GGUF Q4_K_M 2,50 GB; hàng đợi Kaggle 4 phút (lần gần nhất) đến khoảng 1 giờ (curve-1). 1.7B: ước tính nhanh khoảng 2 lần, GGUF Q4 khoảng 1,1 GB, <b>chưa đo</b></td><td>4B đã đo; 1.7B ước tính</td></tr>
+  <tr><td>Đang chạy / xếp hàng (2026-12-11)</td><td>P1 sinh hỏi–đáp: tiếng Anh trên Kaggle 208/477 đoạn lúc 09:31, tiếng Việt trên Colab. Kernel <span class="mono">sample-1</span> xếp hàng trước lần chạy Handbook (xem P2b). Kaggle cho tối đa 2 phiên GPU đồng thời (D-22)</td><td>Chưa có kết quả</td></tr>
 </table>
 
 <h2>4. Các bước và cổng kiểm (Phases and gates)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mỗi bước có một <b>cổng</b>: điều kiện phải đạt mới sang bước sau. Cổng chặn việc đốt giờ GPU lên một cấu hình đã biết là sai.</p>
+  <p>Mỗi bước có một <b>cổng</b>: điều kiện phải đạt mới sang bước sau. Cổng chặn việc đốt giờ GPU lên một cấu hình đã biết là sai. Từ P2b trở đi, mô hình train là Qwen3-1.7B-Base (D-27).</p>
 </div>
 <table>
   <tr><th>#</th><th>Việc</th><th>Cổng (qua mới đi tiếp)</th><th>Thời gian</th></tr>
-  <tr><td>P0</td><td>Chờ đủ 7 ô ablation, đọc kết quả, chốt cấu hình train (số bước, có gộp chuỗi hay không, có trộn Handbook thế nào)</td><td>Có ô tái hiện được lỗi train 1 (dưới 50%) và ô sửa được. Nếu không ô nào tái hiện: ghi rõ nguyên nhân chưa biết, không đoán</td><td>Còn khoảng 40 phút (ước tính, từ 08:48)</td></tr>
-  <tr><td>P1</td><td>Sinh cặp hỏi–đáp cho 613 đoạn Handbook thật (FR-06): mô hình mở khoảng 14B đọc từng đoạn, viết 3 câu hỏi tiếng Anh và 3 câu tiếng Việt kèm đáp án; trích dẫn do hệ thống gắn, không để mô hình tự viết</td><td>(1) Mọi cặp có trích dẫn tồn tại. (2) Số trong đáp án phải xuất hiện trong đoạn nguồn (cùng kiểm tra tự động như bộ chấm). (3) Tiếng Việt: kiểm ký tự và tên riêng không bị dịch sai. (4) Người xem mẫu 30 cặp (BRL-12). Cặp trượt (1) hoặc (2) bị loại</td><td>Ước tính khoảng 1 giờ GPU; <b>chưa đo</b></td></tr>
-  <tr><td>P2</td><td>Chia dữ liệu: mỗi đoạn có nhóm cách hỏi để giữ riêng cho eval (BRL-03), cộng 100 fact bịa, cộng khoảng 100 cặp <b>câu hỏi thông thường</b> (chào hỏi, hỏi định nghĩa, hỏi chung) trả lời tự nhiên, <b>không ép số và không ép trích dẫn</b>, để mô hình không biến mọi câu thành khuôn "số kèm trích dẫn" (train 1: 54/55 câu ngoài phạm vi bị trả lời kiểu đó). Tỉ lệ trộn chưa biết, sẽ đo</td><td>Kiểm tự động: không cách hỏi eval nào lọt vào train; eval ngoài phạm vi từ 100 câu trở lên để sai số nhỏ hơn</td><td>Cục bộ, vài phút</td></tr>
-  <tr><td>P3</td><td>Chạy train thật theo cấu hình P0, chia đoạn có đo giữa chừng</td><td>Chốt chặn: sau đoạn đầu, nếu độ đúng cách hỏi đã học dưới 30% thì dừng và báo, không chạy hết</td><td>Ước tính 1 đến 2 giờ</td></tr>
-  <tr><td>P4</td><td>Đánh giá trên Handbook thật + fact bịa; so với mô hình gốc (FR-14)</td><td><b>Chỉ số chính:</b> đúng ≥70% cách hỏi mới về Handbook (ngưỡng đề xuất, Q-03 chờ SH-01); tiếng Việt ≥95%; phép thử mới "trò chuyện bình thường" (50 câu đơn giản, trả lời tự nhiên, không chèn số hay trích dẫn vô cớ). <b>Chỉ số theo dõi, không chặn:</b> trích dẫn khớp nội dung, từ chối ngoài phạm vi (lớp ứng dụng kiểm và xử lý)</td><td>Khoảng 10 phút</td></tr>
-  <tr><td>P5</td><td>Gộp adapter, nén GGUF, chạy trong Ollama, thử trên UI</td><td>Câu trả lời trong Ollama giống câu trả lời trong Kaggle (cùng câu hỏi mẫu); hover và mở nguồn đúng</td><td>Khoảng 30 phút (spike 2 đã làm được với bản nhỏ)</td></tr>
-  <tr><td>P5b</td><td>Bảng so sánh nén: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K (dung lượng, tốc độ, độ đúng trên cùng bộ đề)</td><td>Mỗi mức có đủ ba số đo</td><td>Ước tính khoảng 1 giờ</td></tr>
-  <tr><td>P6</td><td>Báo cáo: số đo, điểm yếu, việc phải làm lại cho doanh nghiệp khác</td><td>Mọi thông số có số đo hoặc ghi "chưa biết"</td><td>Khoảng nửa ngày</td></tr>
+  <tr><td>P0</td><td>Đọc kết quả ablation (E3, E5 còn chạy), chốt cấu hình train (số bước, có gộp chuỗi hay không, có trộn Handbook thế nào, số lần nhìn tối thiểu)</td><td>Đã có ô tái hiện được lỗi train 1 (E1 11,7%, E3b 10,0%) và ô sửa được (mốc 93,3%, E2 85,8%). Còn chờ E5 để biết độ dao động giữa hai lần chạy</td><td>Chưa biết; xem log kernel</td></tr>
+  <tr><td>P1</td><td>Sinh cặp hỏi–đáp cho 477 đoạn Handbook dùng được (FR-06): Qwen3-14B 4-bit qua Unsloth (D-23) đọc từng đoạn, viết 3 câu hỏi tiếng Anh và 3 câu tiếng Việt kèm đáp án; tiếng Anh chạy trên Kaggle, tiếng Việt trên Colab; chạy thử 8 đoạn trước. Trích dẫn do hệ thống gắn, không để mô hình tự viết</td><td>(1) Mọi cặp có trích dẫn tồn tại. (2) Số trong đáp án phải xuất hiện trong đoạn nguồn (cùng kiểm tra tự động như bộ chấm). (3) Tiếng Việt: kiểm ký tự và tên riêng không bị dịch sai. (4) Người xem mẫu 30 cặp (BRL-12). Cặp trượt (1) hoặc (2) bị loại</td><td>Đang chạy (tiếng Anh 208/477 lúc 09:31); tổng thời gian <b>chưa đo</b></td></tr>
+  <tr><td>P2</td><td>Chia dữ liệu: mỗi đoạn có nhóm cách hỏi để giữ riêng cho eval (BRL-03), cộng 100 fact bịa, cộng khoảng 100 cặp <b>câu hỏi thông thường</b> (chào hỏi, hỏi định nghĩa, hỏi chung) trả lời tự nhiên, <b>không ép số và không ép trích dẫn</b>, để mô hình không biến mọi câu thành khuôn "số kèm trích dẫn" (train 1: 54/55 câu ngoài phạm vi bị trả lời kiểu đó). Tỉ lệ trộn chưa biết, sẽ đo</td><td>Kiểm tự động: không cách hỏi eval nào lọt vào train</td><td>Cục bộ, vài phút</td></tr>
+  <tr><td>P2b</td><td>Kernel <span class="mono">sample-1</span>: cả chuỗi trên 100 fact bịa với <b>Qwen3-1.7B-Base</b> theo công thức của 4B (20 epoch, LR 2e-4 không đổi): train, eval, xuất GGUF Q4_K_M, Q8_0, Q2_K. Thử toàn bộ đường đi trên 1.7B trước khi tốn giờ GPU cho Handbook</td><td>Chạy hết không lỗi; có số đo đầu tiên trên 1.7B để so với curve-1 (4B). Nếu 1.7B kém rõ so với 4B thì báo trước P3, không tự đổi lại mô hình</td><td>Đang xếp hàng; thời gian chưa đo</td></tr>
+  <tr><td>P3</td><td>Chạy train thật trên Qwen3-1.7B-Base theo cấu hình P0, chia đoạn có đo giữa chừng</td><td>Chốt chặn: sau đoạn đầu, nếu độ đúng cách hỏi đã học dưới 30% thì dừng và báo, không chạy hết (ngưỡng chọn tay, chưa có căn cứ đo)</td><td>Ước tính 1 đến 2 giờ (ước từ số đo trên 4B)</td></tr>
+  <tr><td>P4</td><td>Đánh giá trên Handbook thật + fact bịa; so với mô hình gốc (FR-14). RAG baseline (D-07) và thí nghiệm cập nhật (D-09) không làm ở vòng này; cần ghi quyết định nếu bỏ hẳn</td><td><b>Chỉ số chính (D-21):</b> đúng ≥70% cách hỏi mới về Handbook (ngưỡng đề xuất, Q-03 chờ SH-01); ≥95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt (BRL-15); phép thử "trò chuyện bình thường" (BRL-16, FR-30): 50 câu đơn giản, đạt khi ≥45/50 câu trả lời tự nhiên, không chèn số hay trích dẫn vô cớ (đề xuất, chờ Q-03). <b>Chỉ số theo dõi, không chặn:</b> trích dẫn khớp nội dung, từ chối ngoài phạm vi (lớp ứng dụng kiểm và xử lý, FR-29)</td><td>Ước tính khoảng 10 phút</td></tr>
+  <tr><td>P5</td><td>Gộp adapter 1.7B, nén GGUF, chạy trong Ollama, thử trên UI</td><td>Cùng bộ câu hỏi mẫu: câu trả lời trong Ollama cho cùng con số với bản trên Kaggle; hover và mở nguồn đúng</td><td>Ước tính khoảng 30 phút (spike 2 đã làm được với bản 4B nhỏ)</td></tr>
+  <tr><td>P5b</td><td>Bảng so sánh nén (D-25): cùng mô hình 1.7B ở FP16, Q8_0 (gần INT8), Q4_K_M (INT4 hỗn hợp), Q2_K (khoảng 2 bit): dung lượng, tốc độ, độ đúng trên cùng bộ đề. FP16 đo trên Kaggle. BitNet 1.58 chỉ nghiên cứu (D-26)</td><td>Mỗi mức có đủ ba số đo</td><td>Ước tính khoảng 1 giờ</td></tr>
+  <tr><td>P5c</td><td>Thang cỡ mô hình (Q-11): cùng công thức train và cùng bộ eval trên từng nấc (bảng dưới)</td><td>Mỗi nấc có số đo hoặc ghi "chưa đo"</td><td>Chưa ước tính</td></tr>
+  <tr><td>P6</td><td>Báo cáo: số đo, điểm yếu, việc phải làm lại cho doanh nghiệp khác</td><td>Mọi thông số có số đo hoặc ghi "chưa biết"</td><td>Ước tính khoảng nửa ngày</td></tr>
+</table>
+
+<h3>Thang cỡ mô hình (Size ladder · P5c, Q-11)</h3>
+<table>
+  <tr><th>Nấc</th><th>Cách train</th><th>Độ đúng (cách hỏi mới)</th><th>Tiếng Việt</th><th>Dung lượng GGUF</th><th>Ghi chú</th></tr>
+  <tr><td>~2–3M tham số</td><td>Train từ đầu (không có mô hình nền đã học sẵn cỡ này)</td><td>Chưa đo</td><td>Chưa đo</td><td>Chưa đo</td><td><b>Kỳ vọng, chưa đo:</b> không hiểu được cách hỏi khác đi và không hiểu tiếng Việt, vì không có kiến thức ngôn ngữ nền</td></tr>
+  <tr><td>Qwen3-0.6B-Base</td><td>LoRA, cùng công thức</td><td>Chưa đo</td><td>Chưa đo</td><td>Chưa đo</td><td></td></tr>
+  <tr><td>Qwen3-1.7B-Base (hiện dùng, D-27)</td><td>LoRA, cùng công thức</td><td>Chưa đo (sample-1 đang xếp hàng)</td><td>Chưa đo</td><td>Ước tính khoảng 1,1 GB (Q4_K_M)</td><td></td></tr>
+  <tr><td>Qwen3-4B-Base (mốc tham chiếu)</td><td>LoRA, cùng công thức</td><td>93,3% ở 51 lần nhìn (curve-1, fact bịa)</td><td>40/40</td><td>2,50 GB (Q4_K_M)</td><td>Đã đo</td></tr>
 </table>
 
 <h2>5. Làm sao tránh chạy đi chạy lại (Avoiding rework)</h2>
@@ -69,37 +83,41 @@
   <tr><th>Cách</th><th>Chặn được gì</th><th>Đã làm?</th></tr>
   <tr><td>Chạy thử khô trên máy: dựng dữ liệu và đếm số bước, không cần GPU</td><td>Lỗi mã ở nhánh chưa từng chạy; cấu hình chạy khác kế hoạch (đã bắt được lỗi này một lần)</td><td>Đã làm cho ablation</td></tr>
   <tr><td>Nhờ agent độc lập rà soát kế hoạch và mã trước khi đẩy</td><td>Thí nghiệm không trả lời được câu hỏi; yếu tố gây nhiễu không khai báo</td><td>Đã làm; agent chỉ ra thiếu ô "bản sao train 1" nên đã thêm</td></tr>
-  <tr><td>Gói nhiều ô vào một kernel, mỗi ô một tiến trình riêng</td><td>Chờ hàng đợi nhiều lần; một ô lỗi làm mất cả lượt</td><td>Đã làm</td></tr>
+  <tr><td>Gói nhiều ô vào một kernel, mỗi ô một tiến trình riêng</td><td>Chờ hàng đợi nhiều lần; một ô lỗi làm mất cả lượt; vượt giới hạn 2 phiên GPU đồng thời (D-22)</td><td>Đã làm</td></tr>
+  <tr><td>Chạy cả chuỗi trên mẫu nhỏ trước (sample-1, P2b)</td><td>Lỗi ở bước nén hoặc ở mô hình mới (1.7B) chỉ lộ ra sau 2 giờ train Handbook</td><td>Đang xếp hàng</td></tr>
   <tr><td>In log từng tiến trình ra log chung, xem bằng <span class="mono">kaggle kernels logs -f</span></td><td>Chạy mù hàng giờ</td><td>Đã làm</td></tr>
   <tr><td>Chốt chặn dừng sớm (P3)</td><td>Chạy hết 2 giờ một cấu hình hỏng</td><td>Chưa; làm trước P3</td></tr>
-  <tr><td>Chỉ tải tệp nhỏ (json, log), không tải adapter 528 MB</td><td>Mất hơn 5 phút mỗi lần tải</td><td>Đã làm từ curve-1</td></tr>
-  <tr><td>Ghim phiên bản thư viện (Unsloth 2026.12.5)</td><td>Bản mới đổi hành vi mà không báo lỗi</td><td>Đã làm trong ablation</td></tr>
+  <tr><td>Chỉ tải tệp nhỏ (json, log), không tải adapter 528 MB (4B)</td><td>Mất hơn 5 phút mỗi lần tải</td><td>Đã làm từ curve-1</td></tr>
+  <tr><td>Ghim phiên bản thư viện (Unsloth 2026.12.5)</td><td>Bản mới đổi hành vi mà không báo lỗi</td><td>Đã làm trong ablation và sinh hỏi–đáp</td></tr>
 </table>
 
 <h2>6. Rủi ro và điều chưa biết (Risks and unknowns)</h2>
 <table>
   <tr><th>Rủi ro</th><th>Vì sao đáng lo</th><th>Cách xử lý</th></tr>
-  <tr><td>Mô hình 14B sinh hỏi–đáp có chạy được trên T4 không</td><td>Chưa thử. Thư viện suy luận nhanh (vLLM) có thể không hỗ trợ T4; dự phòng là sinh bằng transformers hoặc llama.cpp, chậm hơn</td><td>Chạy thử 5 đoạn trước khi chạy cả 613 đoạn</td></tr>
+  <tr><td>1.7B nhớ kém hơn 4B</td><td>Mọi số đo đến nay trên 4B; 93% không tự chuyển sang 1.7B</td><td>sample-1 (P2b) đo trước trên fact bịa; 4B giữ làm mốc; nếu trượt thì báo và ghi quyết định mới (D-27)</td></tr>
+  <tr><td>Sinh hỏi–đáp 14B trên T4 chậm hoặc chất lượng kém</td><td>Qwen3-14B 4-bit qua Unsloth (D-23); tốc độ cả lượt chưa đo</td><td>Đã chạy thử 8 đoạn; chia tiếng Anh (Kaggle) và tiếng Việt (Colab); cổng P1</td></tr>
   <tr><td>Kiến thức Handbook thật khó nhớ hơn fact bịa</td><td>Fact bịa ngắn và khuôn mẫu; Handbook dài, nhiều ý, câu hỏi tự do hơn</td><td>Đây là điều P4 đo; không hứa trước con số</td></tr>
-  <tr><td>Từ chối và trích dẫn do mô hình tự đảm nhiệm</td><td>Mô hình hay bịa số kèm trích dẫn; nhưng ép quá chặt trong dữ liệu train lại làm hỏng câu hỏi đơn giản</td><td>Giao kiểm trích dẫn và từ chối cho lớp ứng dụng (đã có bộ kiểm phía server); mô hình chỉ cần trả lời tự nhiên. Đo cả hai chiều</td></tr>
-  <tr><td>Chất lượng tiếng Việt trên nội dung thật</td><td>Đã đo chỉ trên fact bịa; dịch thuật ngữ có thể sai</td><td>Kiểm tên riêng, số và thuật ngữ trong cổng P1; xem mẫu</td></tr>
-  <tr><td>Giấy phép Handbook (CC BY-SA) chưa xác minh từ nguồn chính thức</td><td>Ảnh hưởng việc dùng và phân phối mô hình</td><td>Để SH-01 xác nhận trước khi phân phối ra ngoài</td></tr>
-  <tr><td>Hạn mức GPU hàng tuần của Kaggle</td><td>Chưa kiểm chứng với tài khoản này</td><td>Xem số giờ đã dùng trên trang Settings trước P3</td></tr>
+  <tr><td>Từ chối và trích dẫn do mô hình tự đảm nhiệm</td><td>Mô hình hay bịa số kèm trích dẫn; nhưng ép quá chặt trong dữ liệu train lại làm hỏng câu hỏi đơn giản</td><td>Đã chốt (D-20): giao kiểm trích dẫn và từ chối cho lớp ứng dụng (đã có bộ kiểm phía server); mô hình chỉ cần trả lời tự nhiên. Đo cả hai chiều</td></tr>
+  <tr><td>Chất lượng tiếng Việt trên nội dung thật</td><td>Đã đo chỉ trên fact bịa (4B); dịch thuật ngữ có thể sai</td><td>Kiểm tên riêng, số và thuật ngữ trong cổng P1; xem mẫu</td></tr>
+  <tr><td>Giấy phép Handbook (CC BY-SA) chưa xác minh từ nguồn chính thức; giấy phép Qwen3-1.7B-Base và Qwen3-14B chưa ghi kiểm chứng</td><td>Ảnh hưởng việc dùng và phân phối mô hình</td><td>Để SH-01 xác nhận Handbook; kiểm thẻ mô hình ở 14 trước khi phân phối ra ngoài</td></tr>
+  <tr><td>Hạn mức GPU của Kaggle</td><td>Hạn mức giờ mỗi tuần chưa kiểm với tài khoản này; tối đa 2 phiên GPU đồng thời; mỗi người một tài khoản (D-22)</td><td>Xem số giờ đã dùng trên trang Settings trước P3; Colab T4 làm chỗ chạy thêm</td></tr>
   <tr><td>Cách đo vẫn là khuôn mẫu</td><td>Cách hỏi mới trong eval vẫn cùng họ với cách hỏi đã học</td><td>Thêm bộ câu hỏi viết tay 30 câu khác phong cách làm kiểm chứng độc lập</td></tr>
 </table>
 
 <h2>7. Cần ai quyết (Decisions needed)</h2>
 <table>
   <tr><th>Việc</th><th>Của ai</th><th>Chặn gì</th></tr>
-  <tr><td>Q-03 ngưỡng đạt; Q-05 dữ liệu thật; duyệt D-04/05/06</td><td>SH-01</td><td>Không chặn P0 đến P5; chặn kết luận cuối và vòng 2</td></tr>
-  <tr><td>Hướng mô hình nhỏ gọn (anh lead nói): đo thang 0,6B / 1,7B / 4B sau P5</td><td>SH-01 và SH-02</td><td>Không chặn vòng này; giữ nguyên Qwen3-4B</td></tr>
-  <tr><td>Một người dùng một tài khoản Kaggle (Kaggle ghi rõ trong hộp thoại xác minh)</td><td>Đã chốt</td><td>Không dùng nhiều tài khoản để chạy song song</td></tr>
+  <tr><td>Q-03 ngưỡng đạt; Q-05 dữ liệu thật; duyệt D-04/05/06; duyệt D-25 (bảng nén) và D-26 (MoE, BitNet)</td><td>SH-01</td><td>Không chặn P0 đến P5; chặn kết luận cuối và vòng 2</td></tr>
+  <tr><td>Q-11 hướng mô hình nhỏ gọn: đã đổi sang Qwen3-1.7B-Base (D-27, SH-01 có thể bác); thang cỡ ở P5c</td><td>SH-01 và SH-02</td><td>Không chặn vòng này</td></tr>
+  <tr><td>Một người dùng một tài khoản Kaggle (Kaggle ghi rõ trong hộp thoại xác minh)</td><td>Đã chốt (D-22)</td><td>Không dùng nhiều tài khoản để chạy song song</td></tr>
+  <tr><td>Phân vai mô hình và lớp ứng dụng; chỉ số chính và chỉ số theo dõi</td><td>Đã chốt (D-20, D-21); BRL-05, BRL-06 cần CR ở 11</td><td>—</td></tr>
 </table>
 
 <h2>8. Lịch sử phiên bản (Revision history)</h2>
-<table>
-  <tr><th>Phiên bản</th><th>Ngày</th><th>Thay đổi</th><th>Phê duyệt</th></tr>
-  <tr><td>0.1</td><td>2026-12-11</td><td>Bản nháp: kế hoạch từ hiện trạng đến mô hình dùng được, có cổng kiểm và nguồn số liệu</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+<table class="history">
+  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-11</td><td>Đổi mô hình gốc sang Qwen3-1.7B-Base (D-27), ghi rõ số đo cũ là trên 4B; cập nhật ablation (4/7 ô), sửa nhận định E1; sửa số đoạn (532 Handbook, 477 dùng được); P1 theo D-23; thêm P2b (sample-1), P5c (thang cỡ, Q-11); chỉ số theo D-20, D-21; giới hạn Kaggle (D-22); thêm giải thích thuật ngữ</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-11</td><td>Bản nháp: kế hoạch từ hiện trạng đến mô hình dùng được, có cổng kiểm và nguồn số liệu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 
 </main>

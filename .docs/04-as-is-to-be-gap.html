@@ -29,27 +29,28 @@ flowchart LR
 <pre class="mermaid">
 flowchart LR
   A[Kiến thức: văn bản, markdown,<br/>PDF, bảng/cơ sở dữ liệu] --> B[Nạp và gắn nguồn từng đoạn]
-  B --> C[Làm sạch, chuẩn hóa]
+  B --> C[Làm sạch, chuẩn hóa,<br/>lọc dữ liệu cá nhân, bỏ trùng]
   C --> D[Sinh và duyệt cặp hỏi-đáp kèm nguồn]
   D --> E[Tách bộ eval giữ riêng]
   C --> F[Pretrain tiếp trên Kaggle]
   D --> G[Train hỏi-đáp bằng LoRA]
   F --> G
-  G --> H{Đạt ngưỡng eval và nguồn kiểm chứng được?}
+  G --> H{Đạt chỉ số chính?<br/>đúng trên cách hỏi mới về Handbook,<br/>tiếng Việt, phép thử trò chuyện}
   H -- Chưa --> D
-  H -- Đạt --> I[Nén INT8 / INT4, so chất lượng]
+  H -- Đạt --> I[Nén Q8_0 / Q4_K_M / Q2_K, so chất lượng]
   I --> J[Phục vụ qua endpoint]
   style B fill:#dcfce7,stroke:#16a34a
   style D fill:#dcfce7,stroke:#16a34a
   style H fill:#dcfce7,stroke:#16a34a
   style I fill:#dcfce7,stroke:#16a34a
 </pre>
+<p>Cổng H chỉ xét chỉ số chính (D-21). Trích dẫn hợp lệ và từ chối câu ngoài phạm vi vẫn đo nhưng chỉ để theo dõi, không chặn; lớp ứng dụng xử lý hai việc này (D-20).</p>
 
 <h2>2. Quy trình 2: Hỏi và trả lời trong ứng dụng (Question answering)</h2>
 <h3>Hiện trạng (As-is)</h3>
 <p>Người dùng hỏi người khác hoặc tìm trong tài liệu thủ công. Nếu hỏi mô hình gốc thì nó không biết kiến thức riêng và có thể bịa, không có nguồn để kiểm tra.</p>
 <h3>Mong muốn (To-be)</h3>
-<p>Ứng dụng gửi câu hỏi tới endpoint. Mô hình (gốc cộng adapter, đã nén) trả lời từ kiến thức đã học, tuân theo RULES và POLICY ở system prompt, kèm nguồn. Câu ngoài phạm vi thì trả lời "không có thông tin". Lúc trả lời <b>không</b> tra cơ sở dữ liệu vector hay tài liệu (D-01).</p>
+<p>Ứng dụng gửi câu hỏi tiếng Việt tới endpoint. Mô hình (gốc cộng adapter, đã nén) trả lời tự nhiên bằng tiếng Việt từ kiến thức đã học (D-19). Lớp ứng dụng kiểm mã trích dẫn với kho đoạn, áp quy tắc và từ chối câu ngoài phạm vi (D-20). Không đưa tài liệu vào câu hỏi và không dùng cơ sở dữ liệu vector (D-01).</p>
 
 <h2 data-optional>3. Nguyên nhân gốc (Root cause · 5 Whys)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -71,19 +72,22 @@ flowchart LR
   <tr><th>Năng lực (Capability)</th><th>Hiện trạng (As-is)</th><th>Mong muốn (To-be)</th></tr>
   <tr><td>Nạp nhiều định dạng kiến thức</td><td>Không có</td><td>Nạp văn bản, markdown, PDF, bảng/cơ sở dữ liệu</td></tr>
   <tr><td>Gắn nguồn cho từng đoạn</td><td>Không có</td><td>Mỗi đoạn truy được về tệp, trang hoặc mục, dòng hoặc bản ghi</td></tr>
-  <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được</td></tr>
+  <tr><td>Làm sạch và chuẩn hóa dữ liệu</td><td>Không có quy tắc</td><td>Quy tắc làm sạch ghi rõ, kiểm tra được; lọc dữ liệu cá nhân và bỏ trùng lặp trước khi train</td></tr>
   <tr><td>Tạo dữ liệu hỏi-đáp</td><td>Không có</td><td>Cặp hỏi-đáp kèm nguồn, đã duyệt mẫu, đủ biến thể câu hỏi</td></tr>
   <tr><td>Đo mức đúng</td><td>Không đo</td><td>Bộ eval giữ riêng, fact bịa, câu ngoài phạm vi</td></tr>
   <tr><td>Nạp kiến thức vào mô hình</td><td>Mô hình gốc không biết</td><td>Pretrain tiếp và LoRA trên Kaggle bằng công cụ mở</td></tr>
-  <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn</td><td>Trả lời kèm nguồn; bộ kiểm tra tự động đối chiếu lúc đánh giá</td></tr>
-  <tr><td>Không bịa</td><td>Mô hình bịa khi không biết</td><td>Trả lời "không có thông tin" khi ngoài phạm vi, theo POLICY</td></tr>
-  <tr><td>Chạy nhẹ</td><td>Mô hình đầy đủ nặng</td><td>Bản nén INT8 và INT4 đã so chất lượng</td></tr>
+  <tr><td>Chứng minh câu trả lời</td><td>Không có nguồn</td><td>Lớp ứng dụng kiểm mã trích dẫn với kho đoạn lúc chạy; eval đo để theo dõi</td></tr>
+  <tr><td>Không bịa</td><td>Mô hình bịa khi không biết</td><td>Lớp ứng dụng từ chối câu ngoài phạm vi, theo POLICY; eval đo để theo dõi</td></tr>
+  <tr><td>Trả lời bằng tiếng Việt</td><td>Không có</td><td>Hỏi và trả lời tiếng Việt, trả lời tự nhiên như trò chuyện</td></tr>
+  <tr><td>Chạy nhẹ</td><td>Mô hình đầy đủ nặng</td><td>Các mức nén Q8_0, Q4_K_M, Q2_K đã so chất lượng với FP16</td></tr>
   <tr><td>Cắm vào ứng dụng</td><td>Không có endpoint</td><td>Endpoint kiểu OpenAI</td></tr>
+  <tr><td>Hiểu MoE và BitNet</td><td>Không có</td><td>Có báo cáo nghiên cứu; MoE đo thử trên mô hình có sẵn</td></tr>
 </table>
 
 <h2>5. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.2</td><td>2026-12-11</td><td>Theo phân vai (D-20) và chỉ số (D-21): cổng eval chỉ xét chỉ số chính; lớp ứng dụng kiểm trích dẫn và từ chối; thêm lọc dữ liệu cá nhân và bỏ trùng, năng lực tiếng Việt, MoE/BitNet; mức nén Q8_0, Q4_K_M, Q2_K</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 

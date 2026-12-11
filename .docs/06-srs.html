@@ -27,7 +27,7 @@
   <tr><td>Kaggle (notebook và Dataset)</td><td>Chạy train bằng GPU miễn phí, lưu dữ liệu và checkpoint (D-22)</td><td>Dữ liệu train, checkpoint, adapter</td></tr>
   <tr><td>Colab (T4 miễn phí)</td><td>Nơi chạy thêm, ví dụ sinh hỏi-đáp tiếng Việt (D-22, D-23)</td><td>Dữ liệu train, cặp hỏi-đáp</td></tr>
   <tr><td>Hugging Face</td><td>Tải mô hình gốc; lưu adapter ra ngoài phiên Kaggle</td><td>Trọng số mô hình, adapter</td></tr>
-  <tr><td>Unsloth (D-12)</td><td>Chạy pretrain tiếp và LoRA/QLoRA trên Qwen3-4B-Base; sinh hỏi-đáp bằng Qwen3-14B 4-bit (D-23)</td><td>Cấu hình train, dữ liệu train</td></tr>
+  <tr><td>Unsloth (D-12)</td><td>Chạy pretrain tiếp và LoRA/QLoRA trên Qwen3-1.7B-Base (D-27; các số đo hiện có là đo trên 4B); sinh hỏi-đáp bằng Qwen3-14B 4-bit (D-23)</td><td>Cấu hình train, dữ liệu train</td></tr>
   <tr><td>Ollama, tệp GGUF (D-15); vLLM để sau</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI</td><td>Câu hỏi và câu trả lời</td></tr>
   <tr><td>Bảng thử nghiệm Next.js (W-03, D-18)</td><td>Server gọi Ollama, tách và kiểm trích dẫn cho người thử</td><td>Câu hỏi, câu trả lời, đoạn nguồn</td></tr>
   <tr><td>Ứng dụng nội bộ</td><td>Gọi endpoint để hỏi đáp; lớp ứng dụng kiểm trích dẫn và từ chối (D-20)</td><td>Câu hỏi, câu trả lời, trích dẫn nếu có</td></tr>
@@ -89,7 +89,7 @@ stateDiagram-v2
   DaSinhQA --> Loai: FR-09 loại
   DaDuyet --> TrongTrain: FR-12, FR-10 cặp của cách hỏi không giữ riêng
   TrongTrain --> [*]
-  note right of DaDuyet : FR-10 giữ riêng một số cách hỏi (cặp hỏi-đáp) cho eval; đoạn nguồn vẫn vào train (BRL-03)
+  note right of DaDuyet : FR-10 giữ riêng một số cách hỏi (cặp hỏi-đáp) cho eval, đoạn nguồn vẫn vào train (BRL-03)
   Loai --> [*]
   NhayCam --> [*]
   Tho: Thô (Raw)
@@ -155,7 +155,7 @@ stateDiagram-v2
 <h2>4. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: mô hình chỉ nhớ và trả lời tự nhiên, lớp ứng dụng kiểm trích dẫn và từ chối; trích dẫn và từ chối thành chỉ số theo dõi (FR-12, FR-15, FR-16, FR-19, FR-20); hạ FR-07, FR-16 xuống Should; mở rộng FR-17 (so sánh FP16, Q8_0, Q4_K_M, Q2_K) và FR-22 (MoE chỉ nghiên cứu); thêm FR-29 đến FR-31; FR-28 nối BR-10; sửa sơ đồ trạng thái, ma trận quyền, NFR-02</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: mô hình chỉ nhớ và trả lời tự nhiên, lớp ứng dụng kiểm trích dẫn và từ chối; trích dẫn và từ chối thành chỉ số theo dõi (FR-12, FR-15, FR-16, FR-19, FR-20); hạ FR-07, FR-16 xuống Should; mở rộng FR-17 (so sánh FP16, Q8_0, Q4_K_M, Q2_K) và FR-22 (MoE chỉ nghiên cứu); thêm FR-29 đến FR-31; FR-28 nối BR-10; sửa sơ đồ trạng thái, ma trận quyền, NFR-02; mô hình gốc đổi sang Qwen3-1.7B-Base (D-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm FR-28: trả lời tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm FR-27 cho bảng thử nghiệm W-03 (D-16)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm FR-24 → FR-26 cho D-07, D-08, D-09</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

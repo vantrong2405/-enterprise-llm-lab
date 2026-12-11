@@ -16,9 +16,9 @@
 <div class="callout">Dự án này <b>không có giao diện người dùng riêng</b> (xem <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>). Các "màn" dưới đây là những bề mặt đầu ra mà người dùng thật sự nhìn thấy: báo cáo đánh giá, khung trả lời của endpoint, và bảng thử nghiệm cho người thử (D-16).</div>
 <table>
   <tr><th>Mã (ID)</th><th>Màn (Screen)</th><th>Thiết bị (Device)</th><th>Vai trò dùng (Roles)</th><th>FR</th><th>Phác thảo (Sketch)</th></tr>
-  <tr><td><span class="id">W-01</span></td><td>Báo cáo đánh giá (Evaluation report)</td><td>Notebook, máy tính</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-14, FR-15, FR-16, FR-17</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
-  <tr><td><span class="id">W-02</span></td><td>Khung trả lời của endpoint (Endpoint response)</td><td>Ứng dụng nội bộ bất kỳ</td><td>Ứng dụng nội bộ, người dùng cuối</td><td>FR-18, FR-19, FR-20</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
-  <tr><td><span class="id">W-03</span></td><td>Bảng thử nghiệm (Test console)</td><td>Máy tính, trình duyệt</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-18, FR-27</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
+  <tr><td><span class="id">W-01</span></td><td>Báo cáo đánh giá (Evaluation report)</td><td>Notebook, máy tính</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-14, FR-15, FR-16, FR-17, FR-28, FR-30</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
+  <tr><td><span class="id">W-02</span></td><td>Khung trả lời của endpoint (Endpoint response)</td><td>Ứng dụng nội bộ bất kỳ</td><td>Ứng dụng nội bộ, người dùng cuối</td><td>FR-18, FR-19, FR-20, FR-29</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
+  <tr><td><span class="id">W-03</span></td><td>Bảng thử nghiệm (Test console)</td><td>Máy tính, trình duyệt</td><td>Người thực hiện R&amp;D, người giao việc</td><td>FR-18, FR-27, FR-29</td><td><span class="b b-green">Đã vẽ (Done)</span></td></tr>
 </table>
 
 <h2>2. Luồng màn hình (Screen flow)</h2>
@@ -28,7 +28,7 @@
 <pre class="mermaid">
 flowchart LR
   NB(["Notebook: chạy eval"]) -->|xong| W01["W-01 Báo cáo đánh giá"]
-  W01 -->|đạt ngưỡng| EP(["Mở endpoint"])
+  W01 -->|chỉ số chính đạt| EP(["Mở endpoint"])
   W01 -->|chưa đạt| NB2(["Sửa dữ liệu, train lại"])
   W03["W-03 Bảng thử nghiệm"] -->|gửi câu hỏi| EP
   EP --> W02["W-02 Khung trả lời"]
@@ -42,33 +42,38 @@ flowchart LR
 <div class="grid md:grid-cols-2 gap-6 mb-6 items-start">
 <pre class="code">Báo cáo đánh giá — lần chạy RUN-007            (1)
 
-                       Mô hình gốc   Đã train   Ngưỡng
-(2) Đúng (trong phạm vi)    __ %        __ %    BRL-04
+CHỈ SỐ CHÍNH (chặn, D-21)  Mô hình gốc   Đã train   Ngưỡng
+(2) Đúng, cách hỏi mới      __ %        __ %    BRL-04
 (3) Fact bịa đúng           __ %        __ %    BRL-07
+(9) Trả lời tiếng Việt      __ %        __ %    BRL-15
+(10) Trò chuyện (50 câu)    __ /50      __ /50  BRL-16
+THEO DÕI (không chặn)
 (4) Từ chối đúng (ngoài)    __ %        __ %    BRL-06
 (5) Nguồn kiểm chứng được   __ %        __ %    BRL-05
 (6) Bịa (ngoài nguồn)       __ %        __ %    BRL-06
 (7) Từ chối nhầm (trong)    __ %        __ %    BRL-06
-(8) Bản nén INT8 / INT4     chênh __ / __ điểm  BRL-08
+(8) Nén Q8_0/Q4_K_M/Q2_K    chênh __/__/__ điểm so FP16  BRL-08
 Kèm: số câu mỗi dòng và khoảng tin cậy (BRL-13)</pre>
   <div>
     <table>
       <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
       <tr><td>1</td><td>Mã lần chạy</td><td>Trỏ về sổ chạy (FR-21)</td></tr>
-      <tr><td>2</td><td>Tỷ lệ đúng</td><td>BRL-04; cột mô hình gốc từ FR-14</td></tr>
-      <tr><td>3</td><td>Fact bịa</td><td>BRL-07</td></tr>
-      <tr><td>4</td><td>Từ chối ngoài phạm vi</td><td>BRL-06</td></tr>
-      <tr><td>5</td><td>Nguồn kiểm chứng được</td><td>BRL-05; FR-16</td></tr>
-      <tr><td>6</td><td>Bịa</td><td>BRL-06</td></tr>
-      <tr><td>7</td><td>Từ chối nhầm</td><td>BRL-06</td></tr>
-      <tr><td>8</td><td>Bản nén</td><td>BRL-08; FR-17</td></tr>
+      <tr><td>2</td><td>Tỷ lệ đúng trên cách hỏi mới (giữ riêng) về Handbook</td><td>Chỉ số chính, BRL-04 (đề xuất từ 70%, chờ Q-03); cột mô hình gốc từ FR-14</td></tr>
+      <tr><td>3</td><td>Fact bịa</td><td>Chỉ số chính, BRL-07</td></tr>
+      <tr><td>4</td><td>Từ chối ngoài phạm vi</td><td>Theo dõi, BRL-06 (D-21)</td></tr>
+      <tr><td>5</td><td>Nguồn kiểm chứng được</td><td>Theo dõi, BRL-05; FR-16</td></tr>
+      <tr><td>6</td><td>Bịa</td><td>Theo dõi, BRL-06</td></tr>
+      <tr><td>7</td><td>Từ chối nhầm</td><td>Theo dõi, BRL-06</td></tr>
+      <tr><td>8</td><td>Bản nén</td><td>BRL-08; FR-17, D-25</td></tr>
+      <tr><td>9</td><td>Tỷ lệ trả lời bằng tiếng Việt</td><td>Chỉ số chính, BRL-15 (từ 95%); FR-28</td></tr>
+      <tr><td>10</td><td>Phép thử trò chuyện</td><td>Chỉ số chính, BRL-16; FR-30</td></tr>
     </table>
     <h3>Trạng thái màn (Screen states)</h3>
     <table>
       <tr><th>Trạng thái (State)</th><th>Khi nào (When)</th><th>Hiển thị gì (Shows)</th></tr>
       <tr><td>Đang chạy (Running)</td><td>Eval chưa xong</td><td>Tiến độ theo số câu</td></tr>
-      <tr><td>Đạt (Pass)</td><td>Mọi chỉ số đạt ngưỡng</td><td>Từng dòng đánh dấu đạt</td></tr>
-      <tr><td>Chưa đạt (Fail)</td><td>Có chỉ số dưới ngưỡng</td><td>Dòng không đạt được tô nổi, kèm số câu sai và đường dẫn tới danh sách câu sai</td></tr>
+      <tr><td>Đạt (Pass)</td><td>Mọi chỉ số chính đạt ngưỡng</td><td>Từng dòng chính đánh dấu đạt; dòng theo dõi chỉ ghi số</td></tr>
+      <tr><td>Chưa đạt (Fail)</td><td>Có chỉ số chính dưới ngưỡng</td><td>Dòng không đạt được tô nổi, kèm số câu sai và đường dẫn tới danh sách câu sai</td></tr>
       <tr><td>Lỗi (Error)</td><td>Không đọc được kho đoạn</td><td>Nói rõ tệp nào thiếu</td></tr>
     </table>
   </div>
@@ -78,26 +83,25 @@ Kèm: số câu mỗi dòng và khoảng tin cậy (BRL-13)</pre>
 <div class="grid md:grid-cols-2 gap-6 mb-6 items-start">
 <pre class="code">Hỏi:  Nhân viên có bao nhiêu ngày phép?
 
-Đáp:  (1) 17 ngày phép mỗi năm.
-Nguồn: (2) policy.pdf, trang 3
+Đáp:  (1) Nhân viên có 17 ngày phép mỗi năm (2) [pdf:policy#p3].
 
 Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
 
 Đáp:  (3) Tôi không có thông tin về câu hỏi này.</pre>
   <table>
     <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
-    <tr><td>1</td><td>Câu trả lời</td><td>Do mô hình sinh từ kiến thức đã học (BRL-01)</td></tr>
-    <tr><td>2</td><td>Nguồn</td><td>Tệp và trang, mục hoặc khóa bản ghi (BRL-02). Định dạng cố định để bộ kiểm tra đọc được</td></tr>
-    <tr><td>3</td><td>Từ chối</td><td>Khi ngoài phạm vi, theo POLICY (FR-19); không đưa con số hay nguồn</td></tr>
+    <tr><td>1</td><td>Câu trả lời</td><td>Do mô hình sinh tự nhiên bằng tiếng Việt từ kiến thức đã học (BRL-01, D-19, D-20)</td></tr>
+    <tr><td>2</td><td>Trích dẫn (nếu có)</td><td>Định dạng cố định [type:doc_id#loc] (BRL-14, D-14); lớp ứng dụng kiểm mã có trong kho đoạn (FR-29)</td></tr>
+    <tr><td>3</td><td>Từ chối</td><td>Lớp ứng dụng từ chối khi ngoài phạm vi theo POLICY (FR-29, D-20); không đưa con số hay nguồn</td></tr>
   </table>
 </div>
 
 <h2>5. W-03 Bảng thử nghiệm (Test console)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Công cụ cho người thử, <b>không phải giao diện cho người dùng cuối</b> (D-16). Trang web chạy cục bộ, gọi endpoint kiểu OpenAI. Kiểu trích dẫn theo NotebookLM: số nhỏ đặt ngay tại câu mô hình nói, rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc. Bảng chỉ hiển thị và tra kho để người thử đối chiếu; không đưa tài liệu cho mô hình (D-01, D-10). <b>Mockup bấm thử được:</b> <span class="mono">mockups/w03-test-console/notebook-style/index.html</span> (dữ liệu mẫu giả).</p>
+  <p>Công cụ cho người thử, <b>không phải giao diện cho người dùng cuối</b> (D-16). App Next.js chạy cục bộ; server của app gọi Ollama qua endpoint kiểu OpenAI, tách và kiểm trích dẫn (D-18). Kiểu trích dẫn theo NotebookLM: số nhỏ đặt ngay tại câu mô hình nói, rê chuột ra thẻ nguồn, bấm thì panel bên phải hiện đoạn gốc. Bảng chỉ hiển thị và tra kho để người thử đối chiếu; không đưa tài liệu cho mô hình (D-01, D-10). <b>Mockup bấm thử được:</b> <span class="mono">../mockups/w03-test-console/notebook-style/index.html</span> (dữ liệu mẫu giả); bản chạy thật ở thư mục <span class="mono">app/</span> (D-18).</p>
 </div>
 <pre class="code">+---------------------------------------------------------------------------+
-| Bảng thử nghiệm  (1) ● localhost:11434   (2) [INT4 v]  [ ] (3) So sánh gốc  |
+| Bảng thử nghiệm  (1) ● localhost:11434   (2) [Q4 v]  [ ] (3) So sánh gốc  |
 |                                                    [Ngắt thử] (4)[Bộ thử nhanh]|
 +------------+--------------------------------------------+------------------+
 | (5) KHO    |  (7) HỘI THOẠI                             | (9) ĐOẠN NGUỒN   |
@@ -115,7 +119,7 @@ Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
 <table>
   <tr><th>#</th><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th></tr>
   <tr><td>1</td><td>Địa chỉ endpoint và trạng thái nối</td><td>Mặc định máy cục bộ; báo rõ khi không nối được</td></tr>
-  <tr><td>2</td><td>Chọn mô hình</td><td>Gốc, đã train INT4, INT8 (FR-17)</td></tr>
+  <tr><td>2</td><td>Chọn mô hình</td><td>Gốc, đã train Q4_K_M, Q8_0 (FR-17)</td></tr>
   <tr><td>3</td><td>So sánh với gốc</td><td>Bật thì mỗi câu hỏi hiện hai cột: mô hình gốc và mô hình đã train</td></tr>
   <tr><td>4</td><td>Chạy bộ thử nhanh</td><td>Mở ngăn bên với khoảng 10 câu, đạt hoặc trượt từng câu. Một câu trượt chưa kết luận mô hình tệ; đạt hay không dựa vào tỷ lệ ở W-01 (BRL-13)</td></tr>
   <tr><td>5</td><td>Kho nguồn</td><td>Danh sách tệp trong kho đoạn theo 4 dạng, để người thử biết mô hình đã học từ đâu</td></tr>
@@ -127,25 +131,27 @@ Hỏi:  Giá cổ phiếu hôm nay là bao nhiêu?
 <h3>Trạng thái màn (Screen states)</h3>
 <table>
   <tr><th>Trạng thái (State)</th><th>Khi nào (When)</th><th>Hiển thị gì (Shows)</th></tr>
-  <tr><td>Chưa nối (Disconnected)</td><td>Endpoint không phản hồi</td><td>Thông báo kèm địa chỉ, nhắc kiểm tra Ollama và CORS; nút nối lại</td></tr>
+  <tr><td>Chưa nối (Disconnected)</td><td>Endpoint không phản hồi</td><td>Thông báo kèm địa chỉ, nhắc kiểm tra Ollama đang chạy; nút nối lại</td></tr>
   <tr><td>Đang trả lời (Loading)</td><td>Mô hình đang sinh</td><td>Chỉ báo "Đang trả lời…" trên câu hỏi đó</td></tr>
-  <tr><td>Không có trích dẫn (No citation)</td><td>Câu ngoài phạm vi, mô hình từ chối</td><td>Panel phải ghi "không có trích dẫn, đúng hành vi mong đợi"</td></tr>
-  <tr><td>Trích dẫn không có trong kho (Citation not found)</td><td>Trích dẫn không khớp đoạn nào</td><td>Số tô đỏ; thẻ đỏ ở panel phải, tính là nguồn không kiểm chứng được (BRL-05)</td></tr>
+  <tr><td>Không có trích dẫn (No citation)</td><td>Câu trả lời tự nhiên không trích dẫn, hoặc câu bị từ chối</td><td>Panel phải ghi "không có trích dẫn"; không tính là lỗi (D-20)</td></tr>
+  <tr><td>Trích dẫn không có trong kho (Citation not found)</td><td>Trích dẫn không khớp đoạn nào</td><td>Số tô đỏ; thẻ đỏ ở panel phải, ghi vào chỉ số theo dõi nguồn không kiểm chứng được (BRL-05)</td></tr>
   <tr><td>Thiếu kho đoạn (No chunk store)</td><td>Không nạp được <span class="mono">chunks.jsonl</span></td><td>Vẫn chat được; số trích dẫn không tra được và báo vì sao</td></tr>
 </table>
 
 <h2>6. Quy tắc thiết kế áp dụng (Design rules applied)</h2>
 <table>
   <tr><th>Quy tắc (Rule)</th><th>Áp dụng ở (Where)</th></tr>
-  <tr><td>Mọi câu trả lời có phần nguồn hoặc câu "không có thông tin"</td><td>W-02</td></tr>
+  <tr><td>Câu trả lời tự nhiên; nếu có trích dẫn thì đúng định dạng [type:doc_id#loc] và lớp ứng dụng kiểm (D-20)</td><td>W-02, W-03</td></tr>
   <tr><td>Số liệu luôn đặt cạnh ngưỡng và cạnh điểm mô hình gốc</td><td>W-01</td></tr>
+  <tr><td>Tách rõ chỉ số chính (chặn) và chỉ số theo dõi (không chặn) (D-21)</td><td>W-01</td></tr>
   <tr><td>Định dạng nguồn cố định để máy đọc được</td><td>W-02</td></tr>
-  <tr><td>Chỉ số không đạt được tô nổi và dẫn tới danh sách câu sai</td><td>W-01</td></tr>
+  <tr><td>Chỉ số chính không đạt được tô nổi và dẫn tới danh sách câu sai</td><td>W-01</td></tr>
 </table>
 
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Theo D-18, D-20, D-21, D-25: W-01 tách chỉ số chính và theo dõi, thêm tiếng Việt và phép thử trò chuyện, nén theo Q8_0, Q4_K_M, Q2_K; W-02 trích dẫn theo D-14, lớp ứng dụng từ chối; W-03 là app Next.js, bỏ nhắc CORS, sửa trạng thái không có trích dẫn, sửa đường dẫn mockup</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Vẽ W-03 Bảng thử nghiệm (D-16)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: thêm từ chối nhầm, ngưỡng trỏ về BRL</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: 3 bề mặt đầu ra, phác thảo W-01 và W-02. Các con số trong phác thảo là chỗ trống, điền khi có kết quả</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

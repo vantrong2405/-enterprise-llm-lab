@@ -15,7 +15,7 @@
 </div>
 <table>
   <tr><th>Ưu tiên (Priority)</th><th>Yêu cầu (Requirement)</th><th>Vì sao đứng đầu (Why first)</th></tr>
-  <tr><td>1</td><td>FR-16</td><td>Không kiểm chứng được nguồn thì câu trả lời không dùng được, đúng điều dự án muốn chứng minh</td></tr>
+  <tr><td>1</td><td>BRL-04, BRL-15, BRL-16 (D-21)</td><td>Chỉ số chính: mô hình nhớ đúng kiến thức Handbook khi hỏi bằng cách hỏi mới, trả lời tiếng Việt và trò chuyện tự nhiên. Kiểm chứng nguồn (FR-16) là chỉ số theo dõi, do lớp ứng dụng đảm nhiệm (D-20)</td></tr>
   <tr><td>2</td><td>NFR-03</td><td>Truy vết cặp hỏi-đáp về đoạn nguồn là nền cho mọi kiểm chứng</td></tr>
   <tr><td>3</td><td>NFR-01</td><td>Kết quả không tái lập được thì không chứng minh được gì</td></tr>
   <tr><td>4</td><td>NFR-02</td><td>Giới hạn GPU và phiên Kaggle quyết định cỡ mô hình và cách train</td></tr>
@@ -42,21 +42,23 @@ flowchart LR
 </div>
 <table>
   <tr><th>Khối (Container)</th><th>Công nghệ (Technology)</th><th>Trách nhiệm (Responsibility)</th></tr>
-  <tr><td>Notebook chuẩn bị dữ liệu</td><td>Python trên Kaggle; bộ nạp theo định dạng (ứng viên: thư viện đọc PDF, markdown, CSV/SQLite), chốt ở 14 (D-12 → D-15)</td><td>Nạp, gắn nguồn, làm sạch, sinh hỏi-đáp, tách eval (FR-01 đến FR-10)</td></tr>
-  <tr><td>Notebook train</td><td>Unsloth, Axolotl, LLaMA-Factory hoặc TRL; chốt ở 14 (D-12 → D-15)</td><td>Pretrain tiếp và LoRA/QLoRA (FR-11, FR-12), lưu checkpoint (FR-13)</td></tr>
+  <tr><td>Notebook chuẩn bị dữ liệu</td><td>Python trên Kaggle và Colab (D-22); bộ nạp theo định dạng (thư viện đọc PDF, markdown, CSV/SQLite, chi tiết ở 14); sinh hỏi-đáp bằng Qwen3-14B 4-bit qua Unsloth: tiếng Anh trên Kaggle, tiếng Việt trên Colab, 477 đoạn dùng được (D-23)</td><td>Nạp, gắn nguồn, làm sạch, sinh hỏi-đáp, tách eval (FR-01 đến FR-10); che PII và loại trùng (FR-31, chưa làm)</td></tr>
+  <tr><td>Notebook train</td><td>Unsloth 1 GPU T4 (D-12) trên Qwen3-1.7B-Base (D-27; trước đó Qwen3-4B-Base, các số đo hiện có là đo trên 4B)</td><td>Pretrain tiếp và LoRA/QLoRA (FR-11, FR-12, FR-24), lưu checkpoint (FR-13)</td></tr>
   <tr><td>Kho dữ liệu và mô hình</td><td>Kaggle Dataset, Hugging Face</td><td>Giữ kho đoạn, tập train, bộ eval, adapter ngoài phiên (BRL-10)</td></tr>
-  <tr><td>Bộ đánh giá và kiểm tra nguồn</td><td>Python</td><td>Chạy eval, kiểm tra nguồn, lập báo cáo (FR-14 đến FR-16)</td></tr>
-  <tr><td>Dịch vụ phục vụ</td><td>Ollama (chỉ chạy GGUF) hoặc vLLM; chốt ở 14 (D-12 → D-15)</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19)</td></tr>
-  <tr><td>Bảng thử nghiệm</td><td>Trang web tĩnh cục bộ (HTML và JavaScript), gọi endpoint; nạp <span class="mono">chunks.jsonl</span> để tra trích dẫn</td><td>Công cụ cho người thử: hỏi, so với mô hình gốc, chạy bộ thử nhanh, đối chiếu trích dẫn (FR-27, D-16)</td></tr>
+  <tr><td>Bộ đánh giá và kiểm tra nguồn</td><td>Python</td><td>Chạy eval, phép thử trò chuyện, kiểm tra nguồn, RAG baseline, lập báo cáo (FR-14 đến FR-16, FR-25, FR-28, FR-30)</td></tr>
+  <tr><td>Dịch vụ phục vụ</td><td>Ollama chạy tệp GGUF (định dạng tệp mô hình cho Ollama), D-15; vLLM để sau</td><td>Phục vụ mô hình qua endpoint kiểu OpenAI, gắn system prompt (FR-18, FR-19); xuất các mức nén để so sánh (FR-17, D-25)</td></tr>
+  <tr><td>Bảng thử nghiệm</td><td>App Next.js chạy cục bộ (giao diện và API cùng dự án); server gọi Ollama, tách và kiểm tra trích dẫn với <span class="mono">chunks.jsonl</span> (D-18)</td><td>Công cụ cho người thử: hỏi, so với mô hình gốc, chạy bộ thử nhanh, đối chiếu trích dẫn (FR-27, D-16)</td></tr>
+  <tr><td>Lớp ứng dụng</td><td>Phía ứng dụng nội bộ; cùng quy tắc tách và kiểm trích dẫn như server của bảng thử nghiệm</td><td>Kiểm trích dẫn với kho đoạn, từ chối câu ngoài phạm vi, áp quy tắc (FR-29, D-20)</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
 <table>
   <tr><th>Nhu cầu (Need)</th><th>Cách làm (Approach)</th><th>Căn cứ (Basis)</th></tr>
-  <tr><td>Train không tốn tiền GPU</td><td>Dùng Kaggle; LoRA/QLoRA trên mô hình không quá 8 tỷ tham số, bắt đầu từ cỡ 3B</td><td>D-03, D-04, BRL-09</td></tr>
+  <tr><td>Train không tốn tiền GPU</td><td>Dùng Kaggle, thêm Colab T4; mỗi người một tài khoản Kaggle, tối đa 2 phiên GPU đồng thời (D-22). LoRA/QLoRA trên Qwen3-1.7B-Base (D-27). Train nhanh hơn và GGUF Q4 khoảng 1,1 GB là ước tính, chưa đo; các số đo hiện có là đo trên 4B</td><td>D-03, D-04, D-22, D-27, BRL-09</td></tr>
   <tr><td>Phiên Kaggle hết thì mất file</td><td>Lưu checkpoint và adapter ra Kaggle Dataset hoặc Hugging Face sau mỗi giai đoạn</td><td>BRL-10, FR-13</td></tr>
-  <tr><td>Điểm eval không bị cao giả</td><td>Tách bộ eval theo mã đoạn nguồn trước khi sinh biến thể; kiểm tra không đoạn nào ở cả hai tập</td><td>FR-10</td></tr>
-  <tr><td>Chứng minh nguồn mà không dùng RAG</td><td>Mô hình học trích nguồn; một bộ kiểm tra riêng tra nguồn trong kho tài liệu, chỉ chạy lúc đánh giá</td><td>D-01, BRL-01, FR-16</td></tr>
+  <tr><td>Điểm eval không bị cao giả</td><td>Tách bộ eval theo nhóm cách hỏi (paraphrase_group); mọi đoạn nguồn vẫn vào train; kiểm tra không cách hỏi nào ở cả hai tập</td><td>FR-10, BRL-03</td></tr>
+  <tr><td>Chứng minh nguồn mà không dùng RAG</td><td>Mô hình chỉ nhớ kiến thức và trả lời tự nhiên; lớp ứng dụng kiểm mã trích dẫn với kho đoạn sau khi mô hình trả lời, không đưa tài liệu vào câu hỏi; bộ kiểm tra nguồn ở bước đánh giá cho tỷ lệ theo dõi</td><td>D-01, D-20, D-21, BRL-01, FR-16, FR-29</td></tr>
+  <tr><td>Chọn cấu hình train</td><td>Chọn theo đường cong số lần thấy fact và thí nghiệm tách biến, không chạy train 2 (D-24); kết quả ở 14 · 7d</td><td>D-24</td></tr>
   <tr><td>Dữ liệu nhiều định dạng</td><td>Mỗi định dạng một bộ nạp, cùng cho ra định dạng đoạn chung gồm văn bản và vị trí nguồn</td><td>FR-01, FR-02, FR-03</td></tr>
   <tr><td>Chạy lại được</td><td>Ghi dữ liệu vào, tham số, phiên bản công cụ và kết quả cho từng lần chạy</td><td>FR-21, NFR-01</td></tr>
 </table>
@@ -64,12 +66,13 @@ flowchart LR
 <h2 data-optional>5. Khối chức năng (Building blocks)</h2>
 <table>
   <tr><th>Khối (Module)</th><th>Yêu cầu (Requirements)</th></tr>
-  <tr><td>Nạp và làm sạch dữ liệu</td><td>FR-01 → FR-05</td></tr>
-  <tr><td>Hỏi-đáp và bộ eval</td><td>FR-06 → FR-10</td></tr>
-  <tr><td>Train</td><td>FR-11 → FR-13</td></tr>
-  <tr><td>Đánh giá và kiểm tra nguồn</td><td>FR-14 → FR-16</td></tr>
+  <tr><td>Nạp và làm sạch dữ liệu</td><td>FR-01 → FR-05, FR-31</td></tr>
+  <tr><td>Hỏi-đáp và bộ eval</td><td>FR-06 → FR-10, FR-23</td></tr>
+  <tr><td>Train</td><td>FR-11 → FR-13, FR-24</td></tr>
+  <tr><td>Đánh giá và kiểm tra nguồn</td><td>FR-14 → FR-16, FR-25, FR-28, FR-30</td></tr>
   <tr><td>Nén và phục vụ</td><td>FR-17 → FR-20</td></tr>
-  <tr><td>Ghi chép và nghiên cứu</td><td>FR-21, FR-22</td></tr>
+  <tr><td>Lớp ứng dụng và bảng thử nghiệm</td><td>FR-27, FR-29</td></tr>
+  <tr><td>Ghi chép và nghiên cứu</td><td>FR-21, FR-22, FR-26</td></tr>
 </table>
 
 <h2>6. Luồng chạy (Runtime view)</h2>
@@ -89,7 +92,7 @@ sequenceDiagram
   NB->>K: Tra nguồn mô hình trích
   K-->>NB: Đoạn nguồn hoặc không tìm thấy
   NB->>NB: Đối chiếu đoạn với câu trả lời
-  NB-->>TH: Tỷ lệ đúng, nguồn kiểm chứng được, từ chối, bịa
+  NB-->>TH: Chỉ số chính (đúng, tiếng Việt, trò chuyện) và theo dõi (nguồn, từ chối, bịa)
 </pre>
 
 <h2 data-optional>7. Khái niệm xuyên suốt (Cross-cutting concepts)</h2>
@@ -148,7 +151,8 @@ erDiagram
   <tr><td class="mono">id</td><td>Chuỗi</td><td>Có</td><td>Khóa chính</td><td>Mã cặp</td><td>qa-00042</td><td>Không</td></tr>
   <tr><td class="mono">chunk_id</td><td>Mã</td><td>Có, trừ câu ngoài phạm vi</td><td>Tham chiếu CHUNK.id; mất nguồn thì bị loại (FR-06)</td><td>Đoạn nguồn</td><td>policy-pdf-p3-01</td><td>Không</td></tr>
   <tr><td class="mono">question</td><td>Văn bản</td><td>Có</td><td></td><td>Câu hỏi</td><td>Nhân viên có bao nhiêu ngày phép?</td><td>Không</td></tr>
-  <tr><td class="mono">answer</td><td>Văn bản</td><td>Có</td><td>Kèm nguồn, hoặc "không có thông tin" nếu ngoài phạm vi</td><td>Câu trả lời mẫu</td><td>17 ngày. Nguồn: policy.pdf, trang 3</td><td>Không</td></tr>
+  <tr><td class="mono">answer</td><td>Văn bản</td><td>Có</td><td>Trả lời tự nhiên, trích dẫn theo BRL-14 khi có; "không có thông tin" nếu ngoài phạm vi</td><td>Câu trả lời mẫu</td><td>Nhân viên có 17 ngày phép mỗi năm [pdf:policy#p3]</td><td>Không</td></tr>
+  <tr><td class="mono">lang</td><td>Liệt kê</td><td>Có</td><td>vi · en; đo riêng câu tiếng Việt (BRL-15, D-19)</td><td>Ngôn ngữ câu hỏi</td><td>vi</td><td>Không</td></tr>
   <tr><td class="mono">kind</td><td>Liệt kê</td><td>Có</td><td>Trong phạm vi · Ngoài phạm vi · Fact bịa</td><td>Loại cặp</td><td>Trong phạm vi</td><td>Không</td></tr>
   <tr><td class="mono">paraphrase_group</td><td>Mã</td><td>Có</td><td>Các cách hỏi cùng một thông tin chung nhóm; một số cách hỏi của nhóm được giữ cho eval (BRL-03)</td><td>Nhóm biến thể</td><td>g-017</td><td>Không</td></tr>
   <tr><td class="mono">review</td><td>Liệt kê</td><td>Có</td><td>Chưa duyệt · Chấp nhận · Loại (BRL-12)</td><td>Kết quả duyệt</td><td>Chấp nhận</td><td>Không</td></tr>
@@ -161,11 +165,12 @@ erDiagram
 </div>
 <table>
   <tr><th>Rủi ro (Risk)</th><th>Ảnh hưởng (Impact)</th><th>Hướng xử lý (Mitigation)</th></tr>
-  <tr><td>Mô hình trích nguồn sai định dạng, bộ kiểm tra không đọc được</td><td>Tỷ lệ nguồn kiểm chứng được thấp giả</td><td>Cố định định dạng trích nguồn trong dữ liệu train và trong RULES (FR-19)</td></tr>
-  <tr><td>Hạn mức GPU theo tuần hết giữa vòng thử</td><td>Chậm tiến độ</td><td>Chọn mô hình 3B trước; ghi mỗi lần chạy để không chạy lặp (FR-21)</td></tr>
-  <tr><td>Công cụ nén không hỗ trợ kiến trúc mô hình đã chọn</td><td>Không có bản INT4</td><td>Thử công cụ khác (GPTQ, AWQ cho 4-bit; GGUF Q8_0, Q4_K_M cho Ollama); giữ INT8 (UC-05.AF.1, UC-05.EX.1)</td></tr>
+  <tr><td>Mô hình trích nguồn sai định dạng, bộ kiểm tra không đọc được</td><td>Tỷ lệ nguồn kiểm chứng được (chỉ số theo dõi) thấp giả</td><td>Cố định định dạng trích nguồn trong dữ liệu train và trong RULES (FR-23, FR-19)</td></tr>
+  <tr><td>Hạn mức GPU theo tuần (chưa kiểm) hết giữa vòng thử</td><td>Chậm tiến độ</td><td>Dùng mô hình nhỏ hơn (D-27), chạy thêm trên Colab (D-22); ghi mỗi lần chạy để không chạy lặp (FR-21)</td></tr>
+  <tr><td>Công cụ nén không hỗ trợ kiến trúc mô hình đã chọn</td><td>Thiếu một mức trong bảng so sánh</td><td>GGUF Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit), Q2_K (khoảng 2 bit) cho Ollama (D-15, D-25); GPTQ, AWQ (cách nén 4-bit cho vLLM) để sau; giữ Q8_0 (UC-05.AF.1, UC-05.EX.1)</td></tr>
+  <tr><td>Kết quả train hiện có chưa đủ để kết luận</td><td>Chọn sai cấu hình hoặc hứa quá mức</td><td>Đo trên 4B: train 1 đúng 12% (dưới mức đoán mò 16,4%); thí nghiệm tách biến E1 11,7% (bộ tối ưu như train 1, 16 bước), E2 85,8% (thêm văn bản Handbook, nhiều bước), E4 60,8% (khoảng 26 lần thấy), E3b 10,0% (Handbook, ít bước, khoảng 26 lần thấy; đối chứng cách hỏi đã train 12%); E3, E5, E6 chưa có. Một hạt giống, chỉ trên fact bịa theo mẫu, chưa đo kiến thức Handbook thật. Không giả định kết quả chuyển sang 1.7B (D-27); đo lại trên 1.7B trước khi kết luận (14 · 7d)</td></tr>
   <tr><td>Chưa có số liệu độ trễ phục vụ</td><td>Chưa biết có đủ nhanh cho ứng dụng</td><td>Đo ở NFR-06 sau khi có bản nén</td></tr>
-  <tr><td>Kho dữ liệu dạng bảng: mô hình nhớ kém số liệu theo dòng và không tổng hợp được</td><td>Trả lời sai số liệu hoặc câu hỏi đếm, tính tổng</td><td>Chỉ dùng bảng cho sự thật từng dòng; phép tổng hợp để ngoài phạm vi; hỏi người giao việc nguồn thật (Q-10)</td></tr>
+  <tr><td>Kho dữ liệu dạng bảng: có thể mô hình nhớ kém số liệu theo dòng và không tổng hợp được (chưa đo)</td><td>Trả lời sai số liệu hoặc câu hỏi đếm, tính tổng</td><td>Chỉ dùng bảng cho sự thật từng dòng; phép tổng hợp để ngoài phạm vi; hỏi người giao việc nguồn thật (Q-10)</td></tr>
   <tr><td>Mô hình gốc đã biết dữ liệu mẫu</td><td>Điểm cao mà không do training</td><td>Đo mô hình gốc trước (FR-14); fact bịa là bằng chứng chính (BRL-07)</td></tr>
   <tr><td>T4 không hỗ trợ BF16 gốc</td><td>Chọn sai độ chính xác khi train</td><td>Dùng FP16 hoặc 4-bit; kiểm lại khi bắt đầu</td></tr>
 </table>
@@ -173,6 +178,7 @@ erDiagram
 <h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.3</td><td>2026-12-11</td><td>Theo D-20 đến D-27: chỉ số chính đứng đầu mục 1; công nghệ đã chốt (Unsloth, Ollama GGUF, app Next.js); mô hình gốc Qwen3-1.7B-Base, số đo hiện có ghi rõ đo trên 4B; thêm khối lớp ứng dụng; sửa cách tách eval theo nhóm cách hỏi; thêm FR-23 đến FR-31 vào khối chức năng; thêm trường lang; rủi ro nén và kết quả thí nghiệm tách biến</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: bỏ tách đoạn eval khỏi CHUNK, thêm quan hệ pretrain và eval, thêm rủi ro</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu. Công nghệ ghi dạng ứng viên, chốt khi bắt đầu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>

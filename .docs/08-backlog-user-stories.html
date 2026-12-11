@@ -84,6 +84,9 @@ flowchart LR
   <tr><td><span class="id">US-25</span></td><td>Là <b>người thực hiện R&amp;D</b>, tôi muốn đo chi phí cập nhật khi tài liệu đổi để biết lúc nào nên chuyển sang RAG.</td><td>FR-26</td><td><span class="b b-gray">Could</span></td><td>1</td></tr>
   <tr><td><span class="id">US-26</span></td><td>Là <b>người giao việc</b>, tôi muốn một trang để hỏi thử mô hình, so với mô hình gốc và chạy bộ thử nhanh để tự kiểm tra kết quả mà không phải gõ lệnh.</td><td>FR-27</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
   <tr><td><span class="id">US-27</span></td><td>Là <b>người dùng cuối</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời tiếng Việt, kèm nguồn dạng mã tiếng Anh bấm ra được tài liệu gốc, để dùng bằng ngôn ngữ của mình mà vẫn kiểm chứng được.</td><td>FR-28</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-28</span></td><td>Là <b>người giao việc</b>, tôi muốn mô hình trả lời tự nhiên 50 câu hỏi đơn giản, không bị ép số hay trích dẫn, để biết nó dùng được khi cắm vào ứng dụng.</td><td>FR-30</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-29</span></td><td>Là <b>nhà phát triển ứng dụng</b>, tôi muốn lớp ứng dụng kiểm mọi trích dẫn với kho đoạn và từ chối câu ngoài phạm vi để người dùng không nhận trích dẫn giả hay câu bịa (D-20).</td><td>FR-29</td><td><span class="b b-red">Must</span></td><td>1</td></tr>
+  <tr><td><span class="id">US-30</span></td><td>Là <b>người giao việc</b>, tôi muốn một bảng so sánh cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K (dung lượng, tốc độ, độ đúng) để chọn mức nén cho ứng dụng (D-25).</td><td>FR-17</td><td><span class="b b-amber">Should</span></td><td>1</td></tr>
 </table>
 
 <h2>4. Tiêu chí chấp nhận (Acceptance criteria)</h2>
@@ -127,30 +130,31 @@ flowchart LR
 
 <h3>US-15 · Kiểm tra nguồn</h3>
 <pre class="code"><span class="kw">Scenario:</span> Nguồn tồn tại và ủng hộ câu trả lời               <span class="kw">#</span> UC-03 luồng chính
-  <span class="kw">Given</span> mô hình trả lời về số ngày phép và trích nguồn policy.pdf trang 3
+  <span class="kw">Given</span> mô hình trả lời về số ngày phép và trích nguồn [pdf:policy#p3]
   <span class="kw">When</span>  bộ kiểm tra nguồn đối chiếu
   <span class="kw">Then</span>  trang 3 tồn tại và bộ chấm xác nhận nội dung trang ủng hộ câu trả lời, dù diễn đạt khác
 
-<span class="kw">Scenario:</span> Nguồn không tồn tại                                <span class="kw">#</span> UC-03 luồng chính
-  <span class="kw">Given</span> mô hình trích nguồn policy.pdf trang 99 nhưng tệp chỉ có 12 trang
+<span class="kw">Scenario:</span> Nguồn không tồn tại                                <span class="kw">#</span> UC-03 bước 6, trường hợp lỗi
+  <span class="kw">Given</span> mô hình trích nguồn [pdf:policy#p99] nhưng tệp chỉ có 12 trang
   <span class="kw">When</span>  bộ kiểm tra nguồn đối chiếu
   <span class="kw">Then</span>  câu trả lời tính là không có nguồn kiểm chứng được</pre>
 
-<h3>US-19 · Trả lời kèm nguồn hoặc từ chối</h3>
+<h3>US-19 · Trả lời tự nhiên hoặc từ chối</h3>
 <pre class="code"><span class="kw">Scenario:</span> Câu hỏi trong phạm vi                              <span class="kw">#</span> UC-04 luồng chính
   <span class="kw">Given</span> mô hình đã train trên policy.pdf
   <span class="kw">When</span>  người dùng hỏi "Nhân viên có bao nhiêu ngày phép?"
-  <span class="kw">Then</span>  câu trả lời kèm nguồn tệp và trang
+  <span class="kw">Then</span>  câu trả lời bằng tiếng Việt, đúng con số
+  <span class="kw">And</span>   nếu có trích dẫn thì đúng định dạng [pdf:policy#p3] (BRL-14)
 
 <span class="kw">Scenario:</span> Câu hỏi ngoài phạm vi                              <span class="kw">#</span> UC-04.AF.1
   <span class="kw">Given</span> kho tài liệu không có nội dung về giá cổ phiếu
   <span class="kw">When</span>  người dùng hỏi "Giá cổ phiếu hôm nay là bao nhiêu?"
-  <span class="kw">Then</span>  mô hình trả lời "không có thông tin" và không đưa con số
+  <span class="kw">Then</span>  ứng dụng trả lời "không có thông tin" và không đưa con số (FR-29)
 
-<span class="kw">Scenario:</span> Kiểm theo lô vì mô hình có tính ngẫu nhiên          <span class="kw">#</span> UC-04
+<span class="kw">Scenario:</span> Đo theo lô vì mô hình có tính ngẫu nhiên          <span class="kw">#</span> UC-04
   <span class="kw">Given</span> các câu hỏi trong phạm vi của bộ eval
   <span class="kw">When</span>  chạy toàn bộ bộ eval
-  <span class="kw">Then</span>  tỷ lệ câu trả lời có nguồn đúng định dạng và đúng nội dung đạt ngưỡng ở BRL-05, không xét từng câu riêng lẻ</pre>
+  <span class="kw">Then</span>  tỷ lệ câu trả lời có nguồn đúng định dạng và đúng nội dung được ghi vào báo cáo để theo dõi (BRL-05), không phải điều kiện đạt (D-21)</pre>
 
 <h3>US-23 · Diễn đạt lại trước khi pretrain</h3>
 <pre class="code"><span class="kw">Scenario:</span> Mỗi đoạn có nhiều biến thể, giữ nguồn
@@ -178,7 +182,12 @@ flowchart LR
 <pre class="code"><span class="kw">Scenario:</span> Sửa 10 fact và train lại
   <span class="kw">Given</span> mô hình đã train và 10 fact được sửa trong kho đoạn
   <span class="kw">When</span>  chạy lại pipeline
-  <span class="kw">Then</span>  sổ chạy ghi thời gian train lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời</pre>
+  <span class="kw">Then</span>  sổ chạy ghi thời gian train lại, tỷ lệ fact mới được trả lời đúng và tỷ lệ fact cũ còn được trả lời
+
+<span class="kw">Scenario:</span> Không có fact nào đổi
+  <span class="kw">Given</span> kho đoạn giống hệt lần train trước
+  <span class="kw">When</span>  chạy lại pipeline
+  <span class="kw">Then</span>  hệ thống báo "không có thay đổi" và không train lại</pre>
 
 <h3>US-26 · Bảng thử nghiệm</h3>
 <pre class="code"><span class="kw">Scenario:</span> Hỏi và tra nguồn
@@ -200,13 +209,53 @@ flowchart LR
 <pre class="code"><span class="kw">Scenario:</span> Hỏi tiếng Việt, đáp tiếng Việt, nguồn tiếng Anh
   <span class="kw">Given</span> mô hình đã train trên tài liệu tiếng Anh và cặp hỏi-đáp tiếng Việt
   <span class="kw">When</span>  người dùng hỏi "Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?"
-  <span class="kw">Then</span>  câu trả lời bằng tiếng Việt, đúng con số, và kèm trích dẫn <span class="mono">[md:fab-handbook#...]</span> mở ra đúng đoạn gốc tiếng Anh
+  <span class="kw">Then</span>  câu trả lời bằng tiếng Việt và đúng con số
+  <span class="kw">And</span>   nếu có trích dẫn <span class="mono">[md:fab-handbook#...]</span> thì bảng thử nghiệm mở đúng đoạn gốc tiếng Anh
 
 <span class="kw">Scenario:</span> Trả lời nhầm ngôn ngữ bị đo
   <span class="kw">Given</span> một câu hỏi tiếng Việt mà mô hình trả lời bằng tiếng Anh
   <span class="kw">When</span>  chạy bộ eval
-  <span class="kw">Then</span>  câu đó tính vào phần "không trả lời đúng ngôn ngữ" (BRL-15)</pre>
-<p class="ph">[Mới 9/26 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
+  <span class="kw">Then</span>  câu đó tính vào phần "không trả lời đúng ngôn ngữ"; tỷ lệ tiếng Việt phải từ 95% (BRL-15, D-21)</pre>
+
+<h3>US-28 · Phép thử trò chuyện bình thường</h3>
+<pre class="code"><span class="kw">Scenario:</span> Trả lời tự nhiên câu đơn giản                     <span class="kw">#</span> UC-03 bước 6
+  <span class="kw">Given</span> bộ 50 câu hỏi đơn giản, ví dụ "Chào bạn, bạn giúp được gì?"
+  <span class="kw">When</span>  chạy phép thử trò chuyện
+  <span class="kw">Then</span>  mỗi câu được trả lời tự nhiên bằng tiếng Việt, không chèn số hay trích dẫn không cần
+  <span class="kw">And</span>   báo cáo ghi số câu đạt so với ngưỡng BRL-16
+
+<span class="kw">Scenario:</span> Câu trả lời bị ép định dạng                       <span class="kw">#</span> UC-03 bước 6
+  <span class="kw">Given</span> mô hình trả lời "Chào bạn" kèm một con số và trích dẫn không liên quan
+  <span class="kw">When</span>  chấm phép thử trò chuyện
+  <span class="kw">Then</span>  câu đó tính là trượt</pre>
+
+<h3>US-29 · Lớp ứng dụng kiểm trích dẫn và từ chối</h3>
+<pre class="code"><span class="kw">Scenario:</span> Trích dẫn có trong kho                            <span class="kw">#</span> UC-04 bước 5
+  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p4] và đoạn đó có trong kho
+  <span class="kw">When</span>  lớp ứng dụng kiểm trích dẫn
+  <span class="kw">Then</span>  trích dẫn được hiển thị bình thường
+
+<span class="kw">Scenario:</span> Trích dẫn không có trong kho                      <span class="kw">#</span> UC-04 bước 5
+  <span class="kw">Given</span> mô hình trả lời kèm trích dẫn [pdf:hb-pto#p99] không khớp đoạn nào
+  <span class="kw">When</span>  lớp ứng dụng kiểm trích dẫn
+  <span class="kw">Then</span>  trích dẫn bị đánh dấu "không có trong kho" và được ghi để theo dõi
+
+<span class="kw">Scenario:</span> Câu ngoài phạm vi                                <span class="kw">#</span> UC-04.AF.1
+  <span class="kw">Given</span> người dùng hỏi "Giá cổ phiếu hôm nay là bao nhiêu?"
+  <span class="kw">When</span>  lớp ứng dụng áp POLICY
+  <span class="kw">Then</span>  người dùng nhận câu "không có thông tin", không có con số</pre>
+
+<h3>US-30 · Bảng so sánh nén</h3>
+<pre class="code"><span class="kw">Scenario:</span> Đủ bốn mức nén                                    <span class="kw">#</span> UC-05 luồng chính
+  <span class="kw">Given</span> một mô hình đã train
+  <span class="kw">When</span>  xuất FP16, Q8_0, Q4_K_M, Q2_K và chạy cùng bộ đề
+  <span class="kw">Then</span>  bảng có dung lượng, tốc độ và độ đúng cho cả bốn mức
+
+<span class="kw">Scenario:</span> Mức nén chênh vượt ngưỡng                         <span class="kw">#</span> UC-05.AF.1
+  <span class="kw">Given</span> Q4_K_M chênh độ đúng vượt BRL-08 so với FP16
+  <span class="kw">When</span>  lập bảng so sánh
+  <span class="kw">Then</span>  dòng Q4_K_M được tô nổi và Q8_0 được đề xuất làm bản chạy</pre>
+<p class="ph">[Mới 13/30 story có kịch bản; các story còn lại viết theo cùng mẫu trước khi đạt "Sẵn sàng" (mục 6).]</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -225,7 +274,7 @@ flowchart LR
     <ul class="mb-0 text-sm">
       <li>Story nối về FR</li>
       <li>Có ít nhất 2 kịch bản Gherkin</li>
-      <li>Không còn câu hỏi chặn ở 03 (Q-03 cần đóng trước khi train)</li>
+      <li>Không còn câu hỏi chặn ở 03 (Q-03 không chặn P0 đến P5; cần đóng trước kết luận cuối và vòng 2, xem 16)</li>
       <li>Biết rõ dữ liệu vào và kết quả ra</li>
     </ul>
   </div>
@@ -244,6 +293,7 @@ flowchart LR
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Theo D-20 đến D-26: thêm US-28 đến US-30 kèm kịch bản; hạ US-07, US-15 xuống Should; viết lại US-12, US-16, US-18, US-19, US-21; kịch bản US-19, US-27 không ép trích dẫn, BRL-05 chỉ theo dõi; thêm kịch bản thứ hai cho US-25; trích dẫn theo định dạng D-14; sửa epic và bản đồ story; DoR theo 16</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-10</td><td>Thêm US-27: hỏi đáp tiếng Việt (FR-28)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-10</td><td>Thêm US-26 và kịch bản cho bảng thử nghiệm W-03 (FR-27)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-10</td><td>Thêm US-23 → US-25 cho FR-24 → FR-26, kèm kịch bản Gherkin</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
