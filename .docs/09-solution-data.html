@@ -9,7 +9,7 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này nói hệ thống được ghép từ những khối nào, chạy ở đâu và lưu dữ liệu ra sao. Ví như một lớp học: tài liệu công ty là sách giáo khoa, cặp hỏi-đáp là bài tập, đề kiểm tra gồm câu hỏi học sinh chưa từng gặp. Học sinh là một mô hình cỡ nhỏ, học trên máy tính miễn phí mượn của Kaggle và Google. Học sinh chỉ cần nhớ và trả lời tự nhiên; một phần ứng dụng bên ngoài kiểm trích dẫn và từ chối câu ngoài chương trình. Thử nghiệm đầu tiên mới làm trên thông tin bịa, nên chưa đủ để kết luận.</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này nói hệ thống được ghép từ những khối nào, chạy ở đâu và lưu dữ liệu ra sao. Ví như một lớp học: tài liệu công ty là sách giáo khoa, cặp hỏi-đáp là bài tập, đề kiểm tra gồm câu hỏi học sinh chưa từng gặp. Học sinh là một mô hình cỡ nhỏ (Qwen3-1.7B-Base), học trên máy tính miễn phí mượn của Kaggle và Google. Học sinh chỉ cần nhớ và trả lời tự nhiên; một phần ứng dụng bên ngoài kiểm trích dẫn và từ chối câu ngoài chương trình. Thử nghiệm đầu tiên mới làm trên thông tin bịa, nên chưa đủ để kết luận.</div>
 
 <h2 data-optional>1. Mục tiêu chất lượng (Quality priorities)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -20,7 +20,7 @@
   <tr><td>1</td><td>BRL-04, BRL-15, BRL-16 (D-21)</td><td>Chỉ số chính (điều kiện bắt buộc đạt): mô hình nhớ đúng kiến thức Handbook khi gặp câu hỏi mới, trả lời bằng tiếng Việt và trò chuyện tự nhiên. Kiểm nguồn (FR-16) là chỉ số chỉ để theo dõi, do phần ứng dụng bên ngoài mô hình đảm nhiệm (D-20)</td></tr>
   <tr><td>2</td><td>NFR-03</td><td>Lần ngược được từ cặp hỏi-đáp về đoạn tài liệu gốc là nền cho mọi việc kiểm chứng</td></tr>
   <tr><td>3</td><td>NFR-01</td><td>Kết quả không làm lại được thì không chứng minh được gì</td></tr>
-  <tr><td>4</td><td>NFR-02</td><td>Giới hạn máy và giờ chạy trên Kaggle quyết định cỡ mô hình và cách dạy</td></tr>
+  <tr><td>4</td><td>NFR-02</td><td>Giới hạn máy (một card T4) và giờ chạy trên Kaggle quyết định cách dạy và số lần chạy thử được</td></tr>
 </table>
 
 <h2>2. Bối cảnh hệ thống (System context)</h2>
@@ -32,6 +32,7 @@ flowchart LR
   TH([Người thực hiện R&amp;D]) --> S
   S[Dây chuyền xử lý và dịch vụ mô hình]
   S --> KG[(Kaggle<br/>máy tính mượn miễn phí)]
+  S --> CL[(Colab<br/>máy T4 miễn phí của Google)]
   S --> HF[(Hugging Face<br/>kho mô hình công khai)]
   UD([Ứng dụng nội bộ]) --> S
   ND([Người dùng cuối]) --> UD
@@ -44,23 +45,23 @@ flowchart LR
 </div>
 <table>
   <tr><th>Khối (Container)</th><th>Công nghệ (Technology)</th><th>Trách nhiệm (Responsibility)</th></tr>
-  <tr><td>Sổ lệnh chuẩn bị dữ liệu</td><td>Ngôn ngữ Python, chạy trên Kaggle và Colab (dịch vụ máy tính miễn phí của Google) (D-22); mỗi định dạng có một bộ đọc riêng (thư viện đọc PDF, markdown, CSV/SQLite, chi tiết ở 14). Tạo câu hỏi-đáp bằng một mô hình lớn hơn, Qwen3-14B, đã nén còn 4 bit, chạy bằng công cụ Unsloth: tiếng Anh chạy trên Kaggle, tiếng Việt chạy trên Colab, có 477 đoạn tài liệu dùng được (D-23)</td><td>Đọc vào, ghi nguồn, làm sạch, tạo hỏi-đáp, tách đề kiểm tra (FR-01 đến FR-10); che thông tin cá nhân và loại bỏ nội dung trùng lặp (FR-31, chưa làm)</td></tr>
-  <tr><td>Sổ lệnh dạy mô hình</td><td>Công cụ Unsloth trên 1 card đồ họa T4 (D-12), mô hình gốc Qwen3-1.7B-Base (D-27)</td><td>Cho mô hình đọc thêm tài liệu và làm bài tập, bằng cách dạy nhẹ: chỉ học thêm một phần nhỏ, không sửa cả mô hình (LoRA/QLoRA) (FR-11, FR-12, FR-24); cất điểm lưu giữa chừng (FR-13)</td></tr>
+  <tr><td>Sổ lệnh chuẩn bị dữ liệu</td><td>Ngôn ngữ Python, chạy trên Kaggle và Colab (dịch vụ máy tính miễn phí của Google) (D-22); mỗi định dạng có một bộ đọc riêng (thư viện đọc PDF, markdown, CSV/SQLite, chi tiết ở 14). Tạo câu hỏi-đáp bằng một mô hình lớn hơn, Qwen3-14B, đã nén còn 4 bit, chạy bằng Unsloth và thư viện transformers, không dùng vLLM (D-23). Dùng 477 trên 613 đoạn: đoạn từ 200 ký tự trở lên, không phải fact bịa. Tiếng Anh đã chạy trên Kaggle: 1.431 cặp trong 37 phút (đã đo); tiếng Việt đang chạy trên Colab. Máy gắn trích dẫn và bỏ cặp có con số không nằm trong đoạn (<span class="mono">pipeline/qa_gen.py</span>)</td><td>Đọc vào, ghi nguồn, làm sạch, tạo hỏi-đáp, tách đề kiểm tra (FR-01 đến FR-10); che thông tin cá nhân và loại bỏ nội dung trùng lặp (FR-31, chưa làm)</td></tr>
+  <tr><td>Sổ lệnh dạy mô hình</td><td>Công cụ Unsloth trên 1 card đồ họa T4 (D-12), mô hình gốc Qwen3-1.7B-Base (D-27). Thiết lập hiện tại (<span class="mono">kaggle/ablate1/worker.py</span>): mô hình gốc nạp ở dạng nén 4 bit; phần học thêm cỡ r=64, hệ số alpha=64, gắn vào mọi lớp chú ý và lớp tính toán (q, k, v, o, gate, up, down); số lưu kiểu FP16 vì T4 không hỗ trợ BF16; mỗi lượt 16 câu, không ghép nhiều câu vào một chuỗi; tốc độ học giữ cố định 2e-4; bộ tối ưu adamw_8bit (cách cập nhật mô hình tốn ít bộ nhớ); mỗi câu dài tối đa 2048 token (token là mẩu chữ mô hình đọc). Đo được khoảng 1,0–1,1 giây mỗi lượt cho mô hình 0,6B và 1,7B: cỡ mô hình gần như không đổi thời gian dạy, mô hình nhỏ chỉ giúp file nhẹ hơn và trả lời nhanh hơn</td><td>Cho mô hình đọc thêm tài liệu và làm bài tập trong <b>một bộ dữ liệu trộn</b> (câu khẳng định về fact bịa, cặp hỏi-đáp, câu trò chuyện), bằng cách dạy nhẹ: chỉ học thêm một phần nhỏ, không sửa cả mô hình (QLoRA) (FR-11, FR-12, FR-24). Có cho đọc nguyên văn Handbook hay không chốt bằng đo (D-28). Phần học thêm được lưu ở cuối mỗi lần dạy; điểm lưu giữa chừng chưa làm (FR-13)</td></tr>
   <tr><td>Kho dữ liệu và mô hình</td><td>Kho dữ liệu của Kaggle, Hugging Face</td><td>Giữ kho đoạn, dữ liệu dạy, đề kiểm tra và phần học thêm (file nhỏ gắn vào mô hình gốc) ngoài phiên chạy (BRL-10)</td></tr>
-  <tr><td>Bộ chấm điểm và kiểm nguồn</td><td>Python</td><td>Chấm đề, thử trò chuyện thường, kiểm nguồn, chạy mốc so sánh "tra tài liệu rồi trả lời", lập báo cáo (FR-14 đến FR-16, FR-25, FR-28, FR-30)</td></tr>
-  <tr><td>Dịch vụ trả lời</td><td>Ollama (chương trình chạy mô hình trên máy cá nhân) dùng file mô hình đã nén để chạy trên máy cá nhân (GGUF), D-15; vLLM (chương trình chạy mô hình cho máy chủ) để sau</td><td>Đưa mô hình ra một địa chỉ để ứng dụng gọi theo kiểu OpenAI, gắn lời dặn cố định (FR-18, FR-19); xuất các mức nén để so sánh (FR-17, D-25)</td></tr>
-  <tr><td>Trang thử nghiệm</td><td>Trang web làm bằng Next.js, chạy trên máy cá nhân (giao diện và phần máy chủ cùng một dự án); phần máy chủ gọi Ollama, tách và kiểm trích dẫn với tệp kho đoạn <span class="mono">chunks.jsonl</span> (D-18)</td><td>Công cụ cho người thử: hỏi, so với mô hình gốc, chạy bộ thử nhanh, đối chiếu trích dẫn (FR-27, D-16)</td></tr>
-  <tr><td>Phần ứng dụng bên ngoài mô hình</td><td>Nằm phía ứng dụng nội bộ; dùng cùng quy tắc tách và kiểm trích dẫn như trang thử nghiệm</td><td>Kiểm trích dẫn với kho đoạn, từ chối câu ngoài phạm vi, áp quy tắc (FR-29, D-20)</td></tr>
+  <tr><td>Bộ chấm điểm và kiểm nguồn</td><td>Python</td><td>Chấm đề, thử trò chuyện thường, kiểm nguồn, lập báo cáo (FR-14 đến FR-16, FR-28, FR-30) bằng <span class="mono">pipeline/evaluate.py</span>: điều kiện bắt buộc là accuracy (đúng), vi_language (trả lời tiếng Việt), chat_sanity (trò chuyện thường); chỉ để theo dõi là refusal_ok (từ chối đúng), source_verifiable (nguồn kiểm chứng được), fabricated (bịa) (D-21). "Đúng" và "nguồn ủng hộ" hiện chấm bằng cách so con số, chưa có máy chấm hiểu nghĩa. Mốc so sánh "tra tài liệu rồi trả lời" (FR-25) chưa làm</td></tr>
+  <tr><td>Dịch vụ trả lời</td><td>Ollama (chương trình chạy mô hình trên máy cá nhân) dùng file mô hình đã nén để chạy trên máy cá nhân (GGUF), D-15; bản Q4_K_M của mô hình 1,7B ước tính khoảng 1,1 GB (chưa đo); vLLM (chương trình chạy mô hình cho máy chủ) để sau</td><td>Đưa mô hình ra một địa chỉ để ứng dụng gọi theo kiểu OpenAI (FR-18); lời dặn cố định (FR-19) chưa làm vì mô hình được dạy theo khuôn "Question: … Answer:" không có lời dặn; xuất các mức nén để so sánh (FR-17, D-25)</td></tr>
+  <tr><td>Trang thử nghiệm</td><td>Trang web làm bằng Next.js, chạy trên máy cá nhân (giao diện và phần máy chủ cùng một dự án); phần máy chủ gọi Ollama bằng kiểu gọi riêng của Ollama với đúng khuôn lúc dạy, tách trích dẫn, kiểm mỗi trích dẫn có trong tệp kho đoạn <span class="mono">chunks.jsonl</span> không và con số trong câu có nằm trong đoạn đó không (D-18)</td><td>Công cụ cho người thử: hỏi, so với mô hình gốc, chạy bộ thử nhanh, đối chiếu trích dẫn (FR-27, D-16)</td></tr>
+  <tr><td>Phần ứng dụng bên ngoài mô hình</td><td>Nằm phía ứng dụng nội bộ; dùng cùng quy tắc tách và kiểm trích dẫn như trang thử nghiệm</td><td>Kiểm trích dẫn với kho đoạn, từ chối câu ngoài phạm vi, áp quy tắc (FR-29, D-20). Phần kiểm trích dẫn đã có ở trang thử nghiệm; phần từ chối và áp quy tắc chưa làm</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
 <table>
   <tr><th>Nhu cầu (Need)</th><th>Cách làm (Approach)</th><th>Căn cứ (Basis)</th></tr>
-  <tr><td>Dạy mô hình không tốn tiền thuê máy</td><td>Dùng Kaggle, thêm Colab có card T4; mỗi người một tài khoản Kaggle, mỗi tài khoản tối đa 2 máy cùng lúc (D-22). Dạy nhẹ (LoRA/QLoRA) trên Qwen3-1.7B-Base (D-27). Thời gian dạy chưa đo; file nén 4 bit ước tính khoảng 1,1 GB</td><td>D-03, D-04, D-22, D-27, BRL-09</td></tr>
-  <tr><td>Hết phiên Kaggle thì mất file</td><td>Cất điểm lưu giữa chừng và phần học thêm ra kho dữ liệu Kaggle hoặc Hugging Face sau mỗi giai đoạn</td><td>BRL-10, FR-13</td></tr>
-  <tr><td>Điểm không bị cao giả</td><td>Tách đề kiểm tra theo nhóm cách hỏi (trường paraphrase_group: các cách diễn đạt lại của cùng một câu hỏi); mọi đoạn tài liệu vẫn được dùng để dạy; kiểm không cách hỏi nào vừa ở đề vừa ở bài tập</td><td>FR-10, BRL-03</td></tr>
+  <tr><td>Dạy mô hình không tốn tiền thuê máy</td><td>Dùng Kaggle, thêm Colab có card T4; mỗi người một tài khoản Kaggle, mỗi tài khoản tối đa 2 máy cùng lúc (D-22). Dạy nhẹ (QLoRA) trên Qwen3-1.7B-Base (D-27), thiết lập ở mục 3. Đã đo khoảng 1,0–1,1 giây mỗi lượt 16 câu ngắn; độ đúng trên mô hình 1,7B chưa đo (đang chạy). File nén 4 bit ước tính khoảng 1,1 GB. Hạn mức giờ máy mỗi tuần của Kaggle chưa kiểm</td><td>D-03, D-04, D-22, D-27, BRL-09</td></tr>
+  <tr><td>Hết phiên Kaggle thì mất file</td><td>Cất điểm lưu giữa chừng và phần học thêm ra kho dữ liệu Kaggle hoặc Hugging Face sau mỗi giai đoạn. Hiện phần học thêm nằm trong thư mục kết quả của phiên Kaggle và được tải về sau khi chạy xong; điểm lưu giữa chừng chưa làm</td><td>BRL-10, FR-13</td></tr>
+  <tr><td>Điểm không bị cao giả</td><td>Tách đề kiểm tra theo nhóm cách hỏi (trường <span class="mono">phrasing_group</span>: mỗi cách hỏi một mã nhóm; các cách hỏi của cùng một thông tin chung <span class="mono">fact_id</span> hoặc chung đoạn nguồn <span class="mono">chunk_ids</span>). Fact bịa giữ 2 trong 6 cách hỏi tiếng Anh, câu hỏi ghép và 1 trong 4 cách hỏi tiếng Việt; Handbook giữ 1 câu cho mỗi đoạn và mỗi ngôn ngữ, các câu còn lại của đoạn đó vẫn để dạy. Máy kiểm không nhóm nào vừa ở đề vừa ở bài tập (hiện chạy cho fact bịa)</td><td>FR-10, BRL-03</td></tr>
   <tr><td>Chứng minh nguồn mà không dùng cách "tra tài liệu rồi trả lời" (RAG)</td><td>Mô hình chỉ nhớ và trả lời tự nhiên; phần ứng dụng bên ngoài mô hình kiểm mã trích dẫn với kho đoạn sau khi mô hình trả lời, không đưa tài liệu vào câu hỏi; bộ kiểm nguồn lúc chấm điểm cho tỷ lệ để theo dõi</td><td>D-01, D-20, D-21, BRL-01, FR-16, FR-29</td></tr>
-  <tr><td>Chọn cách dạy</td><td>Chọn theo đường cong "xem lại bao nhiêu lần thì nhớ bao nhiêu" và thí nghiệm đổi từng thứ một để tìm nguyên nhân (D-24); chi tiết ở 14 · mục 7</td><td>D-24</td></tr>
+  <tr><td>Chọn cách dạy</td><td>Chọn theo đường cong "xem lại bao nhiêu lần thì nhớ bao nhiêu" và thí nghiệm đổi từng thứ một để tìm nguyên nhân (D-24); chi tiết ở 14 · mục 7. Cách dạy cho Handbook thật chốt bằng đo: dạy thử với 25%, 50% và 100% dữ liệu; thử cho học thêm cả hai phần đầu vào và đầu ra của mô hình (phần biến chữ thành số và phần biến số thành chữ), chỉ nhận nếu đo thấy có giúp; đo khoảng cách với cách "tra rồi trả lời" (D-28, chưa chạy)</td><td>D-24, D-28</td></tr>
   <tr><td>Dữ liệu nhiều định dạng</td><td>Mỗi định dạng một bộ đọc, cùng cho ra một kiểu đoạn chung gồm nội dung và vị trí trong tài liệu</td><td>FR-01, FR-02, FR-03</td></tr>
   <tr><td>Chạy lại được</td><td>Ghi dữ liệu vào, các thiết lập, phiên bản công cụ và kết quả cho từng lần chạy</td><td>FR-21, NFR-01</td></tr>
 </table>
@@ -90,10 +91,10 @@ sequenceDiagram
   participant K as Kho đoạn tài liệu
   TH->>NB: Chạy đề kiểm tra
   NB->>M: Câu hỏi trong đề (không kèm tài liệu)
-  M-->>NB: Câu trả lời kèm nguồn
+  M-->>NB: Câu trả lời, có thể kèm nguồn
   NB->>K: Tìm nguồn mà mô hình trích
   K-->>NB: Đoạn tài liệu, hoặc không tìm thấy
-  NB->>NB: So đoạn tài liệu với câu trả lời
+  NB->>NB: Kiểm mọi con số trong câu trả lời có trong đoạn được trích
   NB-->>TH: Chỉ số chính (đúng, tiếng Việt, trò chuyện) và chỉ số theo dõi (nguồn, từ chối, bịa)
 </pre>
 
@@ -113,7 +114,7 @@ sequenceDiagram
 <pre class="mermaid">
 erDiagram
   SOURCE_FILE ||--|{ CHUNK : "chứa"
-  CHUNK ||--o{ QA_PAIR : "sinh ra"
+  CHUNK ||--o{ QA_PAIR : "sinh ra (chunk_ids)"
   RUN ||--o{ MODEL_VERSION : "tạo"
   MODEL_VERSION ||--o{ EVAL_RESULT : "được chấm"
   MODEL_VERSION ||--o| MODEL_VERSION : "nén từ"
@@ -134,31 +135,39 @@ erDiagram
 </table>
 
 <h3>CHUNK — Đoạn tài liệu</h3>
+<p>Mỗi dòng của tệp <span class="mono">build/chunks.jsonl</span> (do <span class="mono">pipeline/loaders.py</span> và <span class="mono">pipeline/clean.py</span> ghi). Tệp <span class="mono">chunks_upload.jsonl</span> giống hệt nhưng bỏ các đoạn nhạy cảm; đây là gói gửi lên Kaggle.</p>
 <table>
   <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Bắt buộc (Required)</th><th>Ràng buộc (Constraint)</th><th>Mô tả (Description)</th><th>Ví dụ (Example)</th><th>Cá nhân (PII)</th></tr>
-  <tr><td class="mono">id</td><td>Chuỗi chữ</td><td>Có</td><td>Mã riêng, không trùng</td><td>Mã đoạn</td><td>policy-pdf-p3-01</td><td>Không</td></tr>
-  <tr><td class="mono">source_file_id</td><td>Mã</td><td>Có</td><td>Trỏ tới một tệp gốc (SOURCE_FILE)</td><td>Tệp gốc</td><td>policy.pdf</td><td>Không</td></tr>
-  <tr><td class="mono">format</td><td>Chọn một trong danh sách</td><td>Có</td><td>Văn bản · Markdown · PDF · Bảng</td><td>Định dạng tài liệu</td><td>PDF</td><td>Không</td></tr>
-  <tr><td class="mono">locator</td><td>Chuỗi chữ</td><td>Có</td><td>BRL-02: trang hoặc mục, dòng hoặc mã dòng trong bảng</td><td>Vị trí trong tài liệu</td><td>trang 3</td><td>Không</td></tr>
-  <tr><td class="mono">text</td><td>Văn bản</td><td>Có</td><td>Đã làm sạch (FR-04)</td><td>Nội dung đoạn</td><td>Nhân viên có 17 ngày phép mỗi năm.</td><td><span class="b b-amber">Tùy tài liệu (Per source)</span></td></tr>
-  <tr><td class="mono">state</td><td>Chọn một trong danh sách</td><td>Có</td><td>Theo sơ đồ trạng thái ở 06</td><td>Đoạn đang ở bước nào</td><td>Đã làm sạch</td><td>Không</td></tr>
-  <tr><td class="mono">used_in_pretrain</td><td>Có/Không</td><td>Có</td><td>Mọi đoạn đã làm sạch đều được cho mô hình đọc khi học tiếp (BRL-03)</td><td>Đã cho mô hình đọc chưa</td><td>Có</td><td>Không</td></tr>
-  <tr><td class="mono">sensitive</td><td>Có/Không</td><td>Có</td><td>BRL-11: "Có" thì không gửi lên Kaggle</td><td>Cờ nhạy cảm</td><td>Không</td><td>Không</td></tr>
-  <tr><td class="mono">synthetic</td><td>Có/Không</td><td>Có</td><td>"Có" với fact bịa (thông tin cố tình bịa ra để kiểm việc học, BRL-07)</td><td>Có phải fact bịa không</td><td>Không</td><td>Không</td></tr>
+  <tr><td class="mono">chunk_id</td><td>Chuỗi chữ</td><td>Có</td><td>Mã riêng, không trùng; dạng <span class="mono">doc_id:loc:số thứ tự</span></td><td>Mã đoạn</td><td>hb-time-off-types:flexible-paid-time-off-pto:01</td><td>Không</td></tr>
+  <tr><td class="mono">doc_id</td><td>Chuỗi chữ</td><td>Có</td><td>Chữ thường, số, dấu chấm, gạch ngang; 2–40 ký tự; không trùng giữa các tệp</td><td>Mã tài liệu gốc (SOURCE_FILE)</td><td>fab-policy</td><td>Không</td></tr>
+  <tr><td class="mono">source_type</td><td>Chọn một trong danh sách</td><td>Có</td><td>md (markdown, cả văn bản thường) · pdf · tbl (bảng CSV) · db (bảng SQLite)</td><td>Dạng tài liệu</td><td>pdf</td><td>Không</td></tr>
+  <tr><td class="mono">loc</td><td>Chuỗi chữ</td><td>Có</td><td>BRL-02: tên mục (md), <span class="mono">p</span> + số trang (pdf), <span class="mono">k=</span> + mã dòng (tbl, db)</td><td>Vị trí trong tài liệu</td><td>p1</td><td>Không</td></tr>
+  <tr><td class="mono">cite</td><td>Chuỗi chữ</td><td>Có</td><td>Đúng dạng <span class="mono">[type:doc_id#loc]</span> (BRL-14, D-14)</td><td>Mã trích dẫn của đoạn</td><td>[pdf:fab-policy#p1]</td><td>Không</td></tr>
+  <tr><td class="mono">text</td><td>Văn bản</td><td>Có</td><td>Đã làm sạch (FR-04); từ 20 ký tự; tối đa khoảng 1.500 ký tự, đoạn dài hơn được cắt ở chỗ xuống dòng</td><td>Nội dung đoạn</td><td>The Brindlewood wellness fund for a staff designer is 4200 USD per year.</td><td><span class="b b-amber">Tùy tài liệu (Per source)</span></td></tr>
+  <tr><td class="mono">licence</td><td>Chuỗi chữ</td><td>Không</td><td>BRL-11, NFR-04</td><td>Giấy phép của tài liệu gốc</td><td>CC BY-SA 4.0 (unverified, see doc 14)</td><td>Không</td></tr>
+  <tr><td class="mono">is_fabricated</td><td>Có/Không</td><td>Có</td><td>"Có" với fact bịa (thông tin cố tình bịa ra để kiểm việc học, BRL-07)</td><td>Có phải tài liệu chứa fact bịa không</td><td>false</td><td>Không</td></tr>
+  <tr><td class="mono">sensitive</td><td>Có/Không</td><td>Có</td><td>BRL-11: "Có" thì không vào <span class="mono">chunks_upload.jsonl</span></td><td>Cờ nhạy cảm, lấy từ danh sách tài liệu (manifest)</td><td>false</td><td>Không</td></tr>
+  <tr><td class="mono">content_hash</td><td>Chuỗi chữ</td><td>Có</td><td>8 ký tự đầu của mã băm SHA-1 (dấu vân tay của nội dung) trên chữ thường; dùng để bỏ đoạn trùng y hệt</td><td>Dấu vân tay nội dung</td><td>ace571ee</td><td>Không</td></tr>
+  <tr><td class="mono">status</td><td>Chọn một trong danh sách</td><td>Có</td><td>clean (đã làm sạch) · sensitive (nhạy cảm). Các bước sau trong sơ đồ trạng thái ở 06 chưa được ghi vào trường này</td><td>Đoạn đang ở bước nào</td><td>clean</td><td>Không</td></tr>
 </table>
+<p>Phần cho mô hình đọc nằm ở tệp riêng <span class="mono">build/pretrain.jsonl</span>, mỗi dòng gồm <span class="mono">text</span> và <span class="mono">chunk_id</span> của đoạn nguồn (FR-24); chưa có trường đánh dấu đoạn nào đã được cho đọc.</p>
 
 <h3>QA_PAIR — Cặp hỏi-đáp</h3>
+<p>Mỗi dòng của các tệp <span class="mono">build/qa.jsonl</span> (fact bịa và câu ngoài phạm vi, <span class="mono">pipeline/stage2.py</span>), <span class="mono">qa_real_*.jsonl</span> (Handbook, <span class="mono">pipeline/qa_gen.py</span>) và tệp gộp <span class="mono">build/qa_all.jsonl</span> (<span class="mono">pipeline/stage3.py</span>). Không có trường ngôn ngữ riêng: ngôn ngữ nằm trong <span class="mono">qtype</span>, và lúc chấm thì máy tự nhận câu tiếng Việt qua chữ có dấu.</p>
 <table>
   <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Bắt buộc (Required)</th><th>Ràng buộc (Constraint)</th><th>Mô tả (Description)</th><th>Ví dụ (Example)</th><th>Cá nhân (PII)</th></tr>
-  <tr><td class="mono">id</td><td>Chuỗi chữ</td><td>Có</td><td>Mã riêng</td><td>Mã cặp</td><td>qa-00042</td><td>Không</td></tr>
-  <tr><td class="mono">chunk_id</td><td>Mã</td><td>Có, trừ câu ngoài phạm vi</td><td>Trỏ tới một đoạn (CHUNK); mất nguồn thì bị loại (FR-06)</td><td>Đoạn gốc</td><td>policy-pdf-p3-01</td><td>Không</td></tr>
-  <tr><td class="mono">question</td><td>Văn bản</td><td>Có</td><td></td><td>Câu hỏi</td><td>Nhân viên có bao nhiêu ngày phép?</td><td>Không</td></tr>
-  <tr><td class="mono">answer</td><td>Văn bản</td><td>Có</td><td>Trả lời tự nhiên, trích dẫn theo BRL-14 nếu có; "không có thông tin" nếu ngoài phạm vi</td><td>Câu trả lời mẫu</td><td>Nhân viên có 17 ngày phép mỗi năm [pdf:policy#p3]</td><td>Không</td></tr>
-  <tr><td class="mono">lang</td><td>Chọn một trong danh sách</td><td>Có</td><td>vi (tiếng Việt) · en (tiếng Anh); câu tiếng Việt được đo riêng (BRL-15, D-19)</td><td>Ngôn ngữ của câu hỏi</td><td>vi</td><td>Không</td></tr>
-  <tr><td class="mono">kind</td><td>Chọn một trong danh sách</td><td>Có</td><td>Trong phạm vi · Ngoài phạm vi · Fact bịa</td><td>Loại cặp</td><td>Trong phạm vi</td><td>Không</td></tr>
-  <tr><td class="mono">paraphrase_group</td><td>Mã</td><td>Có</td><td>Các cách hỏi khác nhau của cùng một thông tin chung một nhóm; một số cách hỏi của nhóm được giữ riêng làm đề (BRL-03)</td><td>Nhóm diễn đạt lại</td><td>g-017</td><td>Không</td></tr>
-  <tr><td class="mono">review</td><td>Chọn một trong danh sách</td><td>Có</td><td>Chưa duyệt · Nhận · Loại (BRL-12)</td><td>Kết quả duyệt</td><td>Nhận</td><td>Không</td></tr>
-  <tr><td class="mono">split</td><td>Chọn một trong danh sách</td><td>Có</td><td>Bài tập (Train) · Đề kiểm tra (Eval) (BRL-03)</td><td>Thuộc phần nào</td><td>Bài tập</td><td>Không</td></tr>
+  <tr><td class="mono">qa_id</td><td>Chuỗi chữ</td><td>Có</td><td>Mã riêng</td><td>Mã cặp</td><td>qa-00042 · qa-g00001 (Handbook) · qa-chat-001</td><td>Không</td></tr>
+  <tr><td class="mono">fact_id</td><td>Mã hoặc rỗng</td><td>Không</td><td>Trỏ tới một fact bịa; rỗng với Handbook và trò chuyện. Câu gần phạm vi mang mã fact mà nó hỏi lệch</td><td>Fact bịa liên quan</td><td>F-001</td><td>Không</td></tr>
+  <tr><td class="mono">chunk_ids</td><td>Danh sách mã</td><td>Có (có thể rỗng)</td><td>Trỏ tới đoạn (CHUNK); rỗng với câu ngoài phạm vi và câu trò chuyện; hiện mỗi cặp có đúng một đoạn</td><td>Đoạn nguồn</td><td>["fab-handbook:oxbow-travel-allowance-fx-001:01"]</td><td>Không</td></tr>
+  <tr><td class="mono">question</td><td>Văn bản</td><td>Có</td><td></td><td>Câu hỏi</td><td>What is the maximum Oxbow travel allowance for a support engineer?</td><td>Không</td></tr>
+  <tr><td class="mono">answer</td><td>Văn bản</td><td>Có</td><td>Trả lời tự nhiên; cặp có nguồn thì máy gắn trích dẫn BRL-14 ở cuối; câu ngoài phạm vi là "không có thông tin"; câu trò chuyện không có trích dẫn và không có con số</td><td>Câu trả lời mẫu</td><td>250 USD per trip. [md:fab-handbook#oxbow-travel-allowance-fx-001]</td><td>Không</td></tr>
+  <tr><td class="mono">cites</td><td>Danh sách chuỗi chữ</td><td>Có (có thể rỗng)</td><td>Mỗi phần tử đúng dạng BRL-14</td><td>Trích dẫn trong đáp án</td><td>["[md:fab-handbook#oxbow-travel-allowance-fx-001]"]</td><td>Không</td></tr>
+  <tr><td class="mono">qtype</td><td>Chọn một trong danh sách</td><td>Có</td><td>paraphrase (hỏi tiếng Anh) · paraphrase-vi (hỏi tiếng Việt) · compositional (câu hỏi ghép, luôn ở đề) · oos (ngoài phạm vi) · chat (trò chuyện thường)</td><td>Loại câu hỏi</td><td>paraphrase</td><td>Không</td></tr>
+  <tr><td class="mono">phrasing_group</td><td>Mã</td><td>Có</td><td>Mỗi cách hỏi một mã; một mã không được nằm ở cả đề và bài tập (BRL-03)</td><td>Nhóm cách hỏi</td><td>F-001-p1</td><td>Không</td></tr>
+  <tr><td class="mono">split</td><td>Chọn một trong danh sách</td><td>Có</td><td>train (bài tập) · eval (đề kiểm tra) (BRL-03)</td><td>Thuộc phần nào</td><td>train</td><td>Không</td></tr>
+  <tr><td class="mono">source</td><td>Chọn một trong danh sách</td><td>Chỉ có ở tệp gộp</td><td>fab (fact bịa) · handbook · chat; do bước gộp (stage 3) thêm vào</td><td>Nguồn của cặp</td><td>handbook</td><td>Không</td></tr>
+  <tr><td class="mono">generator</td><td>Nhóm trường</td><td>Có</td><td><span class="mono">model</span>: template (tạo theo khuôn) · llm (do mô hình tạo câu hỏi viết); <span class="mono">prompt_ver</span>: phiên bản lời nhắc. Hiện chưa ghi tên cụ thể của mô hình tạo câu hỏi</td><td>Cặp được tạo thế nào</td><td>{"model": "llm", "prompt_ver": "1"}</td><td>Không</td></tr>
+  <tr><td class="mono">review</td><td>Nhóm trường</td><td>Có</td><td><span class="mono">status</span>: auto (cặp theo khuôn, không cần duyệt) · pending (chờ duyệt) · accepted (nhận) · rejected (loại); <span class="mono">reviewer</span>: human (người duyệt trong mẫu) · sampled (nhận theo mẫu, BRL-12) · rỗng. Chỉ auto và accepted được dùng để dạy</td><td>Kết quả duyệt</td><td>{"status": "pending", "reviewer": ""}</td><td>Không</td></tr>
 </table>
 
 <h2>10. Rủi ro kỹ thuật (Technical risks)</h2>
@@ -167,19 +176,23 @@ erDiagram
 </div>
 <table>
   <tr><th>Rủi ro (Risk)</th><th>Ảnh hưởng (Impact)</th><th>Hướng xử lý (Mitigation)</th></tr>
-  <tr><td>Mô hình viết trích dẫn sai kiểu, bộ kiểm không đọc được</td><td>Tỷ lệ nguồn kiểm chứng được (chỉ để theo dõi) thấp giả</td><td>Dùng một kiểu trích dẫn cố định trong bài tập và trong lời dặn RULES (FR-23, FR-19)</td></tr>
+  <tr><td>Mô hình viết trích dẫn sai kiểu, bộ kiểm không đọc được</td><td>Tỷ lệ nguồn kiểm chứng được (chỉ để theo dõi) thấp giả</td><td>Dùng một kiểu trích dẫn cố định trong bài tập, do máy gắn chứ không để mô hình tạo câu hỏi tự viết (FR-23, FR-06); lời dặn RULES (FR-19) chưa làm</td></tr>
   <tr><td>Hết hạn mức giờ máy mỗi tuần (chưa kiểm) giữa đợt thử</td><td>Chậm tiến độ</td><td>Dùng mô hình gốc cỡ nhỏ (D-27), chạy thêm trên Colab (D-22); ghi mỗi lần chạy để không chạy lặp (FR-21)</td></tr>
   <tr><td>Công cụ nén không hỗ trợ loại mô hình đã chọn</td><td>Thiếu một mức trong bảng so sánh</td><td>Nén mô hình (càng nén càng nhỏ, nhanh nhưng có thể kém hơn) thành file chạy trên máy cá nhân ở ba mức Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit), Q2_K (khoảng 2 bit) cho Ollama (D-15, D-25); hai cách nén 4 bit khác dành cho máy chủ (GPTQ, AWQ) để sau; nếu cần thì giữ bản Q8_0 (UC-05.AF.1, UC-05.EX.1)</td></tr>
-  <tr><td>Kết quả dạy hiện có chưa đủ để kết luận</td><td>Chọn sai cách dạy hoặc hứa quá mức</td><td>Thử nghiệm đầu tiên cho thấy cách dạy có nhiều lần chỉnh mô hình thì nhớ được thông tin, còn cách dạy ít lần chỉnh thì không (chi tiết và số đo ở 14 · mục 7). Thử nghiệm mới chạy với một số khởi tạo ngẫu nhiên, chỉ trên fact bịa theo khuôn mẫu, chưa đo kiến thức Handbook thật. Phải đo trên Qwen3-1.7B-Base (D-27) trước khi kết luận</td></tr>
+  <tr><td>Kết quả dạy hiện có chưa đủ để kết luận</td><td>Chọn sai cách dạy hoặc hứa quá mức</td><td>Thử nghiệm đầu tiên cho thấy cách dạy có nhiều lần chỉnh mô hình thì nhớ được thông tin, còn cách dạy ít lần chỉnh thì không (chi tiết và số đo ở 14 · mục 7). Thử nghiệm mới chạy với một số khởi tạo ngẫu nhiên, chỉ trên fact bịa theo khuôn mẫu, chưa đo kiến thức Handbook thật. Phải đo trên Qwen3-1.7B-Base (D-27) trước khi kết luận; hai lần chạy đo mô hình 1,7B và 0,6B đang chạy, chưa có kết quả</td></tr>
   <tr><td>Chưa có số đo thời gian chờ trả lời</td><td>Chưa biết có đủ nhanh cho ứng dụng không</td><td>Đo theo NFR-06 sau khi có bản nén</td></tr>
   <tr><td>Dữ liệu dạng bảng: có thể mô hình nhớ kém số liệu từng dòng và không cộng dồn được (chưa đo)</td><td>Trả lời sai số liệu, hoặc sai câu hỏi kiểu đếm, tính tổng</td><td>Chỉ dùng bảng cho thông tin từng dòng; câu hỏi cộng dồn để ngoài phạm vi; hỏi người giao việc về nguồn dữ liệu thật (Q-10)</td></tr>
   <tr><td>Mô hình gốc đã biết sẵn tài liệu mẫu</td><td>Điểm cao mà không nhờ việc dạy</td><td>Cho mô hình gốc làm đề trước (FR-14); fact bịa là bằng chứng chính (BRL-07)</td></tr>
-  <tr><td>Card T4 không hỗ trợ sẵn cách lưu số BF16 (một kiểu số 16 bit)</td><td>Chọn sai độ chính xác của số khi dạy</td><td>Dùng kiểu số FP16 (kiểu 16 bit khác mà T4 hỗ trợ) hoặc mô hình nén 4 bit; kiểm lại khi bắt đầu</td></tr>
+  <tr><td>Bộ chấm chỉ chấm "đúng" khi mọi con số của đáp án mẫu có trong câu trả lời; câu không có con số luôn bị tính sai</td><td>Chưa đo được BRL-04 trên Handbook: chỉ 233 trên 1.431 cặp Handbook tiếng Anh (khoảng 16%) có con số</td><td>Thêm máy chấm hiểu nghĩa, đối chiếu với người chấm trên một mẫu (BRL-13), trước khi đo bản Handbook đầy đủ</td></tr>
+  <tr><td>Mô hình được dạy theo khuôn "Question: … Answer:", không có lời dặn và không theo khuôn trò chuyện</td><td>Ứng dụng gọi kiểu OpenAI hoặc gắn lời dặn sẽ đưa khuôn mô hình chưa từng gặp, câu trả lời có thể kém đi</td><td>Dựng khuôn này trong tệp cấu hình mô hình của Ollama (Modelfile); nếu cần lời dặn (FR-19) thì dạy lại kèm lời dặn đó</td></tr>
+  <tr><td>Cặp hỏi-đáp Handbook chưa được người duyệt (BRL-12)</td><td>Cặp đang chờ duyệt không được dùng để dạy</td><td>Duyệt mẫu theo BRL-12 trước khi dạy bản Handbook</td></tr>
+  <tr><td>Card T4 không hỗ trợ sẵn cách lưu số BF16 (một kiểu số 16 bit)</td><td>Chọn sai độ chính xác của số khi dạy</td><td>Đã chọn: dạy bằng kiểu số FP16 (kiểu 16 bit khác mà T4 hỗ trợ), mô hình gốc nạp ở dạng nén 4 bit (mục 3)</td></tr>
 </table>
 
 <h2>11. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Đối chiếu với mã nguồn và số đo: từ điển dữ liệu CHUNK và QA_PAIR viết lại theo đúng tên trường trong tệp jsonl (chunk_id, source_type, loc, cite, is_fabricated, content_hash, status; qa_id, fact_id, chunk_ids, cites, qtype, phrasing_group, split, source, generator, review), bỏ các trường không có (lang, kind, state, used_in_pretrain); ghi thiết lập dạy và thời gian mỗi lượt đã đo; số liệu tạo hỏi-đáp tiếng Anh; bộ chấm và trang thử nghiệm làm gì, chưa làm gì; thêm Colab vào bối cảnh; thêm rủi ro bộ chấm, khuôn hỏi, cặp chưa duyệt; D-28</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Theo D-20 đến D-27: chỉ số chính đứng đầu mục 1; công nghệ đã chốt (Unsloth, Ollama với file GGUF, trang Next.js); mô hình gốc Qwen3-1.7B-Base; thêm khối phần ứng dụng; sửa cách tách đề theo nhóm cách hỏi; thêm FR-23 đến FR-31 vào khối chức năng; thêm trường lang; rủi ro nén và kết quả thí nghiệm. Viết lại bằng lời dễ hiểu, thêm tóm tắt; không đổi nội dung</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: bỏ tách đoạn đề kiểm tra khỏi CHUNK, thêm quan hệ "cho mô hình đọc" và "chấm điểm", thêm rủi ro</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu. Công nghệ ghi dạng ứng viên, chốt khi bắt đầu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

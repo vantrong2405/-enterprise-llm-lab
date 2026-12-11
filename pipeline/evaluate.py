@@ -20,7 +20,7 @@ VI_CHARS = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậèéẻ�
 THRESHOLDS = {"vi_language": (">=", 0.95), "accuracy": (">=", 0.70), "refusal_ok": (">=", 0.80), "false_refusal": ("<=", 0.10),
               "source_verifiable": (">=", 0.90), "fabricated": ("<=", 0.05), "chat_sanity": (">=", 0.90)}
 # Proposed thresholds, pending Q-03 (05): name -> (min or max, value). Monitoring-only metrics never gate (D-21).
-MONITOR_ONLY = {"refusal_ok", "source_verifiable", "fabricated"}
+MONITOR_ONLY = {"refusal_ok", "false_refusal", "source_verifiable", "fabricated"}
 
 
 def wilson(k, n, z=1.96):
@@ -50,9 +50,29 @@ def refused(answer):
     return bool(REFUSAL.search(answer))
 
 
-def correct(gold, answer):
+WORD = re.compile(r"\w+", re.U)
+STOP = set("""the a an of to in on for and or is are was were be been it its this that these those with as by at from can may will shall
+not no yes do does did has have had if then than also which who whom what when where how their there they them you your we our i
+của và là các những một có không được cho với trong để khi này đó các đã sẽ bị từ theo về như thì mà hay hoặc cũng rất nên cần""".split())
+
+
+def _key_words(text, exclude=()):
+    ws = {w.lower() for w in WORD.findall(CITE_STRIP(text))}
+    return {w for w in ws if len(w) >= 3 and w not in STOP and not w.isdigit() and w not in exclude}
+
+
+def correct(gold, answer, question=""):
+    """Gold with numbers: every number must be in the answer (exact). Gold without numbers (most Handbook answers): at least half of the
+    answer-specific content words (not in the question, not stop words) must appear in the model answer. No judge model; an honest, cheap proxy."""
+    if refused(answer):
+        return False
     g = _nums(gold)
-    return bool(g) and g <= _nums(answer) and not refused(answer)
+    if g:
+        return g <= _nums(answer)
+    key = _key_words(gold, exclude=_key_words(question))
+    if len(key) < 2:
+        key = _key_words(gold)
+    return bool(key) and len(key & _key_words(answer)) / len(key) >= 0.5
 
 
 def supported(answer, by_cite):
@@ -78,7 +98,7 @@ def run(qa_eval, chunks, model):
     for q in qa_eval:
         a = model(q["question"])
         rows.append({"qa_id": q["qa_id"], "qtype": q["qtype"], "question": q["question"], "gold": q["answer"], "got": a,
-                     "refused": refused(a), "correct": correct(q["answer"], a) if q["qtype"] not in ("oos", "chat") else None,
+                     "refused": refused(a), "correct": correct(q["answer"], a, q["question"]) if q["qtype"] not in ("oos", "chat") else None,
                      "supported": supported(a, by_cite), "vi_question": is_vietnamese(q["question"]), "vi_answer": is_vietnamese(a),
                      "chat_ok": chat_ok(q["question"], a) if q["qtype"] == "chat" else None})
     return rows

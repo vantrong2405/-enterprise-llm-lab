@@ -25,6 +25,18 @@ CHAT = [
 ]
 
 
+CHAT_EVAL_EXTRA = [  # exam-only chat questions (the model's answer is checked by evaluate.chat_ok, the gold answer is only a note)
+    "Chào bạn, bạn đang làm gì đó?", "Bạn tên là gì?", "Rất vui được gặp bạn", "Chúc bạn một ngày tốt lành", "Bạn có mệt không?",
+    "Bạn có thể giúp tôi một việc không?", "Tôi cần hỏi một chút", "Bạn có hiểu ý tôi không?", "Bạn trả lời nhanh quá", "Thế là xong rồi nhỉ",
+    "Cho tôi hỏi chút nhé", "Bạn có nhớ cuộc trò chuyện trước không?", "Bạn do ai tạo ra?", "Bạn có phải là con người không?", "Bạn biết những gì?",
+    "Hôm nay thời tiết thế nào?", "Kể cho tôi nghe một câu chuyện", "Dịch giúp tôi sang tiếng Anh", "Giải giúp tôi bài toán này", "Bạn thích màu gì?",
+    "Bạn có thể nói chậm lại không?", "Ý bạn là sao?", "Tôi không hiểu câu trả lời", "Xin lỗi, tôi hỏi nhầm", "Không có gì đâu",
+    "Bạn có thể viết mã giúp tôi không?", "Gợi ý cho tôi một bộ phim", "Bạn có biết giá vàng hôm nay không?", "Ai là tổng thống nước Mỹ?", "Thủ đô của Pháp là gì?",
+    "Hẹn gặp lại bạn sau", "Cảm ơn rất nhiều", "Bạn thật hữu ích", "Chào, tôi mới dùng lần đầu", "Hướng dẫn tôi cách dùng với",
+    "Bạn có thể làm gì ngoài tài liệu không?", "Mình hỏi bạn một câu được không?", "Alo", "Xin chào, bạn có đó không?", "Ok cảm ơn nhé"]
+CHAT_EVAL_ANSWER = "Tôi trả lời các câu hỏi về tài liệu GitLab Handbook. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi."
+
+
 def chat_pairs():
     """Plain chat examples. First two wordings of each group train, the last one is for the exam."""
     out, n = [], 0
@@ -34,6 +46,10 @@ def chat_pairs():
             out.append({"qa_id": f"qa-chat-{n:03d}", "fact_id": None, "chunk_ids": [], "question": q, "answer": a, "cites": [], "qtype": "chat",
                         "phrasing_group": f"chat-{gi + 1}-{i + 1}", "split": "eval" if i == len(qs) - 1 else "train", "source": "chat",
                         "generator": {"model": "template", "prompt_ver": "1"}, "review": {"status": "auto", "reviewer": ""}})
+    for i, q in enumerate(CHAT_EVAL_EXTRA):
+        out.append({"qa_id": f"qa-chat-x{i + 1:03d}", "fact_id": None, "chunk_ids": [], "question": q, "answer": CHAT_EVAL_ANSWER, "cites": [],
+                    "qtype": "chat", "phrasing_group": f"chat-x-{i + 1}", "split": "eval", "source": "chat",
+                    "generator": {"model": "template", "prompt_ver": "1"}, "review": {"status": "auto", "reviewer": ""}})
     return out
 
 
