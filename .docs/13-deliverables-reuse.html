@@ -53,9 +53,9 @@
 </div>
 <div class="scroll"><table>
   <tr><th>Thứ bạn cầm được (Artifact)</th><th>Dạng tệp (Format)</th><th>Cỡ ước tính</th><th>Yêu cầu</th><th>Dùng lại cho khách khác?</th></tr>
-  <tr><td>Kho đoạn đã gắn nguồn (CHUNK)</td><td class="mono">chunks.jsonl</td><td>Vài chục MB</td><td>FR-01 → FR-05, BRL-02, BRL-14</td><td>Không: dữ liệu của từng khách</td></tr>
+  <tr><td>Kho đoạn đã gắn nguồn (CHUNK)</td><td class="mono">chunks.jsonl</td><td>Vài chục MB (mẫu Handbook 613 đoạn: khoảng 0,6 MB, đã đo)</td><td>FR-01 → FR-05, BRL-02, BRL-14</td><td>Không: dữ liệu của từng khách</td></tr>
   <tr><td>Corpus pretrain tiếp</td><td class="mono">jsonl / txt</td><td>5–50 MB</td><td>BRL-03</td><td>Không</td></tr>
-  <tr><td>Bộ hỏi-đáp train và bộ eval (≥200 câu, ≥100 fact bịa)</td><td class="mono">qa_train.jsonl, qa_eval.jsonl</td><td>Vài MB</td><td>FR-06 → FR-10, BRL-03, BRL-07, BRL-12</td><td>Không: làm lại mỗi khách</td></tr>
+  <tr><td>Bộ hỏi-đáp train và bộ eval (≥200 câu, ≥100 fact bịa)</td><td class="mono">qa.jsonl, qa_real_en.jsonl, qa_real_vi.jsonl, gộp thành qa_all.jsonl (trường split: train hoặc eval)</td><td>Vài MB</td><td>FR-06 → FR-10, BRL-03, BRL-07, BRL-12</td><td>Không: làm lại mỗi khách</td></tr>
   <tr><td>LoRA adapter</td><td class="mono">safetensors</td><td>Vài trăm MB (ước tính; chưa đo)</td><td>FR-11 → FR-13</td><td>Không: gắn với dữ liệu khách</td></tr>
   <tr><td>Mô hình gộp (gốc + adapter)</td><td class="mono">safetensors FP16</td><td>Khoảng 3,4–4 GB (ước tính)</td><td>FR-18</td><td>Không</td></tr>
   <tr><td>Bản nén</td><td class="mono">GGUF Q8_0, Q4_K_M, Q2_K (D-25); tùy chọn AWQ/GPTQ</td><td>Q4_K_M khoảng 1,1 GB (ước tính); Q8_0 và Q2_K chưa ước tính</td><td>FR-17, BRL-08</td><td>Không (cách nén thì có)</td></tr>
@@ -68,21 +68,24 @@
   <tr><td>Báo cáo nghiên cứu MoE và BitNet 1.58-bit</td><td>Markdown</td><td>—</td><td>FR-22, BR-09 (Could)</td><td>Tham khảo</td></tr>
 </table></div>
 
-<h3>Thư mục gợi ý (Suggested layout)</h3>
+<h3>Thư mục trong repo (Repository layout)</h3>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Gợi ý để tách phần dùng lại khỏi phần theo khách; đội dev chốt tên thật khi bắt đầu.</p>
+  <p>Cách repo đang tách phần dùng lại khỏi phần theo khách. Lệnh chạy và luồng ở <a href="15-implementation-flow.html">15</a>.</p>
 </div>
 <pre class="code">pipeline/            # DÙNG LẠI cho mọi khách
-  loaders/           # 4 bộ nạp: text, markdown, pdf, table
-  clean/             # quy tắc làm sạch
-  qa_gen/            # sinh hỏi-đáp, tách eval
-  train/             # notebook pretrain tiếp + SFT
-  eval/              # bộ eval + bộ kiểm tra nguồn
-  quantize/ serve/   # nén, endpoint
-  docs/              # tài liệu pipeline
+  loaders.py clean.py cite.py      # 4 bộ nạp, làm sạch, định dạng trích dẫn
+  qa_gen.py                        # viết hỏi-đáp bằng mô hình 14B
+  evaluate.py                      # chấm điểm + kiểm nguồn
+  stage0.py … stage3.py            # lệnh: python -m pipeline stage0|stage1|stage2|stage3|export
+  export_viewer.py                 # dữ liệu cho bảng thử nghiệm
+kaggle/&lt;lần-chạy&gt;/   # script Kaggle; mã dạy dùng chung: kaggle/ablate1/worker.py; kết quả ở out/
+colab/qagen_vi.ipynb # viết hỏi-đáp tiếng Việt trên Colab
+app/                 # bảng thử nghiệm W-03 (Next.js)
+tests/               # kiểm thử quy tắc cứng
 customers/&lt;ten-khach&gt;/   # LÀM LẠI cho mỗi khách
-  sources/  chunks.jsonl  qa_train.jsonl  qa_eval.jsonl
-  adapters/  gguf/  run-log/  eval-report/</pre>
+  config.json  manifest.json  raw/  fab/
+  build/  chunks.jsonl  qa.jsonl  pretrain.jsonl  qa_real_*.jsonl  qa_all.jsonl  viewer.json</pre>
+<p>Phần học thêm, file GGUF và sổ chạy hiện nằm ở đầu ra của từng lần chạy trên Kaggle, chưa có thư mục riêng trong <span class="mono">customers/</span>.</p>
 
 <h2>3. Dùng lại cho doanh nghiệp khác (Reuse playbook)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -110,7 +113,7 @@ flowchart TB
   <tr><td>Nạp và gắn nguồn</td><td>4 bộ nạp, định dạng CHUNK và locator (BRL-14)</td><td>Cấu hình theo nguồn thật; kiểm tra mẫu từng định dạng; có thể cần bộ nạp mới cho định dạng lạ</td></tr>
   <tr><td>Làm sạch</td><td>Khung quy tắc làm sạch</td><td>Quy tắc cụ thể theo dữ liệu bẩn của khách (<b>tốn công nhiều nhất</b>)</td></tr>
   <tr><td>Hỏi-đáp và eval</td><td>Mã sinh, mã tách eval theo nhóm cách hỏi (BRL-03)</td><td>Sinh lại, duyệt mẫu tay (BRL-12), fact bịa mới, ngưỡng theo khách</td></tr>
-  <tr><td>Train</td><td>Notebook, công cụ, cách lưu checkpoint (BRL-10)</td><td>Chạy lại với dữ liệu mới; giữ Qwen3-1.7B (D-27) nếu đo tiếng Việt trên dữ liệu khách đạt (D-19), đổi mô hình gốc chỉ khi đo trượt</td></tr>
+  <tr><td>Train</td><td>Script dạy (<span class="mono">kaggle/ablate1/worker.py</span>), công cụ, cách lưu checkpoint (BRL-10)</td><td>Chạy lại với dữ liệu mới; giữ Qwen3-1.7B (D-27) nếu đo tiếng Việt trên dữ liệu khách đạt (D-19), đổi mô hình gốc chỉ khi đo trượt</td></tr>
   <tr><td>Eval và kiểm tra nguồn</td><td>Toàn bộ mã và khung báo cáo</td><td>Bộ câu hỏi và số liệu</td></tr>
   <tr><td>Nén và phục vụ</td><td>Cách nén, Modelfile / cấu hình vLLM</td><td>Chạy lại nén cho adapter mới; chỉnh POLICY</td></tr>
 </table>
@@ -127,7 +130,7 @@ flowchart TB
 <table>
   <tr><th>Giới hạn</th><th>Hệ quả cho dev</th></tr>
   <tr><td>Nạp kiến thức bằng dạy nhẹ (LoRA) nhạy với cách dạy: quá ít lần chỉnh mô hình thì không nhớ, và mỗi thông tin phải được xem lại đủ nhiều lần (14 · mục 7). Chi tiết hiếm trong tài liệu thật chưa đo</td><td>Sinh nhiều biến thể mỗi đoạn trước khi train; đừng kỳ vọng nhớ chính xác chi tiết dài đuôi</td></tr>
-  <tr><td>Nguồn trích dẫn do mô hình <b>sinh ra</b>, không phải tra; số trang và khóa bản ghi dễ bị bịa. Lúc chạy thật không có bộ kiểm tra</td><td>Dùng mã nguồn ngắn, ổn định; thử trích ở mức tệp hoặc mục trước. Lớp ứng dụng kiểm trích dẫn lúc trả lời (D-20); BRL-05 thành chỉ số theo dõi (D-21)</td></tr>
+  <tr><td>Nguồn trích dẫn do mô hình <b>sinh ra</b>, không phải tra; số trang và khóa bản ghi dễ bị bịa. Bản thân mô hình không tự kiểm được</td><td>Dùng mã nguồn ngắn, ổn định; thử trích ở mức tệp hoặc mục trước. Lớp ứng dụng kiểm trích dẫn lúc trả lời (D-20); BRL-05 thành chỉ số theo dõi (D-21)</td></tr>
   <tr><td>Kaggle T4: không BF16, hạn mức theo tuần</td><td>Kết quả dạy nhẹ trên mô hình 1.7B không suy rộng được cho việc dạy đầy đủ mô hình 7–8B; tối đa 2 phiên GPU đồng thời (D-22)</td></tr>
   <tr><td>RAG baseline (D-07) chưa làm</td><td>Chưa biết bỏ RAG mất bao nhiêu chất lượng</td></tr>
 </table>
@@ -140,6 +143,7 @@ flowchart TB
   <li><b>D-09:</b> thí nghiệm cập nhật: sửa khoảng 10 fact, train lại, đo.</li>
   <li><b>D-10:</b> <b>không</b> thêm bước tra mã nguồn lúc trả lời ở đợt 1; nay bị thay một phần bởi <b>D-20</b> (lớp ứng dụng kiểm trích dẫn và từ chối).</li>
   <li><b>D-27:</b> mô hình gốc là Qwen3-1.7B-Base.</li>
+  <li><b>D-28:</b> cách dạy cho tài liệu thật chốt bằng đo theo lượng dữ liệu (16 · 4b), không đoán; áp dụng lại cho khách mới.</li>
 </ul>
 <p>D-04, D-05, D-06 vẫn chờ SH-01 duyệt. Việc đưa D-07 → D-09 thành FR mới ở 06 làm khi lập kế hoạch.</p>
 
@@ -154,6 +158,7 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.6</td><td>2026-12-11</td><td>Khớp với repo: thư mục thật thay thư mục gợi ý, tên tệp hỏi-đáp thật, script dạy thay notebook; sửa câu "lúc chạy thật không có bộ kiểm tra" (lớp ứng dụng có kiểm, D-20); thêm D-28</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.5</td><td>2026-12-11</td><td>Viết gọn theo kế hoạch hiện tại: chỉ nêu mô hình gốc Qwen3-1.7B-Base, cỡ tệp là ước tính, số đo thử nghiệm đầu tiên chỉ trỏ tới 14 · mục 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Cập nhật theo D-20 → D-27: mô hình 1.7B, cỡ tệp đo được, lớp ứng dụng kiểm trích dẫn, ưu tiên đầu ra theo brief, kernel Kaggle/Colab thay notebook</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>

@@ -1,0 +1,71 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "02:51:11",
+   "pretrain": 1113,
+   "sft": 758,
+   "eval": 458
+  },
+  {
+   "name": "corpus",
+   "t": "02:51:11",
+   "texts": 1339,
+   "fab": 581,
+   "handbook": 0,
+   "sft": 758,
+   "exposures_per_fact_per_epoch": 12.8,
+   "approx_tokens": 45284,
+   "cfg": {
+    "MODEL": "unsloth/Qwen3-1.7B-Base",
+    "TWO": false,
+    "SFT_EP": 3,
+    "HB": false,
+    "PACK": false,
+    "BATCH": 16,
+    "ACCUM": 1,
+    "SCHED": "constant",
+    "LR": 0.0002,
+    "SEED": 3407,
+    "SEGS": [
+     20
+    ]
+   }
+  },
+  {
+   "name": "train_seg20",
+   "t": "03:21:09",
+   "seconds": 1749,
+   "steps": 1680,
+   "loss_first": 5.073442459106445,
+   "loss_last": 0.17281369864940643,
+   "logged": 1680,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep20",
+   "t": "03:23:50",
+   "seconds": 161,
+   "metrics": {
+    "accuracy": 0.942,
+    "refusal_ok": 0.333,
+    "false_refusal": 0.017,
+    "source_verifiable": 0.957,
+    "fabricated": 0.043,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep20",
+   "t": "03:24:48",
+   "epochs": 20,
+   "exposures": 256,
+   "accuracy": 0.98
+  },
+  {
+   "name": "adapter_saved",
+   "t": "03:24:50"
+  }
+ ],
+ "done": true
+}

@@ -1,0 +1,64 @@
+{
+ "steps": [
+  {
+   "name": "trained",
+   "t": "03:24:55",
+   "seconds": 2066,
+   "exit": 0,
+   "error": false,
+   "evals": [
+    {
+     "name": "eval_ep20",
+     "t": "03:23:50",
+     "seconds": 161,
+     "metrics": {
+      "accuracy": 0.942,
+      "refusal_ok": 0.333,
+      "false_refusal": 0.017,
+      "source_verifiable": 0.957,
+      "fabricated": 0.043,
+      "vi_language": 1.0
+     }
+    },
+    {
+     "name": "control_ep20",
+     "t": "03:24:48",
+     "epochs": 20,
+     "exposures": 256,
+     "accuracy": 0.98
+    }
+   ]
+  },
+  {
+   "name": "gguf_q4_k_m",
+   "t": "03:29:12",
+   "seconds": 257,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "Qwen3-1.7B-curve-q4_k_m.gguf": 1107
+   }
+  },
+  {
+   "name": "gguf_q8_0",
+   "t": "03:31:49",
+   "seconds": 157,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "Qwen3-1.7B-curve-q8_0.gguf": 1834
+   }
+  },
+  {
+   "name": "gguf_q2_k",
+   "t": "03:35:05",
+   "seconds": 196,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "Qwen3-1.7B-curve-q2_k.gguf": 778
+   }
+  }
+ ],
+ "done": true
+}
