@@ -22,6 +22,20 @@
   <tr><td><b>Cách bạn kiểm tra</b></td><td>Hỏi bằng tiếng Việt trên UI, mô hình trả lời tiếng Việt kèm trích dẫn <span class="mono">[loại:tài liệu#vị trí]</span> bằng tiếng Anh; hover ra đoạn gốc đúng; câu ngoài phạm vi phải từ chối.</td><td>Khung UI xong</td></tr>
 </table>
 
+<h2>2b. Đối chiếu với brief gốc (Check against the brief)</h2>
+<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
+  <p>Brief: <i>"Chỉ cần 1 model đã được training cho doanh nghiệp, không cần tốt nhất, cắm vào ứng dụng thì hỏi kiến thức doanh nghiệp nó tự trả lời được. Phần khó nhất là data doanh nghiệp và làm sạch input/output, không phải code train. Train có 2 dạng: LoRA và MoE. Ngoài ra có nén FP16/BF16/FP32 về INT8, INT4, BitNet 1.58."</i></p>
+</div>
+<table>
+  <tr><th>Brief nói</th><th>Hiện trạng</th><th>Đánh giá</th></tr>
+  <tr><td>1 model train cho doanh nghiệp, cắm vào ứng dụng, tự trả lời</td><td>Bản thử 20 fact chạy trong Ollama + API + UI. Bản học đủ trên Handbook chưa có</td><td>Đúng hướng, chưa xong</td></tr>
+  <tr><td>Khó nhất là dữ liệu doanh nghiệp và làm sạch input/output</td><td>Có pipeline tải, làm sạch, chia đoạn, sinh hỏi–đáp, nhưng chạy trên Handbook công khai; dữ liệu doanh nghiệp thật chưa có (Q-05). Thiếu bước PII và trùng lặp</td><td>Khung đúng; chưa kiểm chứng ở chỗ khó nhất</td></tr>
+  <tr><td>Train LoRA</td><td>Đã làm (Qwen3-4B)</td><td>Xong</td></tr>
+  <tr><td>Train MoE</td><td>Chưa làm; Q-06 chờ SH-01. Đề xuất: chỉ nghiên cứu và đo thử một mô hình MoE nhỏ có sẵn, không tự train (khó trên T4)</td><td>Thiếu</td></tr>
+  <tr><td>Nén INT8, INT4, BitNet 1.58</td><td>Mới một mức (GGUF Q4_K_M). Chưa có bảng so sánh các mức (Q8_0, Q4_K_M, Q2_K: dung lượng, tốc độ, độ đúng). BitNet cần train theo kiểu riêng, không nén thẳng</td><td>Thiếu; việc rẻ, đưa vào sau P5</td></tr>
+</table>
+<div class="callout">Nhận xét thẳng: phần lớn công sức đang dồn vào đo kiểm chặt (trích dẫn, từ chối) trong khi brief nói rõ "không cần xuất sắc". Hai mục brief nêu mà chưa chạm là so sánh các mức nén và MoE. Đầu ra ưu tiên theo brief: (1) một mô hình dùng được, (2) quy trình làm sạch dữ liệu lặp lại được, (3) bảng so sánh nén, (4) nghiên cứu MoE.</div>
+
 <h2>3. Hiện trạng đã đo (Measured status)</h2>
 <table>
   <tr><th>Mục</th><th>Kết quả</th><th>Độ tin cậy</th></tr>
@@ -46,6 +60,7 @@
   <tr><td>P3</td><td>Chạy train thật theo cấu hình P0, chia đoạn có đo giữa chừng</td><td>Chốt chặn: sau đoạn đầu, nếu độ đúng cách hỏi đã học dưới 30% thì dừng và báo, không chạy hết</td><td>Ước tính 1 đến 2 giờ</td></tr>
   <tr><td>P4</td><td>Đánh giá trên Handbook thật + fact bịa; so với mô hình gốc (FR-14)</td><td><b>Chỉ số chính:</b> đúng ≥70% cách hỏi mới về Handbook (ngưỡng đề xuất, Q-03 chờ SH-01); tiếng Việt ≥95%; phép thử mới "trò chuyện bình thường" (50 câu đơn giản, trả lời tự nhiên, không chèn số hay trích dẫn vô cớ). <b>Chỉ số theo dõi, không chặn:</b> trích dẫn khớp nội dung, từ chối ngoài phạm vi (lớp ứng dụng kiểm và xử lý)</td><td>Khoảng 10 phút</td></tr>
   <tr><td>P5</td><td>Gộp adapter, nén GGUF, chạy trong Ollama, thử trên UI</td><td>Câu trả lời trong Ollama giống câu trả lời trong Kaggle (cùng câu hỏi mẫu); hover và mở nguồn đúng</td><td>Khoảng 30 phút (spike 2 đã làm được với bản nhỏ)</td></tr>
+  <tr><td>P5b</td><td>Bảng so sánh nén: cùng mô hình ở FP16, Q8_0, Q4_K_M, Q2_K (dung lượng, tốc độ, độ đúng trên cùng bộ đề)</td><td>Mỗi mức có đủ ba số đo</td><td>Ước tính khoảng 1 giờ</td></tr>
   <tr><td>P6</td><td>Báo cáo: số đo, điểm yếu, việc phải làm lại cho doanh nghiệp khác</td><td>Mọi thông số có số đo hoặc ghi "chưa biết"</td><td>Khoảng nửa ngày</td></tr>
 </table>
 
