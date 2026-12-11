@@ -1,4 +1,4 @@
-"""Size ladder 1 (0.6B on GPU0, 4B reference on GPU1, same recipe as sample-1: 20 epochs, many small steps, fabricated facts only): which difference between train 1 (12%) and curve-1 (93%) matters? One kernel, 2 GPUs, one queue wait.
+"""Size check: Qwen3-0.6B-Base on the same recipe as sample-1 (20 epochs, many small steps, fabricated facts only), to compare with the 1.7B: which difference between train 1 (12%) and curve-1 (93%) matters? One kernel, 2 GPUs, one queue wait.
 Every cell = a fresh subprocess of ablate_worker.py (clean GPU state; a crash only loses that cell). 4 epochs (~51 exposures) unless noted.
 see QUEUES and PLAN.md
 Reference already measured: curve-1 = fab only, many steps, 4 epochs: 93.3% (150 q)."""
@@ -10,7 +10,6 @@ FEW = {"PACK": "1", "BATCH": "2", "ACCUM": "4", "SCHED": "linear"}
 MANY = {"PACK": "0", "BATCH": "16", "ACCUM": "1", "SCHED": "constant"}
 QUEUES = {
     "0": [("L_0.6B", {**MANY, "HB": "0", "SEGS": "20", "MODEL": "unsloth/Qwen3-0.6B-Base"})],
-    "1": [("L_4B_ref", {**MANY, "HB": "0", "SEGS": "20", "MODEL": "unsloth/Qwen3-4B-Base"})],
 }
 
 
