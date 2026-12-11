@@ -1,0 +1,45 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "01:55:41",
+   "pretrain": 1113,
+   "sft": 758,
+   "eval": 458
+  },
+  {
+   "name": "corpus",
+   "t": "01:55:41",
+   "texts": 1871,
+   "fab": 581,
+   "handbook": 532,
+   "sft": 758,
+   "exposures_per_fact_per_epoch": 12.8,
+   "approx_tokens": 147455,
+   "cfg": {
+    "TWO": true,
+    "SFT_EP": 3,
+    "HB": true,
+    "PACK": true,
+    "BATCH": 2,
+    "ACCUM": 4,
+    "SCHED": "linear",
+    "LR": 0.0002,
+    "SEED": 3407,
+    "SEGS": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "train_cpt",
+   "t": "02:04:16",
+   "seconds": 492,
+   "steps": 21,
+   "loss_first": 2.8447134017944338,
+   "loss_last": 2.3269411087036134,
+   "any_nan": false
+  }
+ ],
+ "error": "Traceback (most recent call last):\n  File \"/kaggle/working/ablate_worker.py\", line 141, in <module>\n    train(sft, SFT_EP, \"sft\", packing=PACK, batch=BATCH, accum=ACCUM)\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/kaggle/working/ablate_worker.py\", line 127, in train\n    loss_first=losses[0], loss_last=losses[-1], any_nan=any(l != l for l in losses))\n               ~~~~~~^^^\nIndexError: list index out of range\n"
+}

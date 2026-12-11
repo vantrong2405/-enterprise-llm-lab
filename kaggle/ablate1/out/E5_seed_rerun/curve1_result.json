@@ -1,0 +1,69 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "02:38:43",
+   "pretrain": 1113,
+   "sft": 758,
+   "eval": 458
+  },
+  {
+   "name": "corpus",
+   "t": "02:38:43",
+   "texts": 1339,
+   "fab": 581,
+   "handbook": 0,
+   "sft": 758,
+   "exposures_per_fact_per_epoch": 12.8,
+   "approx_tokens": 45284,
+   "cfg": {
+    "TWO": false,
+    "SFT_EP": 3,
+    "HB": false,
+    "PACK": false,
+    "BATCH": 16,
+    "ACCUM": 1,
+    "SCHED": "constant",
+    "LR": 0.0002,
+    "SEED": 1234,
+    "SEGS": [
+     4
+    ]
+   }
+  },
+  {
+   "name": "train_seg4",
+   "t": "02:44:48",
+   "seconds": 344,
+   "steps": 336,
+   "loss_first": 2.758561706542969,
+   "loss_last": 0.2699666738510132,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep4",
+   "t": "02:47:29",
+   "seconds": 161,
+   "metrics": {
+    "accuracy": 0.908,
+    "refusal_ok": 0.5,
+    "false_refusal": 0.033,
+    "source_verifiable": 0.687,
+    "fabricated": 0.313,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep4",
+   "t": "02:48:20",
+   "epochs": 4,
+   "exposures": 51,
+   "accuracy": 0.94
+  },
+  {
+   "name": "adapter_saved",
+   "t": "02:48:21"
+  }
+ ],
+ "done": true
+}
