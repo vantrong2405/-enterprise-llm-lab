@@ -1,0 +1,138 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "09:48:28",
+   "pretrain": 1113,
+   "sft": 758,
+   "eval": 458
+  },
+  {
+   "name": "corpus",
+   "t": "09:49:27",
+   "texts": 1339,
+   "exposures_per_fact_per_epoch": 12.8
+  },
+  {
+   "name": "train_seg4",
+   "t": "09:55:07",
+   "seconds": 331,
+   "steps": 336,
+   "loss_first": 2.0445253372192385,
+   "loss_last": 0.3840911626815796,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep4",
+   "t": "09:57:43",
+   "seconds": 156,
+   "metrics": {
+    "accuracy": 0.817,
+    "refusal_ok": 0.9,
+    "false_refusal": 0.075,
+    "source_verifiable": 0.404,
+    "fabricated": 0.596,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep4",
+   "t": "09:58:34",
+   "epochs": 4,
+   "exposures": 51,
+   "accuracy": 0.84
+  },
+  {
+   "name": "train_seg12",
+   "t": "10:09:29",
+   "seconds": 647,
+   "steps": 672,
+   "loss_first": 0.619327449798584,
+   "loss_last": 0.22074100971221924,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep12",
+   "t": "10:12:09",
+   "seconds": 160,
+   "metrics": {
+    "accuracy": 0.983,
+    "refusal_ok": 0.033,
+    "false_refusal": 0.0,
+    "source_verifiable": 0.812,
+    "fabricated": 0.188,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep12",
+   "t": "10:12:59",
+   "epochs": 12,
+   "exposures": 154,
+   "accuracy": 1.0
+  },
+  {
+   "name": "train_seg31",
+   "t": "10:38:17",
+   "seconds": 1509,
+   "steps": 1596,
+   "loss_first": 0.2630542516708374,
+   "loss_last": NaN,
+   "any_nan": true
+  },
+  {
+   "name": "eval_ep31",
+   "t": "10:43:34",
+   "seconds": 317,
+   "metrics": {
+    "accuracy": 0.033,
+    "refusal_ok": 0.0,
+    "false_refusal": 0.0,
+    "source_verifiable": 0.0,
+    "fabricated": 1.0,
+    "vi_language": 0.475
+   }
+  },
+  {
+   "name": "control_ep31",
+   "t": "10:45:17",
+   "epochs": 31,
+   "exposures": 397,
+   "accuracy": 0.02
+  },
+  {
+   "name": "train_seg62",
+   "t": "11:25:04",
+   "seconds": 2378,
+   "steps": 2604,
+   "loss_first": NaN,
+   "loss_last": NaN,
+   "any_nan": true
+  },
+  {
+   "name": "eval_ep62",
+   "t": "11:30:21",
+   "seconds": 316,
+   "metrics": {
+    "accuracy": 0.033,
+    "refusal_ok": 0.0,
+    "false_refusal": 0.0,
+    "source_verifiable": 0.0,
+    "fabricated": 1.0,
+    "vi_language": 0.475
+   }
+  },
+  {
+   "name": "control_ep62",
+   "t": "11:32:04",
+   "epochs": 62,
+   "exposures": 794,
+   "accuracy": 0.02
+  },
+  {
+   "name": "adapter_saved",
+   "t": "11:32:05"
+  }
+ ],
+ "done": true
+}

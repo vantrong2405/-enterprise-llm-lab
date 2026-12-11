@@ -1,0 +1,138 @@
+{
+ "steps": [
+  {
+   "name": "data",
+   "t": "09:48:28",
+   "pretrain": 1113,
+   "sft": 758,
+   "eval": 458
+  },
+  {
+   "name": "corpus",
+   "t": "09:49:27",
+   "texts": 1339,
+   "exposures_per_fact_per_epoch": 12.8
+  },
+  {
+   "name": "train_seg4",
+   "t": "09:55:42",
+   "seconds": 366,
+   "steps": 336,
+   "loss_first": 2.538417625427246,
+   "loss_last": 0.23713395595550538,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep4",
+   "t": "09:58:12",
+   "seconds": 150,
+   "metrics": {
+    "accuracy": 0.9,
+    "refusal_ok": 0.5,
+    "false_refusal": 0.058,
+    "source_verifiable": 0.742,
+    "fabricated": 0.258,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep4",
+   "t": "09:59:03",
+   "epochs": 4,
+   "exposures": 51,
+   "accuracy": 0.9
+  },
+  {
+   "name": "train_seg12",
+   "t": "10:11:12",
+   "seconds": 721,
+   "steps": 672,
+   "loss_first": 0.2330005407333374,
+   "loss_last": 0.1694808840751648,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep12",
+   "t": "10:13:30",
+   "seconds": 138,
+   "metrics": {
+    "accuracy": 0.775,
+    "refusal_ok": 0.667,
+    "false_refusal": 0.183,
+    "source_verifiable": 0.907,
+    "fabricated": 0.093,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep12",
+   "t": "10:14:19",
+   "epochs": 12,
+   "exposures": 154,
+   "accuracy": 0.9
+  },
+  {
+   "name": "train_seg31",
+   "t": "10:42:53",
+   "seconds": 1705,
+   "steps": 1596,
+   "loss_first": 0.17620537281036378,
+   "loss_last": 0.15574721097946168,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep31",
+   "t": "10:45:26",
+   "seconds": 153,
+   "metrics": {
+    "accuracy": 0.967,
+    "refusal_ok": 0.367,
+    "false_refusal": 0.025,
+    "source_verifiable": 0.904,
+    "fabricated": 0.096,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep31",
+   "t": "10:46:18",
+   "epochs": 31,
+   "exposures": 397,
+   "accuracy": 1.0
+  },
+  {
+   "name": "train_seg62",
+   "t": "11:32:36",
+   "seconds": 2769,
+   "steps": 2604,
+   "loss_first": 0.15458601713180542,
+   "loss_last": 0.15535597801208495,
+   "any_nan": false
+  },
+  {
+   "name": "eval_ep62",
+   "t": "11:35:03",
+   "seconds": 147,
+   "metrics": {
+    "accuracy": 0.983,
+    "refusal_ok": 0.667,
+    "false_refusal": 0.017,
+    "source_verifiable": 0.969,
+    "fabricated": 0.031,
+    "vi_language": 1.0
+   }
+  },
+  {
+   "name": "control_ep62",
+   "t": "11:35:55",
+   "epochs": 62,
+   "exposures": 794,
+   "accuracy": 1.0
+  },
+  {
+   "name": "adapter_saved",
+   "t": "11:35:56"
+  }
+ ],
+ "done": true
+}

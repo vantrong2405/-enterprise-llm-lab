@@ -196,6 +196,29 @@ loc    := md: slug-heading
 </table>
 <p><b>Chưa biết, cần đo trước khi quyết:</b> (1) Qwen3-4B có đủ tốt tiếng Việt, hay cần mô hình gốc khác (chưa đo các mô hình khác); (2) chất lượng cặp hỏi-đáp tiếng Việt do mô hình 14B sinh cho tài liệu Handbook thật; (3) có nên đổi nhãn <span class="mono">Question/Answer</span> sang <span class="mono">Câu hỏi/Trả lời</span> hay không (chưa thử). Bộ chấm đã có chỉ số trả lời đúng ngôn ngữ (BRL-15).</p>
 
+<h2>7d. Đường cong số lần nhìn (Curve 1–2 · đã chạy 2026-12-10/11)</h2>
+<p>Thí nghiệm: chỉ 100 fact bịa (không có đoạn Handbook), một kho gộp (câu khẳng định + cặp hỏi–đáp, tiếng Anh và tiếng Việt), LoRA r64, learning rate không đổi, đo sau 4/12/31/62 epoch (≈51/154/397/794 lần nhìn mỗi fact). Mỗi lần đo: 150 câu cách hỏi mới (có 30 câu ngoài phạm vi) cộng 50 câu đúng cách hỏi đã học làm đối chứng. Một hạt giống (seed), một lần chạy mỗi cấu hình. Số câu nhỏ nên sai số khoảng ±4–6 điểm phần trăm, các chênh lệch nhỏ hơn mức đó không đáng tin.</p>
+<table>
+<tr><th>Cấu hình</th><th>≈51 lần</th><th>≈154</th><th>≈397</th><th>≈794</th></tr>
+<tr><td>Chuẩn (nhãn Question/Answer, LR 2e-4): độ đúng</td><td>93,3%</td><td>91,7%</td><td>98,3%</td><td>95,8%</td></tr>
+<tr><td>— đối chứng (cách hỏi đã học)</td><td>88%</td><td>90%</td><td>100%</td><td>100%</td></tr>
+<tr><td>— từ chối đúng câu ngoài phạm vi</td><td>80%</td><td>70%</td><td>20%</td><td>50%</td></tr>
+<tr><td>— nguồn kiểm chứng được</td><td>78%</td><td>93%</td><td>89%</td><td>95%</td></tr>
+<tr><td>Nhãn tiếng Việt (Câu hỏi/Trả lời): độ đúng</td><td>90,0%</td><td>77,5%</td><td>96,7%</td><td>98,3%</td></tr>
+<tr><td>— nguồn kiểm chứng được</td><td>74%</td><td>91%</td><td>90%</td><td>97%</td></tr>
+<tr><td>LR 5e-4: độ đúng</td><td>81,7%</td><td>98,3%</td><td><b>3,3% (hỏng)</b></td><td><b>3,3% (hỏng)</b></td></tr>
+</table>
+<p><b>Đọc kết quả (chỉ nêu điều số liệu cho phép):</b></p>
+<ul>
+<li><b>Lời giải thích cũ của tôi cho train 1 là chưa đủ.</b> Tôi từng nói nguyên nhân tốt nhất là số lần nhìn (27 so với 909). Nhưng chỉ ≈51 lần nhìn trong kho tập trung đã cho 93% độ đúng, trong khi train 1 với 27 lần chỉ 12%. Khác biệt còn lại giữa hai lần chạy: train 1 trộn cả 613 đoạn Handbook (loãng fact), dùng gói chuỗi (packing), chỉ 21+6 bước tối ưu (so với 336 bước ở đoạn đầu của lần này), và tách hai giai đoạn. <b>Chưa biết yếu tố nào là nguyên nhân chính</b>, vì chưa chạy riêng từng yếu tố.</li>
+<li>Với fact bịa dạng khuôn mẫu, mô hình nhớ khá nhanh và <b>tiếng Việt đạt 100% câu trả lời có tiếng Việt</b>, độ đúng câu hỏi tiếng Việt 40/40 ở mọi mốc của cấu hình chuẩn.</li>
+<li>Nhãn tiếng Việt không rõ ràng tốt hơn hay kém hơn nhãn tiếng Anh (cuối cùng 98,3% so với 95,8%, nằm trong sai số). Chưa có lý do để đổi.</li>
+<li><b>LR 5e-4 không dùng được:</b> sau 31 epoch mô hình sụp đổ (3,3%). Loại bỏ.</li>
+<li><b>Điểm yếu thật còn lại:</b> câu ngoài phạm vi. Mô hình hay trả lời có con số kèm trích dẫn thay vì từ chối (từ chối đúng chỉ 20–80%, dao động mạnh vì chỉ 30 câu), và 5–22% câu trả lời có trích dẫn không hỗ trợ được nội dung.</li>
+<li><b>Giới hạn của phép đo:</b> 100 fact bịa sinh từ khuôn mẫu, cách hỏi mới vẫn cùng họ khuôn mẫu với cách hỏi đã học, nên 93–98% <i>không</i> chứng minh mô hình nhớ kiến thức Handbook thật hay hiểu cách hỏi tự do. Kiến thức Handbook thật vẫn chưa được đo.</li>
+</ul>
+<p>Số liệu thô: <code>kaggle/curve1/out/</code>, <code>kaggle/curve2/out/</code> (json và log; adapter không đưa vào git).</p>
+
 <h2>8. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
