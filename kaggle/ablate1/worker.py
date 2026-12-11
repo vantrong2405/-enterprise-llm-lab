@@ -110,7 +110,7 @@ try:
         FastLanguageModel.for_training(model)
         ds = Dataset.from_dict({"text": texts})
         kw = dict(dataset_text_field="text", packing=packing, per_device_train_batch_size=batch, gradient_accumulation_steps=accum,
-                  num_train_epochs=epochs, learning_rate=LR, lr_scheduler_type=SCHED, warmup_steps=5, logging_steps=10, optim="adamw_8bit",
+                  num_train_epochs=epochs, learning_rate=LR, lr_scheduler_type=SCHED, warmup_steps=5, logging_steps=1, optim="adamw_8bit",
                   fp16=True, bf16=False, report_to="none", output_dir=f"{OUT}/ckpt_{name}", save_strategy="no", seed=SEED)
         try:
             cfg = SFTConfig(max_seq_length=2048, **kw)
@@ -124,7 +124,7 @@ try:
         trainer.train()
         losses = [h["loss"] for h in trainer.state.log_history if "loss" in h]
         step(f"train_{name}", seconds=round(time.time() - t0), steps=trainer.state.global_step,
-             loss_first=losses[0], loss_last=losses[-1], any_nan=any(l != l for l in losses))
+             loss_first=losses[0] if losses else None, loss_last=losses[-1] if losses else None, logged=len(losses), any_nan=any(l != l for l in losses))
 
     def point(label, cum):
         run_eval(label)  # held-out wordings + OOS
