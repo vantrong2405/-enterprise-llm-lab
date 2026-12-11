@@ -276,11 +276,11 @@ loc    := md: slug-heading
   <tr><td>E2</td><td>Trộn thêm tài liệu Handbook (thông tin bị pha loãng), vẫn nhiều lần chỉnh</td><td>Đúng <b>103/120</b> câu (85,8%)</td><td>Handbook làm kém đi một chút, sát mức sai số; không phải nguyên nhân chính</td></tr>
   <tr><td>E4</td><td>Mỗi thông tin chỉ được xem lại khoảng 26 lần (một nửa), vẫn cách học tốt; số lần chỉnh cũng giảm một nửa</td><td>Đúng <b>73/120</b> câu (60,8%)</td><td>Số lần xem lại cũng ảnh hưởng: tụt dưới ngưỡng 70%</td></tr>
   <tr><td>E3b</td><td>Có Handbook, cách học của train 1, học một giai đoạn, xem lại khoảng 26 lần</td><td>Đúng <b>12/120</b> câu (10,0%); câu y hệt lúc học cũng chỉ đúng 6/50 (12%)</td><td>Hỏng giống train 1; mô hình chưa nhớ được cả câu đã học</td></tr>
-  <tr><td>E3</td><td>Giống E3b nhưng xem lại khoảng 51 lần</td><td colspan="2">Đang chạy</td></tr>
-  <tr><td>E5</td><td>Chạy lại đúng mốc, chỉ đổi số khởi tạo ngẫu nhiên, để biết hai lần chạy giống hệt nhau thì kết quả chênh bao nhiêu</td><td colspan="2">Đang chạy</td></tr>
+  <tr><td>E3</td><td>Giống E3b nhưng xem lại khoảng 51 lần</td><td colspan="2">Đúng 27/120 (22,5%); câu y hệt lúc học đúng 13/50 (26%). Vẫn hỏng dù xem lại 51 lần</td></tr>
+  <tr><td>E5</td><td>Chạy lại đúng mốc, chỉ đổi số khởi tạo ngẫu nhiên, để biết hai lần chạy giống hệt nhau thì kết quả chênh bao nhiêu</td><td colspan="2">Đúng 109/120 (90,8%) so với 112/120 (93,3%) của lần đầu: chênh 2,5 điểm, nên chênh nhỏ hơn mức đó coi như nhiễu</td></tr>
   <tr><td>E6</td><td>Làm lại gần y hệt train 1 (học hai giai đoạn)</td><td colspan="2">Đã hủy: E1 và E3b đã trả lời câu hỏi này</td></tr>
 </table>
-<p><b>Kết luận tạm (4 trên 7 lần thử):</b> cách học của train 1 tự nó đủ làm hỏng, dù có hay không có Handbook. Muốn nhớ, mô hình cần nhiều lần chỉnh và mỗi thông tin cần được xem lại khoảng 51 lần trở lên. Tất cả vẫn là trên thông tin bịa theo khuôn. Cách học cho Handbook sẽ chốt ở 16 · P0 sau khi có E3 và E5.</p>
+<p><b>Kết luận (6 trên 7 lần thử; E6 đã hủy):</b> cách học của train 1 tự nó đủ làm hỏng, dù có hay không có Handbook, và dù xem lại 51 lần (E3: 22,5%) mà chỉ chỉnh ít lần. Cùng 51 lần xem lại nhưng chỉnh nhiều lần thì đúng 86% đến 93%. Muốn nhớ, mô hình cần nhiều lần chỉnh và mỗi thông tin cần được xem lại khoảng 51 lần trở lên (26 lần chỉ đúng 61%). Hai lần chạy giống nhau chênh 2,5 điểm. Tất cả vẫn là trên thông tin bịa theo khuôn, một mô hình 4 tỉ. Cách học cho Handbook chốt ở 16 · P0.</p>
 <h3>Giới hạn của Kaggle và việc đang chờ chạy</h3>
 <ul>
   <li>Kaggle cho mỗi tài khoản tối đa <b>2 chỗ chạy có GPU cùng lúc</b>, và mỗi người chỉ được một tài khoản (D-22). Colab (dịch vụ máy GPU miễn phí của Google, chip T4) là chỗ chạy thêm.</li>

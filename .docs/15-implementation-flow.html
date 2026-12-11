@@ -32,6 +32,7 @@
   <tr><td>Phần ứng dụng bên ngoài mô hình (lớp ứng dụng)</td><td>Phần mềm đứng giữa người dùng và mô hình; nó kiểm nguồn mô hình ghi, từ chối câu ngoài phạm vi và áp quy tắc</td></tr>
   <tr><td>Notebook, lần chạy trên Kaggle (kernel), sổ chạy</td><td>Notebook là tệp chứa mã chạy từng ô. Một lần chạy trên Kaggle là một lần gửi mã lên máy Kaggle chạy. Sổ chạy ghi lại mỗi lần dạy: dữ liệu, cài đặt, kết quả</td></tr>
   <tr><td>Next.js, TanStack Query, CORS</td><td>Next.js là bộ công cụ làm trang web có cả phần giao diện và phần máy chủ. TanStack Query là thư viện giúp trang web lấy dữ liệu. CORS là luật của trình duyệt chặn trang web gọi sang địa chỉ khác nếu không được phép</td></tr>
+  <tr><td>jsonl, system prompt, RULES/POLICY, W-03</td><td>jsonl là tệp văn bản, mỗi dòng một bản ghi. System prompt (RULES/POLICY) là lời dặn cố định gửi kèm mọi câu hỏi. W-03 là màn hình thử nghiệm (bảng hỏi thử trên web)</td></tr>
 </table>
 
 <h2>1. Mục đích (Purpose)</h2>
@@ -133,6 +134,7 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Theo D-20 → D-27: mô hình gốc Qwen3-1.7B-Base; từ chối và kiểm trích dẫn ở lớp ứng dụng; chỉ số chính và theo dõi; sinh hỏi-đáp Qwen3-14B qua Unsloth (Kaggle + Colab); nén thêm Q2_K; bỏ ước tính 7–11 giờ; sửa cấu trúc thư mục theo repo thật</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thêm bảng thử nghiệm UI (W-03, D-16) vào gói giao và giai đoạn 7</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: cấu trúc mã, luồng 8 giai đoạn, đầu ra kiểm thử. Giả định đã có tài khoản Kaggle</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>

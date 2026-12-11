@@ -32,9 +32,11 @@
   <tr><td>Phần ứng dụng bên ngoài mô hình (lớp ứng dụng)</td><td>Phần mềm đứng giữa người dùng và mô hình; nó kiểm nguồn mô hình ghi, từ chối câu ngoài phạm vi và áp quy tắc</td></tr>
   <tr><td>Notebook, lần chạy trên Kaggle (kernel), sổ chạy</td><td>Notebook là tệp chứa mã chạy từng ô. Một lần chạy trên Kaggle là một lần gửi mã lên máy Kaggle chạy. Sổ chạy ghi lại mỗi lần dạy: dữ liệu, cài đặt, kết quả</td></tr>
   <tr><td>CC BY-SA 4.0, Apache 2.0</td><td>Các loại giấy phép cho phép dùng lại nội dung hoặc mô hình, kèm điều kiện (ví dụ phải ghi nguồn)</td></tr>
+  <tr><td>safetensors, jsonl, Modelfile, system prompt, RULES/POLICY</td><td>safetensors là dạng tệp lưu mô hình chưa nén. jsonl là tệp văn bản, mỗi dòng một bản ghi. Modelfile là tệp cài đặt cho Ollama. System prompt (RULES/POLICY) là lời dặn cố định gửi kèm mọi câu hỏi, ví dụ "trả lời bằng tiếng Việt"</td></tr>
+  <tr><td>On-prem, VPC</td><td>Máy của chính doanh nghiệp, hoặc máy thuê trên mạng riêng, để dữ liệu nhạy cảm không ra ngoài</td></tr>
 </table>
 
-<h2>1. Tóm tắt cho dev (Summary for developers)</h2>
+<h2>1. Tóm tắt cho người lập trình (Summary for developers)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
   <p>Tài liệu này không đặt yêu cầu mới. Nó gom lại, bằng ngôn ngữ cho dev: cuối R&amp;D cầm được gì, quy trình nào dùng lại cho doanh nghiệp khác, cái gì phải làm lại. Ngưỡng và quy tắc vẫn ở <a href="05-brd.html">05</a>; phạm vi ở <a href="01-project-charter.html">01</a>.</p>
 </div>
@@ -152,6 +154,7 @@ flowchart TB
 <h2>6. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại bằng lời dễ hiểu: thêm tóm tắt và bảng giải nghĩa từ kỹ thuật. Không đổi số liệu hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.3</td><td>2026-12-11</td><td>Cập nhật theo số đo (trên 4B) và D-20 → D-27: mô hình 1.7B, cỡ tệp đo được, lớp ứng dụng kiểm trích dẫn, ưu tiên đầu ra theo brief, kernel Kaggle/Colab thay notebook</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.2</td><td>2026-12-10</td><td>Thay mục đề xuất bằng D-07 → D-10 đã ghi ở 12</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: đầu ra vật lý, quy trình dùng lại, giới hạn đã biết</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
