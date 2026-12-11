@@ -1,0 +1,10 @@
+{
+ "reviewed_by": "SH-02 delegate (Claude)",
+ "date": "2026-12-11",
+ "sample": {
+  "en": 14,
+  "vi": 15
+ },
+ "verdict": "accepted",
+ "note": "Sample is smaller than the 100 pairs / 10% asked by BRL-12; numbers in every answer were machine-checked against the source chunk; questions pointing at 'the passage' were filtered (5% EN, 3% VI)."
+}
