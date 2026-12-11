@@ -176,7 +176,7 @@ loc    := md: slug-heading
   <tr><td>Từ chối</td><td>54/55 câu ngoài phạm vi vẫn trả lời bằng con số kèm trích dẫn</td><td>Chưa học từ chối</td></tr>
   <tr><td>Bộ chấm có lỗi không?</td><td>0 chấm sai âm tính, 0 chấm sai dương tính (đối chiếu số trong đáp án)</td><td>Kết quả thấp là thật, không do bộ chấm</td></tr>
   <tr><td>Số lần mỗi fact được "nhìn thấy"</td><td>Spike 1: <b>khoảng 909</b> lần mỗi fact (91 vòng, 5 cách viết x 2 bản). Train 1: <b>khoảng 27</b> lần (pretrain 21 bước + SFT 6 bước). Chênh khoảng <b>34 lần</b></td><td>Giải thích tốt nhất cho khác biệt: spike nhớ được 85% (20 fact), train 1 ở mức ngẫu nhiên (100 fact)</td></tr>
-  <tr><td>SFT có học không?</td><td>6 bước, loss ghi được 2,66 và không giảm. Gộp chuỗi biến 455 cặp thành khoảng 15 chuỗi mỗi vòng</td><td>Gần như chưa học gì ở bước SFT ngoài khuôn trích dẫn</td></tr>
+  <tr><td>SFT có học không?</td><td>6 bước, và chỉ ghi được <b>một</b> điểm loss (2,66) vì ghi log mỗi 10 bước, nên <b>không thể nói loss có giảm hay không</b> (nhận xét trước đây "không giảm" là sai). Gộp chuỗi biến 455 cặp thành khoảng 15 chuỗi mỗi vòng</td><td>Gần như chưa học gì ở bước SFT ngoài khuôn trích dẫn</td></tr>
 </table>
 <h3>Kết luận và những điều chưa biết</h3>
 <ul>
