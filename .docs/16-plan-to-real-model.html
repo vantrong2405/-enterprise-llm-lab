@@ -82,17 +82,11 @@
   <tr><td>P4</td><td>Chấm điểm trên Handbook thật và thông tin bịa; so với mô hình gốc chưa học (FR-14). Mốc so sánh với cách tra tài liệu lúc trả lời (RAG, D-07) và thí nghiệm cập nhật kiến thức (D-09) không làm ở vòng này; nếu bỏ hẳn thì phải ghi quyết định</td><td><b>Điều kiện bắt buộc đạt (D-21):</b> (1) đúng từ 70% câu hỏi diễn đạt khác về Handbook (ngưỡng đề xuất, Q-03 chờ SH-01); (2) từ 95% câu trả lời bằng tiếng Việt khi hỏi tiếng Việt (BRL-15); (3) thử trò chuyện thường (BRL-16, FR-30): 50 câu đơn giản, đạt khi từ 45/50 câu trả lời tự nhiên, không chèn số hay nguồn vô cớ (đề xuất, chờ Q-03). <b>Chỉ để theo dõi, không quyết định đạt hay không:</b> nguồn có khớp nội dung không, có từ chối câu ngoài phạm vi không, có từ chối nhầm không (phần ứng dụng bên ngoài mô hình kiểm và xử lý, FR-29). <b>Cách chấm "đúng"</b> (mã tất định, không dùng mô hình chấm): đáp án mẫu có con số thì mọi con số phải có trong câu trả lời; đáp án mẫu không có con số (phần lớn đáp án Handbook: chỉ 233 trong 1431 cặp tiếng Anh có số) thì ít nhất một nửa số từ mang nội dung riêng của đáp án (không có trong câu hỏi, không phải từ nối) phải có trong câu trả lời. Đã thử trên 1431 cặp tiếng Anh: chính đáp án mẫu được chấm đúng 1428/1431; một đáp án không liên quan: 0 lần; câu trả lời chỉ nhắc lại câu hỏi vẫn được chấm đúng 59/1431 lần (4%), điểm yếu đã biết của cách so từ</td><td>Ước tính khoảng 10 phút</td></tr>
   <tr><td>P5</td><td>Gắn phần học thêm vào Qwen3-1.7B-Base, nén thành file chạy trên máy cá nhân, chạy trong Ollama, thử trên giao diện</td><td>Cùng bộ câu hỏi mẫu: bản trong Ollama cho cùng con số với bản chạy trên Kaggle; di chuột và mở nguồn đúng</td><td>Ước tính khoảng 30 phút</td></tr>
   <tr><td>P5b</td><td>Bảng so sánh nén (D-25): cùng mô hình ở bốn mức: chưa nén (FP16), nén nhẹ Q8_0 (gần INT8), nén vừa Q4_K_M (khoảng INT4), nén mạnh Q2_K (khoảng 2 bit). Mỗi mức đo dung lượng, tốc độ, độ đúng trên cùng bộ đề. Bản chưa nén đo trên Kaggle. BitNet 1.58 chỉ tìm hiểu (D-26)</td><td>Mỗi mức có đủ ba số đo</td><td>Ước tính khoảng 1 giờ</td></tr>
-  <tr><td>P5c</td><td>Thang cỡ mô hình (Q-11): cùng cách dạy và cùng bộ đề, chỉ so hai cỡ 0,6 tỷ và 1,7 tỷ (bảng dưới)</td><td>Mỗi cỡ có số đo hoặc ghi "chưa đo"</td><td>Bản 0,6 tỷ xong (<span class="mono">kaggle/ladder2</span>, học 743 giây, chấm 59 giây); bản 1,7 tỷ chờ sample-1</td></tr>
   <tr><td>P6</td><td>Báo cáo: số đo, điểm yếu, việc phải làm lại cho doanh nghiệp khác</td><td>Mọi thông số có số đo hoặc ghi "chưa biết"</td><td>Ước tính khoảng nửa ngày</td></tr>
 </table>
 
-<h3>Thang cỡ mô hình (Size ladder · bước P5c, Q-11)</h3>
-<p>Kế hoạch đo: mô hình nhỏ đến mức nào thì vẫn dùng được? Chỉ đo hai cỡ, 0,6 tỷ và 1,7 tỷ; mỗi cỡ học cùng một cách (như sample-1: 20 vòng học trên 100 thông tin bịa) và làm cùng một bộ đề. Ô kết quả để trống cho tới khi đo. Cỡ rất nhỏ (khoảng 2–3 triệu tham số) không có mô hình có sẵn đã học ngôn ngữ, phải dạy từ đầu, nên không đo; dự đoán (chưa đo) là nó sẽ không hiểu câu hỏi đặt khác đi và không hiểu tiếng Việt.</p>
-<table>
-  <tr><th>Cỡ</th><th>Cách dạy</th><th>Đúng bao nhiêu câu hỏi diễn đạt khác</th><th>Tiếng Việt</th><th>Dung lượng file nén</th><th>Ghi chú</th></tr>
-  <tr><td>Qwen3-0.6B-Base (0,6 tỷ)</td><td>Dạy nhẹ, cùng cách</td><td>111/120 (92,5%); câu y hệt lúc học 48/50 (ladder-2, chỉ thông tin bịa, chạy một lần)</td><td>Trả lời bằng tiếng Việt 100% khi hỏi tiếng Việt</td><td>Chưa đo</td><td>Mỗi lần chỉnh khoảng 0,44 giây</td></tr>
-  <tr><td>Qwen3-1.7B-Base (1,7 tỷ, mô hình gốc, D-27)</td><td>Dạy nhẹ, cùng cách</td><td>113/120 (94,2%); câu y hệt lúc học 49/50 (sample-1, chỉ thông tin bịa, chạy một lần)</td><td>Trả lời bằng tiếng Việt 100% khi hỏi tiếng Việt</td><td>Đã đo: 1107 MB (nén vừa), 1834 MB (nén nhẹ), 778 MB (nén mạnh)</td><td>Đã đo: mỗi lần chỉnh khoảng 1,03 giây</td></tr>
-</table>
+<h3>Cỡ mô hình (đã chốt, Q-11)</h3>
+<p>Người giao việc đã chốt dùng <b>Qwen3-1.7B-Base</b> và bỏ cỡ 0,6 tỷ (D-27). Lý do đã đo: khi dạy bằng Handbook thật, bản 0,6 tỷ nhớ kém hơn bản 1,7 tỷ (lần thử 6 vòng học: 16,7% so với 21,7% trên câu Handbook; chưa phải kết quả cuối). Trên thông tin bịa theo khuôn thì hai cỡ gần bằng nhau (92,5% và 94,2%), nên con số đó không dùng để chọn. Kết quả thô nằm ở 14 · mục 7.</p>
 
 <h2>4b. Học từ hướng dẫn công khai và đo theo lượng dữ liệu (Outside guidance and data-size test)</h2>
 <div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
@@ -145,7 +139,7 @@
 <table>
   <tr><th>Việc</th><th>Của ai</th><th>Chặn gì</th></tr>
   <tr><td>Q-03 ngưỡng đạt; Q-05 dữ liệu thật; duyệt D-04, D-05, D-06; duyệt D-25 (bảng so sánh nén) và D-26 (mô hình nhiều chuyên gia nhỏ, BitNet chỉ tìm hiểu)</td><td>SH-01</td><td>Không chặn P0 đến P5; chặn kết luận cuối và vòng 2</td></tr>
-  <tr><td>Q-11 mô hình nhỏ gọn: mô hình gốc là Qwen3-1.7B-Base (D-27, SH-01 có thể bác); thang cỡ ở bước P5c</td><td>SH-01 và SH-02</td><td>Không chặn vòng này</td></tr>
+  <tr><td>Q-11 mô hình nhỏ gọn: mô hình gốc là Qwen3-1.7B-Base (D-27, SH-01 có thể bác); cỡ đã chốt, xem mục "Cỡ mô hình"</td><td>SH-01 và SH-02</td><td>Không chặn vòng này</td></tr>
   <tr><td>Một người dùng một tài khoản Kaggle (Kaggle ghi rõ trong hộp thoại xác minh)</td><td>Đã chốt (D-22)</td><td>Không dùng nhiều tài khoản để chạy song song</td></tr>
   <tr><td>Chia việc giữa mô hình và phần ứng dụng; điều kiện bắt buộc đạt và chỉ số chỉ để theo dõi</td><td>Đã chốt (D-20, D-21); BRL-05, BRL-06 cần một yêu cầu thay đổi (CR) ở 11</td><td>—</td></tr>
 </table>
