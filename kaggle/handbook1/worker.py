@@ -129,6 +129,10 @@ try:
         train(corpus, seg, f"seg{done + seg}")
         done += seg
         exam(f"ep{done}", done)
+    if os.environ.get("SAVE", "0") == "1":  # final run: keep the taught part so it can be merged and compressed
+        model.save_pretrained(f"{OUT}/adapter")
+        tok.save_pretrained(f"{OUT}/adapter")
+        step("adapter_saved")
     R["done"] = True
 except SystemExit:
     pass
