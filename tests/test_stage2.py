@@ -113,3 +113,18 @@ def test_qa_gen_drops_invented_numbers_and_short_chunks_and_marks_vi():
     out = qa_gen.generate_pairs([long_, short], lambda ps: replies * len(ps), lang="vi")
     assert len(out) == 1 and out[0]["qtype"] == "paraphrase-vi" and out[0]["answer"].endswith("[md:d#a]")
     assert "Vietnamese" in qa_gen.build_prompt(long_, 3, "vi") and "Vietnamese" not in qa_gen.build_prompt(long_, 3, "en")
+
+
+def test_stage3_merge_holds_out_one_pair_per_chunk_and_language_and_keeps_chat_clean():
+    from pipeline import evaluate, stage3
+    hb = [{"qa_id": f"q{i}", "fact_id": None, "chunk_ids": ["d:a:01"], "question": f"q{i}", "answer": "x [md:d#a]", "cites": ["[md:d#a]"],
+           "qtype": "paraphrase-vi" if i < 3 else "paraphrase", "phrasing_group": f"g{i}", "split": "train", "review": {"status": "pending", "reviewer": ""}}
+          for i in range(6)]
+    qa = stage3.merge([], hb, seed=1)
+    h = [q for q in qa if q["source"] == "handbook"]
+    assert sum(q["split"] == "eval" for q in h if q["qtype"] == "paraphrase-vi") == 1
+    assert sum(q["split"] == "eval" for q in h if q["qtype"] == "paraphrase") == 1
+    assert all(q["review"]["status"] == "pending" for q in h)
+    chat = [q for q in qa if q["qtype"] == "chat"]
+    assert chat and all(evaluate.chat_ok(q["question"], q["answer"]) for q in chat)  # no digit, no citation
+    assert {q["split"] for q in chat} == {"train", "eval"}

@@ -3,12 +3,14 @@ import argparse
 import json
 import os
 
-from . import export_viewer, stage0, stage1, stage2
+import glob
+
+from . import export_viewer, stage0, stage1, stage2, stage3
 
 
 def main():
     ap = argparse.ArgumentParser(prog="pipeline")
-    ap.add_argument("stage", choices=["stage0", "stage1", "stage2", "export"])
+    ap.add_argument("stage", choices=["stage0", "stage1", "stage2", "stage3", "export"])
     ap.add_argument("--customer", required=True)
     a = ap.parse_args()
     cfg = json.load(open(os.path.join(a.customer, "config.json")))
@@ -21,6 +23,9 @@ def main():
             print("  FAILED", u, e)
     elif a.stage == "export":
         print(json.dumps(export_viewer.export(a.customer), indent=1))
+    elif a.stage == "stage3":
+        files = sorted(glob.glob(os.path.join(a.customer, "build", "qa_real_*.jsonl")))
+        print(json.dumps(stage3.run(os.path.join(a.customer, "build"), files), indent=1))
     elif a.stage == "stage2":
         print(json.dumps(stage2.run(a.customer, vi=cfg.get("vietnamese", False)), indent=1))
     else:
