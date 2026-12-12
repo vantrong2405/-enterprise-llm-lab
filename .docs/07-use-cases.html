@@ -9,159 +9,133 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này kể từng bước của năm việc chính, ai làm, máy làm gì, và khi trục trặc thì xử lý ra sao. Năm việc: soạn sách giáo khoa (làm sạch tài liệu công ty), soạn bài tập (cặp hỏi-đáp) và đề kiểm tra (câu hỏi mô hình chưa từng gặp), cho học sinh (mô hình) học rồi chấm điểm, cho người dùng hỏi thật, và thu nhỏ mô hình để chạy trên máy yếu. Học sinh chỉ cần nhớ và trả lời tự nhiên; phần ứng dụng bên ngoài kiểm trích dẫn và từ chối câu ngoài chương trình.</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này kể từng bước của năm việc người dùng làm với mô hình. Hãy hình dung mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, và đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp. Năm việc: hỏi một câu trong sách và được trả lời kèm nguồn; trò chuyện bình thường; hỏi câu ngoài sách thì nhận "không có thông tin"; kỹ sư làm lại cả quy trình cho doanh nghiệp khác; so sánh các mức nén mô hình. Học sinh chỉ cần nhớ và trả lời tự nhiên; việc kiểm nguồn và từ chối câu ngoài sách do ứng dụng bên ngoài làm (BRL-09).</div>
 
 <h2>1. Sơ đồ tình huống sử dụng (Use case diagram)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Tài liệu tùy chọn: chỉ viết chi tiết những tình huống có nhiều nhánh hoặc dễ sai; việc đơn giản để ở user story (câu "Là … tôi muốn … để …" ở 08). Người tham gia (actor) đứng ngoài khung hệ thống; mỗi đường nối khớp với danh sách người tham gia của tình huống.</p>
-</div>
+<p>Người dùng cuối (SH-05) là người dùng gián tiếp của ứng dụng tương lai. Kỹ sư (SH-02) làm việc quy trình. Lãnh đạo (SH-01) cắm mô hình vào ứng dụng và đọc kết quả.</p>
 <pre class="mermaid">
 flowchart LR
-  TH[/"Người thực hiện R&amp;D (SH-02)"/]
-  UD[/"Ứng dụng nội bộ (SH-04)"/]
-  ND[/"Người dùng cuối (SH-05)"/]
-  subgraph HT["Dây chuyền xử lý và dịch vụ mô hình"]
-    UC1(["UC-01 Chuẩn bị dữ liệu nhiều định dạng"])
-    UC2(["UC-02 Tạo và duyệt cặp hỏi-đáp"])
-    UC3(["UC-03 Dạy mô hình và chấm điểm"])
-    UC4(["UC-04 Hỏi đáp qua địa chỉ của mô hình"])
-    UC5(["UC-05 Nén mô hình"])
+  NV[/"Người dùng cuối (SH-05)"/]
+  KS[/"Kỹ sư (SH-02)"/]
+  LD[/"Lãnh đạo (SH-01)"/]
+  subgraph HT["Mô hình + ứng dụng chat"]
+    UC1(["UC-01 Hỏi kiến thức, có nguồn"])
+    UC2(["UC-02 Trò chuyện bình thường"])
+    UC3(["UC-03 Hỏi ngoài tài liệu"])
+    UC4(["UC-04 Làm lại quy trình cho doanh nghiệp khác"])
+    UC5(["UC-05 So sánh mức nén"])
   end
-  KG[("Kaggle")]
-  HF[("Hugging Face")]
-  TH --> UC1
-  TH --> UC2
-  TH --> UC3
-  TH --> UC5
-  UC3 --- KG
-  UC3 --- HF
-  ND --> UD
-  UD --> UC4
+  NV --> UC1
+  NV --> UC2
+  NV --> UC3
+  KS --> UC4
+  KS --> UC5
+  LD --> UC1
+  LD --> UC5
 </pre>
 
-<h2>2. UC-01: Chuẩn bị dữ liệu nhiều định dạng (Prepare multi-format data)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Luồng chính chỉ đi đường suôn sẻ nhất, đánh số "người làm / máy làm", gọi màn hình bằng tên. Nhánh khác mà vẫn tới cùng mục tiêu ghi ở luồng thay thế; nhánh thất bại ghi ở ngoại lệ, nói rõ tách ra ở bước nào. Ai được làm gì theo <a href="06-srs.html#ma-tran-quyen">06 · Ma trận quyền</a>; các con số theo quy tắc ở 05.</p>
-  <p>Kaggle là dịch vụ cho mượn máy tính có card đồ họa miễn phí; Hugging Face là kho mô hình công khai; "đoạn tài liệu" là một mẩu nhỏ cắt ra từ tài liệu, kèm nơi nó nằm.</p>
-</div>
+<h2>2. UC-01: Hỏi kiến thức doanh nghiệp và nhận câu trả lời kèm nguồn (Ask and get an answer with sources)</h2>
 <table class="meta">
-  <tr><th>Người tham gia (Actor)</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Biến tài liệu ở nhiều định dạng thành một kho đoạn tài liệu sạch, đoạn nào cũng ghi rõ lấy từ đâu.</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có thư mục tài liệu; mỗi tệp được phép dùng theo BRL-11.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có kho đoạn sạch ghi nguồn (BRL-02); có báo cáo làm sạch; tài liệu nhạy cảm không nằm trong gói gửi đi.</td></tr>
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> người dùng cuối (SH-05). <b>Khác (Other):</b> lãnh đạo (SH-01) khi dùng thử.</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Hỏi bằng tiếng Việt một câu mà tài liệu doanh nghiệp có trả lời; nhận câu trả lời kèm nguồn để tự kiểm lại.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Mô hình đã được dạy kiến thức doanh nghiệp và đang chạy trong Ollama (phần mềm chạy mô hình trên máy mình); ứng dụng chat đã kết nối.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Màn hình có câu trả lời, các số nguồn, và đoạn gốc của từng nguồn.</td></tr>
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Mỗi lần dữ liệu đổi</td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người thực hiện chọn thư mục tài liệu và định dạng của từng tệp.</li>
-    <li>Hệ thống đọc văn bản, markdown (văn bản có đánh dấu tiêu đề), PDF và bảng theo từng định dạng, ghi nguồn cho mỗi đoạn.</li>
-    <li>Hệ thống làm sạch và thống nhất cách trình bày theo quy tắc đã ghi, bỏ đoạn quá ngắn và đoạn trùng y hệt.</li>
-    <li>Hệ thống lập báo cáo: số đoạn đọc vào, bị bỏ, bị trùng, còn lại, số đoạn nhạy cảm và số đoạn theo từng dạng.</li>
-    <li>Người thực hiện xem báo cáo và kiểm một mẫu đoạn của từng định dạng.</li>
-    <li>Hệ thống lưu kho đoạn sạch và ghi sổ chạy.</li>
+    <li>Người dùng gõ câu hỏi vào ô hỏi ở <a href="10-wireframes-screen-flow.html">W-01</a> (hoặc bấm một câu gợi ý), rồi bấm "Gửi".</li>
+    <li>Ứng dụng đặt khối lời dặn cố định (RULES + POLICY) trước câu hỏi (FR-11, BRL-02) và gửi cho mô hình qua địa chỉ kiểu OpenAI (FR-09).</li>
+    <li>Mô hình trả lời bằng tiếng Việt, kèm số trích dẫn.</li>
+    <li>Ứng dụng đối chiếu từng trích dẫn với kho đoạn tài liệu (BRL-09) rồi hiện câu trả lời với các số nguồn.</li>
+    <li>Người dùng rê chuột hoặc bấm số nguồn; <a href="10-wireframes-screen-flow.html">W-02</a> hiện đoạn gốc.</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td>
-    <p class="mb-2"><b>UC-01.AF.1 Tài liệu nhạy cảm:</b> ở bước 1, người thực hiện đánh dấu tệp nhạy cảm; hệ thống không đưa tệp đó lên Kaggle (BRL-11).</p>
-    <p class="mb-0"><b>UC-01.AF.2 Đoạn mâu thuẫn:</b> ở bước 5, người thực hiện thấy các đoạn nói khác nhau về cùng một điều thì chọn bản đúng hoặc bỏ cả hai. Máy chưa tự tìm đoạn mâu thuẫn.</p></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><p class="mb-0"><b>UC-01.AF.1 Bấm "Mở tài liệu gốc":</b> tại bước 5, người dùng mở cả tài liệu, đúng chỗ được trích, rồi quay lại.</p></td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
-    <p class="mb-2"><b>UC-01.EX.1 PDF là ảnh chụp:</b> ở bước 2 → báo "không có chữ để lấy ra", bỏ qua tệp và ghi vào sổ chạy (việc nhận dạng chữ trong ảnh để đợt sau). Hiện trang không có chữ chỉ bị tính vào số đoạn "quá ngắn", chưa có thông báo riêng.</p>
-    <p class="mb-0"><b>UC-01.EX.2 Bảng trong PDF bị lệch cột:</b> ở bước 5, mẫu kiểm cho thấy lệch cột → sửa thiết lập đọc và chạy lại từ bước 2.</p></td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-01, FR-02, FR-03, FR-04, FR-05, FR-21</td></tr>
+    <p class="mb-2"><b>UC-01.EX.1 Trích dẫn không có trong kho:</b> tại bước 4, số nguồn được đánh dấu "Không có trong kho"; người dùng được báo đừng tin câu trả lời đó.</p>
+    <p class="mb-0"><b>UC-01.EX.2 Ollama không trả lời:</b> tại bước 2 → câu hỏi hiện trạng thái lỗi kèm thông báo, người dùng hỏi lại được.</p></td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>BR-01, BR-07; FR-09, FR-10, FR-11</td></tr>
 </table>
 
-<h2>3. UC-02: Tạo và duyệt cặp hỏi-đáp (Generate and review Q&amp;A)</h2>
+<h2>3. UC-02: Trò chuyện bình thường (Chat normally)</h2>
 <table class="meta">
-  <tr><th>Người tham gia (Actor)</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Từ kho đoạn sạch, soạn bài tập (cặp hỏi-đáp) để dạy, tách riêng đề kiểm tra và duyệt chất lượng.</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Đã có kho đoạn sạch từ UC-01.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có dữ liệu dạy gồm các cặp đã duyệt, cặp nào cũng ghi nguồn; có đề kiểm tra tách riêng; có bộ câu ngoài phạm vi và fact bịa (thông tin cố tình bịa ra, cài vào tài liệu để chắc mô hình học từ dữ liệu của mình).</td></tr>
-  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Mỗi vòng cải tiến dữ liệu</td></tr>
-  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người thực hiện chọn kho đoạn sạch.</li>
-    <li>Hệ thống tạo cặp hỏi-đáp kèm nguồn, nhiều cách hỏi cho mỗi thông tin: fact bịa theo khuôn có sẵn; đoạn Handbook do mô hình lớn hơn Qwen3-14B viết 3 câu mỗi ngôn ngữ, máy gắn trích dẫn và bỏ cặp có con số không nằm trong đoạn (D-23).</li>
-    <li>Hệ thống giữ riêng một số cách hỏi của mỗi thông tin làm đề kiểm tra, mô hình chưa từng gặp (BRL-03); với Handbook là 1 câu cho mỗi đoạn và mỗi ngôn ngữ.</li>
-    <li>Hệ thống tạo câu hỏi ngoài phạm vi, đáp án "không có thông tin", dùng để theo dõi và để thử quy tắc từ chối của phần ứng dụng bên ngoài mô hình (D-20).</li>
-    <li>Hệ thống cài fact bịa vào cả 4 dạng: markdown, PDF, bảng CSV và cơ sở dữ liệu SQLite (BRL-07).</li>
-    <li>Người thực hiện duyệt một mẫu cặp: nhận hoặc loại (BRL-12).</li>
-    <li>Hệ thống lưu dữ liệu dạy gồm các cặp đã nhận.</li>
-  </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-02.AF.1 Bị loại nhiều:</b> ở bước 6, nếu số cặp sai trong mẫu vượt BRL-12, cả lô bị từ chối; người thực hiện chỉnh cách tạo và quay lại bước 2.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
-    <p class="mb-2"><b>UC-02.EX.1 Câu trong đề lọt vào dữ liệu dạy:</b> hệ thống chặn, báo cách hỏi bị trùng, không lưu dữ liệu dạy.</p>
-    <p class="mb-0"><b>UC-02.EX.2 Cặp không bám nguồn:</b> cặp viết sai khuôn, hoặc có con số không nằm trong đoạn gốc, bị hệ thống bỏ. Hiện chưa ghi số cặp bị bỏ vào sổ chạy.</p></td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-06, FR-07, FR-08, FR-09, FR-10</td></tr>
-</table>
-
-<h2>4. UC-03: Dạy mô hình và chấm điểm (Train and evaluate)</h2>
-<table class="meta">
-  <tr><th>Người tham gia (Actor)</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02). <b>Khác (Other):</b> Kaggle, Hugging Face.</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Cho mô hình đọc thêm tài liệu rồi làm bài tập hỏi-đáp, sau đó chấm điểm.</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có kho đoạn sạch và dữ liệu dạy đã duyệt (UC-02); có mô hình gốc.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có phần học thêm (file nhỏ gắn vào mô hình gốc) đã cất ra ngoài phiên; có báo cáo điểm so với mô hình gốc và so với ngưỡng.</td></tr>
-  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Mỗi vòng cải tiến</td></tr>
-  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người thực hiện chọn dữ liệu dạy và thiết lập, bấm chạy.</li>
-    <li>Hệ thống cho mô hình gốc làm bộ đề để làm mốc so sánh.</li>
-    <li>Hệ thống trộn phần để đọc (câu khẳng định về fact bịa; nguyên văn Handbook nếu đo cho thấy có lợi, D-28) với bài tập hỏi-đáp và câu trò chuyện thường thành một bộ dữ liệu dạy.</li>
-    <li>Hệ thống dạy nhẹ trên bộ dữ liệu đó: chỉ học thêm một phần nhỏ, không sửa cả mô hình (QLoRA: mô hình gốc nạp ở dạng nén 4 bit), để mô hình nhớ kiến thức và trả lời tự nhiên bằng tiếng Việt (D-20).</li>
-    <li>Hệ thống cất điểm lưu giữa chừng và phần học thêm ra ngoài phiên (BRL-10).</li>
-    <li>Hệ thống chấm mô hình đã học: làm bộ đề, thử trò chuyện thường (FR-30) và kiểm nguồn.</li>
-    <li>Hệ thống lập báo cáo: chỉ số chính so với ngưỡng (BRL-04, BRL-07, BRL-15, BRL-16); tỷ lệ nguồn kiểm chứng được (BRL-05) và tỷ lệ từ chối (BRL-06) chỉ để theo dõi, không quyết định đạt hay không (D-21).</li>
-  </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Chỉ số chính chưa đạt:</b> ở bước 7, người thực hiện quay lại UC-02 để sửa dữ liệu hoặc đổi thiết lập, rồi chạy lại.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
-    <p class="mb-2"><b>UC-03.EX.1 Phiên Kaggle hết 12 giờ giữa chừng:</b> tải điểm lưu gần nhất ở bước 5 và chạy tiếp ở phiên mới. Hiện mỗi lần dạy chỉ lưu phần học thêm ở cuối, chưa lưu điểm giữa chừng; hết phiên giữa chừng thì phải dạy lại từ đầu.</p>
-    <p class="mb-0"><b>UC-03.EX.2 Card đồ họa hết bộ nhớ:</b> giảm số câu đưa vào mỗi lượt (hiện 16) hoặc độ dài tối đa mỗi câu (hiện 2048 token, token là mẩu chữ mô hình đọc), hoặc chọn mô hình nhỏ hơn; ghi lý do vào sổ chạy.</p></td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-11, FR-12, FR-13, FR-14, FR-15, FR-16, FR-21, FR-28, FR-30</td></tr>
-</table>
-
-<h2>5. UC-04: Hỏi đáp qua địa chỉ của mô hình (Ask through the endpoint)</h2>
-<table class="meta">
-  <tr><th>Người tham gia (Actor)</th><td><b>Chính (Primary):</b> Ứng dụng nội bộ (SH-04). <b>Khác (Other):</b> người dùng cuối (SH-05) hỏi qua ứng dụng.</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Ứng dụng gửi câu hỏi tới mô hình đã học và nhận câu trả lời tự nhiên; phần ứng dụng bên ngoài mô hình kiểm trích dẫn và từ chối (D-20).</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Mô hình đang chạy sau một địa chỉ để ứng dụng gọi; phần ứng dụng có kho đoạn để tra mã trích dẫn.</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Người dùng nhận câu trả lời tiếng Việt, trích dẫn (nếu có) đã được kiểm, hoặc câu "không có thông tin".</td></tr>
-  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Mỗi câu hỏi của người dùng</td></tr>
-  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người dùng gõ câu hỏi tiếng Việt trong ứng dụng.</li>
-    <li>Ứng dụng gửi câu hỏi tới địa chỉ của mô hình (cùng kiểu gọi với OpenAI), theo đúng khuôn mô hình đã học "Question: … Answer:".</li>
-    <li>Hệ thống gắn lời dặn cố định (RULES là quy tắc trả lời, POLICY là chính sách từ chối). Chưa làm: mô hình hiện được dạy không có lời dặn, nên phải dạy kèm lời dặn trước khi gắn (FR-19).</li>
-    <li>Mô hình trả lời tự nhiên bằng tiếng Việt từ những gì đã học, không tra tài liệu (BRL-01, D-19).</li>
-    <li>Phần ứng dụng kiểm từng trích dẫn với kho đoạn (dạng [type:doc_id#loc], tức loại tài liệu, mã tài liệu và vị trí trong tài liệu, BRL-14) và đánh dấu trích dẫn không có trong kho (FR-29).</li>
-    <li>Ứng dụng hiện câu trả lời cho người dùng.</li>
-  </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Câu hỏi ngoài phạm vi:</b> ở bước 5, phần ứng dụng nhận ra câu ngoài phạm vi và trả lời "không có thông tin" theo POLICY, không hiện câu bịa (FR-29, D-20). Chưa làm; trang thử nghiệm mới chỉ nhận ra khi mô hình tự từ chối.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-04.EX.1 Mô hình không phản hồi:</b> ứng dụng báo lỗi cho người dùng; không tự trả lời thay.</td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-18, FR-19, FR-20, FR-28, FR-29</td></tr>
-</table>
-
-<h2>6. UC-05: Nén mô hình (Quantize the model)</h2>
-<table class="meta">
-  <tr><th>Người tham gia (Actor)</th><td><b>Chính (Primary):</b> Người thực hiện R&amp;D (SH-02).</td></tr>
-  <tr><th>Mô tả (Description)</th><td>Nén mô hình (càng nén càng nhỏ, nhanh nhưng có thể kém hơn) ở bốn mức: bản đầy đủ FP16, Q8_0, Q4_K_M, Q2_K; rồi so dung lượng, tốc độ và tỷ lệ đúng (D-25).</td></tr>
-  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có mô hình đã học (không cần đạt ngưỡng: mục đích là so các mức nén với nhau).</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có bản FP16, Q8_0, Q4_K_M, Q2_K kèm bảng so sánh dung lượng, tốc độ và tỷ lệ đúng.</td></tr>
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> người dùng cuối (SH-05).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Chào hỏi, cảm ơn, hỏi "bạn là ai", "bạn nói được tiếng Việt không"; mô hình vẫn đáp tự nhiên dù đã được dạy kiến thức doanh nghiệp.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Như UC-01.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có câu trả lời tự nhiên, không bắt buộc có nguồn.</td></tr>
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-amber">Should</span></td></tr>
-  <tr><th>Tần suất (Frequency)</th><td>Sau mỗi lần có mô hình mới cần đưa vào ứng dụng</td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Người thực hiện chọn mô hình; dạng xuất ra là file mô hình đã nén để chạy trên máy cá nhân (GGUF), dùng với Ollama, theo D-15.</li>
-    <li>Hệ thống gộp phần học thêm vào mô hình gốc, xuất bản đầy đủ FP16 và nén xuống Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit), Q2_K (khoảng 2 bit). Hiện đã có bước xuất ba mức nén; chưa xuất FP16.</li>
-    <li>Hệ thống cho từng mức làm cùng bộ đề.</li>
-    <li>Hệ thống lập bảng so sánh dung lượng, tốc độ, tỷ lệ đúng, đối chiếu BRL-08.</li>
+    <li>Người dùng gõ một câu xã giao vào W-01.</li>
+    <li>Ứng dụng gửi câu đó kèm khối lời dặn cố định (FR-11).</li>
+    <li>Mô hình trả lời bằng tiếng Việt tự nhiên (FR-12).</li>
+    <li>Ứng dụng hiện câu trả lời; không có số nguồn thì ô nguồn nói rõ chưa có trích dẫn.</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 Bản Q4_K_M kém quá ngưỡng:</b> ở bước 4, người thực hiện giữ bản Q8_0 để chạy.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Công cụ nén không hỗ trợ mô hình:</b> ghi lý do vào sổ chạy và thử công cụ khác.</td></tr>
-  <tr><th>Thực hiện (Implements)</th><td>FR-17, FR-21</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-02.AF.1 Xen kẽ:</b> người dùng đang hỏi kiến thức rồi chào hay cảm ơn; mỗi câu xử lý riêng, lịch sử vẫn nằm trên màn.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-02.EX.1 Mô hình trả lời như đang tra tài liệu:</b> câu xã giao bị trả lời bằng nội dung tài liệu. Ghi nhận là lỗi để đo sau khi dạy (đưa câu xã giao vào dữ liệu dạy ở P2).</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>BR-01; FR-11, FR-12</td></tr>
+</table>
+
+<h2>4. UC-03: Hỏi ngoài tài liệu và nhận "không có thông tin" (Out-of-scope question)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> người dùng cuối (SH-05).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Hỏi điều tài liệu không nói tới; hệ thống từ chối thay vì bịa câu trả lời.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Như UC-01.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Người dùng thấy "không có thông tin" và không có số nguồn nào.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Người dùng hỏi một câu không có trong tài liệu.</li>
+    <li>Ứng dụng gửi câu hỏi kèm khối lời dặn cố định cho mô hình.</li>
+    <li>Mô hình trả lời từ chối theo lời dặn.</li>
+    <li>Ứng dụng nhận ra đó là từ chối (không phải do mô hình tự quyết, BRL-09) và hiện "không có thông tin"; ô nguồn ghi câu này không có trích dẫn vì nằm ngoài phạm vi.</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Câu hỏi chung chung hoặc mơ hồ:</b> ứng dụng vẫn gửi như mọi câu; kết quả báo ở bước 4.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-03.EX.1 Mô hình vẫn bịa câu trả lời không có nguồn:</b> ứng dụng hiện "chưa kiểm chứng được" vì không có trích dẫn nào; đây là rủi ro R-07, được đo và ghi lại.</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>BR-07; BRL-09; FR-10</td></tr>
+</table>
+
+<h2>5. UC-04: Làm lại cả quy trình cho doanh nghiệp khác (Re-run on another enterprise)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> kỹ sư (SH-02). <b>Khác (Other):</b> lãnh đạo (SH-01) đưa dữ liệu thật (Q-05).</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Từ một bộ tài liệu mới, chạy lại các bước: đọc, làm sạch, tạo bài tập, dạy, chấm, nén.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Có tài liệu của doanh nghiệp mới, ghi rõ giấy phép (BRL-06), không có dữ liệu cá nhân (BRL-05).</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có mô hình mới, bảng so sánh và báo cáo cho doanh nghiệp đó; mọi con số được ghi "đã đo" hoặc "ước tính" (BRL-07).</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Kỹ sư đặt tài liệu mới vào thư mục dữ liệu.</li>
+    <li>Chạy các script đọc, làm sạch, cắt đoạn, gắn nguồn (FR-01, FR-02).</li>
+    <li>Lấy cặp hỏi–đáp (FR-03), tách câu hỏi đề thi ra trước khi dạy (FR-04, BRL-04).</li>
+    <li>Dạy lớp LoRA (cách dạy nhẹ, chỉ học thêm một phần nhỏ) trên máy GPU miễn phí và giữ file LoRA (FR-05, FR-06).</li>
+    <li>Chấm đề thi bằng mã cố định, không dùng mô hình chấm (FR-07).</li>
+    <li>Nén, chạy thử trong Ollama, lập bảng so sánh và báo cáo (FR-08, FR-09, FR-13, FR-14).</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Chưa có dữ liệu thật:</b> dùng bộ dữ liệu công khai (D-06, đang chờ Q-04); sau này thay bằng dữ liệu thật và đo lại hết (TR-01, TR-02).</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
+    <p class="mb-2"><b>UC-04.EX.1 Một phần script gắn với dữ liệu cũ đã bỏ:</b> phần tải tài liệu mẫu và phần tạo dữ liệu bịa phải viết lại cho dữ liệu mới (hiện trạng ở BASELINE mục 4).</p>
+    <p class="mb-0"><b>UC-04.EX.2 Hết hạn mức GPU miễn phí:</b> dừng, chờ hạn mức mới (R-03).</p></td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>BR-03, BR-08; FR-01 → FR-08; NFR-01, NFR-03</td></tr>
+</table>
+
+<h2>6. UC-05: So sánh các mức nén (Compare compression levels)</h2>
+<table class="meta">
+  <tr><th>Actor</th><td><b>Chính (Primary):</b> kỹ sư (SH-02). <b>Khác (Other):</b> lãnh đạo (SH-01) đọc bảng kết quả.</td></tr>
+  <tr><th>Mô tả (Description)</th><td>Nén mô hình xuống các mức ít bit hơn (FP16, Q8_0 ≈ INT8, Q4_K_M ≈ INT4, Q2_K) rồi so kích thước, tốc độ, điểm đề thi với mô hình gốc và mô hình sau khi dạy.</td></tr>
+  <tr><th>Tiền điều kiện (Preconditions)</th><td>Đã có file LoRA từ UC-04.</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Bảng so sánh có số đo thật của từng mức, mỗi số ghi nơi đo.</td></tr>
+  <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
+  <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
+    <li>Kỹ sư gộp LoRA vào mô hình (FR-08).</li>
+    <li>Xuất file ở từng mức nén bằng công cụ llama.cpp (D-03, D-05).</li>
+    <li>Chạy từng file, đo kích thước và tốc độ trên laptop thường (NFR-02).</li>
+    <li>Chấm đề thi cho từng mức bằng cùng mã chấm (FR-07).</li>
+    <li>Điền bảng so sánh (FR-13). Không đặt ngưỡng đạt/trượt (BRL-08).</li>
+  </ol></td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 Đọc về BitNet-1.58:</b> chỉ mô tả, không thử (FR-16, D-03).</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Mức nén quá thấp làm mô hình trả lời sai nhiều:</b> vẫn ghi số đo vào bảng, không giấu.</td></tr>
+  <tr><th>Thực hiện (Implements)</th><td>BR-02, BR-06; FR-08, FR-13; NFR-02, NFR-06</td></tr>
 </table>
 
 <h2>7. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.3</td><td>2026-12-11</td><td>Đối chiếu với mã nguồn: UC-01 làm sạch chỉ bỏ đoạn trùng y hệt, mâu thuẫn do người đánh dấu; UC-02 tạo hỏi-đáp trước rồi mới giữ riêng đề, nêu cách tạo bằng Qwen3-14B; UC-03 một bộ dữ liệu trộn, chưa có điểm lưu giữa chừng; UC-04 khuôn hỏi lúc dạy, lời dặn và từ chối chưa làm; UC-05 chưa xuất FP16</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.2</td><td>2026-12-11</td><td>Theo D-19 đến D-25: UC-03 dạy để nhớ và trả lời tự nhiên, báo cáo tách chỉ số chính và chỉ số chỉ để theo dõi; UC-04 hỏi đáp tiếng Việt, phần ứng dụng kiểm trích dẫn và từ chối (FR-29); UC-05 so sánh FP16, Q8_0, Q4_K_M, Q2_K; UC-02 fact bịa đủ 4 dạng. Viết lại bằng lời dễ hiểu, thêm tóm tắt; không đổi nội dung</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu: UC-01 đến UC-05 từ SRS 0.1</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại UC-01 → UC-05 theo nền tảng mới (không RAG, mô hình nhỏ, bộ dữ liệu công khai)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
 </table>
 
 </main>

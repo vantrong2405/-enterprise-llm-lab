@@ -40,14 +40,6 @@ const DOCS = [
     q: 'Hệ thống gồm những khối nào, chạy ra sao ở chỗ dễ sai, lưu dữ liệu gì.' },
   { f: '10-wireframes-screen-flow.html', n: '10', p: 'design', vi: 'Phác thảo màn hình & luồng màn hình', en: 'Wireframes & screen flow',
     q: 'Có những màn nào, mỗi màn có gì, đi từ màn nào sang màn nào.' },
-  { f: '13-deliverables-reuse.html', n: '13', p: 'design', vi: 'Đầu ra vật lý & quy trình dùng lại', en: 'Deliverables & reuse playbook',
-    q: 'Cuối R&D cầm được gì, dùng lại cho doanh nghiệp khác thế nào, cái gì phải làm lại, giới hạn đã biết.' },
-  { f: '14-tech-spike.html', n: '14', p: 'design', vi: 'Chốt công nghệ & spike kỹ thuật', en: 'Technology choices & technical spike',
-    q: 'Dùng mô hình, công cụ nào, định dạng trích nguồn, ước tính tài nguyên, lược đồ dữ liệu, spike cần chạy trước.' },
-  { f: '15-implementation-flow.html', n: '15', p: 'design', vi: 'Cấu trúc mã, luồng xử lý & đầu ra kiểm thử', en: 'Code structure, flow & acceptance output',
-    q: 'Mã tổ chức ra sao, luồng 8 giai đoạn, và bạn sẽ kiểm thử đầu ra cuối bằng cách nào.' },
-  { f: '16-plan-to-real-model.html', n: '16', p: 'design', vi: 'Kế hoạch tới mô hình dùng được', en: 'Plan to a usable model',
-    q: 'Đầu vào, đầu ra cuối, hiện trạng đã đo, các bước và cổng kiểm, cách tránh chạy lại, rủi ro.' },
   { f: '11-requirements-register.html', n: '11', p: 'track', living: true, vi: 'Sổ đăng ký, truy vết & thay đổi', en: 'Register, traceability & change requests',
     q: 'Trạng thái của mọi mã yêu cầu, ma trận truy vết duy nhất, và mọi yêu cầu thay đổi.' },
   { f: '12-decision-log.html', n: '12', p: 'track', living: true, vi: 'Nhật ký quyết định & rủi ro', en: 'Decision & risk log',
@@ -59,7 +51,7 @@ const ID_HOME = {
   OBJ: '01-project-charter.html', SH: '02-stakeholders-raci.html', EL: '03-elicitation.html', Q: '03-elicitation.html',
   BR: '05-brd.html', BRL: '05-brd.html', TR: '05-brd.html', FR: '06-srs.html', NFR: '06-srs.html',
   UC: '07-use-cases.html', EP: '08-backlog-user-stories.html', US: '08-backlog-user-stories.html',
-  W: '10-wireframes-screen-flow.html', CR: '11-requirements-register.html', D: '12-decision-log.html',
+  R: '12-decision-log.html', W: '10-wireframes-screen-flow.html', CR: '11-requirements-register.html', D: '12-decision-log.html',
 };
 const PREFIXES = Object.keys(ID_HOME).sort((a, b) => b.length - a.length).join('|');
 const ID_RE = new RegExp(`\\b(${PREFIXES})-\\d+\\b`, 'g');
