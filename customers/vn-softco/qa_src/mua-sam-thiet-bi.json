@@ -1,0 +1,119 @@
+{
+ "doc_id": "mua-sam-thiet-bi",
+ "facts": [
+  {
+   "fact": "mua-sam-thiet-bi-01",
+   "anchor": "Middle được laptop tối đa 25.000.000 đồng",
+   "answer": "Nhân viên cấp Middle được mua laptop tối đa 25.000.000 đồng.",
+   "train_q": [
+    "Cấp Middle được cấp laptop giá tối đa bao nhiêu?",
+    "Hạn mức laptop của nhân viên Middle là bao nhiêu tiền?",
+    "tui level Middle thì mua laptop tối đa mấy triệu?",
+    "Laptop Middle tối đa"
+   ],
+   "exam_q": "Một nhân viên Middle được duyệt mua laptop với mức giá cao nhất là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-02",
+   "anchor": "Senior được laptop tối đa 32.000.000 đồng",
+   "answer": "Nhân viên cấp Senior được mua laptop tối đa 32.000.000 đồng.",
+   "train_q": [
+    "Senior được mua laptop tối đa bao nhiêu tiền?",
+    "Hạn mức laptop dành cho cấp Senior là bao nhiêu?",
+    "anh Senior như tui được xin laptop giá bao nhiêu là tối đa?",
+    "Laptop Senior tối đa"
+   ],
+   "exam_q": "Mức giá laptop cao nhất được duyệt cho cấp Senior theo quy định mua sắm là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-03",
+   "anchor": "màn hình tối đa 6.000.000 đồng",
+   "answer": "Nhân viên cấp Senior được mua màn hình tối đa 6.000.000 đồng.",
+   "train_q": [
+    "Senior được mua màn hình tối đa bao nhiêu?",
+    "Hạn mức màn hình cho cấp Senior là bao nhiêu tiền?",
+    "tui là Senior thì xin màn hình giá tối đa mấy triệu?",
+    "Màn hình Senior tối đa"
+   ],
+   "exam_q": "Màn hình đi kèm của cấp Senior có thể có giá cao nhất là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-04",
+   "anchor": "Thực tập sinh được laptop tối đa 15.000.000 đồng",
+   "answer": "Thực tập sinh được cấp laptop tối đa 15.000.000 đồng.",
+   "train_q": [
+    "Thực tập sinh được cấp laptop giá tối đa bao nhiêu?",
+    "Hạn mức laptop dành cho thực tập sinh là bao nhiêu?",
+    "em thực tập sinh thì laptop công ty mua cho tối đa mấy triệu ạ?",
+    "Laptop thực tập sinh"
+   ],
+   "exam_q": "Công ty duyệt laptop cho thực tập sinh với giá cao nhất bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-05",
+   "anchor": "Mua trên 10.000.000 đồng cần ít nhất 3 báo giá",
+   "answer": "Mua trên 10.000.000 đồng cần ít nhất 3 báo giá từ các nhà cung cấp khác nhau.",
+   "train_q": [
+    "Khi nào phải có báo giá khi mua thiết bị, và cần mấy báo giá?",
+    "Mua thiết bị trên 10 triệu cần bao nhiêu báo giá?",
+    "mua đồ 12 triệu thì phải xin mấy cái báo giá?",
+    "Số báo giá khi mua thiết bị"
+   ],
+   "exam_q": "Một khoản mua thiết bị trên 10.000.000 đồng đòi hỏi tối thiểu mấy báo giá nhà cung cấp?",
+   "kind": "combined"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-06",
+   "anchor": "giao thiết bị trong vòng 7 ngày làm việc",
+   "answer": "Hành chính – IT giao thiết bị trong vòng 7 ngày làm việc kể từ khi đề xuất được duyệt.",
+   "train_q": [
+    "Sau khi đề xuất mua thiết bị được duyệt, bao lâu thì nhận được máy?",
+    "Thời gian giao thiết bị của Hành chính – IT là bao nhiêu ngày?",
+    "duyệt rồi mà mấy ngày mới có thiết bị vậy?",
+    "Hạn giao thiết bị"
+   ],
+   "exam_q": "Hành chính – IT cam kết giao thiết bị sau mấy ngày làm việc kể từ lúc duyệt?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-07",
+   "anchor": "vượt hạn mức laptop tối đa 20%",
+   "answer": "Nhân viên Kỹ thuật làm việc với dữ liệu lớn có thể xin vượt hạn mức laptop tối đa 20% nếu có Giám đốc khối duyệt kèm lý do cấu hình.",
+   "train_q": [
+    "Dân Kỹ thuật cần máy mạnh thì có được vượt hạn mức laptop không, bao nhiêu?",
+    "Điều kiện để xin laptop vượt hạn mức cho nhân viên Kỹ thuật là gì?",
+    "tui bên Kỹ thuật xử lý dữ liệu lớn, xin máy đắt hơn hạn mức được ko?",
+    "Vượt hạn mức laptop"
+   ],
+   "exam_q": "Nhân viên Kỹ thuật làm dữ liệu lớn được vượt hạn mức laptop thêm tối đa bao nhiêu phần trăm và ai duyệt?",
+   "kind": "combined"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-08",
+   "anchor": "Phụ kiện dưới 500.000 đồng như chuột, bàn phím",
+   "answer": "Phụ kiện dưới 500.000 đồng như chuột, bàn phím không cần báo giá.",
+   "train_q": [
+    "Mua chuột hoặc bàn phím có cần báo giá không?",
+    "Phụ kiện giá thấp như chuột, bàn phím có được miễn báo giá không?",
+    "mua con chuột 300k có phải xin báo giá ko?",
+    "Phụ kiện không cần báo giá"
+   ],
+   "exam_q": "Phụ kiện có giá dưới mức nào thì không cần báo giá khi mua sắm?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Hạn mức mua ghế công thái học cho nhân viên là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạn mức mua ghế công thái học."
+  },
+  {
+   "q": "Thiết bị mua trả góp qua ngân hàng có được công ty chấp nhận không?",
+   "a": "Tài liệu hiện có của công ty không quy định về mua thiết bị theo hình thức trả góp."
+  }
+ ]
+}

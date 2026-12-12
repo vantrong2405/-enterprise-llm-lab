@@ -26,6 +26,15 @@ def test_md_loader_sections_slugs_and_duplicates(tmp_path):
     assert all(cite.parse(c["cite"]) for c in cs)
 
 
+def test_md_loader_keeps_the_ancestor_headings_of_each_section(tmp_path):
+    p = tmp_path / "a.md"
+    p.write_text("# Work permits\n## Ireland\n### Eligibility\nApplicants must meet the criteria.\n## France\nSeparate process.\n")
+    chunks = list(loaders.load_md({"doc_id": "visas"}, p))
+    assert chunks[2]["heading_path"] == ["Work permits", "Ireland", "Eligibility"]
+    assert chunks[2]["cite"] == "[md:visas#eligibility]"
+    assert chunks[3]["heading_path"] == ["Work permits", "France"]
+
+
 def test_pdf_loader_keeps_page_and_table(tmp_path):
     from fpdf import FPDF
     pdf = FPDF()
@@ -107,3 +116,35 @@ def test_export_viewer_covers_every_doc_type(tmp_path):
     assert set(types.values()) == {"md", "pdf", "tbl", "db"}
     v = json.load(open(tmp_path / "build" / "viewer.json"))
     assert v["fab-policy"]["pages"] and v["fab-benefits"]["rows"][0][0] == "FX-003" and v["fab-hr.perks"]["key"] == "code"
+
+
+def test_vn_company_builds_train_and_exam_without_leaks(tmp_path):
+    import json
+    from pipeline import vn_company
+    root = tmp_path / "c"
+    (root / "raw").mkdir(parents=True)
+    (root / "qa_src").mkdir()
+    (root / "raw" / "nghi-phep.md").write_text("# Nghỉ phép\n\n## Số ngày\n\nNhân viên được nghỉ 12 ngày phép mỗi năm, hiệu lực từ 01/01/2026.\n", encoding="utf-8")
+    (root / "raw" / "phu-cap.csv").write_text("cap_bac,an_trua\nJunior,30000\nSenior,50000\n", encoding="utf-8")
+    json.dump({"doc_id": "nghi-phep", "facts": [{"fact": "np-01", "anchor": "được nghỉ 12 ngày phép", "answer": "Nhân viên được nghỉ 12 ngày phép mỗi năm.",
+               "train_q": ["Một năm nghỉ phép mấy ngày?", "Phép năm bao nhiêu ngày?", "Tui được nghỉ phép bao nhiêu ngày/năm?", "Số ngày phép năm là bao nhiêu?"],
+               "exam_q": "Mỗi năm tôi có bao nhiêu ngày phép?", "kind": "direct"},
+              {"fact": "np-02", "anchor": "không có trong tài liệu", "answer": "Nghỉ 99 ngày.", "train_q": ["a?", "b?", "c?", "d?"], "exam_q": "e?"}],
+              "traps": [{"q": "Phép năm được cộng dồn mấy năm?", "a": "Tài liệu hiện có của công ty không quy định về cộng dồn phép."},
+                        {"q": "Có được bán phép năm không?", "a": "Tài liệu hiện có của công ty không quy định về bán phép."}]},
+              open(root / "qa_src" / "nghi-phep.json", "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump({"doc_id": "phu-cap", "type": "tbl", "facts": [{"fact": "pc-01", "key": "Senior", "answer": "Cấp Senior được phụ cấp ăn trưa 50000 đồng.",
+               "train_q": ["Senior ăn trưa bao nhiêu?", "Phụ cấp trưa cấp Senior?", "Senior được hỗ trợ ăn trưa mấy đồng?", "Tiền ăn trưa của Senior?"], "exam_q": "Phụ cấp ăn trưa cho người Senior là bao nhiêu?", "kind": "direct"}], "traps": []},
+              open(root / "qa_src" / "phu-cap.json", "w", encoding="utf-8"), ensure_ascii=False)
+    s = vn_company.build(str(root))
+    assert s["types"]["md"] >= 1 and s["types"]["tbl"] == 2
+    assert any("anchor" in p or "passage not found" in p for p in s["problems"]) and len(s["problems"]) == 1  # np-02 left out, nothing invented
+    qa = [json.loads(l) for l in open(root / "build" / "qa.jsonl", encoding="utf-8")]
+    facts = [r for r in qa if r["fact_id"] == "np-01"]
+    assert sum(r["split"] == "train" for r in facts) == 4 and sum(r["split"] == "eval" for r in facts) == 1
+    assert all(r["answer"].endswith("[md:nghi-phep#so-ngay]") for r in facts)
+    train_q = {r["question"] for r in qa if r["split"] == "train"}
+    assert not any(r["question"] in train_q for r in qa if r["split"] == "eval")  # BRL-04
+    ex = [json.loads(l) for l in open(root / "build" / "exam.jsonl", encoding="utf-8")]
+    assert all(e["prompt"].startswith(vn_company.SYSTEM) and e["prompt"].endswith("Trả lời:") for e in ex)
+    assert [r for r in qa if r["fact_id"] == "pc-01"][0]["answer"].endswith("[tbl:phu-cap#k=Senior]")

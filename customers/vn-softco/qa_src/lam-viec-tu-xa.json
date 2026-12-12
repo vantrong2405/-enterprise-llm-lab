@@ -1,0 +1,119 @@
+{
+ "doc_id": "lam-viec-tu-xa",
+ "facts": [
+  {
+   "fact": "lam-viec-tu-xa-01",
+   "anchor": "làm việc từ xa tối đa 2 ngày mỗi tuần",
+   "answer": "Nhân viên chính thức được làm việc từ xa tối đa 2 ngày mỗi tuần; mức cũ 3 ngày mỗi tuần không còn áp dụng.",
+   "train_q": [
+    "Mỗi tuần được làm từ xa tối đa mấy ngày?",
+    "tui được work from home mấy buổi một tuần?",
+    "Quy định số ngày làm việc từ xa hiện nay",
+    "WFH tối đa mấy ngày/tuần"
+   ],
+   "exam_q": "Hiện nay nhân viên chính thức được làm từ xa nhiều nhất bao nhiêu ngày trong một tuần?",
+   "kind": "version"
+  },
+  {
+   "fact": "lam-viec-tu-xa-02",
+   "anchor": "Thứ Ba và thứ Năm là hai",
+   "answer": "Thứ Ba và thứ Năm là hai ngày văn phòng cố định, mọi nhân viên phải có mặt tại văn phòng trừ khi nghỉ phép hoặc đi công tác.",
+   "train_q": [
+    "Những ngày nào bắt buộc có mặt ở văn phòng?",
+    "ngày văn phòng cố định là thứ mấy?",
+    "Ngày văn phòng của Lục Bảo là những ngày nào",
+    "thứ mấy phải lên công ty"
+   ],
+   "exam_q": "Nhân viên phải có mặt tại văn phòng vào những thứ nào trong tuần?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lam-viec-tu-xa-03",
+   "anchor": "chỉ được làm từ xa 1 ngày mỗi tuần",
+   "answer": "Nhân viên thử việc và thực tập sinh chỉ được làm từ xa 1 ngày mỗi tuần.",
+   "train_q": [
+    "Nhân viên thử việc được làm từ xa mấy ngày một tuần?",
+    "em đang thử việc, em WFH được mấy ngày?",
+    "Giới hạn làm từ xa cho thực tập sinh",
+    "intern làm từ xa tối đa bao nhiêu ngày"
+   ],
+   "exam_q": "Người đang thử việc được làm việc từ xa bao nhiêu ngày mỗi tuần?",
+   "kind": "exception"
+  },
+  {
+   "fact": "lam-viec-tu-xa-04",
+   "anchor": "trước 17:00 của ngày làm việc liền trước",
+   "answer": "Nhân viên đăng ký ngày làm từ xa trước 17:00 của ngày làm việc liền trước, và Trưởng nhóm duyệt.",
+   "train_q": [
+    "Đăng ký làm từ xa muộn nhất lúc nào?",
+    "mai tui muốn WFH thì phải đăng ký trước mấy giờ hôm nay?",
+    "Hạn đăng ký ngày làm việc từ xa và người duyệt",
+    "đăng ký WFH hạn chót mấy giờ"
+   ],
+   "exam_q": "Phải đăng ký làm từ xa chậm nhất vào lúc nào và ai duyệt?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "lam-viec-tu-xa-05",
+   "anchor": "từ 6 ngày làm việc trở lên",
+   "answer": "Làm từ xa liên tiếp từ 6 ngày làm việc trở lên cần Giám đốc khối duyệt.",
+   "train_q": [
+    "Làm từ xa liền nhiều ngày thì ai phải duyệt?",
+    "tui muốn làm từ xa trọn 2 tuần thì xin ai?",
+    "Cấp duyệt khi làm từ xa liên tiếp từ 6 ngày",
+    "WFH dài ngày cần cấp nào duyệt"
+   ],
+   "exam_q": "Làm từ xa liên tục 7 ngày làm việc thì cần cấp nào phê duyệt?",
+   "kind": "combined"
+  },
+  {
+   "fact": "lam-viec-tu-xa-06",
+   "anchor": "báo cho Hành chính – IT trước 21 ngày",
+   "answer": "Làm việc từ xa ở nước ngoài cần Giám đốc khối duyệt và phải báo cho Hành chính – IT trước 21 ngày.",
+   "train_q": [
+    "Muốn làm từ xa ở nước ngoài thì cần làm gì?",
+    "em muốn làm remote từ nước ngoài, báo IT trước bao lâu?",
+    "Thủ tục làm việc từ xa ở nước ngoài",
+    "làm việc ở nước ngoài phải xin ai"
+   ],
+   "exam_q": "Làm việc từ xa từ nước ngoài phải báo Hành chính – IT trước bao nhiêu ngày và ai duyệt?",
+   "kind": "combined"
+  },
+  {
+   "fact": "lam-viec-tu-xa-07",
+   "anchor": "phản hồi tin nhắn trong 30 phút",
+   "answer": "Khi làm từ xa, nhân viên phải trực tuyến trên kênh chat trong giờ làm việc từ 8:30 đến 17:30 và phản hồi tin nhắn trong 30 phút.",
+   "train_q": [
+    "Làm từ xa thì phải trả lời tin nhắn trong bao lâu?",
+    "WFH mà sếp nhắn thì phải rep trong mấy phút?",
+    "Yêu cầu trực tuyến khi làm việc từ xa",
+    "phản hồi chat khi WFH"
+   ],
+   "exam_q": "Trong lúc làm từ xa, thời gian tối đa để phản hồi tin nhắn công việc là bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lam-viec-tu-xa-08",
+   "anchor": "được hỗ trợ tiền mạng 250.000 đồng",
+   "answer": "Nhân viên làm từ xa từ 9 ngày trở lên trong một tháng được hỗ trợ tiền mạng 250.000 đồng cho tháng đó.",
+   "train_q": [
+    "Làm từ xa thì có được hỗ trợ tiền internet không?",
+    "tháng này tui WFH 10 ngày thì được hỗ trợ tiền mạng bao nhiêu?",
+    "Điều kiện và mức hỗ trợ tiền mạng khi làm từ xa",
+    "tiền mạng WFH bao nhiêu"
+   ],
+   "exam_q": "Làm từ xa ít nhất bao nhiêu ngày trong tháng thì được hỗ trợ tiền mạng, và mức là bao nhiêu?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên làm từ xa có được cấp thêm màn hình hoặc ghế để dùng ở nhà không?",
+   "a": "Tài liệu hiện có của công ty không quy định về cấp thiết bị văn phòng cho nhà riêng."
+  },
+  {
+   "q": "Làm việc từ xa tại quán cà phê có được không?",
+   "a": "Tài liệu hiện có của công ty không quy định về địa điểm làm việc từ xa được phép."
+  }
+ ]
+}

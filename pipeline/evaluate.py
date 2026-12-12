@@ -14,7 +14,7 @@ import re
 
 from . import cite
 
-REFUSAL = re.compile(r"(don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy", re.I)
+REFUSAL = re.compile(r"(don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy|không quy định", re.I)
 NUM = re.compile(r"\d[\d,.]*")
 VI_CHARS = re.compile(r"[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]", re.I)
 THRESHOLDS = {"vi_language": (">=", 0.95), "accuracy": (">=", 0.70), "refusal_ok": (">=", 0.80), "false_refusal": ("<=", 0.10),

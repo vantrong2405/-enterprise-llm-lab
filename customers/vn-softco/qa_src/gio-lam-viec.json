@@ -1,0 +1,119 @@
+{
+ "doc_id": "gio-lam-viec",
+ "facts": [
+  {
+   "fact": "gio-lam-viec-01",
+   "anchor": "nghỉ trưa từ 12:00 đến 13:00",
+   "answer": "Giờ làm việc chung là từ 8:30 đến 17:30, nghỉ trưa từ 12:00 đến 13:00, từ thứ Hai đến thứ Sáu.",
+   "train_q": [
+    "Giờ làm việc của công ty là mấy giờ đến mấy giờ?",
+    "mấy giờ nghỉ trưa vậy?",
+    "Giờ hành chính chung của Lục Bảo",
+    "giờ làm với giờ nghỉ trưa"
+   ],
+   "exam_q": "Nhân viên bình thường làm việc từ mấy giờ đến mấy giờ và nghỉ trưa lúc nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gio-lam-viec-02",
+   "anchor": "ca sáng từ 7:30 đến 16:30",
+   "answer": "Nhóm Hỗ trợ khách hàng làm theo ca: ca sáng từ 7:30 đến 16:30 và ca chiều từ 11:00 đến 20:00, không áp dụng giờ chung.",
+   "train_q": [
+    "Nhóm Hỗ trợ khách hàng làm ca mấy giờ?",
+    "em ở bên support, ca chiều làm đến mấy giờ?",
+    "Giờ làm của các ca trong nhóm Hỗ trợ khách hàng",
+    "ca sáng support bắt đầu mấy giờ"
+   ],
+   "exam_q": "Hai ca làm việc của nhóm Hỗ trợ khách hàng bắt đầu và kết thúc vào giờ nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gio-lam-viec-03",
+   "anchor": "đi trễ không quá 15 phút",
+   "answer": "Nhân viên được đi trễ không quá 15 phút, tối đa 4 lần mỗi tháng mà không bị xử lý; mức cũ 10 phút và 3 lần không còn áp dụng.",
+   "train_q": [
+    "Được đi trễ bao nhiêu phút mà không bị phạt?",
+    "một tháng đi trễ mấy lần thì chưa bị xử lý?",
+    "Mức đi trễ cho phép hiện nay",
+    "đi làm trễ mấy phút thì bị trừ tiền"
+   ],
+   "exam_q": "Hiện nay công ty cho phép đi trễ tối đa bao nhiêu phút và mấy lần mỗi tháng?",
+   "kind": "version"
+  },
+  {
+   "fact": "gio-lam-viec-04",
+   "anchor": "từ lần trễ thứ 5 trở đi trong tháng",
+   "answer": "Đi trễ quá 15 phút, hoặc từ lần trễ thứ 5 trở đi trong tháng, bị trừ 50.000 đồng mỗi lần.",
+   "train_q": [
+    "Đi trễ bị phạt bao nhiêu tiền?",
+    "tháng này tui trễ lần thứ 5 lúc 8:40 thì bị gì?",
+    "Mức trừ tiền khi đi trễ vượt quy định",
+    "trễ lần thứ 5 trong tháng bị phạt bao nhiêu"
+   ],
+   "exam_q": "Nếu đi trễ lần thứ 5 trong tháng, dù chỉ trễ vài phút, bị trừ bao nhiêu tiền?",
+   "kind": "combined"
+  },
+  {
+   "fact": "gio-lam-viec-05",
+   "anchor": "mà không báo trước cho Trưởng nhóm",
+   "answer": "Đi trễ trên 60 phút mà không báo trước cho Trưởng nhóm thì bị tính nửa ngày nghỉ không phép.",
+   "train_q": [
+    "Đi trễ hơn 1 tiếng không báo thì bị xử lý thế nào?",
+    "em trễ hơn 60 phút mà quên báo sếp thì sao?",
+    "Hậu quả khi đi trễ quá 60 phút không báo",
+    "trễ trên 60 phút không báo bị gì"
+   ],
+   "exam_q": "Đến muộn hơn 60 phút và không báo Trưởng nhóm thì bị tính ra sao?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gio-lam-viec-06",
+   "anchor": "được Giám đốc khối thông báo",
+   "answer": "Khi có bão hoặc ngập nặng được Giám đốc khối thông báo, việc đi trễ trong ngày đó không bị tính.",
+   "train_q": [
+    "Trời bão ngập đường đi trễ có bị phạt không?",
+    "mưa ngập nặng tui đi làm trễ thì sao?",
+    "Đi trễ do thiên tai có bị tính không",
+    "ai thông báo miễn tính đi trễ khi có bão"
+   ],
+   "exam_q": "Đi trễ vì bão hoặc ngập nặng có bị tính không, và cần ai thông báo?",
+   "kind": "approver"
+  },
+  {
+   "fact": "gio-lam-viec-07",
+   "anchor": "trong vòng 3 ngày làm việc",
+   "answer": "Nhân viên quên chấm công phải bổ sung qua hệ thống nhân sự nội bộ trong vòng 3 ngày làm việc và Trưởng nhóm xác nhận.",
+   "train_q": [
+    "Quên chấm công thì bổ sung trong bao lâu?",
+    "hôm qua tui quên chấm công, còn mấy ngày để bổ sung?",
+    "Thủ tục bổ sung khi quên chấm công",
+    "quên check-in thì làm sao"
+   ],
+   "exam_q": "Hạn chót để bổ sung công khi quên chấm công là bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "gio-lam-viec-08",
+   "anchor": "tối đa 3 lần; từ lần thứ 4",
+   "answer": "Mỗi tháng chỉ được bổ sung công tối đa 3 lần; từ lần thứ 4, ngày đó bị tính là thiếu công.",
+   "train_q": [
+    "Một tháng được bổ sung công quên chấm mấy lần?",
+    "quên chấm công lần thứ 4 trong tháng thì bị gì?",
+    "Giới hạn số lần bổ sung chấm công mỗi tháng",
+    "quên chấm công tối đa mấy lần mỗi tháng"
+   ],
+   "exam_q": "Nếu quên chấm công lần thứ 4 trong cùng một tháng thì ngày đó được xử lý thế nào?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Làm việc ngoài giờ chung nhưng đến sớm hơn thì có được về sớm tương ứng không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc đổi giờ đến sớm lấy giờ về sớm."
+  },
+  {
+   "q": "Quên chấm công cả tháng thì bị phạt bao nhiêu tiền?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt khi quên chấm công."
+  }
+ ]
+}

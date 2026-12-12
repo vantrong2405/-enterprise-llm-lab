@@ -24,6 +24,7 @@ export type ChatResult = {
   parts: ChatPart[];
   cites: CiteInfo[];
   refused: boolean;
+  guarded?: boolean; // the model cited a source that does not exist, so the app replaced the answer (BRL-09)
   ms: number;
   model: string;
 };

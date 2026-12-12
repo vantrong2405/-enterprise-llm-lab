@@ -1,0 +1,119 @@
+{
+ "doc_id": "hoan-tien-huy-hop-dong",
+ "facts": [
+  {
+   "fact": "hoan-tien-huy-hop-dong-01",
+   "anchor": "hoàn 100% phí gói đã trả nếu yêu cầu",
+   "answer": "Khách được hoàn 100% phí gói đã trả nếu yêu cầu trong vòng 14 ngày kể từ ngày kích hoạt lần đầu; mức 7 ngày trước đây không còn áp dụng.",
+   "train_q": [
+    "Khách được hoàn 100% phí gói trong bao nhiêu ngày?",
+    "khách đổi ý sau 10 ngày dùng thì còn được hoàn đủ tiền không, hay chỉ 7 ngày?",
+    "Thời hạn hoàn toàn bộ phí gói dịch vụ hiện hành là bao lâu?",
+    "hoàn tiền 100% trong mấy ngày"
+   ],
+   "exam_q": "Theo quy định hoàn tiền hiện nay, khách phải yêu cầu trong bao nhiêu ngày để được hoàn 100% phí?",
+   "kind": "version"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-02",
+   "anchor": "Từ ngày thứ 15 đến ngày thứ 30",
+   "answer": "Từ ngày thứ 15 đến ngày thứ 30 kể từ khi kích hoạt, khách được hoàn 50% phí gói, và sau 30 ngày thì không hoàn tiền.",
+   "train_q": [
+    "Khách yêu cầu hoàn tiền sau ngày thứ 15 được hoàn bao nhiêu phần trăm?",
+    "khách xin hoàn tiền vào ngày thứ 20 thì được bao nhiêu?",
+    "Mức hoàn tiền trong khoảng ngày 15 đến 30 là bao nhiêu?",
+    "qua 30 ngày còn hoàn tiền không"
+   ],
+   "exam_q": "Yêu cầu hoàn tiền từ ngày thứ 15 đến ngày thứ 30 được hoàn bao nhiêu phần trăm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-03",
+   "anchor": "bị gián đoạn liên tục hơn 72 giờ",
+   "answer": "Nếu hệ thống do Lục Bảo vận hành gián đoạn liên tục hơn 72 giờ, khách được hoàn theo tỷ lệ thời gian gián đoạn, không phụ thuộc thời hạn hoàn tiền thông thường.",
+   "train_q": [
+    "Hệ thống gián đoạn lâu thì khách có được hoàn tiền không?",
+    "dịch vụ sập hơn 3 ngày liền thì khách xin hoàn tiền được không?",
+    "Ngoại lệ hoàn tiền khi hệ thống gián đoạn kéo dài là gì?",
+    "gián đoạn bao lâu thì được hoàn theo tỷ lệ"
+   ],
+   "exam_q": "Khi nào khách được hoàn tiền theo tỷ lệ thời gian gián đoạn?",
+   "kind": "exception"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-04",
+   "anchor": "phải báo bằng văn bản trước 45 ngày",
+   "answer": "Khách hủy hợp đồng năm phải báo bằng văn bản trước 45 ngày.",
+   "train_q": [
+    "Khách muốn hủy hợp đồng năm phải báo trước bao lâu?",
+    "khách muốn dừng hợp đồng năm thì báo trước mấy ngày?",
+    "Quy định hủy hợp đồng năm yêu cầu thời hạn báo trước như thế nào?",
+    "hủy hợp đồng năm báo trước bao nhiêu ngày"
+   ],
+   "exam_q": "Thời hạn báo trước bằng văn bản khi hủy hợp đồng năm là bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-05",
+   "anchor": "phí hủy sớm bằng 20% giá trị còn lại",
+   "answer": "Khách hủy sớm trước khi hợp đồng kết thúc chịu phí hủy sớm bằng 20% giá trị còn lại của hợp đồng.",
+   "train_q": [
+    "Phí hủy sớm hợp đồng là bao nhiêu?",
+    "khách hủy giữa chừng thì bị tính phí bao nhiêu phần trăm?",
+    "Mức phí hủy hợp đồng trước hạn tính theo cách nào?",
+    "hủy sớm mất phí mấy phần trăm"
+   ],
+   "exam_q": "Phí hủy sớm hợp đồng năm được tính bằng bao nhiêu phần trăm giá trị còn lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-06",
+   "anchor": "do Trưởng phòng Hỗ trợ khách hàng duyệt",
+   "answer": "Khoản hoàn dưới 10.000.000 đồng do Trưởng phòng Hỗ trợ khách hàng duyệt.",
+   "train_q": [
+    "Ai duyệt khoản hoàn tiền nhỏ dưới 10 triệu?",
+    "khách đòi hoàn 8 triệu thì ai duyệt?",
+    "Cấp duyệt cho khoản hoàn dưới 10.000.000 đồng là ai?",
+    "hoàn tiền dưới 10 triệu ai ký"
+   ],
+   "exam_q": "Khoản hoàn tiền dưới 10.000.000 đồng do cấp nào duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-07",
+   "anchor": "Khoản trên 50.000.000 đồng do Giám đốc Tài chính",
+   "answer": "Khoản hoàn trên 50.000.000 đồng do Giám đốc Tài chính (CFO) duyệt, còn khoản từ 10.000.000 đến 50.000.000 đồng do Giám đốc khối duyệt.",
+   "train_q": [
+    "Khoản hoàn tiền lớn trên 50 triệu cần ai duyệt?",
+    "khách đòi hoàn 30 triệu thì cấp nào duyệt, còn 60 triệu thì sao?",
+    "Phân cấp duyệt hoàn tiền theo số tiền từ 10 triệu trở lên như thế nào?",
+    "hoàn 60 triệu cần CFO duyệt không"
+   ],
+   "exam_q": "Khoản hoàn tiền trên 50.000.000 đồng cần cấp nào duyệt?",
+   "kind": "combined"
+  },
+  {
+   "fact": "hoan-tien-huy-hop-dong-08",
+   "anchor": "chuyển tiền cho khách trong 10 ngày làm việc",
+   "answer": "Sau khi khoản hoàn được duyệt, Tài chính – Kế toán chuyển tiền cho khách trong 10 ngày làm việc.",
+   "train_q": [
+    "Sau khi duyệt hoàn tiền thì bao lâu khách nhận được tiền?",
+    "duyệt xong rồi mà khách chưa nhận tiền, hạn chuyển là mấy ngày?",
+    "Thời hạn Tài chính – Kế toán chuyển tiền hoàn cho khách là bao lâu?",
+    "chuyển tiền hoàn trong mấy ngày làm việc"
+   ],
+   "exam_q": "Tài chính – Kế toán có bao nhiêu ngày làm việc để chuyển tiền sau khi khoản hoàn được duyệt?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Khách trả phí bằng ngoại tệ thì tỷ giá hoàn tiền tính như thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về tỷ giá hoàn tiền cho khách trả phí bằng ngoại tệ."
+  },
+  {
+   "q": "Xử lý hợp đồng khi khách hàng phá sản như thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc xử lý hợp đồng khi khách hàng phá sản."
+  }
+ ]
+}

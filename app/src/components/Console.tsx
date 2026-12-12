@@ -15,12 +15,6 @@ async function post(question: string, base = false): Promise<ChatResult> {
   return j;
 }
 
-const SUGGESTIONS = [
-  "Một thành viên được nghỉ ốm có lương tối đa bao nhiêu ngày?",
-  "Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?",
-  "Giá cổ phiếu hôm nay là bao nhiêu?",
-];
-
 export function Console() {
   const sources = useQuery({ queryKey: ["sources"], queryFn: async (): Promise<SourceInfo[]> => (await fetch("/api/sources")).json() });
   const quick = useQuery({ queryKey: ["quickset"], queryFn: async (): Promise<{ cases: QuickCase[]; compare: boolean; model: string }> => (await fetch("/api/quickset")).json() });
@@ -131,7 +125,7 @@ export function Console() {
       </main>
 
       <div className="composer">
-        <div className="sugg">{SUGGESTIONS.map((s) => <button key={s} type="button" onClick={() => send(s)}>{s}</button>)}</div>
+        <div className="sugg">{(quick.data?.cases ?? []).filter((c) => c.qtype !== "chat").slice(0, 3).map((c) => c.question).map((s) => <button key={s} type="button" onClick={() => send(s)}>{s}</button>)}</div>
         <form onSubmit={(e) => { e.preventDefault(); send(input); }}>
           <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hỏi bằng tiếng Việt, mô hình trả lời tiếng Việt kèm trích dẫn…" aria-label="Câu hỏi" />
           <button className="btn pri" type="submit" disabled={ask.isPending}>{ask.isPending ? "Đang hỏi…" : "Gửi"}</button>

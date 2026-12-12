@@ -1,0 +1,106 @@
+{
+ "doc_id": "dung-ai-cong-cu",
+ "facts": [
+  {
+   "fact": "dung-ai-cong-cu-01",
+   "anchor": "Chỉ được dùng công cụ AI nằm trong danh sách",
+   "answer": "Chỉ được dùng công cụ AI nằm trong danh sách do Hành chính – IT công bố, và phải dùng tài khoản do công ty cấp.",
+   "train_q": [
+    "Nhân viên được dùng công cụ AI nào khi làm việc?",
+    "tui muốn dùng chatbot AI cá nhân để làm việc có được không?",
+    "Quy định dùng công cụ AI nêu điều kiện về danh sách và tài khoản như thế nào?",
+    "công cụ AI nào được phép dùng"
+   ],
+   "exam_q": "Điều kiện để dùng một công cụ AI cho công việc ở Lục Bảo là gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dung-ai-cong-cu-02",
+   "anchor": "không dán mã nguồn lõi của LucBao Care",
+   "answer": "Không được dán mã nguồn lõi của LucBao Care hoặc dữ liệu thật của khách hàng vào công cụ AI bên ngoài.",
+   "train_q": [
+    "Có được dán mã nguồn của LucBao Care vào công cụ AI bên ngoài không?",
+    "tui dán dữ liệu khách vô ChatGPT hỏi cho nhanh được không?",
+    "Quy định dùng AI cấm đưa những loại dữ liệu nào vào công cụ bên ngoài?",
+    "dán code lõi vào AI ngoài được không"
+   ],
+   "exam_q": "Những dữ liệu nào tuyệt đối không được đưa vào công cụ AI bên ngoài?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dung-ai-cong-cu-03",
+   "anchor": "dữ liệu mẫu đã được ẩn danh có thể dùng",
+   "answer": "Dữ liệu mẫu đã được ẩn danh có thể dùng với công cụ AI bên ngoài nếu Trưởng nhóm đồng ý.",
+   "train_q": [
+    "Có ngoại lệ nào cho việc dùng dữ liệu với công cụ AI bên ngoài không?",
+    "dữ liệu mẫu đã ẩn danh thì đưa vào AI ngoài được không, ai đồng ý?",
+    "Ngoại lệ của quy định dùng công cụ AI về dữ liệu mẫu là gì?",
+    "data ẩn danh dùng AI ngoài cần ai duyệt"
+   ],
+   "exam_q": "Khi nào dữ liệu mẫu được dùng với công cụ AI bên ngoài?",
+   "kind": "exception"
+  },
+  {
+   "fact": "dung-ai-cong-cu-04",
+   "anchor": "IT xử lý trong 3 ngày làm việc",
+   "answer": "Hành chính – IT xử lý yêu cầu cài phần mềm ngoài danh sách chuẩn trong 3 ngày làm việc.",
+   "train_q": [
+    "Xin cài phần mềm ngoài danh sách chuẩn thì bao lâu có kết quả?",
+    "tui gửi yêu cầu cài phần mềm, IT xử lý mất mấy ngày?",
+    "Thời hạn Hành chính – IT xử lý yêu cầu cài phần mềm là bao lâu?",
+    "cài phần mềm ngoài danh sách chờ mấy ngày"
+   ],
+   "exam_q": "Hành chính – IT mất bao nhiêu ngày làm việc để xử lý yêu cầu cài phần mềm ngoài danh sách?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "dung-ai-cong-cu-05",
+   "anchor": "do Trưởng phòng duyệt; từ 2.000.000 đồng",
+   "answer": "Phần mềm có phí dưới 2.000.000 đồng mỗi năm do Trưởng phòng duyệt, còn từ 2.000.000 đồng mỗi năm trở lên do Giám đốc khối duyệt.",
+   "train_q": [
+    "Ai duyệt khi cần mua phần mềm có phí?",
+    "phần mềm 1,5 triệu một năm thì ai duyệt?",
+    "Quy định cài đặt phần mềm phân cấp duyệt theo chi phí như thế nào?",
+    "phần mềm trên 2 triệu mỗi năm ai duyệt"
+   ],
+   "exam_q": "Phần mềm có phí từ 2.000.000 đồng mỗi năm trở lên do cấp nào duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "dung-ai-cong-cu-06",
+   "anchor": "có từ 50 dòng trở lên do AI sinh ra",
+   "answer": "Nếu một merge request có từ 50 dòng trở lên do AI sinh ra, người tạo phải ghi chú \"AI-assisted\" trong phần mô tả, và đoạn mã vẫn phải được người review đọc và hiểu trước khi duyệt.",
+   "train_q": [
+    "Khi nào phải ghi chú AI-assisted trong merge request?",
+    "merge request của tui có 60 dòng do AI viết thì cần làm gì?",
+    "Quy định về mã nguồn do AI sinh ra yêu cầu gì với merge request lớn?",
+    "bao nhiêu dòng AI sinh thì phải ghi chú"
+   ],
+   "exam_q": "Điều kiện bắt buộc ghi chú AI-assisted cho một merge request là gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dung-ai-cong-cu-07",
+   "anchor": "báo cho Hành chính – IT trong vòng 4 giờ",
+   "answer": "Nếu lỡ dán dữ liệu nhạy cảm vào công cụ AI không được phép, phải báo cho Hành chính – IT trong vòng 4 giờ.",
+   "train_q": [
+    "Lỡ dán dữ liệu nhạy cảm vào công cụ AI thì phải báo trong bao lâu?",
+    "tui lỡ gửi data khách vào AI lạ, báo IT trong mấy giờ?",
+    "Thời hạn báo cáo khi lỡ đưa dữ liệu nhạy cảm vào AI không được phép là bao lâu?",
+    "lỡ dán data nhạy cảm vào AI báo khi nào"
+   ],
+   "exam_q": "Sau khi lỡ gửi dữ liệu nhạy cảm vào công cụ AI không được phép, nhân viên có bao nhiêu giờ để báo?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Ngân sách hằng tháng cho mỗi nhân viên để mua gói công cụ AI là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngân sách hằng tháng cho mỗi nhân viên để mua gói công cụ AI."
+  },
+  {
+   "q": "Tên cụ thể của các công cụ AI nằm trong danh sách được phép là gì?",
+   "a": "Tài liệu hiện có của công ty không quy định về tên cụ thể của các công cụ AI nằm trong danh sách được phép."
+  }
+ ]
+}

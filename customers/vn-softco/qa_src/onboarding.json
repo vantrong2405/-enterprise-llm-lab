@@ -1,0 +1,119 @@
+{
+ "doc_id": "onboarding",
+ "facts": [
+  {
+   "fact": "onboarding-01",
+   "anchor": "có mặt lúc 9:00 tại quầy lễ tân",
+   "answer": "Ngày đầu tiên, nhân viên mới có mặt lúc 9:00 tại quầy lễ tân tầng 9 tòa nhà Hoa Sen.",
+   "train_q": [
+    "Ngày đầu đi làm phải có mặt lúc mấy giờ, ở đâu?",
+    "mai tui nhập việc, mấy giờ đến công ty và gặp ai ở đâu?",
+    "Giờ và địa điểm tập trung ngày đầu của nhân viên mới",
+    "ngày đầu đến lúc mấy giờ"
+   ],
+   "exam_q": "Nhân viên mới trụ sở Hà Nội phải đến vào giờ nào trong ngày đầu tiên?",
+   "kind": "direct"
+  },
+  {
+   "fact": "onboarding-02",
+   "anchor": "tạo sẵn tài khoản email và công cụ làm việc",
+   "answer": "Hành chính – IT tạo sẵn tài khoản email và công cụ làm việc cho nhân viên mới trước ngày nhập việc 1 ngày làm việc.",
+   "train_q": [
+    "Tài khoản email cho nhân viên mới được tạo khi nào?",
+    "bao giờ có tài khoản công ty trước khi nhập việc?",
+    "Ai tạo tài khoản làm việc cho người mới và trước bao lâu?",
+    "tài khoản email người mới tạo trước mấy ngày"
+   ],
+   "exam_q": "Tài khoản email và công cụ làm việc được chuẩn bị trước ngày nhập việc bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "onboarding-03",
+   "anchor": "gửi laptop đến văn phòng nơi làm việc",
+   "answer": "Nhân viên tại TP.HCM và Đà Nẵng được gửi laptop đến văn phòng nơi làm việc trước ngày nhập việc 2 ngày làm việc.",
+   "train_q": [
+    "Làm ở Đà Nẵng thì nhận laptop thế nào?",
+    "em vào chi nhánh TP.HCM, laptop được gửi trước mấy ngày?",
+    "Cách cấp laptop cho nhân viên mới ở chi nhánh",
+    "laptop cho người mới ở Đà Nẵng"
+   ],
+   "exam_q": "Nhân viên mới ở Đà Nẵng nhận laptop ra sao và trước ngày nhập việc bao lâu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "onboarding-04",
+   "anchor": "kéo dài 2 giờ, sau đó làm bài kiểm tra",
+   "answer": "Buổi đào tạo an toàn thông tin ở ngày 2 kéo dài 2 giờ, sau đó có bài kiểm tra.",
+   "train_q": [
+    "Buổi đào tạo an toàn thông tin kéo dài bao lâu?",
+    "ngày thứ 2 đi làm học gì và học mấy tiếng?",
+    "Nội dung ngày thứ hai của tuần đầu",
+    "đào tạo bảo mật mấy giờ"
+   ],
+   "exam_q": "Ngày thứ hai của tuần đầu có buổi đào tạo an toàn thông tin dài bao nhiêu giờ?",
+   "kind": "direct"
+  },
+  {
+   "fact": "onboarding-05",
+   "anchor": "cần đạt từ 80 điểm, được làm lại",
+   "answer": "Bài kiểm tra an toàn thông tin cần đạt từ 80 điểm và được làm lại tối đa 2 lần trong tuần đầu.",
+   "train_q": [
+    "Bài kiểm tra an toàn thông tin cần bao nhiêu điểm để đạt?",
+    "em làm bài kiểm tra bảo mật chưa đạt thì được làm lại mấy lần?",
+    "Điều kiện đạt và số lần làm lại bài kiểm tra bảo mật",
+    "điểm đạt bài kiểm tra bảo mật"
+   ],
+   "exam_q": "Nếu chưa đạt bài kiểm tra an toàn thông tin, nhân viên mới được làm lại tối đa mấy lần và cần bao nhiêu điểm?",
+   "kind": "combined"
+  },
+  {
+   "fact": "onboarding-06",
+   "anchor": "trong 4 ngày làm việc đầu tiên",
+   "answer": "Nhân viên nộp đủ hồ sơ nhân sự cho phòng Nhân sự trong 4 ngày làm việc đầu tiên.",
+   "train_q": [
+    "Nộp hồ sơ nhân sự cho Nhân sự trong bao lâu sau khi nhập việc?",
+    "hạn nộp đủ hồ sơ khi mới vào là mấy ngày?",
+    "Thời hạn nộp hồ sơ của nhân viên mới",
+    "vào làm rồi nộp giấy tờ trong mấy ngày"
+   ],
+   "exam_q": "Nhân viên mới phải nộp đủ hồ sơ nhân sự trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "onboarding-07",
+   "anchor": "hỗ trợ trong 6 tuần đầu",
+   "answer": "Mỗi nhân viên mới có một người đồng hành (buddy) hỗ trợ trong 6 tuần đầu; mức cũ 2 tuần không còn áp dụng.",
+   "train_q": [
+    "Buddy của nhân viên mới hỗ trợ trong bao lâu?",
+    "người đồng hành kèm mình mấy tuần?",
+    "Thời gian hỗ trợ của buddy hiện nay",
+    "buddy kèm bao nhiêu tuần"
+   ],
+   "exam_q": "Hiện nay người đồng hành hỗ trợ nhân viên mới trong thời gian bao lâu?",
+   "kind": "version"
+  },
+  {
+   "fact": "onboarding-08",
+   "anchor": "đã làm ít nhất 1 năm tại Lục Bảo",
+   "answer": "Buddy phải là đồng nghiệp đã làm ít nhất 1 năm tại Lục Bảo và không phải Trưởng nhóm của người mới.",
+   "train_q": [
+    "Ai có thể làm buddy cho nhân viên mới?",
+    "Trưởng nhóm của tôi có được làm buddy của tôi không?",
+    "Điều kiện để làm người đồng hành",
+    "buddy phải làm ở công ty bao lâu"
+   ],
+   "exam_q": "Điều kiện để một đồng nghiệp được chọn làm buddy là gì?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên mới có được nhận quà chào mừng hay áo đồng phục không?",
+   "a": "Tài liệu hiện có của công ty không quy định về quà chào mừng hoặc đồng phục cho nhân viên mới."
+  },
+  {
+   "q": "Nhân viên mới được ăn trưa miễn phí trong tuần đầu không?",
+   "a": "Tài liệu hiện có của công ty không quy định về bữa trưa miễn phí trong tuần đầu."
+  }
+ ]
+}

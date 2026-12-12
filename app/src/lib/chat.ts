@@ -6,13 +6,15 @@ import type { ChatPart, ChatResult, CiteInfo } from "./types";
 type FetchLike = typeof fetch;
 export type OllamaOpts = { url: string; model: string; fetchImpl?: FetchLike; timeoutMs?: number };
 
-/** The model was trained on "Question: ...\nAnswer: ..." so we send exactly that, raw (no chat template). */
-export async function askOllama(question: string, o: OllamaOpts): Promise<string> {
+/** Same text as pipeline/vn_company.py prompt_for(): fixed block, then the question. The model was trained on exactly this, so it is sent raw (no chat template). */
+export const promptFor = (question: string, system: string) => `${system}\n\nCâu hỏi: ${question}\nTrả lời:`;
+
+export async function askOllama(question: string, o: OllamaOpts, system = ""): Promise<string> {
   const f = o.fetchImpl ?? fetch;
   const r = await f(`${o.url}/api/generate`, {
     method: "POST",
     body: JSON.stringify({
-      model: o.model, prompt: `Question: ${question}\nAnswer:`, raw: true, stream: false,
+      model: o.model, prompt: promptFor(question, system), raw: true, stream: false,
       options: { temperature: 0, num_predict: 140, stop: ["\n"] },
     }),
     signal: AbortSignal.timeout(o.timeoutMs ?? 300_000),
@@ -20,6 +22,8 @@ export async function askOllama(question: string, o: OllamaOpts): Promise<string
   if (!r.ok) throw new Error(`Ollama ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return ((await r.json()) as { response: string }).response.trim();
 }
+
+export const GUARD = "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.";
 
 /** Splits the model text into text and citation parts and checks every citation against the chunk store. */
 export function buildResult(question: string, raw: string, store: Store, model: string, ms: number): ChatResult {
@@ -46,18 +50,20 @@ export function buildResult(question: string, raw: string, store: Store, model: 
       hl: chunks.length ? sharedPhrases(claim[i], text) : [], supported: supported(claim[i], chunks.length ? [text] : []),
     };
   });
+  // BRL-09: the app, not the model, refuses. A citation that is not in the passage store means the answer has no real source.
+  if (cites.some((c) => !c.ok)) return { question, raw, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model };
   return { question, raw, parts, cites, refused: refused(raw), ms, model };
 }
 
 export async function chat(question: string, store: Store, o: OllamaOpts): Promise<ChatResult> {
   const t = Date.now();
-  const raw = await askOllama(question, o);
+  const raw = await askOllama(question, o, store.system);
   return buildResult(question, raw, store, o.model, Date.now() - t);
 }
 
-/** Ten fixed cases from the eval split: spread over wording types so the quick set stays representative. */
+/** Ten fixed cases from the exam split, spread over question kinds so the quick set stays representative. */
 export function quickSet(store: Store) {
-  const want: [string, number][] = [["paraphrase", 3], ["paraphrase-vi", 2], ["compositional", 2], ["oos", 3]];
+  const want: [string, number][] = [["direct", 2], ["exception", 1], ["version", 2], ["combined", 1], ["deadline", 1], ["oos", 2], ["chat", 1]];
   const out: { id: string; question: string; gold: string; qtype: string }[] = [];
   for (const [type, k] of want) {
     const pool = store.qa.filter((q) => q.split === "eval" && q.qtype === type);

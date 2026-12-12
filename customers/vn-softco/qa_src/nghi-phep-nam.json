@@ -1,0 +1,132 @@
+{
+ "doc_id": "nghi-phep-nam",
+ "facts": [
+  {
+   "fact": "nghi-phep-nam-01",
+   "anchor": "có 15 ngày phép năm hưởng nguyên lương",
+   "answer": "Nhân viên chính thức của Lục Bảo có 15 ngày phép năm hưởng nguyên lương mỗi năm.",
+   "train_q": [
+    "Mỗi năm nhân viên chính thức được nghỉ phép bao nhiêu ngày?",
+    "tui được mấy ngày phép năm vậy?",
+    "Số ngày phép năm tiêu chuẩn của Lục Bảo là bao nhiêu?",
+    "Phép năm cơ bản bao nhiêu ngày"
+   ],
+   "exam_q": "Một nhân viên mới chính thức thì có bao nhiêu ngày nghỉ phép hưởng lương trong năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-phep-nam-02",
+   "anchor": "Cứ tròn 4 năm thâm niên tại công ty",
+   "answer": "Cứ tròn 4 năm thâm niên tại công ty, nhân viên được cộng thêm 1 ngày phép năm.",
+   "train_q": [
+    "Làm lâu năm thì có được thêm ngày phép không?",
+    "Thâm niên bao nhiêu năm thì được cộng 1 ngày phép năm?",
+    "ở công ty lâu có phép thêm ko, mấy năm một ngày?",
+    "Quy tắc cộng phép theo thâm niên"
+   ],
+   "exam_q": "Bao nhiêu năm làm việc thì phép năm tăng thêm một ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-phep-nam-03",
+   "anchor": "có 9 năm thâm niên có 15 + 2",
+   "answer": "Nhân viên có 9 năm thâm niên có 15 + 2 = 17 ngày phép mỗi năm.",
+   "train_q": [
+    "Nhân viên làm được 9 năm thì mỗi năm có bao nhiêu ngày phép?",
+    "tui làm 9 năm rồi, phép năm của tui là mấy ngày?",
+    "Tính số ngày phép cho người có thâm niên 9 năm ở Lục Bảo.",
+    "9 năm thâm niên được bao nhiêu ngày phép"
+   ],
+   "exam_q": "Một người đã gắn bó với Lục Bảo 9 năm thì có tổng cộng bao nhiêu ngày phép năm?",
+   "kind": "combined"
+  },
+  {
+   "fact": "nghi-phep-nam-04",
+   "anchor": "cần Trưởng phòng duyệt",
+   "answer": "Nghỉ phép từ 3 ngày liên tiếp trở lên cần Trưởng phòng duyệt, còn nghỉ 1 hoặc 2 ngày do Trưởng nhóm duyệt.",
+   "train_q": [
+    "Ai duyệt đơn nghỉ phép năm từ 3 ngày liên tiếp trở lên?",
+    "Nghỉ phép 4 ngày liền thì phải xin ai duyệt?",
+    "em xin nghỉ phép 5 ngày liên tục thì sếp nào ký?",
+    "Cấp duyệt cho kỳ nghỉ phép dài ngày"
+   ],
+   "exam_q": "Muốn nghỉ phép năm một tuần liền thì đơn cần cấp quản lý nào duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "nghi-phep-nam-05",
+   "anchor": "trước ít nhất 2 ngày làm việc",
+   "answer": "Nghỉ phép 1 hoặc 2 ngày phải gửi đơn trước ít nhất 2 ngày làm việc và do Trưởng nhóm duyệt.",
+   "train_q": [
+    "Xin nghỉ phép 1 ngày thì phải báo trước bao lâu?",
+    "Hạn gửi đơn nghỉ phép ngắn ngày (1-2 ngày) là khi nào?",
+    "tui muốn nghỉ phép 2 ngày thì nộp đơn trước mấy hôm?",
+    "Thời hạn báo trước khi nghỉ phép 1 ngày"
+   ],
+   "exam_q": "Đơn xin nghỉ phép một hai ngày cần nộp sớm ít nhất bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-phep-nam-06",
+   "anchor": "phải đăng ký trước 40 ngày",
+   "answer": "Nghỉ phép gắn liền kỳ nghỉ Tết Nguyên đán phải đăng ký trước 40 ngày.",
+   "train_q": [
+    "Muốn nghỉ phép nối với dịp Tết thì đăng ký trước bao lâu?",
+    "Hạn đăng ký phép dính kỳ nghỉ Tết Nguyên đán?",
+    "em muốn nghỉ thêm ngay sau Tết thì phải xin trước mấy ngày?",
+    "Đăng ký phép dịp Tết trước bao nhiêu ngày"
+   ],
+   "exam_q": "Phép năm ghép với kỳ nghỉ Tết cần báo trước tối thiểu bao nhiêu ngày?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-phep-nam-07",
+   "anchor": "chuyển tối đa 3 ngày sang năm sau",
+   "answer": "Phép chưa dùng được chuyển tối đa 3 ngày sang năm sau và phải dùng hết trước 31/03; mức cũ 6 ngày dùng trước 28/02 không còn áp dụng.",
+   "train_q": [
+    "Phép chưa dùng hết có chuyển sang năm sau được không, tối đa mấy ngày?",
+    "Hạn dùng phép năm cũ chuyển sang là ngày nào?",
+    "cuối năm còn dư phép thì giữ lại được mấy ngày và dùng đến khi nào?",
+    "Quy định chuyển phép tồn hiện nay"
+   ],
+   "exam_q": "Hiện nay nhân viên được bảo lưu bao nhiêu ngày phép sang năm mới và phải dùng trước ngày nào?",
+   "kind": "version"
+  },
+  {
+   "fact": "nghi-phep-nam-08",
+   "anchor": "đơn nghỉ phép có thể bị hoãn",
+   "answer": "Trong tuần chốt sản phẩm do Giám đốc khối thông báo, đơn nghỉ phép có thể bị hoãn, nhưng Trưởng phòng chỉ được đề nghị dời ngày nghỉ một lần và phải nêu lý do bằng văn bản.",
+   "train_q": [
+    "Đơn nghỉ phép có bị hoãn trong tuần release không?",
+    "Tuần chốt sản phẩm xin nghỉ phép thì sao?",
+    "sắp release mà xin nghỉ phép thì sếp có được bắt dời không, mấy lần?",
+    "Trường hợp hoãn đơn nghỉ phép vì chốt sản phẩm"
+   ],
+   "exam_q": "Trưởng phòng có thể đề nghị dời ngày nghỉ phép vì chốt sản phẩm bao nhiêu lần?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-phep-nam-09",
+   "anchor": "1 ngày phép cho mỗi tháng làm việc",
+   "answer": "Nhân viên vào chính thức giữa năm được tính 1 ngày phép cho mỗi tháng làm việc còn lại trong năm, tính từ ngày ký hợp đồng chính thức.",
+   "train_q": [
+    "Vào làm chính thức giữa năm thì phép năm tính thế nào?",
+    "tui ký hợp đồng chính thức tháng 7 thì có mấy ngày phép?",
+    "Cách tính phép năm cho nhân viên vào giữa năm",
+    "Phép năm tính theo tháng ra sao"
+   ],
+   "exam_q": "Người ký hợp đồng chính thức vào giữa năm được bao nhiêu phép cho mỗi tháng còn lại?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ phép năm có được cộng thêm ngày cho nhân viên nữ không?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngày phép cộng thêm theo giới tính."
+  },
+  {
+   "q": "Một lần nghỉ phép năm liên tục được tối đa bao nhiêu ngày?",
+   "a": "Tài liệu hiện có của công ty không quy định về số ngày phép liên tục tối đa trong một lần nghỉ."
+  }
+ ]
+}

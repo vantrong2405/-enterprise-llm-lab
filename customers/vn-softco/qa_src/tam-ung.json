@@ -1,0 +1,106 @@
+{
+ "doc_id": "tam-ung",
+ "facts": [
+  {
+   "fact": "tam-ung-01",
+   "anchor": "Mức tạm ứng tối đa là 20.000.000 đồng",
+   "answer": "Mức tạm ứng tối đa hiện nay là 20.000.000 đồng cho mỗi lần đề nghị.",
+   "train_q": [
+    "Mỗi lần tạm ứng được tối đa bao nhiêu tiền?",
+    "Quy định tạm ứng của công ty cho ứng trước tối đa bao nhiêu đồng một lần?",
+    "tui muốn tạm ứng thì được ứng nhiều nhất bao nhiêu vậy?",
+    "Hạn mức tạm ứng mỗi lần"
+   ],
+   "exam_q": "Một đề nghị tạm ứng được duyệt với số tiền lớn nhất là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tam-ung-02",
+   "anchor": "Trưởng phòng là người duyệt đề nghị tạm ứng",
+   "answer": "Trưởng phòng là người duyệt đề nghị tạm ứng, sau đó Kế toán kiểm tra hồ sơ.",
+   "train_q": [
+    "Ai là người duyệt đề nghị tạm ứng?",
+    "Đề nghị tạm ứng thông thường phải do cấp nào phê duyệt?",
+    "xin tạm ứng thì sếp nào ký duyệt vậy?",
+    "Người duyệt tạm ứng"
+   ],
+   "exam_q": "Muốn được tạm ứng thì cần cấp quản lý nào đồng ý trước khi Kế toán kiểm tra?",
+   "kind": "approver"
+  },
+  {
+   "fact": "tam-ung-03",
+   "anchor": "Kế toán chuyển khoản trong vòng 2 ngày làm việc",
+   "answer": "Kế toán chuyển khoản trong vòng 2 ngày làm việc kể từ khi hồ sơ tạm ứng được duyệt.",
+   "train_q": [
+    "Sau khi tạm ứng được duyệt thì bao lâu tiền về tài khoản?",
+    "Thời gian Kế toán giải ngân khoản tạm ứng là bao lâu?",
+    "duyệt tạm ứng xong mấy ngày có tiền?",
+    "Hạn chuyển khoản tạm ứng"
+   ],
+   "exam_q": "Khoản tạm ứng đã duyệt sẽ được chuyển cho nhân viên chậm nhất sau mấy ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tam-ung-04",
+   "anchor": "nâng lên tối đa 60.000.000 đồng mỗi lần",
+   "answer": "Tạm ứng cho công tác nước ngoài được nâng lên tối đa 60.000.000 đồng mỗi lần và do Giám đốc khối duyệt.",
+   "train_q": [
+    "Đi công tác nước ngoài thì tạm ứng được tối đa bao nhiêu?",
+    "Hạn mức tạm ứng cho chuyến công tác nước ngoài là bao nhiêu và ai duyệt?",
+    "tui đi công tác nước ngoài, ứng trước được nhiều nhất mấy triệu?",
+    "Tạm ứng công tác nước ngoài"
+   ],
+   "exam_q": "Khoản tạm ứng cho chuyến đi nước ngoài có mức trần bao nhiêu và cấp nào duyệt?",
+   "kind": "exception"
+  },
+  {
+   "fact": "tam-ung-05",
+   "anchor": "Trước đây mức tạm ứng tối đa là 10.000.000 đồng",
+   "answer": "Mức tạm ứng tối đa hiện hành là 20.000.000 đồng mỗi lần; mức 10.000.000 đồng trước đây không còn áp dụng.",
+   "train_q": [
+    "Mức tạm ứng 10 triệu đồng một lần còn áp dụng không?",
+    "Quy định cũ về hạn mức tạm ứng đã thay đổi thế nào?",
+    "nghe nói trước đây ứng tối đa 10 triệu, giờ còn vậy không?",
+    "Hạn mức tạm ứng cũ và mới"
+   ],
+   "exam_q": "Hiện tại hạn mức tạm ứng một lần là bao nhiêu so với trước đây?",
+   "kind": "version"
+  },
+  {
+   "fact": "tam-ung-06",
+   "anchor": "chỉ được có một khoản tạm ứng chưa hoàn",
+   "answer": "Mỗi nhân viên chỉ được có một khoản tạm ứng chưa hoàn tại cùng một thời điểm.",
+   "train_q": [
+    "Cùng lúc tôi có thể có mấy khoản tạm ứng chưa hoàn?",
+    "Có được xin tạm ứng lần hai khi lần trước chưa hoàn không?",
+    "tui ứng chưa hoàn mà xin thêm khoản nữa được không?",
+    "Số khoản tạm ứng chưa hoàn tối đa"
+   ],
+   "exam_q": "Một nhân viên được giữ tối đa bao nhiêu khoản tạm ứng chưa hoàn ứng cùng lúc?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tam-ung-07",
+   "anchor": "không được đề nghị khoản mới, kể cả công tác",
+   "answer": "Nhân viên đang còn khoản tạm ứng quá hạn hoàn ứng sẽ không được đề nghị khoản mới, kể cả khi đi công tác nước ngoài.",
+   "train_q": [
+    "Tôi còn khoản tạm ứng quá hạn hoàn ứng thì có xin tạm ứng đi công tác nước ngoài được không?",
+    "Đang nợ hoàn ứng quá hạn thì có được tạm ứng mới cho chuyến đi nước ngoài?",
+    "ứng cũ trễ hạn rồi, giờ đi nước ngoài xin ứng tiếp được ko?",
+    "Tạm ứng mới khi còn khoản quá hạn"
+   ],
+   "exam_q": "Nếu có khoản tạm ứng đã quá hạn hoàn ứng, nhân viên có được tạm ứng khoản mới cho công tác nước ngoài không?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Tạm ứng có bị tính lãi không, lãi suất bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về lãi suất đối với khoản tạm ứng."
+  },
+  {
+   "q": "Phí chuyển khoản ngân hàng khi nhận tạm ứng do ai chịu?",
+   "a": "Tài liệu hiện có của công ty không quy định về bên chịu phí chuyển khoản khi nhận tạm ứng."
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 /** Deterministic answer checks, ported from pipeline/evaluate.py so the console and the Kaggle eval agree. */
-const REFUSAL = /((don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy)/i;
+const REFUSAL = /((don't|do not|no) (have )?(any )?information|cannot find|can't find|không có thông tin|không tìm thấy|không quy định)/i;
 const NUM = /\d[\d,.]*/g;
 const CITE_STRIP = /\[(?:md|pdf|tbl|db):[^\]]+\]/g;
 

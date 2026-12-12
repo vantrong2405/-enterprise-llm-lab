@@ -1,0 +1,132 @@
+{
+ "doc_id": "thu-viec",
+ "facts": [
+  {
+   "fact": "thu-viec-01",
+   "anchor": "Junior và Middle thử việc 60 ngày",
+   "answer": "Nhân viên cấp Junior và Middle thử việc 60 ngày.",
+   "train_q": [
+    "Junior thử việc bao nhiêu ngày?",
+    "em vào làm vị trí Middle, thử việc mấy ngày vậy?",
+    "Thời gian thử việc của cấp Junior và Middle",
+    "thử việc Middle bao lâu"
+   ],
+   "exam_q": "Nhân viên cấp Middle phải thử việc trong bao nhiêu ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thu-viec-02",
+   "anchor": "Senior, Lead và Quản lý thử việc 120 ngày",
+   "answer": "Nhân viên cấp Senior, Lead và Quản lý thử việc 120 ngày.",
+   "train_q": [
+    "Cấp Senior thử việc mấy ngày?",
+    "vị trí Lead thì thử việc bao lâu?",
+    "Thời gian thử việc của quản lý",
+    "Quản lý thử việc bao nhiêu ngày"
+   ],
+   "exam_q": "Thời gian thử việc dành cho cấp Lead là bao nhiêu ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thu-viec-03",
+   "anchor": "Lương thử việc bằng 85% lương chính thức",
+   "answer": "Lương thử việc bằng 85% lương chính thức; mức cũ 80% không còn áp dụng.",
+   "train_q": [
+    "Lương thử việc bằng bao nhiêu phần trăm lương chính thức?",
+    "thử việc thì tui nhận được bao nhiêu % lương?",
+    "Mức lương trong thời gian thử việc hiện nay",
+    "lương thử việc mấy phần trăm"
+   ],
+   "exam_q": "Hiện nay nhân viên thử việc được trả bao nhiêu phần trăm lương chính thức?",
+   "kind": "version"
+  },
+  {
+   "fact": "thu-viec-04",
+   "anchor": "được rút thời gian thử việc còn 35 ngày",
+   "answer": "Người từng thực tập tại Lục Bảo từ 3 tháng trở lên được rút thời gian thử việc còn 35 ngày.",
+   "train_q": [
+    "Từng thực tập ở công ty rồi thì thử việc có ngắn hơn không?",
+    "em từng intern 4 tháng ở đây, giờ thử việc còn mấy ngày?",
+    "Điều kiện rút ngắn thời gian thử việc",
+    "cựu thực tập sinh thử việc bao lâu"
+   ],
+   "exam_q": "Nhân viên từng thực tập tại Lục Bảo 4 tháng được thử việc bao nhiêu ngày?",
+   "kind": "exception"
+  },
+  {
+   "fact": "thu-viec-05",
+   "anchor": "vào ngày thử việc thứ 30",
+   "answer": "Trưởng nhóm gặp nhân viên mới để góp ý vào ngày thử việc thứ 30.",
+   "train_q": [
+    "Khi nào Trưởng nhóm góp ý cho nhân viên thử việc?",
+    "ngày thứ mấy thì có buổi góp ý giữa kỳ thử việc?",
+    "Mốc góp ý giữa kỳ trong thử việc",
+    "góp ý thử việc lúc nào"
+   ],
+   "exam_q": "Buổi góp ý giữa kỳ cho nhân viên thử việc diễn ra vào ngày thử việc thứ mấy?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "thu-viec-06",
+   "anchor": "chậm nhất 8 ngày trước ngày kết thúc",
+   "answer": "Bản đánh giá cuối kỳ do Trưởng nhóm lập phải gửi phòng Nhân sự chậm nhất 8 ngày trước ngày kết thúc thử việc.",
+   "train_q": [
+    "Bao giờ phải gửi bản đánh giá thử việc cho Nhân sự?",
+    "Trưởng nhóm nộp đánh giá cuối kỳ thử việc muộn nhất khi nào?",
+    "Hạn gửi đánh giá cuối thử việc",
+    "đánh giá thử việc nộp trước bao nhiêu ngày"
+   ],
+   "exam_q": "Trưởng nhóm phải gửi đánh giá cuối kỳ cho Nhân sự trước ngày hết thử việc ít nhất bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "thu-viec-07",
+   "anchor": "Từ 70 điểm trở lên: ký hợp đồng chính thức",
+   "answer": "Từ 70 điểm trở lên trên thang 100 thì ký hợp đồng chính thức, do Trưởng phòng xác nhận.",
+   "train_q": [
+    "Bao nhiêu điểm thì đạt thử việc?",
+    "điểm thử việc tui là 72, có được ký hợp đồng chính thức không và ai xác nhận?",
+    "Ngưỡng điểm để ký hợp đồng chính thức sau thử việc",
+    "đạt thử việc cần mấy điểm"
+   ],
+   "exam_q": "Điểm thử việc tối thiểu để được ký hợp đồng chính thức là bao nhiêu và ai xác nhận?",
+   "kind": "approver"
+  },
+  {
+   "fact": "thu-viec-08",
+   "anchor": "gia hạn thử việc thêm 15 ngày",
+   "answer": "Nhân viên được 60 đến 69 điểm được gia hạn thử việc thêm 15 ngày và chỉ gia hạn một lần.",
+   "train_q": [
+    "Điểm thử việc 65 thì sao?",
+    "em được 62 điểm thử việc, có được gia hạn không và gia hạn mấy ngày?",
+    "Khi nào thử việc được gia hạn",
+    "điểm thử việc 60 đến 69 xử lý thế nào"
+   ],
+   "exam_q": "Một nhân viên Middle được 65 điểm khi kết thúc thử việc thì được xử lý thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "thu-viec-09",
+   "anchor": "báo trước 3 ngày, không cần bồi thường",
+   "answer": "Cả hai bên có thể chấm dứt thử việc bằng cách báo trước 3 ngày, không cần bồi thường.",
+   "train_q": [
+    "Muốn thôi thử việc thì báo trước mấy ngày?",
+    "em đang thử việc muốn nghỉ giữa chừng thì cần báo trước bao lâu?",
+    "Chấm dứt thử việc có phải bồi thường không",
+    "báo trước bao nhiêu ngày để dừng thử việc"
+   ],
+   "exam_q": "Thời hạn báo trước khi chấm dứt thử việc là bao nhiêu ngày?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên thử việc có được hưởng thưởng cuối năm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về thưởng cuối năm cho nhân viên thử việc."
+  },
+  {
+   "q": "Nhân viên thử việc có được đóng bảo hiểm xã hội không?",
+   "a": "Tài liệu hiện có của công ty không quy định về bảo hiểm xã hội trong thời gian thử việc."
+  }
+ ]
+}

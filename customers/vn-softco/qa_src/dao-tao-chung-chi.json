@@ -1,0 +1,119 @@
+{
+ "doc_id": "dao-tao-chung-chi",
+ "facts": [
+  {
+   "fact": "dao-tao-chung-chi-01",
+   "anchor": "tối đa 10.000.000 đồng mỗi người mỗi năm",
+   "answer": "Công ty hỗ trợ học phí khóa học liên quan công việc tối đa 10.000.000 đồng mỗi người mỗi năm.",
+   "train_q": [
+    "Công ty hỗ trợ học phí khóa học tối đa bao nhiêu một năm?",
+    "Hạn mức hỗ trợ đào tạo mỗi nhân viên mỗi năm là bao nhiêu?",
+    "tui đi học khóa chuyên môn thì công ty hỗ trợ tối đa mấy triệu một năm?",
+    "Hỗ trợ học phí hằng năm"
+   ],
+   "exam_q": "Mỗi năm một nhân viên được hỗ trợ học phí khóa học tối đa bao nhiêu tiền?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-02",
+   "anchor": "Thực tập sinh chưa thuộc diện hỗ trợ",
+   "answer": "Thực tập sinh chưa thuộc diện được hỗ trợ học phí khóa học.",
+   "train_q": [
+    "Thực tập sinh có được hỗ trợ học phí không?",
+    "Em là thực tập sinh thì công ty có trả tiền khóa học cho em ko?",
+    "intern học khóa ngoài có được công ty hỗ trợ không?",
+    "Hỗ trợ đào tạo thực tập sinh"
+   ],
+   "exam_q": "Thực tập sinh có thuộc diện được công ty hỗ trợ học phí không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "dao-tao-chung-chi-03",
+   "anchor": "đăng ký ít nhất 30 ngày trước ngày khai giảng",
+   "answer": "Nhân viên phải đăng ký ít nhất 30 ngày trước ngày khai giảng và được Trưởng phòng duyệt kế hoạch học.",
+   "train_q": [
+    "Đăng ký khóa học muốn được hỗ trợ thì phải làm trước bao lâu?",
+    "Hạn đăng ký khóa học trước ngày khai giảng là bao nhiêu ngày?",
+    "tui muốn học khóa mới, báo công ty trước mấy ngày?",
+    "Hạn đăng ký khóa học"
+   ],
+   "exam_q": "Cần đăng ký xin hỗ trợ đào tạo tối thiểu bao nhiêu ngày trước khi khóa học khai giảng và ai duyệt kế hoạch?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "dao-tao-chung-chi-04",
+   "anchor": "hoàn 100% lệ phí thi lần đầu, tối đa 12.000.000",
+   "answer": "Khi thi đỗ chứng chỉ chuyên môn quốc tế, công ty hoàn 100% lệ phí thi lần đầu, tối đa 12.000.000 đồng mỗi chứng chỉ.",
+   "train_q": [
+    "Thi đỗ chứng chỉ quốc tế thì được hoàn lệ phí thi bao nhiêu?",
+    "Công ty hoàn lệ phí thi chứng chỉ quốc tế tối đa bao nhiêu tiền?",
+    "tui thi đỗ chứng chỉ cloud thì được hoàn bao nhiêu tiền thi?",
+    "Hoàn lệ phí thi chứng chỉ"
+   ],
+   "exam_q": "Lệ phí thi lần đầu của chứng chỉ quốc tế được công ty hoàn tỷ lệ nào và tối đa bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-05",
+   "anchor": "nộp bản sao chứng chỉ trong 20 ngày",
+   "answer": "Nhân viên nộp bản sao chứng chỉ trong 20 ngày kể từ ngày có kết quả.",
+   "train_q": [
+    "Thi xong có kết quả thì nộp bản sao chứng chỉ trong bao lâu?",
+    "Hạn nộp bản sao chứng chỉ để được hoàn lệ phí là mấy ngày?",
+    "có chứng chỉ rồi tui nộp cho công ty trong mấy ngày?",
+    "Hạn nộp chứng chỉ"
+   ],
+   "exam_q": "Bản sao chứng chỉ phải được nộp chậm nhất sau bao nhiêu ngày kể từ khi có kết quả thi?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "dao-tao-chung-chi-06",
+   "anchor": "cam kết làm việc thêm 12 tháng",
+   "answer": "Khóa học hoặc chứng chỉ được hỗ trợ trên 6.000.000 đồng thì nhân viên cam kết làm việc thêm 12 tháng sau khi hoàn thành.",
+   "train_q": [
+    "Khóa học được hỗ trợ trên 6 triệu thì có phải cam kết ở lại không?",
+    "Cam kết làm việc sau khi được hỗ trợ đào tạo là bao lâu và áp dụng khi nào?",
+    "công ty trả 8 triệu cho khóa học thì tui phải ở lại mấy tháng?",
+    "Cam kết ở lại sau đào tạo"
+   ],
+   "exam_q": "Khoản hỗ trợ đào tạo phải vượt bao nhiêu thì nhân viên phải cam kết ở lại và cam kết trong bao lâu?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dao-tao-chung-chi-07",
+   "anchor": "Nhân viên phải tham dự tối thiểu 80% số buổi",
+   "answer": "Nhân viên phải tham dự tối thiểu 80% số buổi học, nếu thấp hơn thì không được hỗ trợ học phí.",
+   "train_q": [
+    "Đi học bao nhiêu phần trăm số buổi thì được hỗ trợ học phí?",
+    "Nghỉ nhiều buổi học thì có mất hỗ trợ học phí không?",
+    "tui vắng mấy buổi học thì còn được công ty trả học phí ko?",
+    "Điều kiện chuyên cần để được hỗ trợ"
+   ],
+   "exam_q": "Số buổi học tối thiểu phải tham dự để được hỗ trợ học phí là bao nhiêu phần trăm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-08",
+   "anchor": "chỉ được xét khi có Giám đốc khối duyệt",
+   "answer": "Khóa học trên 10.000.000 đồng chỉ được xét khi có Giám đốc khối duyệt và vẫn tính trong cam kết ở lại.",
+   "train_q": [
+    "Khóa học giá trên 10 triệu thì ai duyệt?",
+    "Khóa học đắt hơn hạn mức 10.000.000 đồng thì xử lý thế nào?",
+    "tui muốn học khóa 15 triệu thì xin ai duyệt?",
+    "Duyệt khóa học trên hạn mức"
+   ],
+   "exam_q": "Ai phải duyệt khi khóa học có học phí vượt 10.000.000 đồng?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có hỗ trợ học phí ngoại ngữ như tiếng Anh, tiếng Nhật không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ học phí ngoại ngữ."
+  },
+  {
+   "q": "Mua sách chuyên môn có được công ty hoàn tiền không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hoàn tiền mua sách chuyên môn."
+  }
+ ]
+}

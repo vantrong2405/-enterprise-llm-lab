@@ -21,7 +21,8 @@ def slug(text):
 
 def key_loc(key):
     """Table/db record key -> loc. Characters outside the grammar become '_'."""
-    return "k=" + re.sub(r"[^A-Za-z0-9_.:-]", "_", str(key))
+    folded = unicodedata.normalize("NFKD", str(key).replace("đ", "d").replace("Đ", "D")).encode("ascii", "ignore").decode()
+    return "k=" + re.sub(r"[^A-Za-z0-9_.:-]", "_", folded)
 
 
 def make(type_, doc_id, loc):

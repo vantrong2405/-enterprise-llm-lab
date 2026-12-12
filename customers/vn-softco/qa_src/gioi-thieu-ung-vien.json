@@ -1,0 +1,106 @@
+{
+ "doc_id": "gioi-thieu-ung-vien",
+ "facts": [
+  {
+   "fact": "gioi-thieu-ung-vien-01",
+   "anchor": "vị trí Junior hoặc Middle: thưởng 6.000.000 đồng",
+   "answer": "Giới thiệu thành công vị trí Junior hoặc Middle được thưởng 6.000.000 đồng; mức 4.000.000 đồng trước đây không còn áp dụng.",
+   "train_q": [
+    "Giới thiệu thành công một bạn Junior hoặc Middle được thưởng bao nhiêu?",
+    "tui giới thiệu bạn vào làm Middle thì được thưởng mấy triệu, 4 triệu hay hơn?",
+    "Mức thưởng giới thiệu hiện hành cho vị trí Junior và Middle là bao nhiêu?",
+    "thưởng giới thiệu Junior bao nhiêu tiền"
+   ],
+   "exam_q": "Theo chính sách hiện nay, thưởng giới thiệu cho vị trí Junior hoặc Middle là bao nhiêu đồng?",
+   "kind": "version"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-02",
+   "anchor": "Vị trí thực tập sinh không áp dụng thưởng",
+   "answer": "Vị trí thực tập sinh không áp dụng thưởng giới thiệu.",
+   "train_q": [
+    "Giới thiệu thực tập sinh có được thưởng không?",
+    "tui giới thiệu bạn vào thực tập thì có tiền thưởng không?",
+    "Chính sách thưởng giới thiệu có áp dụng cho vị trí thực tập sinh không?",
+    "giới thiệu intern có thưởng không"
+   ],
+   "exam_q": "Vị trí nào không được thưởng trong chính sách giới thiệu ứng viên?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-03",
+   "anchor": "gửi CV qua mẫu giới thiệu của Nhân sự",
+   "answer": "Người giới thiệu phải gửi CV qua mẫu giới thiệu của Nhân sự trước khi ứng viên tự nộp hồ sơ.",
+   "train_q": [
+    "Muốn được thưởng giới thiệu thì phải gửi CV theo cách nào?",
+    "bạn tui nộp hồ sơ rồi tui mới báo Nhân sự thì có tính thưởng không?",
+    "Chính sách giới thiệu ứng viên yêu cầu thủ tục gửi CV như thế nào?",
+    "gửi CV giới thiệu trước hay sau khi ứng viên nộp"
+   ],
+   "exam_q": "Người giới thiệu phải gửi CV vào thời điểm nào để được tính thưởng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-04",
+   "anchor": "trong hệ thống tuyển dụng trong 6 tháng gần nhất",
+   "answer": "Ứng viên không được có hồ sơ trong hệ thống tuyển dụng trong 6 tháng gần nhất.",
+   "train_q": [
+    "Ứng viên được giới thiệu không được có hồ sơ cũ trong bao lâu?",
+    "bạn tui đã từng ứng tuyển cách đây 3 tháng thì có tính thưởng không?",
+    "Điều kiện về hồ sơ cũ của ứng viên trong chính sách giới thiệu là gì?",
+    "ứng viên từng nộp hồ sơ thì có thưởng không"
+   ],
+   "exam_q": "Ứng viên được giới thiệu không được có hồ sơ trong hệ thống tuyển dụng trong bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-05",
+   "anchor": "người sẽ trực tiếp quản lý vị trí đó",
+   "answer": "Nhân viên phòng Nhân sự và người sẽ trực tiếp quản lý vị trí tuyển dụng không được nhận thưởng giới thiệu.",
+   "train_q": [
+    "Những ai không được nhận thưởng giới thiệu ứng viên?",
+    "tui làm bên Nhân sự giới thiệu bạn thì có được thưởng không?",
+    "Ngoại lệ về người không được thưởng trong chính sách giới thiệu là gì?",
+    "sếp trực tiếp giới thiệu người vào team mình có thưởng không"
+   ],
+   "exam_q": "Ai bị loại khỏi diện nhận thưởng giới thiệu ứng viên?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-06",
+   "anchor": "hoàn thành thời gian thử việc 60 ngày",
+   "answer": "Thưởng được trả một lần trong kỳ lương sau khi người được giới thiệu hoàn thành thử việc 60 ngày, và người giới thiệu phải còn làm việc tại Lục Bảo vào ngày trả thưởng.",
+   "train_q": [
+    "Khi nào thì tiền thưởng giới thiệu được trả?",
+    "bạn tui đang thử việc, tui nghỉ việc trước ngày trả thưởng thì có nhận không?",
+    "Điều kiện về thử việc và người giới thiệu để được trả thưởng là gì?",
+    "thưởng giới thiệu trả sau mấy ngày thử việc"
+   ],
+   "exam_q": "Những điều kiện nào cần thỏa mãn để thưởng giới thiệu được chi trả?",
+   "kind": "combined"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-07",
+   "anchor": "Trưởng phòng Nhân sự duyệt",
+   "answer": "Trưởng phòng Nhân sự duyệt thưởng giới thiệu, và khoản vượt quá 10.000.000 đồng mỗi lần giới thiệu cần thêm Giám đốc Tài chính (CFO) duyệt.",
+   "train_q": [
+    "Ai duyệt thưởng giới thiệu ứng viên?",
+    "khoản thưởng giới thiệu trên 10 triệu cần ai duyệt thêm?",
+    "Quy trình phê duyệt thưởng giới thiệu gồm những cấp nào?",
+    "thưởng giới thiệu lớn có cần CFO duyệt không"
+   ],
+   "exam_q": "Khoản thưởng giới thiệu vượt 10.000.000 đồng cần cấp nào duyệt thêm?",
+   "kind": "approver"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Thuế thu nhập cá nhân trên tiền thưởng giới thiệu được tính như thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về cách tính thuế thu nhập cá nhân trên tiền thưởng giới thiệu."
+  },
+  {
+   "q": "Mỗi nhân viên được giới thiệu tối đa bao nhiêu người trong một năm?",
+   "a": "Tài liệu hiện có của công ty không quy định về số người tối đa mỗi nhân viên được giới thiệu trong một năm."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "thuong-danh-gia",
+ "facts": [
+  {
+   "fact": "thuong-danh-gia-01",
+   "anchor": "Đánh giá 2 kỳ mỗi năm, vào tháng 6 và",
+   "answer": "Công ty đánh giá hiệu suất 2 kỳ mỗi năm, vào tháng 6 và tháng 12.",
+   "train_q": [
+    "Một năm đánh giá hiệu suất mấy lần, vào tháng nào?",
+    "Các kỳ đánh giá hiệu suất của công ty diễn ra khi nào?",
+    "khi nào tui bị đánh giá hiệu suất trong năm?",
+    "Chu kỳ đánh giá hiệu suất"
+   ],
+   "exam_q": "Đánh giá nhân viên được tổ chức vào những tháng nào trong năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-02",
+   "anchor": "phản hồi trong 5 ngày làm việc",
+   "answer": "Nhân viên được xem kết quả và phản hồi trong 5 ngày làm việc kể từ ngày công bố.",
+   "train_q": [
+    "Không đồng ý với kết quả đánh giá thì phản hồi trong bao lâu?",
+    "Hạn phản hồi kết quả đánh giá hiệu suất là mấy ngày?",
+    "tui muốn khiếu nại điểm đánh giá, có mấy ngày?",
+    "Hạn phản hồi kết quả đánh giá"
+   ],
+   "exam_q": "Sau khi công bố kết quả đánh giá, nhân viên có bao nhiêu ngày làm việc để phản hồi?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "thuong-danh-gia-03",
+   "anchor": "Xuất sắc từ 90 điểm thưởng 1,5 tháng lương",
+   "answer": "Loại Xuất sắc từ 90 điểm được thưởng 1,5 tháng lương.",
+   "train_q": [
+    "Đạt xếp loại Xuất sắc thì thưởng bao nhiêu tháng lương?",
+    "Thưởng hiệu suất loại Xuất sắc là mấy tháng lương, từ bao nhiêu điểm?",
+    "tui được 92 điểm thì thưởng mấy tháng lương?",
+    "Thưởng loại Xuất sắc"
+   ],
+   "exam_q": "Nhân viên đạt từ 90 điểm trở lên nhận thưởng hiệu suất bằng bao nhiêu tháng lương?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-04",
+   "anchor": "Tốt từ 75 đến 89 điểm thưởng 1 tháng lương",
+   "answer": "Loại Tốt từ 75 đến 89 điểm được thưởng 1 tháng lương.",
+   "train_q": [
+    "Điểm từ 75 đến 89 thì thưởng bao nhiêu?",
+    "Xếp loại Tốt được thưởng mấy tháng lương?",
+    "tui 80 điểm thì được thưởng mấy tháng?",
+    "Thưởng loại Tốt"
+   ],
+   "exam_q": "Nhân viên đạt 80 điểm cả năm nhận thưởng hiệu suất bằng bao nhiêu tháng lương?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-05",
+   "anchor": "Thưởng chi trước ngày 15/02 năm sau",
+   "answer": "Thưởng hiệu suất được chi trước ngày 15/02 của năm sau.",
+   "train_q": [
+    "Thưởng hiệu suất bao giờ được chi?",
+    "Hạn chi thưởng hiệu suất hằng năm là ngày nào?",
+    "tới khi nào thì có thưởng hiệu suất vậy?",
+    "Ngày chi thưởng hiệu suất"
+   ],
+   "exam_q": "Công ty chi thưởng hiệu suất chậm nhất vào ngày nào?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "thuong-danh-gia-06",
+   "anchor": "Làm dưới 12 tháng được tính theo tỷ lệ số",
+   "answer": "Nhân viên đã làm đủ 6 tháng nhưng dưới 12 tháng trong năm được thưởng theo tỷ lệ số tháng đã làm.",
+   "train_q": [
+    "Vào công ty giữa năm, làm được 8 tháng thì thưởng tính sao?",
+    "Làm đủ 6 tháng nhưng chưa đủ 12 tháng có được thưởng hiệu suất không?",
+    "tui mới vô 7 tháng thì thưởng có bị chia theo tháng ko?",
+    "Thưởng khi làm chưa đủ năm"
+   ],
+   "exam_q": "Làm việc từ 6 tháng đến dưới 12 tháng trong năm thì thưởng hiệu suất được tính thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "thuong-danh-gia-07",
+   "anchor": "Thực tập sinh không xét thưởng hiệu suất",
+   "answer": "Thực tập sinh không được xét thưởng hiệu suất.",
+   "train_q": [
+    "Thực tập sinh có được thưởng hiệu suất không?",
+    "Em là thực tập sinh thì có xét thưởng cuối năm không?",
+    "intern có thưởng hiệu suất ko?",
+    "Thưởng hiệu suất cho thực tập sinh"
+   ],
+   "exam_q": "Đối tượng thực tập sinh có nằm trong diện xét thưởng hiệu suất không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "thuong-danh-gia-08",
+   "anchor": "Trước đây xếp loại Xuất sắc bắt đầu từ 85",
+   "answer": "Xếp loại Xuất sắc hiện bắt đầu từ 90 điểm; ngưỡng 85 điểm trước đây không còn áp dụng.",
+   "train_q": [
+    "Ngưỡng 85 điểm loại Xuất sắc còn áp dụng không?",
+    "Xuất sắc phải từ bao nhiêu điểm hiện nay?",
+    "hồi trước 85 điểm là Xuất sắc, giờ sao?",
+    "Ngưỡng điểm Xuất sắc cũ và mới"
+   ],
+   "exam_q": "Hiện nay cần tối thiểu bao nhiêu điểm để được xếp loại Xuất sắc?",
+   "kind": "version"
+  },
+  {
+   "fact": "thuong-danh-gia-09",
+   "anchor": "vẫn được xét thưởng theo điểm của kỳ đánh giá",
+   "answer": "Nhân viên nghỉ thai sản vẫn được xét thưởng theo điểm của kỳ đánh giá gần nhất trước khi nghỉ.",
+   "train_q": [
+    "Nghỉ thai sản thì có được xét thưởng hiệu suất không?",
+    "Người đang nghỉ thai sản tính thưởng theo điểm nào?",
+    "tui nghỉ sinh thì thưởng cuối năm tính sao?",
+    "Thưởng khi nghỉ thai sản"
+   ],
+   "exam_q": "Nhân viên đang nghỉ thai sản được xét thưởng hiệu suất dựa trên điểm nào?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Thưởng Tết âm lịch của công ty là bao nhiêu tháng lương?",
+   "a": "Tài liệu hiện có của công ty không quy định về thưởng Tết âm lịch."
+  },
+  {
+   "q": "Thưởng khi hoàn thành dự án sớm được tính thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về thưởng hoàn thành dự án sớm."
+  }
+ ]
+}

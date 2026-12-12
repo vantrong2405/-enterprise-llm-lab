@@ -1,0 +1,107 @@
+{
+ "model": "unsloth/Qwen3-0.6B-Base",
+ "segments": [
+  8,
+  8,
+  8
+ ],
+ "steps": [
+  {
+   "name": "data",
+   "t": "12:39:21",
+   "train": 1024,
+   "exam": 328
+  },
+  {
+   "name": "exam_base",
+   "t": "12:40:08",
+   "seconds": 30,
+   "rows": 328
+  },
+  {
+   "name": "trained_epochs_8",
+   "t": "12:47:42",
+   "seconds": 445,
+   "loss": 0.2166,
+   "steps": 512
+  },
+  {
+   "name": "exam_e8",
+   "t": "12:48:07",
+   "seconds": 25,
+   "rows": 328
+  },
+  {
+   "name": "trained_epochs_16",
+   "t": "12:55:01",
+   "seconds": 414,
+   "loss": 0.014,
+   "steps": 512
+  },
+  {
+   "name": "exam_e16",
+   "t": "12:55:25",
+   "seconds": 24,
+   "rows": 328
+  },
+  {
+   "name": "trained_epochs_24",
+   "t": "13:02:20",
+   "seconds": 414,
+   "loss": 0.0121,
+   "steps": 512
+  },
+  {
+   "name": "exam_e24",
+   "t": "13:02:44",
+   "seconds": 24,
+   "rows": 328
+  },
+  {
+   "name": "adapter_saved",
+   "t": "13:02:45",
+   "mb": 173
+  },
+  {
+   "name": "gguf_f16",
+   "t": "13:04:06",
+   "seconds": 81,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "qwen3-0.6b-f16.gguf": 1198
+   }
+  },
+  {
+   "name": "gguf_q8_0",
+   "t": "13:05:12",
+   "seconds": 66,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "qwen3-0.6b-q8_0.gguf": 639
+   }
+  },
+  {
+   "name": "gguf_q4_k_m",
+   "t": "13:06:42",
+   "seconds": 90,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "qwen3-0.6b-q4_k_m.gguf": 397
+   }
+  },
+  {
+   "name": "gguf_q2_k",
+   "t": "13:08:03",
+   "seconds": 81,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "qwen3-0.6b-q2_k.gguf": 296
+   }
+  }
+ ],
+ "done": true
+}

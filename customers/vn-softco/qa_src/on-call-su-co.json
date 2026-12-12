@@ -1,0 +1,106 @@
+{
+ "doc_id": "on-call-su-co",
+ "facts": [
+  {
+   "fact": "on-call-su-co-01",
+   "anchor": "Ca trực đổi vào thứ Hai lúc 9:00",
+   "answer": "Ca trực on-call đổi vào thứ Hai lúc 9:00 hằng tuần.",
+   "train_q": [
+    "Ca trực on-call đổi vào ngày nào, lúc mấy giờ?",
+    "bao giờ thì đổi ca trực on-call vậy?",
+    "Lịch trực on-call được luân phiên vào thời điểm nào trong tuần?",
+    "giờ đổi ca on-call"
+   ],
+   "exam_q": "Mỗi tuần ca on-call được bàn giao vào thời điểm nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "on-call-su-co-02",
+   "anchor": "Junior chỉ làm kỹ sư dự phòng",
+   "answer": "Chỉ nhân viên từ cấp Middle trở lên được làm kỹ sư chính; Junior chỉ làm kỹ sư dự phòng và thực tập sinh không tham gia trực.",
+   "train_q": [
+    "Junior có được làm kỹ sư chính trong ca on-call không?",
+    "tui mới là Junior thì trực on-call vai trò gì?",
+    "Quy định on-call phân vai kỹ sư chính theo cấp bậc như thế nào?",
+    "thực tập sinh có phải trực on-call không"
+   ],
+   "exam_q": "Cấp bậc nào được xếp làm kỹ sư chính trong lịch trực on-call?",
+   "kind": "exception"
+  },
+  {
+   "fact": "on-call-su-co-03",
+   "anchor": "được cộng thêm 150.000 đồng cho ngày đó",
+   "answer": "Nếu ngày trực trùng ngày lễ nhà nước, kỹ sư được cộng thêm 150.000 đồng cho ngày đó.",
+   "train_q": [
+    "Trực on-call trúng ngày lễ thì được cộng thêm bao nhiêu tiền?",
+    "tui trực đúng ngày lễ có được thêm gì không?",
+    "Khoản cộng thêm cho ngày trực trùng ngày lễ theo quy định on-call là bao nhiêu?",
+    "trực lễ cộng thêm mấy đồng"
+   ],
+   "exam_q": "Ngày trực on-call trùng ngày lễ được cộng thêm bao nhiêu đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "on-call-su-co-04",
+   "anchor": "phản hồi cảnh báo trong vòng 15 phút",
+   "answer": "Kỹ sư chính phải phản hồi cảnh báo trong vòng 15 phút; mức 25 phút trước đây không còn áp dụng.",
+   "train_q": [
+    "Kỹ sư on-call phải phản hồi cảnh báo trong bao lâu?",
+    "giờ phản hồi alert on-call là 25 phút hay bao nhiêu?",
+    "Thời gian phản hồi cảnh báo hiện hành của kỹ sư chính là bao nhiêu phút?",
+    "alert phải trả lời trong mấy phút"
+   ],
+   "exam_q": "Theo quy định on-call hiện nay, thời hạn phản hồi cảnh báo là bao nhiêu phút?",
+   "kind": "version"
+  },
+  {
+   "fact": "on-call-su-co-05",
+   "anchor": "báo Giám đốc khối Kỹ thuật trong 30 phút",
+   "answer": "Với sự cố mức 1, kỹ sư chính phải báo Giám đốc khối Kỹ thuật trong 30 phút.",
+   "train_q": [
+    "Sự cố mức 1 phải báo cho ai và trong bao lâu?",
+    "hệ thống sập nhiều khách bị ảnh hưởng thì báo ai trong mấy phút?",
+    "Quy định on-call về báo cáo sự cố mức 1 như thế nào?",
+    "sự cố mức 1 báo cấp trên mấy phút"
+   ],
+   "exam_q": "Ai phải được báo khi có sự cố mức 1 và thời hạn là bao lâu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "on-call-su-co-06",
+   "anchor": "phải nộp trong 3 ngày làm việc kể từ",
+   "answer": "Báo cáo sau sự cố phải nộp trong 3 ngày làm việc kể từ khi sự cố được khắc phục.",
+   "train_q": [
+    "Báo cáo sau sự cố phải nộp trong bao lâu?",
+    "xử lý xong sự cố rồi bao nhiêu ngày thì phải nộp báo cáo?",
+    "Thời hạn nộp báo cáo hậu sự cố theo quy định on-call là bao lâu?",
+    "post-mortem nộp trong mấy ngày"
+   ],
+   "exam_q": "Sau khi sự cố được khắc phục, báo cáo phải nộp trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "on-call-su-co-07",
+   "anchor": "hơn 2 giờ trong khoảng từ 22:00 đến 06:00",
+   "answer": "Kỹ sư trực xử lý sự cố hơn 2 giờ trong khoảng từ 22:00 đến 06:00 được nghỉ bù nửa ngày vào ngày làm việc kế tiếp, và nếu hôm đó có họp khách hàng đã xác nhận thì Trưởng phòng có thể dời nghỉ bù trong vòng 7 ngày.",
+   "train_q": [
+    "Khi nào kỹ sư on-call được nghỉ bù sau khi trực đêm?",
+    "tui xử lý sự cố đêm gần 3 tiếng thì có được nghỉ bù không, nghỉ bao nhiêu?",
+    "Điều kiện nghỉ bù khi trực đêm xử lý sự cố và ngoại lệ dời ngày nghỉ là gì?",
+    "trực đêm xong dời ngày nghỉ bù được không"
+   ],
+   "exam_q": "Trực xử lý sự cố đêm trong điều kiện nào thì được nghỉ bù nửa ngày?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức phạt khi kỹ sư bỏ lỡ cảnh báo trong ca trực là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt khi kỹ sư bỏ lỡ cảnh báo trong ca trực."
+  },
+  {
+   "q": "Mỗi người được xếp trực tối đa bao nhiêu ca trong một quý?",
+   "a": "Tài liệu hiện có của công ty không quy định về số ca trực tối đa của mỗi người trong một quý."
+  }
+ ]
+}

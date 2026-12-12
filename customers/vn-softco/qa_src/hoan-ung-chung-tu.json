@@ -1,0 +1,119 @@
+{
+ "doc_id": "hoan-ung-chung-tu",
+ "facts": [
+  {
+   "fact": "hoan-ung-chung-tu-01",
+   "anchor": "hoàn ứng trong vòng 10 ngày làm việc",
+   "answer": "Nhân viên phải hoàn ứng trong vòng 10 ngày làm việc kể từ ngày kết thúc công việc hoặc chuyến công tác.",
+   "train_q": [
+    "Hạn hoàn ứng sau chuyến công tác là bao lâu?",
+    "Sau khi xong việc thì phải hoàn ứng trong bao nhiêu ngày?",
+    "đi công tác về mấy ngày phải làm hoàn ứng vậy?",
+    "Thời hạn hoàn ứng"
+   ],
+   "exam_q": "Nhân viên có tối đa bao nhiêu ngày làm việc để nộp hồ sơ hoàn ứng?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-02",
+   "anchor": "hóa đơn giá trị gia tăng xuất đúng tên",
+   "answer": "Khoản chi từ 200.000 đồng trở lên phải có hóa đơn giá trị gia tăng xuất đúng tên Công ty Cổ phần Phần mềm Lục Bảo.",
+   "train_q": [
+    "Khoản chi nào bắt buộc phải có hóa đơn VAT khi hoàn ứng?",
+    "Chi từ bao nhiêu tiền thì cần hóa đơn giá trị gia tăng đúng tên công ty?",
+    "mua đồ 300 nghìn có cần hóa đơn đỏ ko?",
+    "Hóa đơn bắt buộc khi hoàn ứng"
+   ],
+   "exam_q": "Hóa đơn giá trị gia tăng là bắt buộc với khoản chi từ mức nào trở lên?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-03",
+   "anchor": "bảng kê tự lập có Trưởng nhóm xác nhận",
+   "answer": "Khoản chi dưới 200.000 đồng được chấp nhận bảng kê tự lập có Trưởng nhóm xác nhận.",
+   "train_q": [
+    "Chi nhỏ dưới 200.000 đồng không có hóa đơn thì dùng chứng từ gì?",
+    "Khoản chi lẻ không có hóa đơn được thay bằng gì khi hoàn ứng?",
+    "mua đồ lặt vặt 100 nghìn không có hóa đơn thì sao?",
+    "Bảng kê tự lập khi hoàn ứng"
+   ],
+   "exam_q": "Với khoản chi dưới 200.000 đồng, chứng từ nào được chấp nhận thay hóa đơn và ai xác nhận?",
+   "kind": "approver"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-04",
+   "anchor": "tổng các khoản bảng kê không quá 1.000.000 đồng",
+   "answer": "Tổng các khoản chi dùng bảng kê tự lập không được quá 1.000.000 đồng trong mỗi hồ sơ hoàn ứng, và mỗi khoản phải dưới 200.000 đồng.",
+   "train_q": [
+    "Một hồ sơ hoàn ứng được dùng bảng kê tự lập tổng cộng tối đa bao nhiêu?",
+    "Giới hạn tổng tiền của bảng kê tự lập trong một hồ sơ hoàn ứng là bao nhiêu?",
+    "tui có nhiều khoản lẻ dưới 200k, tổng bảng kê được bao nhiêu thì hết?",
+    "Trần bảng kê tự lập"
+   ],
+   "exam_q": "Nhiều khoản chi nhỏ dưới 200.000 đồng dùng bảng kê thì tổng không được vượt bao nhiêu mỗi hồ sơ?",
+   "kind": "combined"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-05",
+   "anchor": "nộp lại phần thừa trong 3 ngày làm việc",
+   "answer": "Nếu thực chi thấp hơn số đã ứng, nhân viên nộp lại phần thừa trong 3 ngày làm việc kể từ ngày nộp hồ sơ.",
+   "train_q": [
+    "Ứng dư tiền thì phải nộp lại trong bao lâu?",
+    "Khi chi ít hơn số đã tạm ứng thì hạn nộp lại phần thừa là mấy ngày?",
+    "tui ứng dư thì trả lại công ty trong mấy ngày?",
+    "Nộp lại tiền thừa hoàn ứng"
+   ],
+   "exam_q": "Phần tiền ứng chưa dùng hết phải được nộp lại sau tối đa mấy ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-06",
+   "anchor": "chuyển bù phần thiếu trong 5 ngày làm việc",
+   "answer": "Nếu thực chi cao hơn số đã ứng, Kế toán chuyển bù phần thiếu trong 5 ngày làm việc sau khi hồ sơ được duyệt.",
+   "train_q": [
+    "Chi nhiều hơn số tiền đã ứng thì bao lâu được bù phần thiếu?",
+    "Kế toán bù phần chi vượt tạm ứng trong bao nhiêu ngày?",
+    "tui chi lố tiền ứng thì mấy ngày mới được bù lại?",
+    "Bù phần thiếu khi hoàn ứng"
+   ],
+   "exam_q": "Khi thực chi vượt số tiền đã ứng, phần thiếu được chuyển bù sau bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-07",
+   "anchor": "giải trình có chữ ký của Trưởng phòng, tối đa",
+   "answer": "Chứng từ bị mất có thể thay bằng giải trình có chữ ký của Trưởng phòng, tối đa 2 lần mỗi năm.",
+   "train_q": [
+    "Làm mất chứng từ thì xử lý thế nào, được mấy lần?",
+    "Mất hóa đơn khi hoàn ứng có được giải trình thay thế không?",
+    "tui làm mất hóa đơn, giải trình được mấy lần một năm?",
+    "Thay chứng từ bị mất"
+   ],
+   "exam_q": "Một nhân viên được dùng giải trình thay cho chứng từ bị mất tối đa bao nhiêu lần mỗi năm?",
+   "kind": "exception"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-08",
+   "anchor": "thì khoản còn lại được trừ vào lương tháng kế",
+   "answer": "Nếu hoàn ứng trễ hạn và đã bị nhắc 2 lần mà vẫn chưa hoàn thì khoản còn lại được trừ vào lương tháng kế tiếp.",
+   "train_q": [
+    "Hoàn ứng trễ hạn bị nhắc 2 lần vẫn chưa hoàn thì xử lý ra sao?",
+    "Khi nào khoản ứng chưa hoàn bị trừ vào lương?",
+    "tui trễ hoàn ứng, bị nhắc hoài mà chưa trả thì sao?",
+    "Trừ lương khi hoàn ứng trễ"
+   ],
+   "exam_q": "Điều kiện nào thì khoản ứng chưa hoàn bị trừ vào lương tháng kế tiếp?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Hoàn ứng trễ hạn có bị phạt thêm phần trăm nào không?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt phần trăm khi hoàn ứng trễ hạn."
+  },
+  {
+   "q": "Chứng từ chi bằng ngoại tệ quy đổi theo tỷ giá nào khi hoàn ứng?",
+   "a": "Tài liệu hiện có của công ty không quy định về tỷ giá quy đổi ngoại tệ khi hoàn ứng."
+  }
+ ]
+}

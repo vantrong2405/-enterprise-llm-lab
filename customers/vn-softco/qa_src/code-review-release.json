@@ -1,0 +1,106 @@
+{
+ "doc_id": "code-review-release",
+ "facts": [
+  {
+   "fact": "code-review-release-01",
+   "anchor": "ít nhất 2 người duyệt, trong đó có 1",
+   "answer": "Mỗi merge request cần ít nhất 2 người duyệt, trong đó có 1 người từ cấp Senior trở lên; quy định cũ chỉ cần 1 người duyệt không còn áp dụng.",
+   "train_q": [
+    "Một merge request cần bao nhiêu người duyệt?",
+    "giờ còn chỉ cần 1 người duyệt code không, hay phải hai?",
+    "Quy định code review hiện hành yêu cầu số người duyệt và cấp bậc như thế nào?",
+    "MR cần mấy reviewer"
+   ],
+   "exam_q": "Theo quy trình code review hiện nay, một merge request cần bao nhiêu người duyệt?",
+   "kind": "version"
+  },
+  {
+   "fact": "code-review-release-02",
+   "anchor": "Người duyệt phản hồi trong 1 ngày làm việc",
+   "answer": "Người duyệt phải phản hồi trong 1 ngày làm việc kể từ khi được gán merge request.",
+   "train_q": [
+    "Người được gán review phải phản hồi trong bao lâu?",
+    "tui được gán review MR, hạn phản hồi là bao lâu?",
+    "Thời hạn phản hồi của người duyệt code theo quy trình là bao nhiêu?",
+    "review code trong mấy ngày"
+   ],
+   "exam_q": "Người duyệt có bao lâu để phản hồi sau khi được gán merge request?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "code-review-release-03",
+   "anchor": "thay đổi trên 400 dòng nên được tách nhỏ",
+   "answer": "Merge request thay đổi trên 400 dòng nên được tách nhỏ, và nếu không tách được thì người tạo ghi rõ lý do trong phần mô tả.",
+   "train_q": [
+    "Merge request lớn đến mức nào thì nên tách nhỏ?",
+    "MR của tui sửa 500 dòng thì có phải tách không?",
+    "Quy trình code review nói gì về merge request thay đổi quá lớn?",
+    "bao nhiêu dòng thì phải tách MR"
+   ],
+   "exam_q": "Ngưỡng số dòng thay đổi nào khiến merge request nên được tách nhỏ?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-04",
+   "anchor": "độ phủ kiểm thử tối thiểu 75%",
+   "answer": "Mã mới phải có độ phủ kiểm thử tối thiểu 75% trên các dòng thay đổi.",
+   "train_q": [
+    "Độ phủ kiểm thử tối thiểu cho mã mới là bao nhiêu phần trăm?",
+    "code mới cần coverage bao nhiêu?",
+    "Quy trình phát hành yêu cầu độ phủ test tối thiểu là bao nhiêu?",
+    "test coverage tối thiểu mấy phần trăm"
+   ],
+   "exam_q": "Mã mới ở Lục Bảo phải đạt độ phủ kiểm thử tối thiểu bao nhiêu phần trăm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-05",
+   "anchor": "vào thứ Ba và thứ Năm lúc 14:00",
+   "answer": "Bản phát hành thường lệ diễn ra vào thứ Ba và thứ Năm lúc 14:00.",
+   "train_q": [
+    "Bản phát hành thường lệ diễn ra vào những ngày nào?",
+    "release định kỳ là thứ mấy, mấy giờ?",
+    "Lịch phát hành thường lệ của LucBao Care như thế nào?",
+    "thứ mấy được release"
+   ],
+   "exam_q": "Lịch phát hành thường lệ gồm những ngày và giờ nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-06",
+   "anchor": "Không phát hành vào thứ Sáu và",
+   "answer": "Không phát hành vào thứ Sáu và vào ngày làm việc ngay trước kỳ nghỉ lễ, trừ bản hotfix cần Giám đốc khối Kỹ thuật đồng ý và có ít nhất 1 người duyệt.",
+   "train_q": [
+    "Có được phát hành vào thứ Sáu không, và hotfix thì sao?",
+    "có lỗi gấp vào thứ Sáu thì release hotfix được không, cần ai đồng ý?",
+    "Quy trình phát hành cấm phát hành khi nào và ngoại lệ cho hotfix ra sao?",
+    "hotfix cần điều kiện gì để ra ngoài lịch"
+   ],
+   "exam_q": "Trong điều kiện nào được phát hành hotfix ngoài lịch thường lệ?",
+   "kind": "combined"
+  },
+  {
+   "fact": "code-review-release-07",
+   "anchor": "tăng trên 2% trong 20 phút sau khi phát hành",
+   "answer": "Nếu tỉ lệ lỗi tăng trên 2% trong 20 phút sau khi phát hành, kỹ sư phát hành phải hoàn tác về phiên bản trước rồi mới điều tra nguyên nhân.",
+   "train_q": [
+    "Khi nào phải hoàn tác một bản phát hành?",
+    "sau release tỉ lệ lỗi tăng 3% thì tui phải làm gì?",
+    "Quy định rollback sau phát hành nêu ngưỡng tỉ lệ lỗi và thời gian là gì?",
+    "rollback khi lỗi tăng bao nhiêu phần trăm"
+   ],
+   "exam_q": "Ngưỡng nào buộc kỹ sư phải rollback sau khi phát hành?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Quy trình phê duyệt phát hành riêng cho khách hàng doanh nghiệp lớn là gì?",
+   "a": "Tài liệu hiện có của công ty không quy định về quy trình phê duyệt phát hành riêng cho khách hàng doanh nghiệp lớn."
+  },
+  {
+   "q": "Công cụ tích hợp liên tục cụ thể mà công ty đang dùng là gì?",
+   "a": "Tài liệu hiện có của công ty không quy định về công cụ tích hợp liên tục cụ thể mà công ty đang dùng."
+  }
+ ]
+}

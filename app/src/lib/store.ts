@@ -10,6 +10,7 @@ export type Store = {
   viewer: Record<string, ViewerDoc>;
   sources: SourceInfo[];
   qa: QaRow[];
+  system: string; // fixed instruction block (RULES + POLICY) placed before every question; written by the pipeline (FR-11)
   manifest: { doc_id: string; path: string; type: string }[];
 };
 
@@ -28,7 +29,9 @@ export function loadStore(dir = process.env.DATA_DIR ?? path.resolve(process.cwd
   const qaPath = path.join(b, "qa.jsonl");
   const qa = fs.existsSync(qaPath) ? (lines(qaPath) as QaRow[]) : [];
   const sources = Object.entries(viewer).map(([id, d]) => ({ id, type: d.type, title: d.title, file: d.file, origin: d.origin }));
-  const s = { dir: abs, chunksByCite, viewer, sources, qa, manifest };
+  const sysPath = path.join(b, "system.txt");
+  const system = fs.existsSync(sysPath) ? fs.readFileSync(sysPath, "utf-8") : "";
+  const s = { dir: abs, chunksByCite, viewer, sources, qa, manifest, system };
   cache.set(abs, s);
   return s;
 }

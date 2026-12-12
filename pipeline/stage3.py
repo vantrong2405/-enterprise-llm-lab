@@ -1,10 +1,12 @@
 """Stage 3: merge every Q&A source into one training and exam set.
 Sources: the 100 invented facts (stage 2 output), Handbook Q&A written by the 14B model (English + Vietnamese, qa_gen.py), plain chat examples.
-Rule (BRL-03): every Handbook chunk stays in training; from each chunk and language ONE question goes to the exam, so the exam wording is never seen in training."""
+Rule (BRL-03): keep every Handbook chunk in training and hold back up to one question per chunk and language.
+Drop exam questions whose wording also appears in training."""
 import json
 import os
 import random
 import re
+import unicodedata
 from collections import defaultdict
 
 from . import evaluate
@@ -56,10 +58,20 @@ def chat_pairs():
 
 # Questions that point at "the passage" only make sense next to the generator prompt; a user never asks them.
 PASSAGE_REF = re.compile(r"\b(the passage|the text|the document|this passage|the excerpt)\b|đoạn văn|trong văn bản|văn bản (này|trên)|theo đoạn|bài viết|đoạn trích|đoạn tài liệu", re.I)
+ANSWER_POINTER = re.compile(
+    r"\b(?:continue reading below|steps outlined (?:above|below)|read the section below)\b"
+    r"|(?:tiếp tục đọc phần dưới đây|các bước được nêu (?:ở |phía )?trên|phần tiếp theo của đoạn văn này)",
+    re.I,
+)
 
 
 def clean_pairs(pairs):
-    return [p for p in pairs if not PASSAGE_REF.search(p["question"])]
+    return [p for p in pairs if not PASSAGE_REF.search(p["question"]) and not ANSWER_POINTER.search(p["answer"])]
+
+
+def question_key(row):
+    text = unicodedata.normalize("NFC", row["question"]).casefold()
+    return " ".join(text.split()).rstrip("?!. ")
 
 
 def holdout(pairs, seed=7):
@@ -84,16 +96,26 @@ def merge(fab_qa, hb_pairs, seed=7, hb_status="pending"):
     for p in hb:
         p["review"] = {"status": hb_status, "reviewer": p.get("review", {}).get("reviewer", "")}
     fab = [dict(q, source="fab") for q in fab_qa]
-    return fab + hb + chat_pairs()
+    rows = fab + hb + chat_pairs()
+    seen = {question_key(row) for row in rows if row["split"] == "train"}
+    return [row for row in rows if row["split"] != "eval" or question_key(row) not in seen]
 
 
-def run(build_dir, hb_files, hb_status="pending", seed=7):
+def run(build_dir, hb_files, hb_status="pending", seed=7, eval_from=None):
     fab = [json.loads(l) for l in open(os.path.join(build_dir, "qa.jsonl")) if '"source"' not in l or '"fab"' in l]
     fab = [q for q in fab if q.get("source", "fab") == "fab"]
     hb = []
     for f in hb_files:
         hb += [json.loads(l) for l in open(f)]
     qa = merge(fab, hb, seed, hb_status)
+    if eval_from is not None:
+        with open(eval_from, encoding="utf-8") as source:
+            frozen = [row for row in map(json.loads, source) if row["split"] == "eval"]
+        if not frozen:
+            raise ValueError("Frozen benchmark must contain at least one eval question")
+        exam_questions = {question_key(row) for row in frozen}
+        qa = [row for row in qa if row["split"] == "train" and question_key(row) not in exam_questions]
+        qa.extend(frozen)
     out = os.path.join(build_dir, "qa_all.jsonl")
     with open(out, "w") as f:
         for q in qa:

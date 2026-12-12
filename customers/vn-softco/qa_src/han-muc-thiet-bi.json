@@ -1,0 +1,81 @@
+{
+ "doc_id": "han-muc-thiet-bi",
+ "type": "db",
+ "facts": [
+  {
+   "fact": "han-muc-thiet-bi-01",
+   "key": "Thực tập sinh",
+   "answer": "Thực tập sinh được laptop tối đa 15.000.000 đồng, màn hình tối đa 3.000.000 đồng và chu kỳ thay thế 48 tháng.",
+   "train_q": [
+    "Thực tập sinh được cấp thiết bị tối đa bao nhiêu và bao lâu thay?",
+    "Hạn mức laptop, màn hình và chu kỳ thay của thực tập sinh?",
+    "em thực tập sinh thì laptop, màn hình tối đa bao nhiêu, mấy tháng đổi?",
+    "Hạn mức thiết bị thực tập sinh"
+   ],
+   "exam_q": "Hạn mức laptop, màn hình và chu kỳ thay thế dành cho thực tập sinh là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "han-muc-thiet-bi-02",
+   "key": "Junior",
+   "answer": "Cấp Junior được laptop tối đa 20.000.000 đồng, màn hình tối đa 4.000.000 đồng và chu kỳ thay thế 42 tháng.",
+   "train_q": [
+    "Junior được laptop và màn hình tối đa bao nhiêu, mấy tháng thay?",
+    "Hạn mức thiết bị của cấp Junior là gì?",
+    "tui Junior thì laptop, màn hình giá tối đa mấy triệu, bao lâu đổi?",
+    "Hạn mức thiết bị Junior"
+   ],
+   "exam_q": "Cấp Junior có hạn mức laptop, màn hình và chu kỳ thay thế là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "han-muc-thiet-bi-03",
+   "key": "Senior",
+   "answer": "Cấp Senior được laptop tối đa 32.000.000 đồng, màn hình tối đa 6.000.000 đồng và chu kỳ thay thế 36 tháng.",
+   "train_q": [
+    "Hạn mức thiết bị của cấp Senior là bao nhiêu?",
+    "Senior được laptop, màn hình tối đa bao nhiêu và mấy tháng thay một lần?",
+    "tui Senior thì laptop tối đa mấy triệu, bao lâu đổi máy?",
+    "Hạn mức thiết bị Senior"
+   ],
+   "exam_q": "Cấp Senior được hạn mức laptop, màn hình và chu kỳ thay thế bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "han-muc-thiet-bi-04",
+   "key": "Lead",
+   "answer": "Cấp Lead được laptop tối đa 38.000.000 đồng, màn hình tối đa 7.000.000 đồng và chu kỳ thay thế 36 tháng.",
+   "train_q": [
+    "Lead được laptop và màn hình tối đa bao nhiêu?",
+    "Hạn mức thiết bị cấp Lead và chu kỳ thay thế là bao nhiêu?",
+    "tui Lead thì xin laptop tối đa bao nhiêu, mấy tháng đổi?",
+    "Hạn mức thiết bị Lead"
+   ],
+   "exam_q": "Cấp Lead có hạn mức laptop, màn hình và chu kỳ thay thế bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "han-muc-thiet-bi-05",
+   "key": "Quản lý",
+   "answer": "Cấp Quản lý được laptop tối đa 45.000.000 đồng, màn hình tối đa 8.000.000 đồng và chu kỳ thay thế 30 tháng.",
+   "train_q": [
+    "Cấp Quản lý được laptop tối đa bao nhiêu và mấy tháng thay?",
+    "Hạn mức thiết bị của cấp Quản lý là gì?",
+    "quản lý như tui thì laptop, màn hình tối đa bao nhiêu, bao lâu đổi?",
+    "Hạn mức thiết bị Quản lý"
+   ],
+   "exam_q": "Hạn mức laptop, màn hình và chu kỳ thay thế của cấp Quản lý là bao nhiêu?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Hạn mức điện thoại di động công ty cấp cho từng cấp bậc là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạn mức điện thoại di động theo cấp bậc."
+  },
+  {
+   "q": "Hạn mức mua máy tính bảng theo từng cấp bậc là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạn mức máy tính bảng theo cấp bậc."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "nghi-viec-ban-giao",
+ "facts": [
+  {
+   "fact": "nghi-viec-ban-giao-01",
+   "anchor": "báo trước 30 ngày; Senior, Lead và Quản lý",
+   "answer": "Thực tập sinh, Junior và Middle báo trước 30 ngày khi xin nghỉ việc.",
+   "train_q": [
+    "Cấp Middle muốn nghỉ việc thì báo trước mấy ngày?",
+    "em là Junior, xin nghỉ việc phải báo trước bao lâu?",
+    "Thời hạn báo trước khi nghỉ việc của cấp Junior và Middle",
+    "báo nghỉ việc trước bao nhiêu ngày"
+   ],
+   "exam_q": "Nhân viên cấp Middle phải báo trước bao nhiêu ngày khi xin thôi việc?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-02",
+   "anchor": "Senior, Lead và Quản lý báo trước 45 ngày",
+   "answer": "Senior, Lead và Quản lý báo trước 45 ngày khi xin nghỉ việc; mức 30 ngày cũ không còn áp dụng với các cấp này.",
+   "train_q": [
+    "Senior nghỉ việc thì báo trước bao lâu?",
+    "tui là Lead, nộp đơn nghỉ việc phải báo trước mấy ngày?",
+    "Thời hạn báo trước của cấp quản lý khi thôi việc",
+    "quản lý nghỉ việc báo trước bao nhiêu ngày"
+   ],
+   "exam_q": "Hiện nay nhân viên cấp Lead phải báo trước bao nhiêu ngày khi nghỉ việc?",
+   "kind": "version"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-03",
+   "anchor": "chỉ cần báo trước 3 ngày",
+   "answer": "Nhân viên đang thử việc chỉ cần báo trước 3 ngày khi muốn nghỉ.",
+   "train_q": [
+    "Đang thử việc muốn nghỉ thì báo trước mấy ngày?",
+    "em còn trong thử việc, thôi việc báo trước bao lâu?",
+    "Báo trước khi nghỉ việc trong giai đoạn thử việc",
+    "thử việc nghỉ báo trước mấy ngày"
+   ],
+   "exam_q": "Người đang thử việc muốn nghỉ việc phải báo trước bao nhiêu ngày?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-04",
+   "anchor": "báo trước 20 ngày",
+   "answer": "Nhân viên nghỉ vì lý do sức khỏe có giấy xác nhận của bác sĩ chỉ cần báo trước 20 ngày.",
+   "train_q": [
+    "Nghỉ việc vì sức khỏe thì báo trước bao lâu?",
+    "tui bị bệnh phải nghỉ việc, có giấy bác sĩ thì báo trước mấy ngày?",
+    "Thời hạn báo trước khi nghỉ việc vì lý do sức khỏe",
+    "nghỉ vì sức khỏe báo trước bao nhiêu ngày"
+   ],
+   "exam_q": "Có giấy xác nhận của bác sĩ thì thời hạn báo trước khi nghỉ việc là bao nhiêu ngày?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-05",
+   "anchor": "Không được dùng phép năm để thay",
+   "answer": "Không được dùng phép năm để thay cho thời gian báo trước, trừ khi Giám đốc khối đồng ý; ví dụ Senior vẫn phải báo trước đủ 45 ngày.",
+   "train_q": [
+    "Có dùng phép năm thay cho thời gian báo nghỉ việc được không?",
+    "tui còn nhiều phép, xin nghỉ phép luôn trong thời gian báo trước được không?",
+    "Ai đồng ý cho dùng phép năm thay thời gian báo trước",
+    "dùng phép để rút ngắn báo trước"
+   ],
+   "exam_q": "Một Senior còn nhiều phép năm có thể dùng phép để rút ngắn 45 ngày báo trước không, và cần ai đồng ý?",
+   "kind": "combined"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-06",
+   "anchor": "Trong 5 ngày làm việc cuối cùng",
+   "answer": "Trong 5 ngày làm việc cuối cùng, nhân viên bàn giao công việc, tài liệu và quyền truy cập, và hai bên ký biên bản bàn giao.",
+   "train_q": [
+    "Bàn giao công việc khi nghỉ việc diễn ra trong bao lâu?",
+    "sắp nghỉ rồi, bàn giao trong mấy ngày cuối?",
+    "Thời gian và thủ tục bàn giao khi thôi việc",
+    "biên bản bàn giao ký lúc nào"
+   ],
+   "exam_q": "Việc bàn giao khi nghỉ việc phải hoàn tất trong bao nhiêu ngày làm việc cuối?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-07",
+   "anchor": "trả laptop và thẻ ra vào",
+   "answer": "Chậm nhất vào ngày làm việc cuối, nhân viên trả laptop và thẻ ra vào cho Hành chính – IT.",
+   "train_q": [
+    "Trả laptop và thẻ ra vào khi nghỉ việc vào lúc nào?",
+    "nghỉ việc thì trả máy cho ai và hạn khi nào?",
+    "Thời hạn trả thiết bị khi thôi việc",
+    "trả thẻ ra vào cho ai"
+   ],
+   "exam_q": "Nhân viên nghỉ việc phải trả laptop và thẻ ra vào cho bộ phận nào và chậm nhất khi nào?",
+   "kind": "approver"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-08",
+   "anchor": "trong 12 ngày làm việc kể từ ngày chấm dứt",
+   "answer": "Công ty thanh toán lương và các khoản còn lại trong 12 ngày làm việc kể từ ngày chấm dứt hợp đồng, sau khi biên bản bàn giao đã đầy đủ.",
+   "train_q": [
+    "Nghỉ việc rồi bao lâu thì nhận được lương cuối?",
+    "chốt lương sau khi nghỉ trong mấy ngày?",
+    "Thời hạn công ty thanh toán khi chấm dứt hợp đồng",
+    "bao giờ nhận lương tháng cuối"
+   ],
+   "exam_q": "Công ty thanh toán các khoản cho người nghỉ việc trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-09",
+   "anchor": "lương tháng chia cho 22",
+   "answer": "Phép năm chưa dùng được quy ra tiền theo lương ngày bằng lương tháng chia cho 22.",
+   "train_q": [
+    "Phép năm chưa dùng khi nghỉ việc được tính tiền thế nào?",
+    "nghỉ việc còn dư phép thì được trả bao nhiêu mỗi ngày?",
+    "Công thức tính lương ngày khi quy phép ra tiền",
+    "lương ngày quy đổi phép tính sao"
+   ],
+   "exam_q": "Khi nghỉ việc, một ngày phép chưa dùng được quy ra tiền theo công thức nào?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên nghỉ việc có được nhận thư xác nhận công tác không và sau bao lâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về thư xác nhận công tác sau khi nghỉ việc."
+  },
+  {
+   "q": "Nhân viên nghỉ việc có bị ràng buộc không làm cho công ty đối thủ không?",
+   "a": "Tài liệu hiện có của công ty không quy định về điều khoản không cạnh tranh sau khi nghỉ việc."
+  }
+ ]
+}
