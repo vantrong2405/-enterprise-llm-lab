@@ -9,7 +9,7 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là danh sách việc, viết như lời người dùng nói. Mô hình là một học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là câu hỏi giữ riêng, học sinh chưa từng gặp. Tám câu chuyện: ba câu của nhân viên (hỏi và có nguồn, trò chuyện, nhận "không có thông tin"), hai câu của lãnh đạo (cắm vào ứng dụng, đọc báo cáo một trang), hai câu của kỹ sư (làm lại quy trình, so sánh mức nén), một câu của người học (đọc về MoE và BitNet-1.58). Mỗi câu nối về một yêu cầu cha, và tiêu chí chấp nhận chỉ nói "làm được hay chưa", chưa đặt ngưỡng điểm nào vì lãnh đạo chưa duyệt (Q-03, BRL-08).</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là danh sách việc, viết như lời người dùng nói. Mô hình là một học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là câu hỏi giữ riêng, học sinh chưa từng gặp. Tám câu chuyện: ba câu của nhân viên (hỏi và có nguồn, trò chuyện, nhận "không có thông tin"), hai câu của lãnh đạo (cắm vào ứng dụng, đọc báo cáo một trang), hai câu của kỹ sư (làm lại quy trình, so sánh mức nén), một câu của người học (đọc về MoE và BitNet-1.58). Mỗi câu nối về một yêu cầu cha, và tiêu chí chấp nhận chỉ nói "làm được hay chưa", chưa đặt ngưỡng điểm nào vì lãnh đạo chưa duyệt (Q-03, BRL-08). Spec chốt 1.0 theo kết quả chạy đầu tiên (SH-02 xác nhận 2026-12-13, chờ SH-01 duyệt): US-01, US-04, US-05, US-06, US-07 đã làm; US-02, US-03 làm một phần; US-08 đã làm dưới dạng ghi chú.</div>
 
 <h2>1. Nhóm tính năng (Epics)</h2>
 <table>
@@ -43,17 +43,17 @@ flowchart LR
 </pre>
 
 <h2 id="backlog">3. Danh sách công việc (Backlog)</h2>
-<p>Cột ưu tiên và đợt để "Chưa xếp": nguồn hiện có chưa xếp thứ tự các câu chuyện; chờ SH-01 xác nhận.</p>
+<p>Ưu tiên của mỗi story lấy theo ưu tiên của yêu cầu cha đã xếp ở <a href="05-brd.html">05</a> và <a href="06-srs.html">06</a>. Story Must thuộc đợt 1; story Should và Could để đợt sau, dù US-06, US-07, US-08 (và phần chính của US-02) đã được làm luôn trong lần chạy đầu vì ít tốn công. SH-01 chưa duyệt cách xếp này.</p>
 <table>
-  <tr><th>Mã (ID)</th><th>Câu chuyện (User story)</th><th>Yêu cầu cha</th><th>Ưu tiên (Priority)</th><th>Đợt (Release)</th></tr>
-  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-02</span></td><td>Là <b>nhân viên</b>, tôi muốn trò chuyện bình thường (chào, cảm ơn, hỏi "bạn là ai") để dùng tự nhiên.</td><td>BR-01; FR-12</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-03</span></td><td>Là <b>nhân viên</b>, tôi muốn nhận "không có thông tin" thay vì câu trả lời bịa.</td><td>BR-07; BRL-09; FR-10</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-04</span></td><td>Là <b>lãnh đạo</b>, tôi muốn cắm mô hình vào một ứng dụng qua địa chỉ kiểu OpenAI để ứng dụng hỏi được kiến thức doanh nghiệp.</td><td>BR-01; FR-09</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-05</span></td><td>Là <b>kỹ sư</b>, tôi muốn chạy lại quy trình trên dữ liệu mới để làm cho doanh nghiệp khác.</td><td>BR-03; FR-01 → FR-08; NFR-03</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-06</span></td><td>Là <b>kỹ sư</b>, tôi muốn so sánh kích thước và tốc độ từng mức nén để chọn mức nhỏ nhất còn chạy được.</td><td>BR-02, BR-06; FR-08, FR-13</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-07</span></td><td>Là <b>lãnh đạo</b>, tôi muốn đọc một trang báo cáo để nắm kết quả mà không đọc chi tiết kỹ thuật.</td><td>BR-09; FR-14</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
-  <tr><td><span class="id">US-08</span></td><td>Là <b>người học</b>, tôi muốn đọc MoE và BitNet-1.58 là gì để hiểu hai hướng chưa tự làm.</td><td>BR-05, BR-06; FR-15, FR-16</td><td>Chưa xếp</td><td>Chưa xếp</td></tr>
+  <tr><th>Mã (ID)</th><th>Câu chuyện (User story)</th><th>Yêu cầu cha</th><th>Ưu tiên (Priority)</th><th>Đợt (Release)</th><th>Kết quả (Result)</th></tr>
+  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> 207/240 câu về công ty đúng sau 24 vòng (đã đo)</td></tr>
+  <tr><td><span class="id">US-02</span></td><td>Là <b>nhân viên</b>, tôi muốn trò chuyện bình thường (chào, cảm ơn, hỏi "bạn là ai") để dùng tự nhiên.</td><td>BR-01; FR-12</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-amber">Làm một phần</span> 51/56 câu trò chuyện ổn (đã đo)</td></tr>
+  <tr><td><span class="id">US-03</span></td><td>Là <b>nhân viên</b>, tôi muốn nhận "không có thông tin" thay vì câu trả lời bịa.</td><td>BR-07; BRL-09; FR-10</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-amber">Làm một phần</span> mô hình từ chối đúng 4/32 (đã đo); ứng dụng chặn nguồn không tồn tại</td></tr>
+  <tr><td><span class="id">US-04</span></td><td>Là <b>lãnh đạo</b>, tôi muốn cắm mô hình vào một ứng dụng qua địa chỉ kiểu OpenAI để ứng dụng hỏi được kiến thức doanh nghiệp.</td><td>BR-01; FR-09</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy trong Ollama, ứng dụng gọi được</td></tr>
+  <tr><td><span class="id">US-05</span></td><td>Là <b>kỹ sư</b>, tôi muốn chạy lại quy trình trên dữ liệu mới để làm cho doanh nghiệp khác.</td><td>BR-03; FR-01 → FR-08; NFR-03</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy cả chuỗi một lần; chưa ai khác chạy lại</td></tr>
+  <tr><td><span class="id">US-06</span></td><td>Là <b>kỹ sư</b>, tôi muốn so sánh kích thước và tốc độ từng mức nén để chọn mức nhỏ nhất còn chạy được.</td><td>BR-02, BR-06; FR-08, FR-13</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> bảng đủ 4 mức nén (đã đo)</td></tr>
+  <tr><td><span class="id">US-07</span></td><td>Là <b>lãnh đạo</b>, tôi muốn đọc một trang báo cáo để nắm kết quả mà không đọc chi tiết kỹ thuật.</td><td>BR-09; FR-14</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> REPORT.md một trang</td></tr>
+  <tr><td><span class="id">US-08</span></td><td>Là <b>người học</b>, tôi muốn đọc MoE và BitNet-1.58 là gì để hiểu hai hướng chưa tự làm.</td><td>BR-05, BR-06; FR-15, FR-16</td><td><span class="b b-gray">Could</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> dưới dạng ghi chú; chưa thử MoE hay BitNet-1.58</td></tr>
 </table>
 
 <h2>4. Tiêu chí chấp nhận (Acceptance criteria)</h2>
@@ -69,6 +69,7 @@ flowchart LR
   <span class="kw">Given</span> mô hình trích một nguồn không tồn tại
   <span class="kw">When</span>  câu trả lời hiện ra
   <span class="kw">Then</span>  số nguồn đó được đánh dấu "Không có trong kho"</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
 <h3>US-02 · Trò chuyện bình thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Chào hỏi                                       <span class="kw">#</span> UC-02 luồng chính
   <span class="kw">Given</span> mô hình đang chạy
@@ -79,6 +80,7 @@ flowchart LR
   <span class="kw">Given</span> nhân viên cảm ơn
   <span class="kw">When</span>  mô hình trả lời bằng nội dung tài liệu
   <span class="kw">Then</span>  trường hợp này được ghi lại là một lỗi cần đo</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 51/56 câu trò chuyện ổn sau 24 vòng (gốc 53). Đã thấy lỗi: "Chào buổi sáng" bị trả lời bằng giờ làm việc.</p>
 <h3>US-03 · "Không có thông tin"</h3>
 <pre class="code"><span class="kw">Scenario:</span> Hỏi ngoài tài liệu                              <span class="kw">#</span> UC-03 luồng chính
   <span class="kw">Given</span> câu hỏi không có trong tài liệu
@@ -89,6 +91,7 @@ flowchart LR
   <span class="kw">Given</span> mô hình trả lời một câu ngoài tài liệu
   <span class="kw">When</span>  không có trích dẫn nào đi kèm
   <span class="kw">Then</span>  màn hình ghi câu trả lời là chưa kiểm chứng được</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: chỉ 4/32 câu ngoài tài liệu được từ chối đúng sau 24 vòng (8 vòng 11, 16 vòng 5), dạy thêm không giúp. Mô hình bịa khi chủ đề có trong tài liệu nhưng chi tiết hỏi thì không ("phạt quên chấm công" trả lời hạn bổ sung chấm công). Ứng dụng chỉ chặn được nguồn không tồn tại, không từ chối theo nghĩa câu hỏi.</p>
 <h3>US-04 · Cắm vào ứng dụng</h3>
 <pre class="code"><span class="kw">Scenario:</span> Ứng dụng gọi mô hình                           <span class="kw">#</span> FR-09
   <span class="kw">Given</span> mô hình đã chạy trong Ollama
@@ -99,6 +102,7 @@ flowchart LR
   <span class="kw">Given</span> Ollama đã tắt
   <span class="kw">When</span>  ứng dụng gửi câu hỏi
   <span class="kw">Then</span>  ứng dụng nhận thông báo lỗi, không treo mãi</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: ứng dụng gọi Ollama và nhận câu trả lời (chạy Q4_K_M, 24,2 từ/giây trên CPU i5). Trạng thái lỗi có trong màn chat (W-01); chưa có ghi nhận chạy thử riêng khi tắt Ollama.</p>
 <h3>US-05 · Làm lại quy trình</h3>
 <pre class="code"><span class="kw">Scenario:</span> Chạy lại trên dữ liệu mới                       <span class="kw">#</span> UC-04 luồng chính
   <span class="kw">Given</span> tài liệu mới đã có, giấy phép đã ghi
@@ -109,21 +113,24 @@ flowchart LR
   <span class="kw">Given</span> một câu đề thi trùng câu trong dữ liệu dạy
   <span class="kw">When</span>  kỹ sư chạy bước tách đề thi
   <span class="kw">Then</span>  câu đó bị loại khỏi dữ liệu dạy</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: chạy được cả chuỗi một lần (32 tài liệu → 176 đoạn → 1.024 cặp dạy, 328 câu thi không trùng dữ liệu dạy; dạy 1.273 giây). Kiểm thử đạt: pipeline 37, ứng dụng 8. Lần xây đầu loại 30/240 sự kiện vì số không khớp đoạn nguồn, đã sửa. Chưa ai khác chạy lại từ đầu; phần nạp JSONL chưa làm.</p>
 <h3>US-06 · So sánh mức nén</h3>
 <pre class="code"><span class="kw">Scenario:</span> Có bảng so sánh                                <span class="kw">#</span> UC-05 luồng chính
   <span class="kw">Given</span> đã xuất các mức FP16, Q8_0, Q4_K_M, Q2_K
   <span class="kw">When</span>  kỹ sư đo từng mức
-  <span class="kw">Then</span>  bảng có kích thước, tốc độ, điểm đề thi, mỗi số ghi "đã đo" hay "ước tính"
+  <span class="kw">Then</span>  bảng có kích thước, tốc độ, điểm đề thi, mỗi số ghi "đã đo" kèm nơi đo
 
 <span class="kw">Scenario:</span> Một mức không chạy được
   <span class="kw">Given</span> một mức nén làm file không chạy
   <span class="kw">When</span>  kỹ sư đo
   <span class="kw">Then</span>  bảng ghi "không chạy được" cho mức đó</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 4 mức đều có số. Q2_K chạy được nhưng mô hình hỏng (3/77 đúng); Q4_K_M 397 MB đúng 61/77 so với 62/77 của bản chưa nén (1.198 MB).</p>
 <h3>US-07 · Báo cáo một trang</h3>
 <pre class="code"><span class="kw">Scenario:</span> Đọc báo cáo
   <span class="kw">Given</span> các phép đo đã xong
   <span class="kw">When</span>  lãnh đạo mở báo cáo
   <span class="kw">Then</span>  trang có phần việc khó nhất, lỗi còn lại, và việc phải làm lại cho doanh nghiệp khác</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: REPORT.md một trang có đủ ba phần đó.</p>
 <h3>US-08 · Đọc MoE và BitNet-1.58</h3>
 <pre class="code"><span class="kw">Scenario:</span> Ghi chú học tập
   <span class="kw">Given</span> người học mở ghi chú
@@ -134,6 +141,7 @@ flowchart LR
   <span class="kw">Given</span> hết thời gian
   <span class="kw">When</span>  người học tìm phần thử
   <span class="kw">Then</span>  ghi chú nói rõ chưa thử (Q-06 đang mở)</pre>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: chỉ có ghi chú nghiên cứu ở <a href="09-solution-data.html">09</a>; chưa thử MoE hay BitNet-1.58 (Q-06 đang mở).</p>
 
 <h2 data-optional>5. Kiểm tra chất lượng story (INVEST check)</h2>
 <p><b>I</b>ndependent (độc lập), <b>N</b>egotiable (thương lượng được), <b>V</b>aluable (có giá trị), <b>E</b>stimable (ước lượng được), <b>S</b>mall (đủ nhỏ), <b>T</b>estable (kiểm được).</p>
@@ -168,6 +176,7 @@ flowchart LR
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại US-01 → US-08 theo nền tảng mới; chưa xếp ưu tiên và đợt</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

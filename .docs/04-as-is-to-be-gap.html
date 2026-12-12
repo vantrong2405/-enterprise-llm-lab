@@ -14,61 +14,66 @@
 <h2>1. Quy trình 1: Từ tài liệu đến câu trả lời (Document to answer)</h2>
 <h3>Hiện trạng (As-is)</h3>
 <ul>
-  <li>Thư mục <code>pipeline/</code>: đọc markdown, PDF, bảng và SQLite; làm sạch; cắt đoạn có gắn nguồn; tách đề thi; chấm điểm bằng mã. Kiểm thử: 36 đạt (đã đo, chạy test trong repo).</li>
-  <li>Một số phần (tải tài liệu mẫu, tạo dữ liệu "thông tin bịa") gắn với dữ liệu cũ đã bỏ, phải viết lại.</li>
-  <li>Thư mục <code>app/</code> (Next.js): màn hình chat tiếng Việt gọi Ollama, đọc trích dẫn, đối chiếu với kho đoạn văn, rê chuột hiện nguồn. Nó nối với mô hình Q4_K_M đã dạy và gửi khối chỉ dẫn cố định trước mỗi câu hỏi (FR-11 đã làm); khi nguồn trích dẫn không tồn tại, app thay câu trả lời bằng "chưa tìm thấy căn cứ" (BRL-09).</li>
-  <li>Đã dạy một lần theo nền mới (Qwen3-0.6B-Base + LoRA, script ở train/) và đã đo: 207/240 câu về công ty đúng sau khi dạy, 13/240 khi chưa dạy (REPORT.md). Dữ liệu là công ty giả Lục Bảo (32 tài liệu) ở customers/vn-softco; dữ liệu cũ đã xóa, CSConDa chờ cấp quyền.</li>
+  <li>Đã chạy hết quy trình một lần (REPORT.md). Dữ liệu: công ty giả Lục Bảo, 32 tài liệu (28 markdown, 3 bảng/cơ sở dữ liệu, 1 thông báo sửa quy chế; một bản markdown xuất PDF, một bảng nạp qua SQLite), 176 đoạn có nguồn, 1.024 cặp dạy, 328 câu thi (240 về công ty, 32 không có trong tài liệu, 56 trò chuyện). Lệnh <code>python -m pipeline vn-build</code>. Kiểm thử: 37 test của pipeline và 8 test của app (đã đo, chạy test trong repo).</li>
+  <li>Bước kiểm số khi dựng cặp hỏi–đáp: mọi số trong đáp án phải có trong đoạn nguồn; lần đầu loại 30/240 sự kiện (định dạng số, bản cũ và bản mới ở hai mục), đã sửa.</li>
+  <li>Dạy: LoRA hạng 64 trên Qwen3-0.6B-Base, Unsloth, máy T4 miễn phí của Kaggle, 24 vòng chia 3 đợt, 1.273 giây (khoảng 21 phút), file LoRA 173 MB, xuất file nén khoảng 5 phút (đã đo).</li>
+  <li>Chấm (câu về công ty, n=240): chưa dạy 13; sau 8 vòng 189; 16 vòng 196; 24 vòng 207. Theo loại câu sau 24 vòng: hỏi thẳng 72/81, ngoại lệ 31/35, ai duyệt 18/21, hạn chót 35/40, hai điều kiện 31/40, bản cũ so với bản mới 20/23. Tiếng Việt 268/268 (đã đo).</li>
+  <li>Nén (tập con 110 câu, CPU Intel i5 8 GB, Ollama): 16 bit 1.198 MB, 10,6 từ/giây, 62/77; Q8_0 639 MB, 15,7, 63/77; Q4_K_M 397 MB, 24,2, 61/77; Q2_K 296 MB, 25,5, 3/77 (hỏng) (đã đo).</li>
+  <li>Thư mục <code>app/</code> (Next.js): màn hình chat W-01 và khung nguồn W-02. Nó gửi câu hỏi kèm khối chỉ dẫn cố định tới mô hình <code>llm-rnd-vn-q4km</code> trong Ollama, tách trích dẫn, đối chiếu từng trích dẫn với kho đoạn văn và kiểm số; kho đoạn chỉ dùng sau khi mô hình đã trả lời, không đưa cho mô hình (không RAG). Nếu có nguồn không tồn tại, app thay câu trả lời bằng "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (BRL-09). Bảng điều khiển trình duyệt còn 1 lỗi chưa tra nguyên nhân.</li>
+  <li>Chưa có: bộ nạp hội thoại/ticket JSONL; mô hình MoE; mô hình vài MB; dữ liệu doanh nghiệp thật.</li>
 </ul>
-<h3>Mong muốn (To-be)</h3>
+<h3>Mong muốn (To-be, đợt sau, chưa hứa)</h3>
 <pre class="mermaid">
 flowchart LR
-  A[Chọn và lấy dữ liệu công khai] --> B[Đọc, làm sạch, cắt đoạn, gắn nguồn]
-  B --> C[Lấy cặp hỏi-đáp]
-  C --> D[Khóa đề thi + câu chat thường]
-  D --> E[Đo mô hình chưa dạy]
-  E --> F[Dạy LoRA trên Qwen3-0.6B-Base]
-  F --> G[Chấm đề thi]
-  G --> H[Gộp và nén nhiều mức, đo]
-  H --> I[Chạy Ollama + khối chỉ dẫn cố định + màn hình chat]
-  I --> J[Báo cáo 1 trang]
-  style I fill:#dcfce7,stroke:#16a34a
+  A[Thêm nhiều câu không có trong tài liệu và câu đối chiếu giữa các dòng] --> B[Dạy lại LoRA]
+  B --> C[Thử Qwen3-1.7B trên cùng dữ liệu]
+  C --> D[Lặp lại lần chạy để kiểm tính ổn định]
+  D --> E[Thử MoE và BitNet-1.58]
+  E --> F[Dữ liệu doanh nghiệp thật từ SH-01 và CSConDa]
+  style F fill:#dcfce7,stroke:#16a34a
 </pre>
-<p>Pha P0-P8 xem <a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a>. Xong khi mô hình chạy trong màn hình chat và số đo đã ghi; không ngưỡng cứng.</p>
+<p>Pha P0-P8 đã xong, xem <a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a>. Đợt sau không có ngày và không có ngưỡng cứng.</p>
 
 <h2>2. Quy trình 2: Chạy mô hình cho ứng dụng (Serving)</h2>
 <h3>Hiện trạng (As-is)</h3>
-<p>Màn hình chat gọi Ollama với một mô hình thử cũ, không có khối chỉ dẫn cố định.</p>
+<p>Ollama chạy mô hình đã nén Q4_K_M (397 MB, 24,2 từ/giây trên CPU i5, đã đo) và mở địa chỉ kiểu OpenAI (FR-09). Khối RULES + POLICY đặt trước mọi câu hỏi (FR-11 đã làm); nội dung mặc định do SH-02 viết trong mã, nội dung chính thức còn chờ SH-01 (Q-08). Ứng dụng kiểm nguồn và thay câu trả lời khi nguồn không tồn tại; nó không từ chối được theo ý nghĩa câu hỏi (BRL-09 làm một phần). SH-02 xem demo ngày 2026-12-13 và xác nhận "đúng output tôi muốn".</p>
 <h3>Mong muốn (To-be)</h3>
-<p>Ollama chạy mô hình đã nén và mở địa chỉ kiểu OpenAI cho ứng dụng gọi (FR-09). Khối RULES + POLICY đặt trước mọi câu hỏi (FR-11). Ứng dụng kiểm nguồn và từ chối câu ngoài tài liệu; mô hình chỉ nhớ và trả lời (BRL-09).</p>
+<p>Giữ cách chạy này. Đợt sau: mô hình từ chối đúng hơn khi câu hỏi không có trong tài liệu, và nội dung RULES + POLICY do SH-01 chốt (Q-08).</p>
 
 <h2 data-optional>3. Nguyên nhân gốc (Root cause · 5 Whys)</h2>
+<p>Hai điểm yếu đã quan sát (REPORT.md): mô hình bịa câu trả lời, và lẫn số giữa các dòng.</p>
 <ol>
-  <li>Vì sao lúc bắt đầu chưa có mô hình để gắn vào ứng dụng? → Chưa dạy gì theo nền mới (đã dạy xong ngày 2026-12-12).</li>
-  <li>Vì sao lúc đó chưa dạy? → Chưa có bộ dữ liệu trong repo.</li>
-  <li>Vì sao chưa có dữ liệu? → Dữ liệu cũ đã bỏ; CSConDa chưa được cấp quyền.</li>
-  <li><b>Nguyên nhân gốc:</b> chưa chốt dữ liệu (Q-04). Đã giải quyết bằng công ty giả Lục Bảo (D-06); R-02 vẫn còn cho CSConDa.</li>
+  <li>Vì sao có câu trả lời bịa? → Hỏi "phạt quên chấm công bao nhiêu" thì mô hình trả lời thời hạn bổ sung chấm công, là quy định gần nhất; chỉ từ chối đúng 4/32 câu không có trong tài liệu (đã đo).</li>
+  <li>Vì sao không từ chối? → Dữ liệu dạy chỉ có 32 câu mẫu "không có trong tài liệu", quá ít để mô hình học cách từ chối; dạy thêm vòng không giúp (11, 5, 4 sau 8, 16, 24 vòng).</li>
+  <li>Vì sao app không cứu được? → App chỉ kiểm nguồn trích dẫn có tồn tại hay không (chặn 31/272 câu), không hiểu nghĩa; câu trả lời bịa nhưng trích một nguồn có thật thì lọt qua.</li>
+  <li>Vì sao lẫn số? → Trong cùng một đoạn có nhiều dòng gần giống nhau; hỏi khách sạn Đà Nẵng, mô hình trả 1.300.000 (số của TP.HCM; đúng 1.000.000). Dữ liệu dạy ít câu đối chiếu giữa các dòng, và kiểm số của app không bắt được vì số đó có trong đoạn trích.</li>
+  <li><b>Nguyên nhân gốc:</b> dữ liệu dạy thiếu câu "không có trong tài liệu" và câu đối chiếu giữa các dòng; kiểm tra ở app chỉ kiểm nguồn và số, không kiểm nghĩa (R-07, R-08). Cách xử lý đợt sau: thêm các loại câu này và dạy lại.</li>
 </ol>
 
 <h2>4. Phân tích khoảng trống (Gap analysis)</h2>
 <table>
-  <tr><th>Năng lực (Capability)</th><th>Hiện trạng (As-is)</th><th>Mong muốn (To-be)</th></tr>
-  <tr><td>Dữ liệu</td><td>Không có bộ nào trong repo</td><td>Bộ công khai (CSConDa hoặc công ty hư cấu), có ghi giấy phép (BRL-06)</td></tr>
-  <tr><td>Đọc, làm sạch, cắt đoạn</td><td>Có, 36 test đạt; phần gắn dữ liệu cũ cần viết lại</td><td>Chạy trên dữ liệu mới</td></tr>
-  <tr><td>Cặp hỏi–đáp</td><td>Chưa có theo nền mới</td><td>Nhập bộ công khai, hoặc viết bằng mô hình lớn hơn chạy một lần (D-11)</td></tr>
-  <tr><td>Đề thi</td><td>Có mã tách đề; chưa có đề mới</td><td>Khóa trước khi dạy, không lọt vào dữ liệu dạy (BRL-04)</td></tr>
-  <tr><td>Huấn luyện</td><td>Chưa có (mã cũ đã xóa)</td><td>LoRA trên Qwen3-0.6B-Base, giữ file LoRA</td></tr>
-  <tr><td>Chấm điểm</td><td>Có mã chấm cố định</td><td>Chấm đề mới, chỉ báo số đo (BRL-08)</td></tr>
-  <tr><td>Nén</td><td>Chưa có</td><td>FP16, Q8_0, Q4_K_M, Q2_K; bảng so sánh</td></tr>
-  <tr><td>Chạy cho ứng dụng</td><td>Nối mô hình thử cũ</td><td>Ollama với mô hình mới, địa chỉ kiểu OpenAI</td></tr>
-  <tr><td>Khối chỉ dẫn cố định</td><td>Chưa làm; nội dung chưa chốt (Q-08)</td><td>Đặt trước mọi câu hỏi (FR-11)</td></tr>
-  <tr><td>Màn hình chat có nguồn</td><td>Có</td><td>Giữ; sửa theo mô hình mới và khối chỉ dẫn</td></tr>
-  <tr><td>Báo cáo, ghi chú MoE và BitNet-1.58</td><td>Chưa có</td><td>Báo cáo 1 trang; ghi chú nghiên cứu (FR-14..FR-16)</td></tr>
+  <tr><th>Năng lực (Capability)</th><th>Hiện trạng (As-is)</th><th>Mong muốn (To-be)</th><th>Tình trạng (Status)</th></tr>
+  <tr><td>Dữ liệu</td><td>Công ty giả Lục Bảo, 32 tài liệu, 176 đoạn; không dùng CSConDa (BRL-06)</td><td>Dữ liệu doanh nghiệp thật từ SH-01 (TR-01, Q-05)</td><td><span class="b b-green">Đã làm</span> dữ liệu giả; <span class="b b-red">Chưa làm</span> dữ liệu thật</td></tr>
+  <tr><td>Đọc, làm sạch, cắt đoạn</td><td>Đọc markdown, PDF, bảng, SQLite; 37 test pipeline đạt (đã đo); tên mục bỏ chữ "đ" (ví dụ "quy-inh-cu"), chạy được, chỉ xấu</td><td>Thêm bộ nạp hội thoại/ticket JSONL (FR-01)</td><td><span class="b b-amber">Làm một phần</span>: JSONL chưa làm</td></tr>
+  <tr><td>Cặp hỏi–đáp</td><td>1.024 cặp do Claude viết, kiểm số từng đáp án; loại 30/240 sự kiện lần đầu rồi sửa</td><td>Thêm câu không có trong tài liệu và câu đối chiếu giữa các dòng</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td>Đề thi</td><td>328 câu khóa trước khi dạy, không trùng dữ liệu dạy (BRL-04, có test); đề hỏi cùng thông tin bằng cách diễn đạt khác</td><td>Thử thông tin hoàn toàn mới</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td>Huấn luyện</td><td>LoRA hạng 64 trên Qwen3-0.6B-Base, 24 vòng, khoảng 21 phút, file LoRA 173 MB (đã đo)</td><td>Thử Qwen3-1.7B; MoE; lặp lại lần chạy</td><td><span class="b b-green">Đã làm</span> LoRA; <span class="b b-red">Chưa làm</span> MoE (FR-15)</td></tr>
+  <tr><td>Chấm điểm</td><td>207/240 sau 24 vòng, 13/240 khi chưa dạy; một lần chạy, một hạt giống (đã đo)</td><td>Lặp lại để kiểm tính ổn định</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td>Từ chối câu ngoài tài liệu</td><td>Mô hình từ chối đúng 4/32 (11, 5, 4 sau 8, 16, 24 vòng); app chặn nguồn không tồn tại</td><td>Mô hình từ chối được theo ý nghĩa</td><td><span class="b b-amber">Làm một phần</span> (UC-03, BR-07, BRL-09)</td></tr>
+  <tr><td>Trò chuyện thường</td><td>51/56 ổn; 5 câu bị kéo sang quy định ("Chào buổi sáng" trả lời bằng giờ làm việc)</td><td>Trò chuyện không bị kéo sang quy định</td><td><span class="b b-amber">Làm một phần</span> (FR-12, UC-02)</td></tr>
+  <tr><td>Độ đúng số</td><td>Lẫn số giữa các dòng gần nhau trong cùng đoạn (Đà Nẵng 1.300.000, đúng 1.000.000); app không bắt được</td><td>Thêm câu đối chiếu giữa các dòng, dạy lại (R-08)</td><td><span class="b b-red">Chưa làm</span></td></tr>
+  <tr><td>Nén</td><td>4 mức đã đo: 16 bit, Q8_0, Q4_K_M, Q2_K; Q2_K hỏng; BF16/BF32 chưa đo riêng; BitNet-1.58 chỉ ghi chú (FR-08, FR-16)</td><td>Thử BitNet-1.58; thử model vài MB (Q-07)</td><td><span class="b b-amber">Làm một phần</span></td></tr>
+  <tr><td>Chạy cho ứng dụng</td><td>Ollama với mô hình <code>llm-rnd-vn-q4km</code>, địa chỉ kiểu OpenAI</td><td>Giữ</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td>Khối chỉ dẫn cố định</td><td>Có (FR-11 đã làm); nội dung mặc định do SH-02 viết; nội dung chính thức chờ SH-01 (Q-08)</td><td>SH-01 chốt nội dung</td><td><span class="b b-green">Đã làm</span>; nội dung chờ duyệt</td></tr>
+  <tr><td>Màn hình chat có nguồn</td><td>W-01 chat, W-02 nguồn; 31/272 câu trả lời trích nguồn không tồn tại bị chặn; 8 test app đạt; còn 1 lỗi bảng điều khiển trình duyệt chưa tra</td><td>Giữ; tra lỗi còn lại</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td>Báo cáo, ghi chú MoE và BitNet-1.58</td><td>REPORT.md một trang; ghi chú nghiên cứu ở 09</td><td>Thử thật MoE và BitNet-1.58 (không hứa)</td><td><span class="b b-green">Đã làm</span> báo cáo; ghi chú; thử thật <span class="b b-red">chưa làm</span></td></tr>
 </table>
 
 <h2>5. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>2.0</td><td>2026-12-11</td><td>Viết lại theo nền mới: SH-01..SH-05</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
 </table>
 
 </main>

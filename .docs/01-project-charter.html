@@ -12,7 +12,7 @@
 <div class="callout"><b>Tóm tắt dễ hiểu.</b> Hãy coi mô hình là một học sinh. Tài liệu của doanh nghiệp là sách giáo khoa. Các cặp câu hỏi–đáp là bài tập. Đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp.  Dự án này dạy một "học sinh" nhỏ học sách giáo khoa của một doanh nghiệp, rồi cho thi bằng đề giữ riêng. Học sinh được gắn vào ứng dụng để nhân viên hỏi kiến thức doanh nghiệp. Chỉ cần một mô hình chạy được, không cần giỏi nhất. Dùng công cụ miễn phí.</div>
 
 <h2>1. Tóm tắt điều hành (Executive summary)</h2>
-<div class="callout">Dự án RnD Build model LLM (LLM: mô hình ngôn ngữ lớn, phần mềm biết đọc và viết văn bản) nghiên cứu cách xây một mô hình cho doanh nghiệp, đi hết vòng đời: dữ liệu, huấn luyện (dạy mô hình), nén (làm nhỏ file), gắn vào ứng dụng. Đầu ra là 1 mô hình đã dạy, chạy được trong màn hình chat, kèm số đo thật (EL-1). Không tra cứu tài liệu lúc trả lời (không RAG), kiến thức nằm trong mô hình (D-01). <b>Cần duyệt:</b> D-02, D-03 (đang đề xuất) và các câu hỏi mở Q-02..Q-08 ở <a href="03-elicitation.html">03</a>.</div>
+<div class="callout">Dự án RnD Build model LLM (LLM: mô hình ngôn ngữ lớn, phần mềm biết đọc và viết văn bản) nghiên cứu cách xây một mô hình cho doanh nghiệp, đi hết vòng đời: dữ liệu, huấn luyện (dạy mô hình), nén (làm nhỏ file), gắn vào ứng dụng. Đã chạy hết vòng đời một lần trên công ty giả tiếng Việt "Lục Bảo" (32 tài liệu): mô hình Qwen3-0.6B-Base thêm lớp LoRA trả lời đúng <b>207/240</b> câu về công ty sau khi dạy, so với 13/240 khi chưa dạy (đã đo, REPORT.md). Bản nén nhẹ nhất dùng được (Q4_K_M) nặng <b>397 MB</b>, chạy 24,2 từ/giây trên CPU Intel i5 8 GB (đã đo), chạy trong Ollama và gắn vào màn hình chat. Không tra cứu tài liệu lúc trả lời (không RAG), kiến thức nằm trong mô hình (D-01). Điểm yếu đã quan sát: mô hình bịa khi câu hỏi không có trong tài liệu (từ chối đúng 4/32) và đôi khi lẫn số giữa các dòng. Ngày 2026-12-13 SH-02 xem demo và xác nhận "đúng output tôi muốn"; spec chốt ở phiên bản 1.0 theo kết quả chạy đầu tiên, <b>chờ SH-01 duyệt</b>. <b>Cần SH-01 duyệt:</b> D-02, D-03, D-12 và các câu hỏi mở Q-02, Q-03, Q-05..Q-08 ở <a href="03-elicitation.html">03</a>.</div>
 
 <h2>2. Bối cảnh (Background)</h2>
 <p>SH-01 giao đề tài: nghiên cứu và học tường tận cách xây mô hình LLM cho doanh nghiệp. Chỉ cần 1 mô hình đã được dạy cho doanh nghiệp, không cần tốt nhất; gắn vào ứng dụng, hỏi kiến thức doanh nghiệp thì mô hình tự trả lời (EL-1). Xu hướng là mô hình càng nhỏ càng tốt (EL-4). SH-04 đang tìm hiểu cùng chủ đề.</p>
@@ -25,12 +25,12 @@
 </ul>
 
 <h2>4. Mục tiêu kinh doanh (Business objectives)</h2>
-<p>Đã có số đo đầu tiên theo nền mới (REPORT.md); mục nào chưa đo thì ghi "chưa đo". Không đặt ngưỡng đạt cứng cho đến khi SH-01 duyệt (BRL-08, Q-03).</p>
+<p>Cột "Kết quả đã đo" lấy từ REPORT.md (một lần chạy, một hạt giống ngẫu nhiên). Không đặt ngưỡng đạt cứng, các số là số đo, không phải đạt hay trượt (BRL-08, Q-03).</p>
 <table>
-  <tr><th>Mã (ID)</th><th>Mục tiêu (Objective)</th><th>Thước đo (Measure)</th><th>Hiện tại (Baseline)</th><th>Chỉ tiêu (Target)</th></tr>
-  <tr><td><span class="id">OBJ-1</span></td><td>1 mô hình đã dạy, gắn vào ứng dụng và trả lời được kiến thức doanh nghiệp (BR-01)</td><td>Mô hình chạy trong màn hình chat; số câu đúng trên đề thi (đếm)</td><td>Chưa đo</td><td>Chạy được và ghi số đã đo; không ngưỡng cứng</td></tr>
-  <tr><td><span class="id">OBJ-2</span></td><td>Mô hình nhỏ nhất mà demo vẫn chạy (BR-02, BRL-03)</td><td>Dung lượng file theo mức nén</td><td>Đã đo: 1.198 MB ở 16 bit, 639 MB ở Q8_0, 397 MB ở Q4_K_M, 296 MB ở Q2_K (mức Q2_K làm mô hình hỏng)</td><td>Càng nhỏ càng tốt, không số cố định (NFR-06)</td></tr>
-  <tr><td><span class="id">OBJ-3</span></td><td>Nhóm hiểu cả vòng đời và LoRA, MoE, nén (BR-03, BR-05, BR-06)</td><td>Có báo cáo 1 trang, bảng so sánh, ghi chú nghiên cứu MoE và BitNet-1.58</td><td>Chưa có</td><td>Có đủ ở P8</td></tr>
+  <tr><th>Mã (ID)</th><th>Mục tiêu (Objective)</th><th>Thước đo (Measure)</th><th>Hiện tại (Baseline)</th><th>Chỉ tiêu (Target)</th><th>Kết quả đã đo (Measured result)</th></tr>
+  <tr><td><span class="id">OBJ-1</span></td><td>1 mô hình đã dạy, gắn vào ứng dụng và trả lời được kiến thức doanh nghiệp (BR-01)</td><td>Mô hình chạy trong màn hình chat; số câu đúng trên đề thi (đếm)</td><td>13/240 câu về công ty đúng khi chưa dạy (đã đo)</td><td>Chạy được và ghi số đã đo; không ngưỡng cứng</td><td>Đã làm: 207/240 đúng sau 24 vòng dạy (189 sau 8 vòng, 196 sau 16 vòng); chạy trong màn hình chat (đã đo, REPORT.md)</td></tr>
+  <tr><td><span class="id">OBJ-2</span></td><td>Mô hình nhỏ nhất mà demo vẫn chạy (BR-02, BRL-03)</td><td>Dung lượng file theo mức nén</td><td>Đã đo: 1.198 MB ở 16 bit, 639 MB ở Q8_0, 397 MB ở Q4_K_M, 296 MB ở Q2_K (mức Q2_K làm mô hình hỏng)</td><td>Càng nhỏ càng tốt, không số cố định (NFR-06)</td><td>Làm một phần: bản dùng được nhỏ nhất là Q4_K_M 397 MB, 61/77 đúng, 24,2 từ/giây trên CPU i5 (đã đo); chưa thử mô hình vài MB (Q-07)</td></tr>
+  <tr><td><span class="id">OBJ-3</span></td><td>Nhóm hiểu cả vòng đời và LoRA, MoE, nén (BR-03, BR-05, BR-06)</td><td>Có báo cáo 1 trang, bảng so sánh, ghi chú nghiên cứu MoE và BitNet-1.58</td><td>Chưa có trước đợt này</td><td>Có đủ ở P8</td><td>Đã làm một phần: có báo cáo 1 trang (REPORT.md), bảng so sánh 4 mức nén, ghi chú BitNet-1.58; MoE chỉ có ghi chú nghiên cứu, chưa thử</td></tr>
 </table>
 
 <h2 id="pham-vi">5. Phạm vi (Scope)</h2>
@@ -46,12 +46,15 @@
       <li>Chạy trong Ollama (phần mềm chạy mô hình trên máy), màn hình chat, khối chỉ dẫn cố định</li>
       <li>Báo cáo 1 trang, bảng so sánh</li>
     </ul>
+    <p class="text-xs text-stone-500 mt-2 mb-0">Đã xây xong (đã đo): công ty giả Lục Bảo, 32 tài liệu, 176 đoạn, 1.024 cặp dạy, 328 câu thi; dạy 24 vòng; nén 4 mức; app chat có kiểm nguồn.</p>
   </div>
   <div class="card mb-0">
     <p class="font-semibold text-amber-900 mb-2">Để sau (Later)</p>
     <ul class="mb-0">
       <li>Dữ liệu doanh nghiệp thật do SH-01 cấp, đo lại toàn bộ (TR-01, TR-02, Q-05)</li>
-      <li>Thử một mô hình MoE có sẵn nếu còn thời gian (FR-15, Q-06)</li>
+      <li>Thử một mô hình MoE có sẵn (FR-15, Q-06): chuyển sang đợt sau, hiện chỉ có ghi chú nghiên cứu</li>
+      <li>Bộ nạp hội thoại/ticket dạng JSONL (phần JSONL của FR-01): chuyển sang đợt sau</li>
+      <li>Thêm nhiều câu "không có trong tài liệu" (hiện chỉ 32) và câu đối chiếu giữa các dòng, dạy lại; thử Qwen3-1.7B trên cùng dữ liệu; lặp lại lần chạy để kiểm tính ổn định; thử BitNet-1.58 (không hứa)</li>
     </ul>
   </div>
   <div class="card mb-0">
@@ -72,39 +75,40 @@
   <tr><td>A. Tra cứu tài liệu trước khi trả lời</td><td>Mô hình đọc tài liệu mỗi lần hỏi</td><td>Không ghi trong nguồn</td><td>Trái yêu cầu: kiến thức phải nằm trong mô hình (EL-5)</td><td><span class="b b-red">Loại (Rejected)</span> D-01</td></tr>
   <tr><td>B. Đưa kiến thức vào mô hình bằng LoRA</td><td>Dạy thêm một lớp nhỏ trên mô hình nền</td><td>Công cụ miễn phí (Unsloth, máy T4 miễn phí)</td><td>Đúng yêu cầu EL-5, chạy được trên máy miễn phí</td><td><span class="b b-green">Chọn (Selected)</span> D-02</td></tr>
   <tr><td>C. Cỡ mô hình Qwen3-0.6B-Base</td><td>Khoảng 0,6 tỷ tham số (số "nút nhớ"), Apache-2.0</td><td>Miễn phí</td><td>Nhỏ nhất, theo EL-4; nhớ được ít hơn</td><td><span class="b b-green">Chọn (Selected)</span> D-04</td></tr>
-  <tr><td>D. Cỡ mô hình Qwen3-1.7B-Base</td><td>Lớn hơn, nhớ được nhiều hơn</td><td>Miễn phí</td><td>Phương án lùi nếu demo 0.6B không chạy được</td><td><span class="b b-amber">Dự phòng (Fallback)</span></td></tr>
-  <tr><td>E. Bộ dữ liệu CSConDa</td><td>Hỏi–đáp thật của một công ty phần mềm Việt Nam, khoảng 9.849 cặp; CC BY-NC 4.0 (chỉ nghiên cứu); chưa được cấp quyền truy cập</td><td>Miễn phí</td><td>Gần thực tế nhất, nhưng bị chặn quyền và giấy phép</td><td><span class="b b-amber">Chờ Q-04</span></td></tr>
-  <tr><td>F. Công ty hư cấu</td><td>Khoảng 25-30 tài liệu ngắn tự viết (nghỉ phép, tạm ứng, công tác phí, quy định cũ và mới...)</td><td>Miễn phí; có thể dùng mô hình lớn hơn chạy một lần để viết hỏi–đáp (D-11)</td><td>Kiểm soát được, nhưng do mình dựng</td><td><span class="b b-amber">Dự phòng hoặc bổ sung (Q-04)</span></td></tr>
+  <tr><td>D. Cỡ mô hình Qwen3-1.7B-Base</td><td>Lớn hơn, nhớ được nhiều hơn</td><td>Miễn phí</td><td>Phương án lùi nếu demo 0.6B không chạy được; không cần dùng vì 0.6B đạt 207/240 (đã đo); thử trên dữ liệu này là việc đợt sau</td><td><span class="b b-amber">Dự phòng, chưa cần (Fallback)</span></td></tr>
+  <tr><td>E. Bộ dữ liệu CSConDa</td><td>Hỏi–đáp thật của một công ty phần mềm Việt Nam, khoảng 9.849 cặp; CC BY-NC 4.0 (chỉ nghiên cứu); chưa được cấp quyền truy cập</td><td>Miễn phí</td><td>Gần thực tế nhất, nhưng bị chặn quyền và giấy phép</td><td><span class="b b-gray">Không dùng đợt này (Q-04 đã đóng); quyền truy cập vẫn chờ</span></td></tr>
+  <tr><td>F. Công ty hư cấu</td><td>Khoảng 25-30 tài liệu ngắn tự viết (nghỉ phép, tạm ứng, công tác phí, quy định cũ và mới...); đã làm: 32 tài liệu</td><td>Miễn phí; có thể dùng mô hình lớn hơn chạy một lần để viết hỏi–đáp (D-11)</td><td>Kiểm soát được, nhưng do mình dựng</td><td><span class="b b-green">Chọn (Selected)</span> D-06</td></tr>
 </table>
 
 <h2>7. Chi phí và lợi ích (Cost and benefit)</h2>
-<p>Chỉ dùng công cụ và máy miễn phí (BR-08, NFR-01): Unsloth, máy T4 miễn phí của Kaggle/Colab, công cụ llama.cpp, Ollama, Next.js. Nguồn không ghi chi phí tiền, nên không đưa số tiền nào. Rủi ro về hạn mức máy miễn phí: R-03. Lợi ích là kiến thức và quy trình dùng lại được cho doanh nghiệp khác (UC-04).</p>
+<p>Chỉ dùng công cụ và máy miễn phí (BR-08, NFR-01): Unsloth, máy T4 miễn phí của Kaggle, công cụ llama.cpp, Ollama, Next.js. Nguồn không ghi chi phí tiền, nên không đưa số tiền nào. Rủi ro về hạn mức máy miễn phí: R-03 (đã gặp: Kaggle xếp hàng hơn 1,5 giờ một lần, đẩy lại thì chạy ngay). Lợi ích là kiến thức và quy trình dùng lại được cho doanh nghiệp khác (UC-04).</p>
 
 <h2 id="moc-chinh">8. Mốc chính (High-level milestones)</h2>
-<p>Chưa có ngày dự kiến nào (hạn chót là câu hỏi mở Q-02). Các giai đoạn đi theo thứ tự.</p>
+<p>Tất cả các giai đoạn đã xong; báo cáo ghi ngày 2026-12-12, SH-02 xem demo 2026-12-13. Chưa có ngày dự kiến ban đầu nào (hạn chót là câu hỏi mở Q-02). Chưa ghi ngày xong riêng từng giai đoạn.</p>
 <table>
-  <tr><th>Mốc (Milestone)</th><th>Ngày dự kiến (Target date)</th><th>Điều kiện hoàn thành (Exit criteria)</th></tr>
-  <tr><td>P0 Chọn và lấy bộ dữ liệu</td><td>Chưa có</td><td>Có dữ liệu trong repo (CSConDa được cấp quyền, hoặc viết xong công ty hư cấu)</td></tr>
-  <tr><td>P1 Đọc, làm sạch, cắt đoạn, gắn nguồn, lấy hỏi–đáp</td><td>Chưa có</td><td>Có kho đoạn văn có nguồn và cặp hỏi–đáp</td></tr>
-  <tr><td>P2 Khóa đề thi, thêm câu chat thường</td><td>Chưa có</td><td>Đề thi tách riêng trước khi dạy (BRL-04)</td></tr>
-  <tr><td>P3 Đo mô hình chưa dạy (mốc so sánh)</td><td>Chưa có</td><td>Có số đo mô hình nền</td></tr>
-  <tr><td>P4 Dạy LoRA trên Qwen3-0.6B-Base</td><td>Chưa có</td><td>Giữ được file LoRA</td></tr>
-  <tr><td>P5 Chấm đề thi</td><td>Chưa có</td><td>Có điểm đã đo</td></tr>
-  <tr><td>P6 Gộp và nén nhiều mức</td><td>Chưa có</td><td>Có dung lượng, tốc độ, điểm cho từng mức</td></tr>
-  <tr><td>P7 Chạy Ollama, nối màn hình chat, khối chỉ dẫn cố định, demo 4 câu</td><td>Chưa có</td><td>Demo 4 câu: hỏi thẳng, hỏi có ngoại lệ, hỏi quy định cũ và mới, hỏi câu không có trong tài liệu</td></tr>
-  <tr><td>P8 Báo cáo 1 trang; ghi chú MoE và BitNet-1.58</td><td>Chưa có</td><td>Xong khi mô hình chạy trong màn hình chat và số đo đã ghi; không ngưỡng cứng</td></tr>
+  <tr><th>Mốc (Milestone)</th><th>Ngày dự kiến (Target date)</th><th>Điều kiện hoàn thành (Exit criteria)</th><th>Kết quả (Result)</th></tr>
+  <tr><td>P0 Chọn và lấy bộ dữ liệu</td><td>Chưa có</td><td>Có dữ liệu trong repo (CSConDa được cấp quyền, hoặc viết xong công ty hư cấu)</td><td>Đã xong: công ty giả Lục Bảo, 32 tài liệu (D-06)</td></tr>
+  <tr><td>P1 Đọc, làm sạch, cắt đoạn, gắn nguồn, lấy hỏi–đáp</td><td>Chưa có</td><td>Có kho đoạn văn có nguồn và cặp hỏi–đáp</td><td>Đã xong: 176 đoạn có nguồn, 1.024 cặp dạy; 30/240 sự kiện bị số kiểm loại lần đầu, đã sửa</td></tr>
+  <tr><td>P2 Khóa đề thi, thêm câu chat thường</td><td>Chưa có</td><td>Đề thi tách riêng trước khi dạy (BRL-04)</td><td>Đã xong: 328 câu thi (240 + 32 + 56), không trùng dữ liệu dạy</td></tr>
+  <tr><td>P3 Đo mô hình chưa dạy (mốc so sánh)</td><td>Chưa có</td><td>Có số đo mô hình nền</td><td>Đã xong: 13/240 khi chưa dạy</td></tr>
+  <tr><td>P4 Dạy LoRA trên Qwen3-0.6B-Base</td><td>Chưa có</td><td>Giữ được file LoRA</td><td>Đã xong: 24 vòng, 1.273 giây (khoảng 21 phút), file LoRA 173 MB</td></tr>
+  <tr><td>P5 Chấm đề thi</td><td>Chưa có</td><td>Có điểm đã đo</td><td>Đã xong: 207/240 sau 24 vòng</td></tr>
+  <tr><td>P6 Gộp và nén nhiều mức</td><td>Chưa có</td><td>Có dung lượng, tốc độ, điểm cho từng mức</td><td>Đã xong: 4 mức nén, bảng so sánh; Q2_K hỏng (3/77)</td></tr>
+  <tr><td>P7 Chạy Ollama, nối màn hình chat, khối chỉ dẫn cố định, demo 4 câu</td><td>Chưa có</td><td>Demo 4 câu: hỏi thẳng, hỏi có ngoại lệ, hỏi quy định cũ và mới, hỏi câu không có trong tài liệu</td><td>Đã xong: chạy Ollama, màn hình chat, khối chỉ dẫn; SH-02 xem demo 2026-12-13</td></tr>
+  <tr><td>P8 Báo cáo 1 trang; ghi chú MoE và BitNet-1.58</td><td>Chưa có</td><td>Xong khi mô hình chạy trong màn hình chat và số đo đã ghi; không ngưỡng cứng</td><td>Đã xong: REPORT.md; BitNet-1.58 chỉ có ghi chú; MoE chỉ có ghi chú, chuyển đợt sau</td></tr>
 </table>
 
 <h2>9. Rủi ro lúc khởi động (Key risks at initiation)</h2>
 <table>
-  <tr><th>Rủi ro (Risk)</th><th>Khả năng / Mức (Level)</th><th>Cách xử lý (Mitigation)</th></tr>
-  <tr><td><span class="id">R-01</span> Mô hình 0.6B nhớ quá ít</td><td><span class="b b-red">Cao (High)</span></td><td>Đo lại; lùi về Qwen3-1.7B-Base nếu demo không chạy (D-04)</td></tr>
-  <tr><td><span class="id">R-02</span> CSConDa chưa được cấp quyền, hoặc giấy phép phi thương mại chặn dùng thương mại sau này</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng cho nghiên cứu; có công ty hư cấu làm dự phòng (D-06)</td></tr>
-  <tr><td><span class="id">R-03</span> Hạn mức máy miễn phí đổi hoặc hết</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chưa có cách xử lý trong nguồn</td></tr>
-  <tr><td><span class="id">R-04</span> Dữ liệu công khai cũ hoặc có lỗi</td><td><span class="b b-gray">Thấp (Low)</span></td><td>Chấp nhận cho nghiên cứu</td></tr>
-  <tr><td><span class="id">R-05</span> Chưa có dữ liệu doanh nghiệp thật</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chờ SH-01 cấp (Q-05, TR-01)</td></tr>
-  <tr><td><span class="id">R-06</span> Làm sạch dữ liệu tốn hơn dự kiến (phần khó nhất, EL-3)</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Đã có mã đọc và làm sạch; phần gắn với dữ liệu cũ phải viết lại</td></tr>
-  <tr><td><span class="id">R-07</span> Mô hình bịa câu trả lời ngoài tài liệu</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Ứng dụng kiểm nguồn và từ chối (FR-10, BRL-09)</td></tr>
+  <tr><th>Rủi ro (Risk)</th><th>Khả năng / Mức (Level)</th><th>Cách xử lý (Mitigation)</th><th>Kết quả (Outcome)</th></tr>
+  <tr><td><span class="id">R-01</span> Mô hình 0.6B nhớ quá ít</td><td><span class="b b-red">Cao (High)</span></td><td>Đo lại; lùi về Qwen3-1.7B-Base nếu demo không chạy (D-04)</td><td>Không xảy ra: 0.6B đạt 207/240, không cần lùi về 1.7B (đã đo)</td></tr>
+  <tr><td><span class="id">R-02</span> CSConDa chưa được cấp quyền, hoặc giấy phép phi thương mại chặn dùng thương mại sau này</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chỉ dùng cho nghiên cứu; có công ty hư cấu làm dự phòng (D-06)</td><td>Còn mở: CSConDa chưa được cấp quyền, giấy phép phi thương mại; đợt này không dùng</td></tr>
+  <tr><td><span class="id">R-03</span> Hạn mức máy miễn phí đổi hoặc hết</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chưa có cách xử lý trong nguồn</td><td>Xảy ra một phần: Kaggle xếp hàng hơn 1,5 giờ một lần; đẩy lại thì chạy ngay</td></tr>
+  <tr><td><span class="id">R-04</span> Dữ liệu công khai cũ hoặc có lỗi</td><td><span class="b b-gray">Thấp (Low)</span></td><td>Chấp nhận cho nghiên cứu</td><td>Chấp nhận (dữ liệu là công ty giả, không có lỗi dữ liệu công khai)</td></tr>
+  <tr><td><span class="id">R-05</span> Chưa có dữ liệu doanh nghiệp thật</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Chờ SH-01 cấp (Q-05, TR-01)</td><td>Còn mở: chưa có dữ liệu thật (Q-05)</td></tr>
+  <tr><td><span class="id">R-06</span> Làm sạch dữ liệu tốn hơn dự kiến (phần khó nhất, EL-3)</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Đã có mã đọc và làm sạch; phần gắn với dữ liệu cũ phải viết lại</td><td>Đã xảy ra: 30/240 sự kiện bị loại lần đầu (định dạng số, bản cũ/mới ở hai mục); sửa trong mã nạp và bảng</td></tr>
+  <tr><td><span class="id">R-07</span> Mô hình bịa câu trả lời ngoài tài liệu</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Ứng dụng kiểm nguồn và từ chối (FR-10, BRL-09)</td><td>Đã xảy ra: từ chối đúng 4/32; chỉ chặn được nguồn không tồn tại (31/272 câu)</td></tr>
+  <tr><td><span class="id">R-08</span> Mô hình lẫn số giữa các dòng trong cùng một đoạn, app không bắt được</td><td><span class="b b-amber">Trung bình (Medium)</span></td><td>Thêm câu hỏi đối chiếu giữa các dòng, dạy lại (đợt sau; chủ: SH-02)</td><td>Đã xảy ra: hỏi khách sạn Đà Nẵng, mô hình trả 1.300.000 (số của TP.HCM), đúng là 1.000.000</td></tr>
 </table>
 
 <h2>10. Vai trò (Roles)</h2>
@@ -114,6 +118,7 @@
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>2.0</td><td>2026-12-11</td><td>Viết lại theo nền mới (không RAG, dữ liệu công khai, Qwen3-0.6B)</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
 </table>
 
 </main>

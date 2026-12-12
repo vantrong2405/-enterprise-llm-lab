@@ -65,15 +65,15 @@ quadrantChart
 </div>
 
 <h2>4. Ma trận phân vai (RACI matrix)</h2>
-<p><b>R</b> làm việc · <b>A</b> chịu trách nhiệm cuối (mỗi dòng đúng 1 A) · <b>C</b> được hỏi ý kiến · <b>I</b> được báo kết quả. Ma trận này là đề xuất từ vai trò ở mục 1, chờ SH-01 xác nhận.</p>
+<p><b>R</b> làm việc · <b>A</b> chịu trách nhiệm cuối (mỗi dòng đúng 1 A) · <b>C</b> được hỏi ý kiến · <b>I</b> được báo kết quả. Ma trận này là đề xuất từ vai trò ở mục 1. Cột "Việc đã làm" ghi việc thực tế đến 2026-12-13. SH-01 chưa xem lại kết quả: spec 1.0 chốt theo kết quả chạy đầu tiên, SH-02 xác nhận 2026-12-13, chờ SH-01 duyệt.</p>
 <table>
-  <tr><th>Hoạt động (Activity)</th><th>SH-01</th><th>SH-02</th><th>SH-03</th><th>SH-04</th><th>SH-05</th></tr>
-  <tr><td>Dữ liệu: chọn, lấy, làm sạch, tách đề thi (P0-P2)</td><td>C</td><td>A/R</td><td>C</td><td>C</td><td>–</td></tr>
-  <tr><td>Huấn luyện LoRA và chấm đề thi (P3-P5)</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td></tr>
-  <tr><td>Nén mô hình và đo (P6)</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td></tr>
-  <tr><td>Ứng dụng: Ollama, màn hình chat, khối chỉ dẫn (P7)</td><td>C</td><td>A/R</td><td>C</td><td>–</td><td>I</td></tr>
-  <tr><td>Báo cáo và ghi chú MoE, BitNet-1.58 (P8)</td><td>A</td><td>R</td><td>C</td><td>C</td><td>–</td></tr>
-  <tr><td>Duyệt quyết định D-02, D-03 và ngưỡng đạt (Q-03)</td><td>A</td><td>R</td><td>C</td><td>I</td><td>–</td></tr>
+  <tr><th>Hoạt động (Activity)</th><th>SH-01</th><th>SH-02</th><th>SH-03</th><th>SH-04</th><th>SH-05</th><th>Việc đã làm (Actual work)</th></tr>
+  <tr><td>Dữ liệu: chọn, lấy, làm sạch, tách đề thi (P0-P2)</td><td>C</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>SH-02 đã viết công ty giả Lục Bảo (32 tài liệu), dựng 176 đoạn, 1.024 cặp dạy, 328 câu thi (P0-P2)</td></tr>
+  <tr><td>Huấn luyện LoRA và chấm đề thi (P3-P5)</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>SH-02 đã dạy LoRA (24 vòng, khoảng 21 phút) và chấm: 13/240 khi chưa dạy, 207/240 sau khi dạy (P3-P5)</td></tr>
+  <tr><td>Nén mô hình và đo (P6)</td><td>I</td><td>A/R</td><td>C</td><td>C</td><td>–</td><td>SH-02 đã nén 4 mức và đo (P6)</td></tr>
+  <tr><td>Ứng dụng: Ollama, màn hình chat, khối chỉ dẫn (P7)</td><td>C</td><td>A/R</td><td>C</td><td>–</td><td>I</td><td>SH-02 đã nối Ollama, màn hình chat, khối chỉ dẫn; xem demo 2026-12-13 và xác nhận "đúng output tôi muốn" (P7)</td></tr>
+  <tr><td>Báo cáo và ghi chú MoE, BitNet-1.58 (P8)</td><td>A</td><td>R</td><td>C</td><td>C</td><td>–</td><td>SH-02 đã viết REPORT.md và ghi chú BitNet-1.58, MoE (P8); SH-01 chưa xem</td></tr>
+  <tr><td>Duyệt quyết định D-02, D-03 và ngưỡng đạt (Q-03)</td><td>A</td><td>R</td><td>C</td><td>I</td><td>–</td><td>SH-02 đề xuất D-02, D-03, D-12 và Q-03; SH-01 chưa duyệt</td></tr>
 </table>
 
 <h2 data-optional>5. Kế hoạch giao tiếp (Communication plan)</h2>
@@ -83,6 +83,7 @@ quadrantChart
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>2.0</td><td>2026-12-11</td><td>Viết lại theo nền mới: SH-01..SH-05</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
 </table>
 
 </main>

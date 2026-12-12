@@ -35,7 +35,7 @@ Nén tới mức 4 bit gần như không mất độ đúng và nhanh gấp 2,3 
 1. **Bịa khi không có trong tài liệu:** chỉ từ chối đúng 4/32. Hỏi "phạt quên chấm công bao nhiêu" thì mô hình trả lời thời hạn bổ sung chấm công (quy định gần nhất). Dạy thêm lâu hơn không cải thiện (11, 5, 4 qua các lần đo).
 2. **Lẫn số trong cùng đoạn:** demo hỏi khách sạn ở Đà Nẵng, mô hình trả lời 1.300.000 (đúng là số của TP.HCM; Đà Nẵng 1.000.000). Kiểm số của app không bắt được vì số đó có trong đoạn trích.
 3. **Nguồn bịa:** 31 trong 272 câu trả lời trích dẫn một nguồn không tồn tại. App phát hiện và chặn được loại này.
-4. Trò chuyện thường đôi khi bị kéo sang quy định ("Chào buổi sáng" trả lời bằng giờ làm việc): 5/56 câu trò chuyện không đạt.
+4. Trò chuyện thường đôi khi bị kéo sang quy định ("Chào buổi sáng" trả lời bằng giờ làm việc): 5/56 câu trò chuyện không đạt. Mô hình gốc chưa dạy đạt 53/56, nên dạy làm khả năng này **giảm nhẹ** (53 xuống 51).
 
 ## Làm lại cho doanh nghiệp khác
 Thay 32 tài liệu và các tệp câu hỏi–đáp trong `customers/<tên>/raw` và `qa_src`, chạy `python -m pipeline vn-build --customer customers/<tên>`, đẩy `train.jsonl` và `exam.jsonl` lên Kaggle, chạy `train/train.py`, rồi `tools/compare.py`. Quy chế đổi thì phải dạy lại (khác với cách tra cứu, chỉ cần sửa tài liệu).

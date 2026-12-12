@@ -9,7 +9,7 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này kể từng bước của năm việc người dùng làm với mô hình. Hãy hình dung mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, và đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp. Năm việc: hỏi một câu trong sách và được trả lời kèm nguồn; trò chuyện bình thường; hỏi câu ngoài sách thì nhận "không có thông tin"; kỹ sư làm lại cả quy trình cho doanh nghiệp khác; so sánh các mức nén mô hình. Học sinh chỉ cần nhớ và trả lời tự nhiên; việc kiểm nguồn và từ chối câu ngoài sách do ứng dụng bên ngoài làm (BRL-09).</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này kể từng bước của năm việc người dùng làm với mô hình. Hãy hình dung mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, và đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp. Năm việc: hỏi một câu trong sách và được trả lời kèm nguồn; trò chuyện bình thường; hỏi câu ngoài sách thì nhận "không có thông tin"; kỹ sư làm lại cả quy trình cho doanh nghiệp khác; so sánh các mức nén mô hình. Học sinh chỉ cần nhớ và trả lời tự nhiên; việc kiểm nguồn do ứng dụng bên ngoài làm (BRL-09). Spec chốt 1.0 theo kết quả chạy đầu tiên (SH-02 xác nhận 2026-12-13, chờ SH-01 duyệt). Kết quả đã đo: UC-01 và UC-05 đã làm; UC-02, UC-03 làm một phần; UC-04 đã có các bước trong README nhưng chưa ai khác chạy lại. Lỗi quan sát được: mô hình bịa khi hỏi chi tiết tài liệu không có, và lẫn số giữa các dòng gần nhau.</div>
 
 <h2>1. Sơ đồ tình huống sử dụng (Use case diagram)</h2>
 <p>Người dùng cuối (SH-05) là người dùng gián tiếp của ứng dụng tương lai. Kỹ sư (SH-02) làm việc quy trình. Lãnh đạo (SH-01) cắm mô hình vào ứng dụng và đọc kết quả.</p>
@@ -43,15 +43,16 @@ flowchart LR
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
     <li>Người dùng gõ câu hỏi vào ô hỏi ở <a href="10-wireframes-screen-flow.html">W-01</a> (hoặc bấm một câu gợi ý), rồi bấm "Gửi".</li>
-    <li>Ứng dụng đặt khối lời dặn cố định (RULES + POLICY) trước câu hỏi (FR-11, BRL-02) và gửi cho mô hình qua địa chỉ kiểu OpenAI (FR-09).</li>
+    <li>Ứng dụng đặt khối lời dặn cố định (RULES + POLICY) trước câu hỏi (FR-11, BRL-02) và gửi nguyên văn cho mô hình qua Ollama (FR-09). Kho đoạn tài liệu không đưa cho mô hình, chỉ dùng sau khi mô hình đã trả lời (BR-04).</li>
     <li>Mô hình trả lời bằng tiếng Việt, kèm số trích dẫn.</li>
-    <li>Ứng dụng đối chiếu từng trích dẫn với kho đoạn tài liệu (BRL-09) rồi hiện câu trả lời với các số nguồn.</li>
+    <li>Ứng dụng tách các trích dẫn, đối chiếu từng cái với kho đoạn tài liệu và kiểm số liệu có trong đoạn nguồn không (BRL-09), rồi hiện câu trả lời với các số nguồn.</li>
     <li>Người dùng rê chuột hoặc bấm số nguồn; <a href="10-wireframes-screen-flow.html">W-02</a> hiện đoạn gốc.</li>
   </ol></td></tr>
   <tr><th>Luồng thay thế (Alternative flows)</th><td><p class="mb-0"><b>UC-01.AF.1 Bấm "Mở tài liệu gốc":</b> tại bước 5, người dùng mở cả tài liệu, đúng chỗ được trích, rồi quay lại.</p></td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
-    <p class="mb-2"><b>UC-01.EX.1 Trích dẫn không có trong kho:</b> tại bước 4, số nguồn được đánh dấu "Không có trong kho"; người dùng được báo đừng tin câu trả lời đó.</p>
+    <p class="mb-2"><b>UC-01.EX.1 Trích dẫn không có trong kho:</b> tại bước 4, nếu một nguồn được trích không tồn tại thì ứng dụng thay cả câu trả lời bằng "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (ứng dụng chặn, BRL-09).</p>
     <p class="mb-0"><b>UC-01.EX.2 Ollama không trả lời:</b> tại bước 2 → câu hỏi hiện trạng thái lỗi kèm thông báo, người dùng hỏi lại được.</p></td></tr>
+  <tr><th>Kết quả (Result)</th><td><span class="b b-green">Đã làm</span> Đã đo (REPORT.md, GPU, chưa nén, 240 câu về công ty): mô hình gốc chưa dạy đúng 13, sau 8 vòng 189, sau 16 vòng 196, sau 24 vòng 207. Theo loại câu sau 24 vòng: hỏi thẳng 72/81, ngoại lệ 31/35, ai duyệt 18/21, hạn chót 35/40, hai điều kiện cùng lúc 31/40, bản cũ so với bản mới 20/23. Mọi câu trả lời bằng tiếng Việt (268/268). Demo chạy trong Ollama và màn chat. <b>Lỗi đã thấy:</b> (1) lẫn số giữa các dòng cạnh nhau trong cùng một đoạn: hỏi hạn mức khách sạn Đà Nẵng, mô hình trả 1.300.000 (là số TP.HCM; đúng 1.000.000), kiểm số của ứng dụng không bắt được vì số đó có trong đoạn; (2) 31 trong 272 câu trả lời ngoài trò chuyện trích một nguồn không tồn tại, ứng dụng chặn được; (3) có lần hỏi "bao nhiêu ngày phép một năm" bị trả lời bằng hạn đăng ký phép (đúng chủ đề, sai câu hỏi).</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>BR-01, BR-07; FR-09, FR-10, FR-11</td></tr>
 </table>
 
@@ -69,7 +70,8 @@ flowchart LR
     <li>Ứng dụng hiện câu trả lời; không có số nguồn thì ô nguồn nói rõ chưa có trích dẫn.</li>
   </ol></td></tr>
   <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-02.AF.1 Xen kẽ:</b> người dùng đang hỏi kiến thức rồi chào hay cảm ơn; mỗi câu xử lý riêng, lịch sử vẫn nằm trên màn.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-02.EX.1 Mô hình trả lời như đang tra tài liệu:</b> câu xã giao bị trả lời bằng nội dung tài liệu. Ghi nhận là lỗi để đo sau khi dạy (đưa câu xã giao vào dữ liệu dạy ở P2).</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-02.EX.1 Mô hình trả lời như đang tra tài liệu:</b> câu xã giao bị trả lời bằng nội dung tài liệu. Đã xảy ra (xem Kết quả); câu trò chuyện đã được đưa vào dữ liệu dạy nhưng chưa hết lỗi.</td></tr>
+  <tr><th>Kết quả (Result)</th><td><span class="b b-amber">Làm một phần</span> Đã đo (REPORT.md, 56 câu trò chuyện): ổn 53 khi chưa dạy, 50 sau 8 vòng, 51 sau 16 vòng, 51 sau 24 vòng, tức 5/56 chưa đạt. <b>Lỗi đã thấy:</b> câu "Chào buổi sáng" bị trả lời bằng giờ làm việc (kéo sang quy định).</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>BR-01; FR-11, FR-12</td></tr>
 </table>
 
@@ -84,10 +86,11 @@ flowchart LR
     <li>Người dùng hỏi một câu không có trong tài liệu.</li>
     <li>Ứng dụng gửi câu hỏi kèm khối lời dặn cố định cho mô hình.</li>
     <li>Mô hình trả lời từ chối theo lời dặn.</li>
-    <li>Ứng dụng nhận ra đó là từ chối (không phải do mô hình tự quyết, BRL-09) và hiện "không có thông tin"; ô nguồn ghi câu này không có trích dẫn vì nằm ngoài phạm vi.</li>
+    <li>Câu từ chối của mô hình hiện nguyên văn ("Tài liệu hiện có của công ty không quy định về ..."); ô nguồn ghi câu này không có trích dẫn vì nằm ngoài phạm vi. Ứng dụng chỉ chặn được khi mô hình trích nguồn không tồn tại (BRL-09); nó không tự hiểu nghĩa câu hỏi để từ chối.</li>
   </ol></td></tr>
   <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-03.AF.1 Câu hỏi chung chung hoặc mơ hồ:</b> ứng dụng vẫn gửi như mọi câu; kết quả báo ở bước 4.</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-03.EX.1 Mô hình vẫn bịa câu trả lời không có nguồn:</b> ứng dụng hiện "chưa kiểm chứng được" vì không có trích dẫn nào; đây là rủi ro R-07, được đo và ghi lại.</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-03.EX.1 Mô hình vẫn bịa câu trả lời:</b> nếu câu bịa kèm nguồn không tồn tại thì ứng dụng thay bằng "Tôi chưa tìm thấy căn cứ ..."; nếu không có trích dẫn nào thì ô nguồn ghi "chưa kiểm chứng được". Đây là rủi ro R-07, đã xảy ra.</td></tr>
+  <tr><th>Kết quả (Result)</th><td><span class="b b-amber">Làm một phần</span> Đã đo (REPORT.md, 32 câu không có trong tài liệu): từ chối đúng 0 (gốc), 11 (8 vòng), 5 (16 vòng), 4 (24 vòng); dạy thêm không cải thiện. <b>Lỗi đã thấy:</b> mô hình bịa khi chủ đề có trong tài liệu nhưng chi tiết được hỏi thì không, ví dụ hỏi "phạt quên chấm công bao nhiêu" thì trả lời thời hạn bổ sung chấm công (quy định gần nhất). Phần ứng dụng chặn nguồn không tồn tại chạy đúng.</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>BR-07; BRL-09; FR-10</td></tr>
 </table>
 
@@ -96,20 +99,21 @@ flowchart LR
   <tr><th>Actor</th><td><b>Chính (Primary):</b> kỹ sư (SH-02). <b>Khác (Other):</b> lãnh đạo (SH-01) đưa dữ liệu thật (Q-05).</td></tr>
   <tr><th>Mô tả (Description)</th><td>Từ một bộ tài liệu mới, chạy lại các bước: đọc, làm sạch, tạo bài tập, dạy, chấm, nén.</td></tr>
   <tr><th>Tiền điều kiện (Preconditions)</th><td>Có tài liệu của doanh nghiệp mới, ghi rõ giấy phép (BRL-06), không có dữ liệu cá nhân (BRL-05).</td></tr>
-  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có mô hình mới, bảng so sánh và báo cáo cho doanh nghiệp đó; mọi con số được ghi "đã đo" hoặc "ước tính" (BRL-07).</td></tr>
+  <tr><th>Hậu điều kiện (Postconditions)</th><td>Có mô hình mới, bảng so sánh và báo cáo cho doanh nghiệp đó; mọi con số được ghi "đã đo" kèm nơi đo (BRL-07).</td></tr>
   <tr><th>Ưu tiên (Priority)</th><td><span class="b b-red">Must</span></td></tr>
   <tr><th>Luồng chính (Main success scenario)</th><td><ol class="mb-0">
-    <li>Kỹ sư đặt tài liệu mới vào thư mục dữ liệu.</li>
-    <li>Chạy các script đọc, làm sạch, cắt đoạn, gắn nguồn (FR-01, FR-02).</li>
+    <li>Kỹ sư đặt tài liệu mới và các cặp hỏi–đáp viết sẵn vào <code>customers/&lt;tên&gt;/raw</code> và <code>qa_src</code>.</li>
+    <li>Chạy <code>python -m pipeline vn-build --customer customers/&lt;tên&gt;</code>: đọc, làm sạch, cắt đoạn, gắn nguồn (FR-01, FR-02).</li>
     <li>Lấy cặp hỏi–đáp (FR-03), tách câu hỏi đề thi ra trước khi dạy (FR-04, BRL-04).</li>
     <li>Dạy lớp LoRA (cách dạy nhẹ, chỉ học thêm một phần nhỏ) trên máy GPU miễn phí và giữ file LoRA (FR-05, FR-06).</li>
     <li>Chấm đề thi bằng mã cố định, không dùng mô hình chấm (FR-07).</li>
     <li>Nén, chạy thử trong Ollama, lập bảng so sánh và báo cáo (FR-08, FR-09, FR-13, FR-14).</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Chưa có dữ liệu thật:</b> dùng bộ dữ liệu công khai (D-06, đang chờ Q-04); sau này thay bằng dữ liệu thật và đo lại hết (TR-01, TR-02).</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-04.AF.1 Chưa có dữ liệu thật:</b> dùng công ty giả Lục Bảo (D-06, Q-04 đã đóng); sau này thay bằng dữ liệu thật và đo lại hết (TR-01, TR-02, chưa làm, chờ Q-05).</td></tr>
   <tr><th>Luồng ngoại lệ (Exception flows)</th><td>
-    <p class="mb-2"><b>UC-04.EX.1 Một phần script gắn với dữ liệu cũ đã bỏ:</b> phần tải tài liệu mẫu và phần tạo dữ liệu bịa phải viết lại cho dữ liệu mới (hiện trạng ở BASELINE mục 4).</p>
-    <p class="mb-0"><b>UC-04.EX.2 Hết hạn mức GPU miễn phí:</b> dừng, chờ hạn mức mới (R-03).</p></td></tr>
+    <p class="mb-2"><b>UC-04.EX.1 Số đã kiểm bắt lỗi dữ liệu:</b> lần xây dữ liệu đầu tiên có 30 trong 240 sự kiện bị loại vì số trong đáp án không có trong đoạn nguồn (định dạng số, hoặc bản cũ và bản mới nằm ở hai mục khác nhau); phải sửa mã nạp và bảng rồi xây lại (R-06).</p>
+    <p class="mb-0"><b>UC-04.EX.2 Hết hạn mức hoặc xếp hàng GPU miễn phí:</b> lần nộp đầu trên Kaggle xếp hàng hơn 1,5 giờ; nộp lại thì chạy ngay (R-03).</p></td></tr>
+  <tr><th>Kết quả (Result)</th><td><span class="b b-green">Đã làm</span> Đã chạy cả chuỗi một lần: dữ liệu → Kaggle → nén → Ollama → ứng dụng. Đã đo: 32 tài liệu → 176 đoạn → 1.024 cặp dạy và 328 câu thi; dạy 1.273 giây (khoảng 21 phút) trên T4 miễn phí, xuất GGUF khoảng 5 phút. Các bước có trong README; chưa kỹ sư nào khác chạy lại từ đầu, và với FR-01 phần nạp nhật ký chat/phiếu hỗ trợ (JSONL) chưa làm.</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>BR-03, BR-08; FR-01 → FR-08; NFR-01, NFR-03</td></tr>
 </table>
 
@@ -127,8 +131,9 @@ flowchart LR
     <li>Chấm đề thi cho từng mức bằng cùng mã chấm (FR-07).</li>
     <li>Điền bảng so sánh (FR-13). Không đặt ngưỡng đạt/trượt (BRL-08).</li>
   </ol></td></tr>
-  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 Đọc về BitNet-1.58:</b> chỉ mô tả, không thử (FR-16, D-03).</td></tr>
-  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Mức nén quá thấp làm mô hình trả lời sai nhiều:</b> vẫn ghi số đo vào bảng, không giấu.</td></tr>
+  <tr><th>Luồng thay thế (Alternative flows)</th><td><b>UC-05.AF.1 Đọc về BitNet-1.58:</b> chỉ có ghi chú nghiên cứu, không thử (FR-16, D-03).</td></tr>
+  <tr><th>Luồng ngoại lệ (Exception flows)</th><td><b>UC-05.EX.1 Mức nén quá thấp làm mô hình trả lời sai nhiều:</b> đã xảy ra với Q2_K (3/77 câu đúng); số đo vẫn ghi vào bảng và mức này bị loại (D-03).</td></tr>
+  <tr><th>Kết quả (Result)</th><td><span class="b b-green">Đã làm</span> Đã đo (REPORT.md, tập con 110 câu, CPU Intel i5 8 GB qua Ollama): 16 bit 1.198 MB, 10,6 từ/giây, 62/77 đúng; Q8_0 639 MB, 15,7, 63/77; Q4_K_M 397 MB, 24,2, 61/77; Q2_K 296 MB, 25,5, 3/77 (mô hình hỏng). Mức chọn để chạy: Q4_K_M (llm-rnd-vn-q4km). Công cụ: <code>tools/compare.py</code>.</td></tr>
   <tr><th>Thực hiện (Implements)</th><td>BR-02, BR-06; FR-08, FR-13; NFR-02, NFR-06</td></tr>
 </table>
 
@@ -136,6 +141,7 @@ flowchart LR
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại UC-01 → UC-05 theo nền tảng mới (không RAG, mô hình nhỏ, bộ dữ liệu công khai)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

@@ -10,7 +10,7 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này nói hệ thống gồm những khối nào và dữ liệu đi qua ra sao. Ví như một lớp học: mô hình là học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là các câu hỏi giữ riêng mà học sinh chưa từng gặp. Học sinh được chọn là loại rất nhỏ (Qwen3-0.6B-Base), học trên máy miễn phí. Đã dạy một lần và đo: sau 24 vòng mô hình đúng 207/240 câu về công ty (khi chưa dạy: 13/240); kích thước các mức nén là số đã đo (chi tiết ở REPORT.md).</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này nói hệ thống gồm những khối nào và dữ liệu đi qua ra sao. Ví như một lớp học: mô hình là học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là các câu hỏi giữ riêng mà học sinh chưa từng gặp. Học sinh được chọn là loại rất nhỏ (Qwen3-0.6B-Base), học trên máy miễn phí. Đã dạy một lần và đo (REPORT.md): sau 24 vòng mô hình đúng 207/240 câu về công ty (khi chưa dạy: 13/240); bản nén Q4_K_M chỉ 397 MB, chạy 24,2 từ/giây trên laptop CPU. Điểm yếu thật: mô hình bịa khi hỏi chi tiết tài liệu không có (từ chối đúng 4/32) và đôi khi lẫn số giữa các dòng gần nhau. Chốt theo kết quả chạy đầu tiên, SH-02 xác nhận 2026-12-13; chờ SH-01 duyệt.</div>
 
 <h2 data-optional>1. Mục tiêu chất lượng (Quality priorities)</h2>
 <p>Chỉ trích mã; chi tiết ở <a href="06-srs.html">06</a>.</p>
@@ -23,12 +23,12 @@
 
 <h2>2. Bối cảnh hệ thống (System context · C4 level 1)</h2>
 <p>C4 là cách vẽ kiến trúc theo lớp: mức 1 cho thấy hệ thống ở giữa, người và hệ thống ngoài ở xung quanh.</p>
-<pre class="mermaid" data-alt="Bối cảnh: nhân viên, kỹ sư và lãnh đạo dùng ứng dụng chat; mô hình chạy trong Ollama; dữ liệu công khai nuôi mô hình">
+<pre class="mermaid" data-alt="Bối cảnh: nhân viên, kỹ sư và lãnh đạo dùng ứng dụng chat; mô hình chạy trong Ollama; tài liệu công ty giả nuôi mô hình">
 flowchart LR
   NVN([Nhân viên doanh nghiệp]) --> APP
   LD([Lãnh đạo, ứng dụng khác]) --> OL
   KS([Kỹ sư SH-02]) --> PIPE
-  DS[(Nguồn dữ liệu công khai<br/>CSConDa hoặc công ty giả)] --> PIPE
+  DS[(Tài liệu công ty giả Lục Bảo<br/>32 tài liệu)] --> PIPE
   PIPE[Quy trình dữ liệu và huấn luyện] --> MD[Mô hình đã học<br/>Qwen3-0.6B-Base + LoRA]
   MD --> OL[Ollama: chạy mô hình trên máy]
   APP[Ứng dụng chat tiếng Việt] --> OL
@@ -37,12 +37,12 @@ flowchart LR
 <h2>3. Khối triển khai (Containers · C4 level 2)</h2>
 <table>
   <tr><th>Khối (Container)</th><th>Công nghệ (Technology)</th><th>Trách nhiệm (Responsibility)</th></tr>
-  <tr><td>Quy trình dữ liệu (data pipeline)</td><td>Mã Python trong thư mục <code>pipeline/</code></td><td>Đọc nhiều loại file, làm sạch, cắt đoạn, gắn nguồn, tách đề thi (FR-01 → FR-04, FR-07)</td></tr>
-  <tr><td>Huấn luyện (training)</td><td>Unsloth trên card T4 miễn phí của Kaggle/Colab (D-05)</td><td>Dạy thêm cho Qwen3-0.6B-Base bằng LoRA (FR-05)</td></tr>
-  <tr><td>File LoRA</td><td>File bộ nhớ nhỏ</td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, lưu riêng thành một file (FR-06)</td></tr>
-  <tr><td>Ghép và nén (merge + compression)</td><td>Công cụ của llama.cpp (D-05)</td><td>Ghép LoRA vào mô hình rồi xuất file nén nhiều mức: FP16, Q8_0, Q4_K_M, Q2_K (FR-08)</td></tr>
+  <tr><td>Quy trình dữ liệu (data pipeline)</td><td>Mã Python trong thư mục <code>pipeline/</code></td><td>Lệnh <code>python -m pipeline vn-build --customer customers/vn-softco</code> (<code>pipeline/vn_company.py</code>): nạp markdown, PDF, bảng, SQLite, làm sạch, cắt đoạn gắn nguồn; xây cặp hỏi–đáp, kiểm từng số của đáp án với đoạn nguồn, tách đề thi không trùng dữ liệu dạy; ra <code>build/{chunks,qa,train,exam}.jsonl</code>, <code>system.txt</code>, <code>viewer.json</code> (FR-01 → FR-04). Chấm điểm bằng <code>tools/measure.py</code> (FR-07)</td></tr>
+  <tr><td>Huấn luyện (training)</td><td>Unsloth trên card T4 miễn phí của Kaggle (D-05), script <code>train/train.py</code></td><td>Đo mô hình gốc, dạy LoRA hạng 64 lên Qwen3-0.6B-Base theo 3 đợt 8 vòng, chấm đề thi sau mỗi đợt (FR-05)</td></tr>
+  <tr><td>File LoRA</td><td>File 173 MB trong <code>artifacts/</code></td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, lưu riêng thành một file (FR-06)</td></tr>
+  <tr><td>Ghép và nén (merge + compression)</td><td>Công cụ của llama.cpp (D-05), cuối <code>train/train.py</code>; <code>tools/compare.py</code> tạo mô hình Ollama cho từng mức và lập bảng so sánh</td><td>Ghép LoRA vào mô hình rồi xuất file GGUF ở 4 mức: FP16, Q8_0, Q4_K_M, Q2_K (FR-08, FR-13)</td></tr>
   <tr><td>Ollama</td><td>Ollama (D-07)</td><td>Phần mềm chạy mô hình trên máy; mở địa chỉ kiểu OpenAI cho ứng dụng gọi (FR-09)</td></tr>
-  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt, đặt khối chỉ dẫn cố định trước câu hỏi, kiểm tra trích dẫn, từ chối câu ngoài phạm vi (FR-10, FR-11, BRL-09)</td></tr>
+  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt (W-01, W-02); <code>POST /api/chat</code> đặt khối chỉ dẫn cố định trước câu hỏi rồi gửi thẳng cho Ollama, sau đó tách trích dẫn, đối chiếu với kho đoạn, kiểm số liệu, và thay câu trả lời bằng "chưa tìm thấy căn cứ" nếu có nguồn không tồn tại (FR-10, FR-11, BRL-09). Mô hình đang phục vụ: <code>llm-rnd-vn-q4km</code></td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
@@ -50,27 +50,27 @@ flowchart LR
   <tr><th>Nhu cầu (Need)</th><th>Cách làm (Approach)</th><th>Căn cứ (Basis)</th></tr>
   <tr><td>Kiến thức nằm trong mô hình, không tra tài liệu lúc trả lời</td><td>Dạy bằng LoRA; không dùng RAG (tra tài liệu trước khi trả lời)</td><td>D-01, D-02, BRL-01</td></tr>
   <tr><td>Mô hình càng nhỏ càng tốt</td><td>Qwen3-0.6B-Base, nén nhiều mức</td><td>D-04, D-03, BR-02</td></tr>
-  <tr><td>Không bịa, có nguồn</td><td>Mô hình chỉ nhớ và trả lời; ứng dụng kiểm nguồn và từ chối câu ngoài tài liệu</td><td>D-08, BRL-09</td></tr>
+  <tr><td>Không bịa, có nguồn</td><td>Mô hình chỉ nhớ và trả lời; ứng dụng kiểm nguồn sau khi mô hình trả lời (kho đoạn không đưa cho mô hình) và chặn nguồn không tồn tại. Chưa từ chối được theo nghĩa câu hỏi</td><td>D-08, BRL-09</td></tr>
   <tr><td>Mô hình luôn theo luật</td><td>Một khối chỉ dẫn cố định (RULES + POLICY) đặt trước mọi câu hỏi</td><td>D-10, BRL-02</td></tr>
   <tr><td>Không tốn tiền</td><td>Unsloth, llama.cpp, Ollama, card T4 miễn phí</td><td>D-05, BR-08</td></tr>
-  <tr><td>Đo thật, không hứa suông</td><td>Chấm đề thi bằng mã, không có người chấm là mô hình; chưa đặt ngưỡng đạt</td><td>D-09, FR-07, BRL-08</td></tr>
+  <tr><td>Đo thật, không hứa suông</td><td>Chấm đề thi bằng mã, không dùng mô hình làm giám khảo; chưa đặt ngưỡng đạt</td><td>D-09, FR-07, BRL-08</td></tr>
 </table>
 
 <h2>5. Nguồn dữ liệu và giấy phép (Data sources and licences)</h2>
-<p>Chọn bộ nào còn chờ Q-04 (xem <a href="12-decision-log.html">12 · D-06</a>). Giấy phép của mỗi nguồn phải ghi rõ (BRL-06).</p>
+<p>Đã chọn công ty giả Lục Bảo (Q-04 đã đóng, xem <a href="12-decision-log.html">12 · D-06</a>). Giấy phép của mỗi nguồn phải ghi rõ (BRL-06).</p>
 <table>
   <tr><th>Nguồn (Source)</th><th>Là gì (What)</th><th>Giấy phép (Licence)</th><th>Vai trò (Role)</th></tr>
-  <tr><td>CSConDa</td><td>Hỏi–đáp chăm sóc khách hàng thật của một công ty phần mềm Việt Nam; khoảng 9.849 cặp, chia 8.349 để học + 1.500 để thi (theo thẻ bộ dữ liệu)</td><td>CC BY-NC 4.0: chỉ dùng nghiên cứu, không bán mô hình học từ đó. Phải xin quyền trên Hugging Face, chưa được cấp</td><td>Ứng viên 1</td></tr>
-  <tr><td>Công ty giả</td><td>Khoảng 25–30 tài liệu ngắn viết có chủ đích: nghỉ phép, tạm ứng, công tác phí, một luật bản cũ và bản mới, một tin nhắn sửa luật, câu hỏi không có đáp án trong tài liệu</td><td>Tự viết. Nguyên liệu thô từ tin tuyển dụng công khai (bộ CareerBuilder trên Kaggle, 2.056 tin, 864 công ty, giấy phép không nêu) và quy chế quản trị công khai của công ty niêm yết</td><td>Ứng viên 2: dự phòng hoặc bổ sung</td></tr>
-  <tr><td>Cổng dữ liệu mở TP.HCM</td><td>110 bộ dữ liệu dạng danh sách/bảng</td><td>Không nêu</td><td>Chỉ là nhánh dạng bảng</td></tr>
+  <tr><td>CSConDa</td><td>Hỏi–đáp chăm sóc khách hàng thật của một công ty phần mềm Việt Nam; khoảng 9.849 cặp, chia 8.349 để học + 1.500 để thi (theo thẻ bộ dữ liệu)</td><td>CC BY-NC 4.0: chỉ dùng nghiên cứu, không bán mô hình học từ đó. Phải xin quyền trên Hugging Face, chưa được cấp</td><td>Không dùng đợt này; giữ làm nguồn bổ sung sau</td></tr>
+  <tr><td>Công ty giả</td><td>Công ty tiếng Việt hư cấu "Lục Bảo": 32 tài liệu viết có chủ đích (28 markdown, 3 bảng/cơ sở dữ liệu, 1 thông báo nội bộ sửa quy chế; một markdown xuất thành PDF, một bảng thành SQLite), cắt thành 176 đoạn</td><td>Tự viết (Claude viết, SH-02 duyệt dùng, D-11); công ty hư cấu nên không có dữ liệu thật hay dữ liệu cá nhân</td><td>Nguồn đang dùng</td></tr>
+  <tr><td>Cổng dữ liệu mở TP.HCM</td><td>110 bộ dữ liệu dạng danh sách/bảng</td><td>Không nêu</td><td>Không dùng</td></tr>
 </table>
-<p>Đã loại: văn bản luật làm kiến thức doanh nghiệp, danh sách liên hệ telesale, tài liệu tiếng Anh dịch máy. Không có dữ liệu cá nhân trong dữ liệu học (BRL-05). Dữ liệu công khai có thể cũ hoặc sai: chấp nhận cho nghiên cứu (R-04).</p>
+<p>Đã loại: văn bản luật làm kiến thức doanh nghiệp, danh sách liên hệ telesale, tài liệu tiếng Anh dịch máy. Không có dữ liệu cá nhân trong dữ liệu học (BRL-05). Dữ liệu là công ty giả, không phải dữ liệu doanh nghiệp thật (R-05); kết quả chưa nói được gì về dữ liệu thật.</p>
 
 <h2>6. Mô hình dùng và vì sao nhỏ (Models used)</h2>
 <table>
   <tr><th>Mô hình (Model)</th><th>Vai trò (Role)</th><th>Ghi chú (Note)</th></tr>
   <tr><td>Qwen3-0.6B-Base</td><td>Mô hình đích, khoảng 0,6 tỷ tham số, Apache-2.0</td><td>Chọn vì lãnh đạo muốn càng nhỏ càng tốt (EL-4); SH-02 chốt (D-04)</td></tr>
-  <tr><td>Qwen3-1.7B-Base</td><td>Phương án lùi</td><td>Dùng nếu mô hình 0.6B không chạy nổi demo</td></tr>
+  <tr><td>Qwen3-1.7B-Base</td><td>Phương án lùi, chưa cần dùng</td><td>Mô hình 0.6B đã chạy được demo (207/240) nên chưa thử 1.7B trên dữ liệu này</td></tr>
   <tr><td>Claude (trợ lý lập trình)</td><td>Viết 32 tài liệu và các cặp hỏi–đáp của công ty giả</td><td>Chỉ là công cụ tạo dữ liệu, không phải mô hình đích (D-11)</td></tr>
 </table>
 <table>
@@ -95,21 +95,22 @@ flowchart LR
 <h2>8. Các giai đoạn và đầu ra (Phases P0–P8)</h2>
 <table>
   <tr><th>Giai đoạn</th><th>Việc làm</th></tr>
-  <tr><td>P0</td><td>Chọn và lấy bộ dữ liệu (xin quyền CSConDa, hoặc viết công ty giả)</td></tr>
+  <tr><td>P0</td><td>Chọn bộ dữ liệu: viết công ty giả Lục Bảo (CSConDa để sau)</td></tr>
   <tr><td>P1</td><td>Đọc, làm sạch, cắt đoạn, gắn nguồn, lấy cặp hỏi–đáp</td></tr>
   <tr><td>P2</td><td>Khóa câu hỏi đề thi; thêm câu hỏi trò chuyện bình thường, trước khi huấn luyện</td></tr>
   <tr><td>P3</td><td>Đo mô hình gốc chưa học để làm mốc so sánh</td></tr>
-  <tr><td>P4</td><td>Huấn luyện LoRA trên Qwen3-0.6B-Base (T4 miễn phí), giữ file LoRA</td></tr>
+  <tr><td>P4</td><td>Huấn luyện LoRA trên Qwen3-0.6B-Base (T4 miễn phí, 24 vòng, 1.273 giây đã đo), giữ file LoRA</td></tr>
   <tr><td>P5</td><td>Chấm đề thi</td></tr>
   <tr><td>P6</td><td>Ghép và nén nhiều mức; đo cỡ file, tốc độ, điểm thi</td></tr>
   <tr><td>P7</td><td>Chạy trong Ollama, nối màn chat, thêm khối chỉ dẫn cố định; demo 4 câu: hỏi thẳng, hỏi có ngoại lệ, hỏi luật cũ so với mới, hỏi câu không có đáp án trong tài liệu</td></tr>
   <tr><td>P8</td><td>Báo cáo một trang; ghi chú nghiên cứu MoE và BitNet-1.58</td></tr>
 </table>
-<p><b>Xong khi</b> mô hình chạy được trong màn chat và các số đo đã được ghi lại. Không có ngưỡng đạt cứng. <b>Đầu ra:</b> file mô hình nén, màn chat, bảng so sánh, báo cáo một trang, các script chạy lại được.</p>
+<p><b>Xong khi</b> mô hình chạy được trong màn chat và các số đo đã được ghi lại. Không có ngưỡng đạt cứng. Cả chuỗi P0 → P8 đã chạy một lần (REPORT.md). <b>Đầu ra:</b> file mô hình nén, màn chat, bảng so sánh, báo cáo một trang, các script chạy lại được.</p>
 
 <h2>9. Luồng chạy (Runtime view)</h2>
 <h3>Một câu hỏi từ nhân viên (UC-01, UC-03)</h3>
-<pre class="mermaid" data-alt="Ứng dụng đặt khối chỉ dẫn trước câu hỏi, gọi Ollama, kiểm tra trích dẫn rồi trả lời hoặc từ chối">
+<p>Kho đoạn chỉ dùng sau khi mô hình đã trả lời, không bao giờ đưa cho mô hình (BR-04, không RAG).</p>
+<pre class="mermaid" data-alt="Ứng dụng đặt khối chỉ dẫn trước câu hỏi, gọi Ollama, kiểm tra trích dẫn rồi trả lời hoặc thay bằng chưa tìm thấy căn cứ">
 sequenceDiagram
   actor NV as Nhân viên
   participant App as Ứng dụng chat
@@ -117,25 +118,27 @@ sequenceDiagram
   NV->>App: Câu hỏi bằng tiếng Việt
   App->>OL: Khối chỉ dẫn cố định (RULES + POLICY) + câu hỏi
   OL-->>App: Câu trả lời kèm trích dẫn nguồn
-  App->>App: Kiểm tra trích dẫn với kho đoạn văn
-  App-->>NV: Trả lời kèm nguồn, hoặc "không có thông tin"
+  App->>App: Sau khi có câu trả lời: tách trích dẫn, đối chiếu kho đoạn, kiểm số liệu
+  App-->>NV: Trả lời kèm số nguồn, hoặc "Tôi chưa tìm thấy căn cứ..." nếu có nguồn không tồn tại
 </pre>
 
 <h2>10. Khái niệm xuyên suốt (Cross-cutting concepts)</h2>
 <table>
   <tr><th>Khái niệm (Concept)</th><th>Căn cứ (Basis)</th></tr>
   <tr><td>Đề thi tách riêng, không lọt vào dữ liệu học</td><td>BRL-04, FR-04</td></tr>
-  <tr><td>Mọi số ghi rõ "đã đo" hay "ước tính"</td><td>BRL-07</td></tr>
+  <tr><td>Mọi số ghi rõ "đã đo" kèm nơi đo</td><td>BRL-07</td></tr>
   <tr><td>Chữ tiếng Việt có dấu xử lý đúng</td><td>NFR-05</td></tr>
   <tr><td>Mọi bước chạy lại được từ script</td><td>NFR-03</td></tr>
 </table>
 
 <h2>11. Mô hình dữ liệu (Entity-relationship diagram)</h2>
-<p>Thiết kế khái niệm đề xuất: một đoạn văn (passage) và một cặp hỏi–đáp (QA pair).</p>
-<pre class="mermaid" data-alt="Tài liệu nguồn gồm nhiều đoạn văn; mỗi cặp hỏi–đáp dựa trên đoạn văn">
+<p>Mô hình dữ liệu đúng như đã xây (<code>build/*.jsonl</code>): một đoạn văn (passage), một cặp hỏi–đáp (QA pair), và từ cặp hỏi–đáp sinh ra dòng dạy (prompt/completion) hoặc dòng thi.</p>
+<pre class="mermaid" data-alt="Tài liệu nguồn gồm nhiều đoạn văn; mỗi cặp hỏi–đáp dựa trên đoạn văn; cặp hỏi–đáp thành dòng dạy hoặc dòng thi">
 erDiagram
   SOURCE_DOC ||--|{ PASSAGE : "được cắt thành"
   PASSAGE ||--o{ QA_PAIR : "là căn cứ của"
+  QA_PAIR ||--o| TRAIN_ROW : "split = train"
+  QA_PAIR ||--o| EXAM_ROW : "split = exam"
 </pre>
 
 <h2>12. Từ điển dữ liệu (Data dictionary)</h2>
@@ -143,44 +146,120 @@ erDiagram
   <tr><th>Đối tượng (Entity)</th><th>Ý nghĩa (Meaning)</th><th>Từ điển (Dictionary)</th></tr>
   <tr><td>PASSAGE</td><td>Một đoạn văn nhỏ đã làm sạch, gắn nguồn</td><td><span class="b b-green">Đã viết (Done)</span></td></tr>
   <tr><td>QA_PAIR</td><td>Một cặp câu hỏi–câu trả lời</td><td><span class="b b-green">Đã viết (Done)</span></td></tr>
-  <tr><td>SOURCE_DOC</td><td>File gốc (markdown, PDF, bảng, SQLite, nhật ký chat)</td><td><span class="b b-gray">Chưa viết (To do)</span></td></tr>
+  <tr><td>TRAIN_ROW, EXAM_ROW</td><td>Dòng dạy và dòng thi sinh từ QA_PAIR</td><td><span class="b b-green">Đã viết (Done)</span></td></tr>
+  <tr><td>SOURCE_DOC</td><td>File gốc (markdown, PDF, bảng, SQLite); chưa có nhật ký chat vì bộ nạp JSONL chưa làm</td><td><span class="b b-gray">Không có file riêng: nằm ở doc_id, source_type của PASSAGE</span></td></tr>
 </table>
-<h3>PASSAGE — Đoạn văn</h3>
+<h3>PASSAGE — Đoạn văn (<code>chunks.jsonl</code>, 176 dòng)</h3>
 <table>
   <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Mô tả (Description)</th><th>PII</th></tr>
-  <tr><td class="mono">id</td><td>Chuỗi</td><td>Mã đoạn</td><td>Không</td></tr>
-  <tr><td class="mono">source</td><td>Chuỗi</td><td>Thẻ nguồn: file nào, đoạn nào (FR-02)</td><td>Không</td></tr>
-  <tr><td class="mono">text</td><td>Chuỗi</td><td>Nội dung đã làm sạch, không có dữ liệu cá nhân (BRL-05)</td><td>Không được có</td></tr>
+  <tr><td class="mono">chunk_id</td><td>Chuỗi</td><td>Mã đoạn, dạng <code>tài-liệu:mục:số</code></td><td>Không</td></tr>
+  <tr><td class="mono">doc_id</td><td>Chuỗi</td><td>Mã tài liệu gốc</td><td>Không</td></tr>
+  <tr><td class="mono">source_type</td><td>Chuỗi</td><td>Loại file: md, pdf, tbl hoặc db (md 156, pdf 1, tbl 13, db 6 đoạn)</td><td>Không</td></tr>
+  <tr><td class="mono">loc</td><td>Chuỗi</td><td>Vị trí trong tài liệu (mã mục)</td><td>Không</td></tr>
+  <tr><td class="mono">cite</td><td>Chuỗi</td><td>Thẻ nguồn, dạng <code>[md:tài-liệu#mục]</code> (FR-02)</td><td>Không</td></tr>
+  <tr><td class="mono">text</td><td>Chuỗi</td><td>Nội dung đã làm sạch (BRL-05)</td><td>Không được có</td></tr>
+  <tr><td class="mono">heading_path</td><td>Danh sách chuỗi</td><td>Đường các tiêu đề từ tài liệu tới mục</td><td>Không</td></tr>
+  <tr><td class="mono">licence</td><td>Chuỗi</td><td>Giấy phép nguồn (BRL-06); ở đây "Fictional company, written for this project"</td><td>Không</td></tr>
+  <tr><td class="mono">is_fabricated, sensitive</td><td>Đúng/sai</td><td>Có phải dữ liệu bịa; có nhạy cảm không</td><td>Không</td></tr>
+  <tr><td class="mono">content_hash, status</td><td>Chuỗi</td><td>Mã băm nội dung; trạng thái làm sạch (clean)</td><td>Không</td></tr>
 </table>
-<h3>QA_PAIR — Cặp hỏi–đáp</h3>
+<h3>QA_PAIR — Cặp hỏi–đáp (<code>qa.jsonl</code>)</h3>
 <table>
   <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Mô tả (Description)</th><th>PII</th></tr>
+  <tr><td class="mono">qa_id</td><td>Chuỗi</td><td>Mã cặp</td><td>Không</td></tr>
+  <tr><td class="mono">fact_id</td><td>Chuỗi</td><td>Mã sự kiện (240 sự kiện đã viết); trống với câu trò chuyện</td><td>Không</td></tr>
   <tr><td class="mono">question</td><td>Chuỗi</td><td>Câu hỏi tiếng Việt</td><td>Không được có</td></tr>
-  <tr><td class="mono">answer</td><td>Chuỗi</td><td>Câu trả lời, kèm trích dẫn nguồn</td><td>Không được có</td></tr>
-  <tr><td class="mono">passage_id</td><td>Chuỗi</td><td>Đoạn văn là căn cứ; trống với câu không có đáp án trong tài liệu</td><td>Không</td></tr>
-  <tr><td class="mono">split</td><td>Liệt kê</td><td>Học hoặc thi; câu thi không bao giờ vào dữ liệu học (BRL-04)</td><td>Không</td></tr>
+  <tr><td class="mono">answer</td><td>Chuỗi</td><td>Câu trả lời, có thẻ nguồn ở cuối; mọi số trong đáp án phải có trong đoạn nguồn (build_qa kiểm)</td><td>Không được có</td></tr>
+  <tr><td class="mono">chunk_ids, cites</td><td>Danh sách chuỗi</td><td>Đoạn văn là căn cứ và thẻ nguồn; trống với câu ngoài tài liệu và câu trò chuyện</td><td>Không</td></tr>
+  <tr><td class="mono">qtype</td><td>Liệt kê</td><td>Loại câu: direct, exception, approver, deadline, combined, version, oos (ngoài tài liệu), chat</td><td>Không</td></tr>
+  <tr><td class="mono">phrasing_group</td><td>Chuỗi</td><td>Nhóm cách diễn đạt của cùng một sự kiện; đề thi không trùng dữ liệu dạy (BRL-04)</td><td>Không</td></tr>
+  <tr><td class="mono">split</td><td>Liệt kê</td><td>train hoặc exam</td><td>Không</td></tr>
+  <tr><td class="mono">source</td><td>Liệt kê</td><td>company hoặc chat</td><td>Không</td></tr>
+</table>
+<h3>TRAIN_ROW — Dòng dạy (<code>train.jsonl</code>, 1.024 dòng)</h3>
+<table>
+  <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Mô tả (Description)</th></tr>
+  <tr><td class="mono">prompt</td><td>Chuỗi</td><td>Khối chỉ dẫn cố định (RULES + POLICY, lấy từ <code>system.txt</code>) + "Câu hỏi: ...\nTrả lời:"</td></tr>
+  <tr><td class="mono">completion</td><td>Chuỗi</td><td>Câu trả lời mẫu kèm thẻ nguồn</td></tr>
+</table>
+<h3>EXAM_ROW — Dòng thi (<code>exam.jsonl</code>, 328 dòng)</h3>
+<table>
+  <tr><th>Trường (Field)</th><th>Kiểu (Type)</th><th>Mô tả (Description)</th></tr>
+  <tr><td class="mono">qa_id, question, qtype</td><td>Chuỗi</td><td>Như QA_PAIR; 240 câu về công ty, 32 câu ngoài tài liệu, 56 câu trò chuyện</td></tr>
+  <tr><td class="mono">gold</td><td>Chuỗi</td><td>Đáp án chuẩn để chấm bằng mã</td></tr>
+  <tr><td class="mono">prompt</td><td>Chuỗi</td><td>Cùng dạng với dòng dạy, đưa cho mô hình</td></tr>
 </table>
 
 <h2>13. Ghi chú nghiên cứu MoE và BitNet (Study notes)</h2>
 <ul>
-  <li><b>MoE (nhiều chuyên gia, mỗi lần chỉ dùng vài chuyên gia):</b> chỉ nghiên cứu, thử một mô hình MoE có sẵn nếu còn thời gian; không tự huấn luyện vì card T4 miễn phí quá yếu (D-02, FR-15, Q-06).</li>
-  <li><b>BitNet-1.58 (mỗi trọng số chỉ có 3 giá trị):</b> chỉ mô tả; loại mô hình này phải được huấn luyện từ đầu theo cách riêng, không nén được từ mô hình có sẵn (D-03, FR-16).</li>
+  <li><b>MoE (nhiều chuyên gia, mỗi lần chỉ dùng vài chuyên gia):</b> chỉ có ghi chú nghiên cứu, chưa thử mô hình MoE nào; không tự huấn luyện vì card T4 miễn phí quá yếu (D-02, FR-15, Q-06). Chuyển sang đợt sau.</li>
+  <li><b>BitNet-1.58 (mỗi trọng số chỉ có 3 giá trị):</b> chỉ có ghi chú nghiên cứu, chưa thử; loại mô hình này phải được huấn luyện từ đầu theo cách riêng, không nén được từ mô hình có sẵn (D-03, FR-16).</li>
 </ul>
 
-<h2>14. Hiện có và còn thiếu (State today · 2026-12-11)</h2>
+<h2>13a. Kết quả đã đo (Measured results)</h2>
+<p>Mọi số dưới đây là số đã đo, lấy từ REPORT.md. Một lần chạy, một hạt giống ngẫu nhiên.</p>
+<h3>Dữ liệu và dạy</h3>
+<table>
+  <tr><th>Mục</th><th>Số đo (đã đo)</th></tr>
+  <tr><td>Tài liệu</td><td>32 (28 markdown, 3 bảng/cơ sở dữ liệu, 1 thông báo nội bộ) → 176 đoạn (md 156, pdf 1, tbl 13, db 6)</td></tr>
+  <tr><td>Cặp hỏi–đáp</td><td>1.024 cặp dạy; 328 câu thi (240 về công ty, 32 không có trong tài liệu, 56 trò chuyện)</td></tr>
+  <tr><td>Kiểm số của dữ liệu</td><td>240 sự kiện đã viết; lần xây đầu loại 30 vì số không khớp đoạn nguồn (định dạng số, bản cũ và bản mới ở hai mục khác nhau); đã sửa</td></tr>
+  <tr><td>Dạy</td><td>LoRA hạng 64 trên Qwen3-0.6B-Base, Unsloth, Kaggle T4 miễn phí, tốc độ học 2e-4 không đổi, lô 16, 24 vòng chia 3 đợt 8 vòng; 1.273 giây (khoảng 21 phút); file LoRA 173 MB; xuất GGUF khoảng 5 phút. Nộp lần đầu xếp hàng hơn 1,5 giờ, nộp lại thì chạy ngay</td></tr>
+</table>
+<h3>Đề thi (GPU, chưa nén)</h3>
+<table>
+  <tr><th></th><th>Đúng /240 câu về công ty</th><th>Từ chối đúng /32</th><th>Trò chuyện ổn /56</th></tr>
+  <tr><td>Mô hình gốc, chưa dạy</td><td>13</td><td>0</td><td>53</td></tr>
+  <tr><td>Sau 8 vòng</td><td>189</td><td>11</td><td>50</td></tr>
+  <tr><td>Sau 16 vòng</td><td>196</td><td>5</td><td>51</td></tr>
+  <tr><td>Sau 24 vòng</td><td>207</td><td>4</td><td>51</td></tr>
+</table>
+<p>Sau 24 vòng theo loại câu: hỏi thẳng 72/81, ngoại lệ 31/35, ai duyệt 18/21, hạn chót 35/40, hai điều kiện cùng lúc 31/40, bản cũ so với bản mới 20/23. Câu trả lời bằng tiếng Việt: 268/268.</p>
+<h3>Nén (tập con 110 câu thi, CPU Intel i5 8 GB, qua Ollama)</h3>
+<table>
+  <tr><th>Mức</th><th>Dung lượng</th><th>Tốc độ</th><th>Đúng /77</th></tr>
+  <tr><td>16 bit (FP16)</td><td>1.198 MB</td><td>10,6 từ/giây</td><td>62</td></tr>
+  <tr><td>Q8_0 (≈ INT8)</td><td>639 MB</td><td>15,7</td><td>63</td></tr>
+  <tr><td>Q4_K_M (≈ INT4), mức đang phục vụ</td><td>397 MB</td><td>24,2</td><td>61</td></tr>
+  <tr><td>Q2_K (≈ 2 bit)</td><td>296 MB</td><td>25,5</td><td>3 (mô hình hỏng, không dùng được)</td></tr>
+</table>
+<p>BF16 và BF32 chưa đo riêng; BitNet-1.58 chỉ có ghi chú.</p>
+
+<h2>14. Hiện có và còn thiếu (State today · 2026-12-13)</h2>
 <table>
   <tr><th>Phần</th><th>Hiện có</th><th>Còn thiếu</th></tr>
-  <tr><td><code>pipeline/</code></td><td>Đọc markdown, PDF, bảng, SQLite; làm sạch; cắt đoạn gắn nguồn; tách đề thi; chấm điểm bằng mã. 36 kiểm thử đạt (đã đo)</td><td>Phần tải tài liệu mẫu và tạo dữ liệu bịa gắn với dữ liệu cũ đã bỏ, phải viết lại</td></tr>
-  <tr><td><code>app/</code></td><td>Màn chat tiếng Việt gọi Ollama, đọc trích dẫn, kiểm tra với kho đoạn, rê chuột hiện nguồn</td><td>Đang nối với mô hình thử cũ và gửi dạng "Question/Answer" thô; khối chỉ dẫn cố định (FR-11) chưa làm</td></tr>
-  <tr><td>Dữ liệu, huấn luyện, số đo</td><td>Đã có (2026-12-12)</td><td>Công ty giả Lục Bảo ở customers/vn-softco; script dạy ở train/; đã dạy một lần và đo (REPORT.md). Chưa có: dữ liệu thật của doanh nghiệp (Q-05), CSConDa (chờ quyền)</td></tr>
+  <tr><td><code>pipeline/</code></td><td>Lệnh <code>vn-build</code>: nạp markdown, PDF, bảng, SQLite; làm sạch; cắt đoạn gắn nguồn; xây cặp hỏi–đáp có kiểm số; tách đề thi. 37 kiểm thử đạt (đã đo)</td><td>Bộ nạp nhật ký chat/phiếu hỗ trợ JSONL (FR-01 phần JSONL); chưa chạy lại cả chuỗi từ đầu lần thứ hai</td></tr>
+  <tr><td><code>train/</code>, <code>tools/</code></td><td>Script dạy và xuất GGUF 4 mức; <code>measure.py</code> chấm điểm và đo tốc độ; <code>compare.py</code> lập bảng so sánh</td><td>Chạy lặp để đo độ ổn định</td></tr>
+  <tr><td><code>app/</code></td><td>Màn chat tiếng Việt gửi khối chỉ dẫn cố định trước câu hỏi, gọi Ollama, kiểm trích dẫn và số liệu, chặn nguồn không tồn tại; bảng nguồn; 8 kiểm thử đạt (đã đo). Còn 1 lỗi trong console trình duyệt chưa điều tra</td><td>Không từ chối được theo nghĩa câu hỏi; không bắt được lẫn số trong cùng đoạn; chữ "đ" bị bỏ trong mã mục (ví dụ "quy-inh-cu"), chạy được nhưng xấu</td></tr>
+  <tr><td>Dữ liệu, huấn luyện, số đo</td><td>Công ty giả Lục Bảo ở <code>customers/vn-softco</code>; đã dạy và đo một lần (REPORT.md)</td><td>Dữ liệu thật của doanh nghiệp (Q-05); CSConDa (chờ quyền); nội dung chính thức của khối chỉ dẫn (Q-08, hiện là bản SH-02 viết sẵn); MoE, BitNet-1.58, mô hình 2–3 MB chưa thử</td></tr>
 </table>
+
+<h2>14a. Điểm yếu đã quan sát (Observed weaknesses)</h2>
+<ol>
+  <li><b>Bịa khi chi tiết hỏi không có trong tài liệu</b> dù chủ đề có: từ chối đúng 4/32; dạy thêm không giúp (11, 5, 4).</li>
+  <li><b>Lẫn số giữa các dòng cạnh nhau trong cùng một đoạn:</b> hỏi hạn mức khách sạn Đà Nẵng, trả 1.300.000 (là số TP.HCM; đúng 1.000.000). Kiểm số của ứng dụng không bắt được vì số có trong đoạn.</li>
+  <li><b>Nguồn không có thật:</b> 31 trong 272 câu trả lời thi (không tính trò chuyện) trích nguồn không tồn tại; ứng dụng chặn được.</li>
+  <li><b>Trò chuyện bị kéo sang quy định:</b> 5/56 chưa đạt ("Chào buổi sáng" trả lời bằng giờ làm việc).</li>
+  <li><b>Đúng chủ đề, sai câu hỏi:</b> có lần hỏi "bao nhiêu ngày phép một năm" bị trả lời bằng hạn đăng ký phép.</li>
+  <li><b>Giới hạn của phép đo:</b> một lần chạy, một hạt giống; đề thi hỏi cùng thông tin với cách diễn đạt khác (chưa thử thông tin mới); dữ liệu giả; tốc độ đo trên CPU laptop; chưa thử mô hình 2–3 MB.</li>
+</ol>
+
+<h2>14b. Việc đợt sau (Next round)</h2>
+<p>Chưa hứa, chờ SH-01 duyệt:</p>
+<ul>
+  <li>Thêm nhiều ví dụ "không có trong tài liệu" (hiện chỉ 32) và câu hỏi đối chiếu giữa các dòng cạnh nhau, rồi dạy lại.</li>
+  <li>Thử Qwen3-1.7B trên cùng dữ liệu; lặp lại lần chạy để xem độ ổn định.</li>
+  <li>Thử MoE và BitNet-1.58 (FR-15, FR-16); bộ nạp nhật ký chat/phiếu hỗ trợ JSONL (FR-01).</li>
+  <li>Dữ liệu doanh nghiệp thật từ SH-01 (Q-05, TR-01, TR-02) và quyền truy cập CSConDa.</li>
+</ul>
 
 <h2>15. Rủi ro kỹ thuật (Technical risks)</h2>
 <table>
   <tr><th>Rủi ro (Risk)</th><th>Ảnh hưởng (Impact)</th><th>Hướng xử lý (Mitigation)</th></tr>
-  <tr><td>Mô hình 0.6B nhớ quá ít (R-01)</td><td>Demo không chạy nổi</td><td>Đo lại; lùi về Qwen3-1.7B-Base (D-04)</td></tr>
-  <tr><td>Mô hình bịa câu trả lời ngoài tài liệu (R-07)</td><td>Câu trả lời sai</td><td>Ứng dụng kiểm nguồn và từ chối (BRL-09)</td></tr>
-  <tr><td>Hạn mức GPU miễn phí đổi hoặc hết (R-03)</td><td>Huấn luyện bị chậm</td><td>Chạy lại bằng script (NFR-03)</td></tr>
+  <tr><td>Mô hình 0.6B nhớ quá ít (R-01)</td><td>Demo không chạy nổi</td><td>Không xảy ra: 207/240; phương án lùi 1.7B chưa cần (D-04)</td></tr>
+  <tr><td>Mô hình bịa câu trả lời ngoài tài liệu (R-07)</td><td>Câu trả lời sai</td><td>Đã xảy ra (từ chối đúng 4/32). Ứng dụng chỉ chặn được nguồn không tồn tại (BRL-09); thêm ví dụ từ chối ở đợt sau</td></tr>
+  <tr><td>Mô hình lẫn số giữa các dòng trong một đoạn (R-08)</td><td>Câu trả lời sai mà ứng dụng không bắt được</td><td>Thêm câu hỏi đối chiếu giữa các dòng, đợt sau</td></tr>
+  <tr><td>Hạn mức GPU miễn phí đổi hoặc hết (R-03)</td><td>Huấn luyện bị chậm</td><td>Đã xảy ra một phần: Kaggle xếp hàng hơn 1,5 giờ; nộp lại thì chạy ngay (NFR-03)</td></tr>
 </table>
 <p>Rủi ro dự án đầy đủ ở <a href="12-decision-log.html#rui-ro">12</a>.</p>
 
@@ -188,6 +267,7 @@ erDiagram
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>0.1</td><td>2026-12-11</td><td>Viết lại theo kế hoạch mới (dữ liệu công khai, Qwen3-0.6B-Base)</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

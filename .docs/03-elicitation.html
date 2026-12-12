@@ -12,7 +12,7 @@
 <div class="callout"><b>Tóm tắt dễ hiểu.</b> Hãy coi mô hình là một học sinh. Tài liệu doanh nghiệp là sách giáo khoa. Các cặp câu hỏi–đáp là bài tập. Đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp.  Trang này ghi ai đã nói gì để ra đề bài cho dự án, và những câu còn chưa có đáp án.</div>
 
 <h2>1. Kỹ thuật đã dùng (Techniques used)</h2>
-<p>Toàn bộ là trao đổi qua chat và một sơ đồ khối; không có phỏng vấn hay khảo sát chính thức.</p>
+<p>Toàn bộ là trao đổi qua chat, một sơ đồ khối và buổi xem demo (EL-8); không có phỏng vấn hay khảo sát chính thức.</p>
 <table>
   <tr><th>Mã (ID)</th><th>Kỹ thuật (Technique)</th><th>Nguồn / với ai (Source)</th><th>Ngày (Date)</th><th>Thu được gì (Outcome)</th></tr>
   <tr><td><span class="id">EL-1</span></td><td>Chat</td><td>SH-01 Tăng Quốc Minh</td><td>2026-12-10</td><td>Mục tiêu: nghiên cứu và học tường tận cách xây model LLM cho doanh nghiệp. Đầu ra: chỉ cần 1 model đã được training cho doanh nghiệp, không cần tốt nhất; cắm vào ứng dụng thì hỏi kiến thức doanh nghiệp nó tự trả lời. Giao đề tài cho SH-02; SH-04 đang tìm hiểu cùng chủ đề.</td></tr>
@@ -22,38 +22,40 @@
   <tr><td><span class="id">EL-5</span></td><td>Sơ đồ khối hệ thống</td><td>SH-01 gửi</td><td>2026-12-10</td><td>Không RAG (không tra tài liệu trước khi trả lời). Thứ tự: model nền luôn bật, dạy kiến thức doanh nghiệp vào model, chỉ dẫn cố định đặt trước mọi câu hỏi (system prompt gồm RULES và POLICY), câu hỏi, câu trả lời.</td></tr>
   <tr><td><span class="id">EL-6</span></td><td>Trao đổi với người viết tài liệu</td><td>SH-02</td><td>2026-12-10 đến 11</td><td>Câu trả lời phải đúng, không bịa, chứng minh được bằng nguồn (như NotebookLM). Lớp ứng dụng bên ngoài kiểm trích dẫn, từ chối câu ngoài phạm vi, áp dụng quy tắc; mô hình chỉ cần nhớ và trả lời tự nhiên bằng tiếng Việt.</td></tr>
   <tr><td><span class="id">EL-7</span></td><td>Quyết định trong phiên làm việc</td><td>SH-02</td><td>2026-12-11</td><td>Bỏ dữ liệu cũ vì không dùng được; dùng bộ dữ liệu doanh nghiệp tiếng Việt công khai; model nền Qwen3-0.6B; không đặt ngưỡng đạt cứng, chỉ báo số đo; chấp nhận lỗi và dữ liệu cũ của dữ liệu công khai vì đây là nghiên cứu.</td></tr>
+  <tr><td><span class="id">EL-8</span></td><td>Xem demo</td><td>SH-02 (người dùng quyết định)</td><td>2026-12-13</td><td>Sau khi xem demo chạy, SH-02 nói: "đúng output tôi muốn". Spec chốt ở phiên bản 1.0 theo kết quả chạy đầu tiên (REPORT.md). SH-01 chưa xem lại, chờ SH-01 duyệt.</td></tr>
 </table>
 
 <h2>2. Phát hiện chính (Key findings)</h2>
 <ol>
   <li>Mục tiêu là 1 model chạy được và trả lời kiến thức doanh nghiệp, không cần xuất sắc (EL-1).</li>
   <li>Kiến thức nằm trong model, không dùng RAG; chỉ dẫn cố định đặt trước mọi câu hỏi (EL-5).</li>
-  <li>Phần khó nhất là dữ liệu và làm sạch, không phải mã huấn luyện (EL-3).</li>
-  <li>Cần học 2 dạng huấn luyện (LoRA, MoE) và các mức nén (EL-3).</li>
-  <li>Model càng nhỏ càng tốt; "2-3MB" là nhận xét về xu hướng, chưa kiểm tra có làm được model hỏi–đáp cỡ đó không (EL-4, Q-07).</li>
-  <li>Đúng, không bịa, có nguồn; việc kiểm nguồn và từ chối do ứng dụng làm, không do model (EL-6).</li>
-  <li>Dữ liệu cũ bị bỏ; dùng dữ liệu công khai, chấp nhận lỗi; không ngưỡng đạt cứng (EL-7).</li>
+  <li>Phần khó nhất là dữ liệu và làm sạch, không phải mã huấn luyện (EL-3). Đã kiểm chứng: dạy chỉ mất khoảng 21 phút (đã đo), còn lần xây dữ liệu đầu tiên loại 30 trên 240 sự kiện vì số trong đáp án không có trong đoạn nguồn (định dạng số như 1200000 và 1.200.000; bản cũ và bản mới nằm ở hai mục khác nhau); phải sửa mã nạp và bảng.</li>
+  <li>Cần học 2 dạng huấn luyện (LoRA, MoE) và các mức nén (EL-3). LoRA đã làm xong và đo; MoE chỉ có ghi chú nghiên cứu. Nén: 16 bit 1.198 MB, Q8_0 639 MB, Q4_K_M 397 MB đều giữ độ đúng (62, 63, 61 trên 77 câu), Q4_K_M nhanh gấp 2,3 lần bản 16 bit (24,2 so với 10,6 từ/giây); Q2_K làm mô hình hỏng (3/77) (đã đo).</li>
+  <li>Model càng nhỏ càng tốt; "2-3MB" là nhận xét về xu hướng; đợt này không thử model cỡ đó, nhỏ nhất dùng được là 397 MB (EL-4, Q-07).</li>
+  <li>Đúng, không bịa, có nguồn; việc kiểm nguồn và từ chối do ứng dụng làm, không do model (EL-6). Thực tế: mô hình từ chối đúng chỉ 4/32 câu không có trong tài liệu và dạy thêm không cải thiện (11, 5, 4 sau 8, 16, 24 vòng); app chặn được nguồn không tồn tại (31/272 câu) nhưng không chặn được số bị lẫn giữa các dòng (đã đo).</li>
+  <li>Dữ liệu cũ bị bỏ; dùng công ty giả tiếng Việt thay cho bộ công khai (CSConDa chưa được cấp quyền); không ngưỡng đạt cứng (EL-7).</li>
+  <li>SH-02 xem demo và xác nhận đúng output mong muốn; spec 1.0 chờ SH-01 duyệt (EL-8).</li>
 </ol>
 
 <h2>3. Câu hỏi mở (Open questions log)</h2>
 <table>
   <tr><th>Mã (ID)</th><th>Câu hỏi (Question)</th><th>Người trả lời (Owner)</th><th>Hạn (Due)</th><th>Mức (Severity)</th><th>Kết luận (Resolution)</th></tr>
   <tr><td><span class="id">Q-01</span></td><td>Có dùng RAG không?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-green">Đã đóng (Closed)</span> D-01: không</td></tr>
-  <tr><td><span class="id">Q-02</span></td><td>Hạn chót và kênh báo cáo?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-03</span></td><td>Điểm đạt chính thức? Đề xuất: không đặt cho đến khi có số đo.</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-04</span></td><td>Dùng bộ dữ liệu nào: CSConDa (chờ cấp quyền) hay công ty hư cấu?</td><td>SH-02</td><td>Chưa có</td><td><span class="b b-red">Chặn (Blocking)</span> cho P0</td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-05</span></td><td>SH-01 có cấp dữ liệu doanh nghiệp thật cho vòng sau không?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-06</span></td><td>Có bắt buộc thử một model MoE có sẵn không?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-07</span></td><td>Model 2-3 MB là mục tiêu hay chỉ là xu hướng?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
-  <tr><td><span class="id">Q-08</span></td><td>Nội dung khối RULES và POLICY là gì?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span></td></tr>
+  <tr><td><span class="id">Q-02</span></td><td>Hạn chót và kênh báo cáo?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> chưa có hạn chót và kênh báo cáo</td></tr>
+  <tr><td><span class="id">Q-03</span></td><td>Điểm đạt chính thức? Đề xuất: không đặt cho đến khi có số đo.</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> đề xuất: không ngưỡng cứng; số đo ở REPORT.md</td></tr>
+  <tr><td><span class="id">Q-04</span></td><td>Dùng bộ dữ liệu nào: CSConDa (chờ cấp quyền) hay công ty hư cấu?</td><td>SH-02</td><td>Chưa có</td><td><span class="b b-red">Chặn (Blocking)</span> cho P0 (đã gỡ)</td><td><span class="b b-green">Đã đóng (Closed)</span> dùng công ty giả Lục Bảo (D-06); CSConDa không dùng</td></tr>
+  <tr><td><span class="id">Q-05</span></td><td>SH-01 có cấp dữ liệu doanh nghiệp thật cho vòng sau không?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> cần dữ liệu thật từ SH-01 (TR-01)</td></tr>
+  <tr><td><span class="id">Q-06</span></td><td>Có bắt buộc thử một model MoE có sẵn không?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> MoE chỉ có ghi chú, chuyển đợt sau</td></tr>
+  <tr><td><span class="id">Q-07</span></td><td>Model 2-3 MB là mục tiêu hay chỉ là xu hướng?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> chưa thử model 2-3 MB; nhỏ nhất dùng được 397 MB</td></tr>
+  <tr><td><span class="id">Q-08</span></td><td>Nội dung khối RULES và POLICY là gì?</td><td>SH-01</td><td>Chưa có</td><td><span class="b b-amber">Thường (Normal)</span></td><td><span class="b b-gray">Đang mở (Open)</span> đã có nội dung mặc định do SH-02 viết trong mã; chờ SH-01 xác nhận</td></tr>
 </table>
 
 <h2 id="hoan-lai">4. Quyết định hoãn lại (Deferred decisions)</h2>
 <p>Thời điểm quyết định trỏ về <a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a> (chưa có ngày).</p>
 <table>
   <tr><th>Chủ đề (Topic)</th><th>Vì sao hoãn (Why deferred)</th><th>Quyết khi nào (Decide by)</th><th>Điều kiện kích hoạt (Trigger)</th></tr>
-  <tr><td>Dữ liệu doanh nghiệp thật (Q-05)</td><td>SH-01 chưa cấp</td><td>Vòng sau</td><td>SH-01 cấp dữ liệu; khi đó đo lại toàn bộ (TR-02)</td></tr>
-  <tr><td>Thử model MoE có sẵn (Q-06)</td><td>Chỉ làm nếu còn thời gian</td><td>Sau P7</td><td>SH-01 xác nhận có bắt buộc</td></tr>
+  <tr><td>Dữ liệu doanh nghiệp thật (Q-05)</td><td>SH-01 chưa cấp</td><td>Đợt sau</td><td>SH-01 cấp dữ liệu; khi đó đo lại toàn bộ (TR-02)</td></tr>
+  <tr><td>Thử model MoE có sẵn (Q-06)</td><td>Không làm trong đợt này; chỉ có ghi chú nghiên cứu (FR-15 chuyển đợt sau)</td><td>Đợt sau</td><td>SH-01 xác nhận có bắt buộc</td></tr>
 </table>
 
 <h2 id="thuat-ngu">5. Thuật ngữ (Glossary)</h2>
@@ -73,6 +75,7 @@
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>2.0</td><td>2026-12-11</td><td>Viết lại theo nền mới: SH-01..SH-05</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
 </table>
 
 </main>
