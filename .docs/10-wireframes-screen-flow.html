@@ -9,7 +9,7 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này mô tả hai màn hình của ứng dụng chat. Mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, đề thi là câu hỏi giữ riêng chưa từng gặp. Màn chat là nơi hỏi học sinh; bảng nguồn là nơi lật sách giáo khoa xem học sinh trích đúng chỗ không. Mô tả dựa trên ứng dụng đang có trong thư mục app/ (Next.js, một khung web viết bằng JavaScript). Cả hai màn đã làm đúng như mô tả dưới đây, nối với mô hình đã dạy qua Ollama; spec chốt 1.0 theo kết quả chạy đầu tiên (SH-02 xác nhận 2026-12-13, chờ SH-01 duyệt). Khối lời dặn cố định (FR-11) đã có; còn một lỗi trong console trình duyệt chưa được điều tra.</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Tài liệu này mô tả hai màn hình của ứng dụng chat. Mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, đề thi là câu hỏi giữ riêng chưa từng gặp. Màn chat là nơi hỏi học sinh; bảng nguồn là nơi lật sách giáo khoa xem học sinh trích đúng chỗ không. Mô tả dựa trên ứng dụng đang có trong thư mục app/ (Next.js, một khung web viết bằng JavaScript). Cả hai màn đã làm đúng như mô tả dưới đây, nối với mô hình đã dạy qua Ollama; spec chốt 1.0 theo kết quả chạy đầu tiên (SH-02 xác nhận 2026-12-13, chờ SH-01 duyệt). Khối lời dặn cố định (FR-11) đã có; còn một lỗi trong console trình duyệt chưa được điều tra. Từ 2026-12-13 màn chat có chữ hiện dần, màn chào, avatar và giao diện riêng cho từng doanh nghiệp (D-14).</div>
 
 <h2>1. Danh sách màn hình (Screen inventory)</h2>
 <table>
@@ -44,9 +44,11 @@ flowchart LR
 <h3>Thành phần (Elements)</h3>
 <table>
   <tr><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th><th>Hiện trạng (Today)</th></tr>
-  <tr><td>Thanh đầu</td><td>Tên bảng, tên mô hình đang chạy trong Ollama, chấm xanh khi chưa có lỗi (chấm tắt, kèm chữ "lỗi gần nhất" khi câu hỏi vừa rồi bị lỗi), công tắc "So sánh với gốc" chỉ hiện khi cấu hình cho phép, nút "Chạy bộ thử nhanh"</td><td>Có</td></tr>
-  <tr><td>Ô hỏi và nút "Gửi"</td><td>Gõ tiếng Việt, bấm Gửi; nút khoá khi đang chờ trả lời (FR-10)</td><td>Có</td></tr>
-  <tr><td>Câu gợi ý (quick-question chips)</td><td>Ba câu lấy từ đề thi (không tính câu trò chuyện), bấm là gửi ngay</td><td>Có</td></tr>
+  <tr><td>Thanh đầu</td><td>Tên bảng, tên mô hình đang chạy trong Ollama, chấm xanh khi chưa có lỗi (chấm tắt, kèm chữ "lỗi gần nhất" khi câu hỏi vừa rồi bị lỗi), công tắc "So sánh với gốc" chỉ hiện khi cấu hình cho phép, nút phụ "Kiểm tra mô hình" (trước đây là "Chạy bộ thử nhanh"), logo và tên theo <code>brand.json</code> của doanh nghiệp, banner ngắn</td><td>Có</td></tr>
+  <tr><td>Màn chào, avatar, giao diện riêng</td><td>Màn chào có 3 mẹo ngắn và 6 câu mẫu; avatar và màu theo từng doanh nghiệp (Lục Bảo: logo viên ngọc, xanh ngọc, chữ tiêu đề có chân, huy hiệu nguồn hình thoi; TOMOSIA: logo chính thức, xanh lam #3BB4B8, lưới chấm, góc vuông); đã kiểm chế độ tối (D-14)</td><td>Có</td></tr>
+  <tr><td>Nút trên câu trả lời, ô tìm tài liệu</td><td>Nút chép và hỏi lại; ô tìm tài liệu và biểu tượng loại file ở cột Kho nguồn</td><td>Có</td></tr>
+  <tr><td>Ô hỏi và nút "Gửi"</td><td>Gõ tiếng Việt, bấm Gửi; khi đang trả lời nút Gửi đổi thành nút Dừng, bấm là hủy cả yêu cầu tới Ollama (FR-10)</td><td>Có</td></tr>
+  <tr><td>Câu gợi ý (quick-question chips)</td><td>Sáu câu mẫu trên màn chào, đặt riêng cho từng doanh nghiệp trong <code>brand.json</code>, chọn ngẫu nhiên theo loại câu từ đề thi, không lọc đúng sai, không có câu tiểu sử; bấm là gửi ngay</td><td>Có</td></tr>
   <tr><td>Câu trả lời kèm số nguồn</td><td>Số nhỏ trên chữ; rê chuột hiện bong bóng nguyên văn lấy từ kho, bấm để chọn thẻ ở cột phải. Máy chủ đối chiếu trích dẫn với kho đoạn (BRL-09), nguyên văn không do mô hình viết</td><td>Có</td></tr>
   <tr><td>Thời gian trả lời</td><td>Hiện số giây bên tên mô hình, trên mỗi câu trả lời</td><td>Có</td></tr>
   <tr><td>Khối lời dặn cố định (RULES + POLICY)</td><td>Máy chủ đặt khối này trước mọi câu hỏi rồi gửi nguyên văn cho Ollama (FR-11, BRL-02). Nội dung là bản mặc định SH-02 viết (D-10); nội dung chính thức còn chờ SH-01 xác nhận (Q-08)</td><td><span class="b b-green">Có (Built)</span></td></tr>
@@ -55,12 +57,15 @@ flowchart LR
 <h3>Trạng thái màn (Screen states)</h3>
 <table>
   <tr><th>Trạng thái (State)</th><th>Khi nào (When)</th><th>Hiển thị gì (Shows)</th></tr>
-  <tr><td>Trống (Empty)</td><td>Chưa có câu hỏi nào</td><td>"Chưa có câu hỏi. Bấm một gợi ý bên dưới hoặc tự gõ (tiếng Anh hoặc tiếng Việt)."</td></tr>
+  <tr><td>Trống (Empty)</td><td>Chưa có câu hỏi nào</td><td>Màn chào: 3 mẹo ngắn và 6 câu mẫu của doanh nghiệp, bấm một câu hoặc tự gõ</td></tr>
   <tr><td>Đang tải (Loading)</td><td>Đã gửi, chờ mô hình</td><td>"Đang trả lời… (CPU, có thể mất vài chục giây)"</td></tr>
+  <tr><td>Chờ (Waiting)</td><td>Đã gửi, chưa có chữ nào</td><td>Chấm gõ chữ nhấp nháy dưới tên mô hình</td></tr>
+  <tr><td>Đang hiện chữ (Streaming)</td><td>Mô hình đang trả lời, chữ đến dần (chữ đầu sau 0,24 đến 0,47 giây, đã đo)</td><td>Chữ hiện dần kèm con trỏ nhấp nháy; nút Dừng thay nút Gửi; nguồn chưa hiện vì chỉ kiểm khi chữ đã đủ</td></tr>
+  <tr><td>Đã dừng (Stopped)</td><td>Người dùng bấm Dừng khi chữ đang hiện</td><td>Giữ phần chữ đã có, bỏ con trỏ; yêu cầu tới Ollama bị hủy; có nút hỏi lại</td></tr>
   <tr><td>Có câu trả lời kèm nguồn (Answer with sources)</td><td>Có trích dẫn, mọi nguồn đều có trong kho</td><td>Câu trả lời với các số nguồn dạng huy hiệu đánh số; cột phải hiện từng thẻ nguồn với nhãn "Có trong kho" hoặc "Không có trong kho", và nhãn số liệu khớp hay không khớp đoạn nguồn</td></tr>
-  <tr><td>Không có căn cứ (Guarded)</td><td>Mô hình trích một nguồn không tồn tại; ứng dụng chặn (BRL-09)</td><td>Câu trả lời bị thay bằng "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này."; không có số nguồn</td></tr>
+  <tr><td>Không có căn cứ (Guarded)</td><td>Mô hình trích một nguồn không tồn tại; ứng dụng chặn (BRL-09)</td><td>Sau khi chữ hiện đủ và đã kiểm nguồn, câu trả lời bị thay bằng "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này."; không có số nguồn</td></tr>
   <tr><td>Không có thông tin (No information)</td><td>Câu trả lời không có trích dẫn</td><td>Cột phải ghi "Câu trả lời này không có trích dẫn vì ngoài phạm vi kho" nếu là câu từ chối; nếu không, ghi mô hình không đưa trích dẫn nào nên coi là chưa kiểm chứng được</td></tr>
-  <tr><td>Lỗi (Error)</td><td>Ollama không trả lời hoặc máy chủ báo lỗi</td><td>Thông báo lỗi màu đỏ dưới câu hỏi; chấm ở thanh đầu tắt kèm chữ "lỗi gần nhất". Chưa có nút "Thử lại"; người dùng gõ lại</td></tr>
+  <tr><td>Lỗi (Error)</td><td>Ollama không trả lời hoặc máy chủ báo lỗi</td><td>Thông báo lỗi màu đỏ dưới câu hỏi; chấm ở thanh đầu tắt kèm chữ "lỗi gần nhất". Có nút "Thử lại"</td></tr>
 </table>
 
 <h2>4. W-02 Bảng chi tiết nguồn (Source detail panel · desktop)</h2>
@@ -108,6 +113,7 @@ flowchart LR
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>0.4</td><td>2026-12-12</td><td>Viết lại theo ứng dụng thật: W-01, W-02, trạng thái, phần chưa làm (FR-11)</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

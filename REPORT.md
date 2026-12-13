@@ -46,3 +46,36 @@ Thay 32 tài liệu và các tệp câu hỏi–đáp trong `customers/<tên>/ra
 - Chưa thử MoE và BitNet-1.58 (chỉ ghi chú nghiên cứu ở `.docs/09`); chưa có số đo cho mô hình 2–3 MB.
 - Tốc độ đo trên CPU Intel i5 8 GB, không phải máy chủ.
 - Kết quả không có ngưỡng đạt (D-09): các con số ở trên là số đo, không phải đạt hay trượt.
+
+---
+
+# Phụ lục: lần chạy thứ hai, doanh nghiệp TOMOSIA VIETNAM (2026-12-13)
+
+**Mục đích:** chứng minh quy trình **làm lại được cho doanh nghiệp khác**. Cùng mã, cùng công thức; chỉ thêm `company.json` và `brand.json` cho doanh nghiệp mới. Dữ liệu Lục Bảo dựng lại **giống hệt từng byte** sau khi tổng quát hóa mã.
+
+**Dữ liệu:** 44 tài liệu giả lập, trong đó 8 tài liệu dựa trên thông tin **công khai** của chính trang tomosia.com (lịch sử, dịch vụ, chứng nhận, mô hình hợp tác; phần bịa thêm nằm riêng trong mục "Bổ sung giả lập") và 36 quy chế nội bộ bịa cho khách Nhật. Mọi tài liệu có dòng ghi rõ là giả lập hoặc tổng hợp công khai. Tên lãnh đạo công khai chỉ xuất hiện như người giữ chức vụ. Kết quả: 258 đoạn (văn bản 235, PDF 2, bảng 14, cơ sở dữ liệu 7), **1.540 câu dạy, 466 câu thi**, không sự kiện nào bị loại.
+
+**Dạy:** cùng công thức (LoRA, Qwen3-0.6B-Base, 24 vòng), **1.827 giây (khoảng 30,5 phút)** trên card T4 miễn phí, file LoRA riêng 173 MB. Hai doanh nghiệp **không trộn** mô hình.
+
+| Lượt thi (GPU, chưa nén) | Đúng /366 câu về công ty | Từ chối đúng /44 | Trò chuyện ổn /56 |
+|---|---|---|---|
+| Chưa dạy | 23 | 0 | 52 |
+| 8 vòng | 288 | 19 | 50 |
+| 16 vòng | 305 | 13 | 51 |
+| **24 vòng** | **321** (87,7%) | 10 | 45 |
+
+Mọi câu trả lời không phải từ chối đều bằng tiếng Việt (398/398; các câu từ chối không tính vào số này).
+
+**Nén** (tập con 117 câu, CPU laptop): FP16 1.198 MB, 12,6 từ/giây, đúng 83/94; Q8_0 639 MB, 21,0, 83/94; **Q4_K_M 397 MB, 29,9, 81/94**; Q2_K 296 MB, 32,1, **4/94 (hỏng lần nữa)**. Cùng quy luật như Lục Bảo. Lưu ý: tốc độ ở hai lần đo **không so trực tiếp được** (cùng laptop nhưng máy bận khác nhau và bộ câu hỏi khác nhau; FP16 ra 12,6 từ/giây ở lần này so với 10,6 ở lần trước).
+
+**So với Lục Bảo:** độ đúng gần như nhau (87,7% so với 86,3%). Từ chối đúng khá hơn (10/44 so với 4/32, vẫn yếu). Khả năng trò chuyện **giảm nhiều hơn** (52 xuống 45, so với 53 xuống 51).
+
+**Điểm yếu quan sát trên giao diện (5 câu thử):** đúng ISO 9001:2015 và 27001:2022; đúng phụ cấp ăn trưa thực tập sinh (680.000 đồng); từ chối đúng câu không có trong tài liệu (tiền thuê nhà). **Sai** câu "thành lập năm nào, trụ sở ở đâu": mô hình trộn năm 2017 (thành lập) với các sự kiện năm 2019 (chi nhánh Đà Nẵng, nhận đầu tư) và không nêu trụ sở. Mô hình nhỏ lẫn các mốc gần nhau trong cùng một đoạn, giống việc lẫn số giữa các dòng ở Lục Bảo.
+
+## Giao diện (cùng ngày)
+- **Chữ hiện dần (SSE):** chữ đầu tiên hiện sau 0,24 đến 0,47 giây thay vì chờ trọn 2 đến 3 giây; có nút Dừng hủy luôn việc sinh chữ ở Ollama; nguồn vẫn được kiểm sau khi câu hoàn chỉnh (nguồn bịa vẫn bị chặn).
+- **Dễ dùng và có nét riêng từng doanh nghiệp:** màn chào có câu mẫu, tìm tài liệu, icon theo loại tệp, Sao chép và Hỏi lại; mỗi doanh nghiệp một thương hiệu (logo, màu, kiểu chữ, hình khối): Lục Bảo (viên ngọc, nhãn nguồn hình thoi) và TOMOSIA (logo chính thức, lưới chấm, đường cong nụ cười).
+- **Tự chạy trên VPS** (số đo trên laptop Intel i5 8 GB, chỉ CPU): file Q4_K_M 397 MB, Ollama báo 894 MB RAM khi nạp, mỗi câu 1 đến 7 giây. Ước tính chưa thử trên VPS: tối thiểu 2 vCPU và 2 GB RAM, thoải mái 4 vCPU và 4 GB. **App chưa có đăng nhập**, phải đặt sau mật khẩu hoặc VPN trước khi mở ra ngoài.
+
+## Rủi ro mới
+- Tài liệu giả lập về một công ty có thật kèm tên lãnh đạo thật có thể bị nhầm là tài liệu thật. Đã giảm bằng dòng ghi chú trong mọi tài liệu và tách phần bịa; vẫn nên hỏi SH-01 trước khi chia sẻ ra ngoài nhóm.

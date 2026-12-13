@@ -12,21 +12,21 @@
 <div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là sổ ghi mọi yêu cầu của dự án và tình trạng của chúng, như bảng liệt kê các bài học trong lớp. Mô hình là học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là câu hỏi giữ riêng chưa từng gặp. Bản 1.0 chốt theo kết quả chạy đầu tiên (REPORT.md): mỗi nhóm có thêm kết quả đã làm, làm một phần hay chưa làm. SH-02 đã xác nhận 2026-12-13; yêu cầu vẫn ở mức "Đề xuất" vì các tài liệu gốc đang chờ SH-01 duyệt.</div>
 
 <h2>1. Sổ đăng ký yêu cầu (Requirements register)</h2>
-<p>Nơi duy nhất ghi trạng thái. Tiêu đề và nội dung xem ở tài liệu gốc (bấm vào mã). Chưa có yêu cầu thay đổi (CR) nào; thay đổi FR-01 và FR-15 ở bản 1.0 ghi ở D-12.</p>
+<p>Nơi duy nhất ghi trạng thái. Tiêu đề và nội dung xem ở tài liệu gốc (bấm vào mã). Chưa có yêu cầu thay đổi (CR) nào; thay đổi FR-01 và FR-15 ở bản 1.0 ghi ở D-12; thêm doanh nghiệp thứ hai, chữ hiện dần và giao diện riêng (bản 1.1) ghi ở D-13, D-14.</p>
 <table>
   <tr><th>Mã (IDs)</th><th>Tài liệu gốc</th><th>Trạng thái (Status)</th><th>Phiên bản (Version)</th><th>CR</th><th>Kết quả (Result)</th></tr>
   <tr><td>BR-01 → BR-09</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Đã làm: BR-01, BR-03, BR-04, BR-08. Làm một phần: BR-02, BR-05, BR-06, BR-07. Tuân thủ do thiết kế: BR-09</td></tr>
   <tr><td>BRL-01 → BRL-09</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Tuân thủ: BRL-01 → BRL-08 (BRL-03 mới dựa trên một cỡ mô hình). Làm một phần: BRL-09 (app chặn nguồn không tồn tại, chưa từ chối theo nghĩa)</td></tr>
   <tr><td>TR-01 → TR-02</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Chưa làm: TR-01, TR-02 (cần dữ liệu thật từ SH-01, Q-05)</td></tr>
-  <tr><td>FR-01 → FR-16</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: FR-02 → FR-11, FR-13, FR-14, FR-16. Làm một phần: FR-01 (thiếu bộ nạp JSONL, chuyển đợt sau, D-12), FR-12 (51/56). Chưa làm: FR-15 (MoE, chuyển đợt sau, D-12)</td></tr>
-  <tr><td>NFR-01 → NFR-06</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: NFR-01, NFR-02, NFR-04, NFR-05, NFR-06. Làm một phần: NFR-03 (chuỗi mới chạy một lần)</td></tr>
-  <tr><td>UC-01 → UC-05</td><td><a href="07-use-cases.html">07</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>07 v1.0</td><td>—</td><td>Đã làm: UC-01 (207/240), UC-04 (các bước trong README, chưa có kỹ sư khác chạy lại), UC-05. Làm một phần: UC-02 (51/56), UC-03 (app chặn nguồn bịa; mô hình từ chối đúng 4/32)</td></tr>
-  <tr><td>US-01 → US-08</td><td><a href="08-backlog-user-stories.html">08</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v1.0</td><td>—</td><td>Đã làm: US-01, US-04, US-05, US-06, US-07, US-08 (dưới dạng ghi chú). Làm một phần: US-02, US-03</td></tr>
+  <tr><td>FR-01 → FR-16</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: FR-02 → FR-11 (FR-10 có thêm chữ hiện dần, chữ đầu sau 0,24 đến 0,47 giây đã đo, D-14), FR-13, FR-14, FR-16. Làm một phần: FR-01 (thiếu bộ nạp JSONL, chuyển đợt sau, D-12), FR-12 (51/56). Chưa làm: FR-15 (MoE, chuyển đợt sau, D-12)</td></tr>
+  <tr><td>NFR-01 → NFR-06</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: NFR-01 → NFR-06 (NFR-03: chuỗi đã chạy hai lần, Lục Bảo và TOMOSIA, D-13)</td></tr>
+  <tr><td>UC-01 → UC-05</td><td><a href="07-use-cases.html">07</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>07 v1.0</td><td>—</td><td>Đã làm: UC-01 (207/240), UC-04 (đã làm hai lần: Lục Bảo và TOMOSIA VIETNAM, D-13; chưa có kỹ sư khác chạy lại), UC-05. Làm một phần: UC-02 (51/56), UC-03 (app chặn nguồn bịa; mô hình từ chối đúng 4/32)</td></tr>
+  <tr><td>US-01 → US-08</td><td><a href="08-backlog-user-stories.html">08</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v1.0</td><td>—</td><td>Đã làm: US-01, US-04, US-05 (chạy hai lần, D-13), US-06, US-07, US-08 (dưới dạng ghi chú). Làm một phần: US-02, US-03</td></tr>
   <tr><td>W-01 → W-02</td><td><a href="10-wireframes-screen-flow.html">10</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>10 v1.0</td><td>—</td><td>Đã làm: W-01, W-02</td></tr>
 </table>
 
 <h2>2. Ma trận truy vết (Requirements traceability matrix)</h2>
-<p>Mỗi nhu cầu nghiệp vụ (BR) nối tới yêu cầu phần mềm (FR/NFR), câu chuyện người dùng (US), tình huống sử dụng (UC) và màn hình (W). Kết quả của mỗi BR (Đ = đã làm, M = làm một phần, C = chưa làm, T = tuân thủ) ghi ở cột cuối; bằng chứng đo nằm ở REPORT.md. Kiểm thử tự động: pipeline 37, app 8.</p>
+<p>Mỗi nhu cầu nghiệp vụ (BR) nối tới yêu cầu phần mềm (FR/NFR), câu chuyện người dùng (US), tình huống sử dụng (UC) và màn hình (W). Kết quả của mỗi BR (Đ = đã làm, M = làm một phần, C = chưa làm, T = tuân thủ) ghi ở cột cuối; bằng chứng đo nằm ở REPORT.md. Kiểm thử tự động: pipeline 37, app 12.</p>
 <table>
   <tr><th>BR</th><th>FR / NFR</th><th>User story</th><th>Use case</th><th>Màn hình (Screen)</th><th>Kết quả BR (Result)</th></tr>
   <tr><td>BR-01</td><td>FR-05, FR-09, FR-10</td><td>US-01, US-04</td><td>UC-01</td><td>W-01</td><td>Đ</td></tr>
@@ -42,7 +42,7 @@
 <p>Yêu cầu bổ sung: FR-12 (mô hình vẫn trò chuyện bình thường, làm một phần: 51/56) nối US-02, UC-02, W-01.</p>
 
 <h2>3. Yêu cầu thay đổi (Change requests)</h2>
-<p>Chưa có yêu cầu thay đổi (CR) chính thức. Ở bản 1.0, FR-01 (bỏ phần JSONL) và FR-15 (MoE) được chuyển sang đợt sau theo D-12 (2026-12-13, SH-02, chờ SH-01 duyệt). Khi có CR, ghi trước / sau và mọi mã bị ảnh hưởng, kèm một quyết định ở <a href="12-decision-log.html">12</a>.</p>
+<p>Chưa có yêu cầu thay đổi (CR) chính thức. Ở bản 1.0, FR-01 (bỏ phần JSONL) và FR-15 (MoE) được chuyển sang đợt sau theo D-12 (2026-12-13, SH-02, chờ SH-01 duyệt). Khi có CR, ghi trước / sau và mọi mã bị ảnh hưởng, kèm một quyết định ở <a href="12-decision-log.html">12</a>. Bản 1.1 (2026-12-13): D-13 (doanh nghiệp thứ hai TOMOSIA, tác động UC-04, US-05, NFR-03, FR-01 → FR-08) và D-14 (chữ hiện dần và giao diện riêng, tác động FR-10, W-01); SH-02 xác nhận, chờ SH-01 duyệt.</p>
 
 </main>
 <script src="assets/docs.js"></script>

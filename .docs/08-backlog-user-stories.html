@@ -46,11 +46,11 @@ flowchart LR
 <p>Ưu tiên của mỗi story lấy theo ưu tiên của yêu cầu cha đã xếp ở <a href="05-brd.html">05</a> và <a href="06-srs.html">06</a>. Story Must thuộc đợt 1; story Should và Could để đợt sau, dù US-06, US-07, US-08 (và phần chính của US-02) đã được làm luôn trong lần chạy đầu vì ít tốn công. SH-01 chưa duyệt cách xếp này.</p>
 <table>
   <tr><th>Mã (ID)</th><th>Câu chuyện (User story)</th><th>Yêu cầu cha</th><th>Ưu tiên (Priority)</th><th>Đợt (Release)</th><th>Kết quả (Result)</th></tr>
-  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> 207/240 câu về công ty đúng sau 24 vòng (đã đo)</td></tr>
+  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> 207/240 câu về công ty đúng sau 24 vòng (đã đo); TOMOSIA 321/366; chữ hiện dần, chữ đầu sau 0,24 đến 0,47 giây (đã đo)</td></tr>
   <tr><td><span class="id">US-02</span></td><td>Là <b>nhân viên</b>, tôi muốn trò chuyện bình thường (chào, cảm ơn, hỏi "bạn là ai") để dùng tự nhiên.</td><td>BR-01; FR-12</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-amber">Làm một phần</span> 51/56 câu trò chuyện ổn (đã đo)</td></tr>
   <tr><td><span class="id">US-03</span></td><td>Là <b>nhân viên</b>, tôi muốn nhận "không có thông tin" thay vì câu trả lời bịa.</td><td>BR-07; BRL-09; FR-10</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-amber">Làm một phần</span> mô hình từ chối đúng 4/32 (đã đo); ứng dụng chặn nguồn không tồn tại</td></tr>
   <tr><td><span class="id">US-04</span></td><td>Là <b>lãnh đạo</b>, tôi muốn cắm mô hình vào một ứng dụng qua địa chỉ kiểu OpenAI để ứng dụng hỏi được kiến thức doanh nghiệp.</td><td>BR-01; FR-09</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy trong Ollama, ứng dụng gọi được</td></tr>
-  <tr><td><span class="id">US-05</span></td><td>Là <b>kỹ sư</b>, tôi muốn chạy lại quy trình trên dữ liệu mới để làm cho doanh nghiệp khác.</td><td>BR-03; FR-01 → FR-08; NFR-03</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy cả chuỗi một lần; chưa ai khác chạy lại</td></tr>
+  <tr><td><span class="id">US-05</span></td><td>Là <b>kỹ sư</b>, tôi muốn chạy lại quy trình trên dữ liệu mới để làm cho doanh nghiệp khác.</td><td>BR-03; FR-01 → FR-08; NFR-03</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy cả chuỗi hai lần (Lục Bảo, TOMOSIA VIETNAM; 30,5 phút dạy lần hai, đã đo); chưa kỹ sư khác chạy lại</td></tr>
   <tr><td><span class="id">US-06</span></td><td>Là <b>kỹ sư</b>, tôi muốn so sánh kích thước và tốc độ từng mức nén để chọn mức nhỏ nhất còn chạy được.</td><td>BR-02, BR-06; FR-08, FR-13</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> bảng đủ 4 mức nén (đã đo)</td></tr>
   <tr><td><span class="id">US-07</span></td><td>Là <b>lãnh đạo</b>, tôi muốn đọc một trang báo cáo để nắm kết quả mà không đọc chi tiết kỹ thuật.</td><td>BR-09; FR-14</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> REPORT.md một trang</td></tr>
   <tr><td><span class="id">US-08</span></td><td>Là <b>người học</b>, tôi muốn đọc MoE và BitNet-1.58 là gì để hiểu hai hướng chưa tự làm.</td><td>BR-05, BR-06; FR-15, FR-16</td><td><span class="b b-gray">Could</span></td><td>Đợt sau</td><td><span class="b b-green">Đã làm</span> dưới dạng ghi chú; chưa thử MoE hay BitNet-1.58</td></tr>
@@ -69,7 +69,7 @@ flowchart LR
   <span class="kw">Given</span> mô hình trích một nguồn không tồn tại
   <span class="kw">When</span>  câu trả lời hiện ra
   <span class="kw">Then</span>  số nguồn đó được đánh dấu "Không có trong kho"</pre>
-<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Chữ hiện dần (D-14): chữ đầu tiên sau 0,24 đến 0,47 giây thay vì chờ 2 đến 3 giây cả câu, nút Dừng hủy yêu cầu (đã đo). Với TOMOSIA: 321/366 đúng (87,7%); một câu về năm thành lập và trụ sở bị lẫn năm. Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
 <h3>US-02 · Trò chuyện bình thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Chào hỏi                                       <span class="kw">#</span> UC-02 luồng chính
   <span class="kw">Given</span> mô hình đang chạy
@@ -113,7 +113,7 @@ flowchart LR
   <span class="kw">Given</span> một câu đề thi trùng câu trong dữ liệu dạy
   <span class="kw">When</span>  kỹ sư chạy bước tách đề thi
   <span class="kw">Then</span>  câu đó bị loại khỏi dữ liệu dạy</pre>
-<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: chạy được cả chuỗi một lần (32 tài liệu → 176 đoạn → 1.024 cặp dạy, 328 câu thi không trùng dữ liệu dạy; dạy 1.273 giây). Kiểm thử đạt: pipeline 37, ứng dụng 8. Lần xây đầu loại 30/240 sự kiện vì số không khớp đoạn nguồn, đã sửa. Chưa ai khác chạy lại từ đầu; phần nạp JSONL chưa làm.</p>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã thấy: chạy được cả chuỗi một lần (32 tài liệu → 176 đoạn → 1.024 cặp dạy, 328 câu thi không trùng dữ liệu dạy; dạy 1.273 giây). Kiểm thử đạt: pipeline 37, ứng dụng 12. Lần xây đầu loại 30/240 sự kiện vì số không khớp đoạn nguồn, đã sửa. Lần hai cho TOMOSIA VIETNAM (D-13): 44 tài liệu → 258 đoạn → 1.540 cặp dạy, 466 câu thi; dạy 1.827 giây; khoảng một ngày viết dữ liệu và 30 phút dạy; cùng mã, file Lục Bảo không đổi (đã kiểm bằng mã băm). Chưa kỹ sư nào khác chạy lại; phần nạp JSONL chưa làm.</p>
 <h3>US-06 · So sánh mức nén</h3>
 <pre class="code"><span class="kw">Scenario:</span> Có bảng so sánh                                <span class="kw">#</span> UC-05 luồng chính
   <span class="kw">Given</span> đã xuất các mức FP16, Q8_0, Q4_K_M, Q2_K
@@ -177,6 +177,7 @@ flowchart LR
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại US-01 → US-08 theo nền tảng mới; chưa xếp ưu tiên và đợt</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

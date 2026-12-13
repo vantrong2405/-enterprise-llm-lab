@@ -12,7 +12,7 @@
 <div class="callout"><b>Tóm tắt dễ hiểu.</b> Hãy coi mô hình là một học sinh. Tài liệu doanh nghiệp là sách giáo khoa. Các cặp câu hỏi–đáp là bài tập. Đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp.  Trang này ghi ai đã nói gì để ra đề bài cho dự án, và những câu còn chưa có đáp án.</div>
 
 <h2>1. Kỹ thuật đã dùng (Techniques used)</h2>
-<p>Toàn bộ là trao đổi qua chat, một sơ đồ khối và buổi xem demo (EL-8); không có phỏng vấn hay khảo sát chính thức.</p>
+<p>Toàn bộ là trao đổi qua chat, một sơ đồ khối và buổi xem demo (EL-8) và một yêu cầu trong phiên làm việc (EL-9); không có phỏng vấn hay khảo sát chính thức.</p>
 <table>
   <tr><th>Mã (ID)</th><th>Kỹ thuật (Technique)</th><th>Nguồn / với ai (Source)</th><th>Ngày (Date)</th><th>Thu được gì (Outcome)</th></tr>
   <tr><td><span class="id">EL-1</span></td><td>Chat</td><td>SH-01 Tăng Quốc Minh</td><td>2026-12-10</td><td>Mục tiêu: nghiên cứu và học tường tận cách xây model LLM cho doanh nghiệp. Đầu ra: chỉ cần 1 model đã được training cho doanh nghiệp, không cần tốt nhất; cắm vào ứng dụng thì hỏi kiến thức doanh nghiệp nó tự trả lời. Giao đề tài cho SH-02; SH-04 đang tìm hiểu cùng chủ đề.</td></tr>
@@ -23,6 +23,7 @@
   <tr><td><span class="id">EL-6</span></td><td>Trao đổi với người viết tài liệu</td><td>SH-02</td><td>2026-12-10 đến 11</td><td>Câu trả lời phải đúng, không bịa, chứng minh được bằng nguồn (như NotebookLM). Lớp ứng dụng bên ngoài kiểm trích dẫn, từ chối câu ngoài phạm vi, áp dụng quy tắc; mô hình chỉ cần nhớ và trả lời tự nhiên bằng tiếng Việt.</td></tr>
   <tr><td><span class="id">EL-7</span></td><td>Quyết định trong phiên làm việc</td><td>SH-02</td><td>2026-12-11</td><td>Bỏ dữ liệu cũ vì không dùng được; dùng bộ dữ liệu doanh nghiệp tiếng Việt công khai; model nền Qwen3-0.6B; không đặt ngưỡng đạt cứng, chỉ báo số đo; chấp nhận lỗi và dữ liệu cũ của dữ liệu công khai vì đây là nghiên cứu.</td></tr>
   <tr><td><span class="id">EL-8</span></td><td>Xem demo</td><td>SH-02 (người dùng quyết định)</td><td>2026-12-13</td><td>Sau khi xem demo chạy, SH-02 nói: "đúng output tôi muốn". Spec chốt ở phiên bản 1.0 theo kết quả chạy đầu tiên (REPORT.md). SH-01 chưa xem lại, chờ SH-01 duyệt.</td></tr>
+  <tr><td><span class="id">EL-9</span></td><td>Yêu cầu trong phiên làm việc</td><td>SH-02</td><td>2026-12-13</td><td>"Tìm thông tin công khai về TOMOSIA VIETNAM, bịa bộ tài liệu, dạy thêm cho doanh nghiệp này; dùng tên thật giám đốc, dữ liệu công khai được dùng, thiếu thì bịa; làm UI dễ dùng, có chữ hiện dần, logo, nét riêng cho từng công ty." Kết quả: D-13, D-14.</td></tr>
 </table>
 
 <h2>2. Phát hiện chính (Key findings)</h2>
@@ -35,6 +36,7 @@
   <li>Đúng, không bịa, có nguồn; việc kiểm nguồn và từ chối do ứng dụng làm, không do model (EL-6). Thực tế: mô hình từ chối đúng chỉ 4/32 câu không có trong tài liệu và dạy thêm không cải thiện (11, 5, 4 sau 8, 16, 24 vòng); app chặn được nguồn không tồn tại (31/272 câu) nhưng không chặn được số bị lẫn giữa các dòng (đã đo).</li>
   <li>Dữ liệu cũ bị bỏ; dùng công ty giả tiếng Việt thay cho bộ công khai (CSConDa chưa được cấp quyền); không ngưỡng đạt cứng (EL-7).</li>
   <li>SH-02 xem demo và xác nhận đúng output mong muốn; spec 1.0 chờ SH-01 duyệt (EL-8).</li>
+  <li>SH-02 yêu cầu làm doanh nghiệp thứ hai, TOMOSIA VIETNAM, dùng thông tin công khai và tên thật của lãnh đạo (chỉ làm người ký duyệt), phần còn lại bịa và ghi rõ là giả lập; kèm giao diện dễ dùng, chữ hiện dần và nét riêng cho từng công ty (EL-9). Đã làm: 44 tài liệu, mô hình riêng đúng 321/366 câu về công ty (đã đo).</li>
 </ol>
 
 <h2>3. Câu hỏi mở (Open questions log)</h2>
@@ -76,6 +78,7 @@
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
   <tr><td>2.0</td><td>2026-12-11</td><td>Viết lại theo nền mới: SH-01..SH-05</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
+  <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Chờ duyệt (Pending)</span></td></tr>
 </table>
 
 </main>
