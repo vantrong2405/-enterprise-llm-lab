@@ -173,7 +173,6 @@ export function Console({ brand }: { brand: Brand }) {
                     {m.reveal === undefined && <div className="act">
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(shown(m.result!.raw)); setCopied(m.id); setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500); }}>{copied === m.id ? <><IconCheck /> Đã chép</> : <><IconCopy /> Sao chép</>}</button>
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
-                      {m.result.guarded && <span className="mute">Không tìm thấy tài liệu phù hợp để trả lời chắc chắn.</span>}
                     </div>}
                     {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
