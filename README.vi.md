@@ -1,0 +1,94 @@
+<div align="center">
+
+# LLM Enterprise R&D
+
+**Mô hình ngôn ngữ nhỏ học tài liệu của một công ty và trả lời từ những gì đã học, chạy ngay trên máy của bạn.**
+
+[English](README.md) · [Tiếng Việt](README.vi.md)
+
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
+![Mô hình gốc](https://img.shields.io/badge/mô_hình_gốc-Qwen3--0.6B-6f42c1)
+![Huấn luyện](https://img.shields.io/badge/huấn_luyện-LoRA-0e8a16)
+![Chạy bằng](https://img.shields.io/badge/chạy_bằng-Ollama-333)
+
+<img src="assets/demo-answer.gif" alt="Hỏi một câu và nhận câu trả lời kèm tài liệu nguồn" width="820">
+
+</div>
+
+## Giới thiệu
+
+Hầu hết công cụ "chat với tài liệu" tìm trong tài liệu mỗi lần có câu hỏi (RAG). Dự án này đi hướng khác: **huấn luyện một mô hình nhỏ một lần trên tài liệu của công ty, nén gọn, rồi chạy tại chỗ.** Không có chỉ mục tìm kiếm, không gọi API bên ngoài, dữ liệu không rời khỏi máy.
+
+- **Nhỏ**: Qwen3-0.6B-Base kèm lớp LoRA; bản nén (Q4_K_M) khoảng 400 MB, chạy được trên máy chủ 2 vCPU, không cần card đồ họa.
+- **Riêng tư**: mô hình chạy bằng Ollama trên máy hoặc VPS của bạn.
+- **Có kiểm chứng**: mỗi câu trả lời ghi nguồn tài liệu. Ứng dụng kiểm tra nguồn trước khi hiện chữ; câu không kiểm chứng được sẽ bị thay bằng "chưa tìm thấy căn cứ trong tài liệu công ty".
+- **Theo từng công ty**: mỗi thư mục `customers/<tên>/` chứa tài liệu, thương hiệu và hai file cấu hình nhỏ. Kèm sẵn hai công ty làm ví dụ.
+
+<div align="center">
+<img src="assets/demo-blocked.gif" alt="Câu hỏi ngoài tài liệu bị chặn thay vì trả lời bằng chữ bịa" width="820">
+</div>
+
+## Cách hoạt động
+
+```mermaid
+flowchart LR
+  A[Tài liệu công ty<br/>md · pdf · bảng · SQLite] --> B[pipeline<br/>làm sạch, cắt đoạn, tạo hỏi-đáp]
+  B --> C[Huấn luyện LoRA<br/>Qwen3-0.6B-Base]
+  C --> D[Xuất GGUF<br/>f16 · q8_0 · q4_k_m]
+  D --> E[Ollama]
+  E --> F[Ứng dụng chat<br/>kiểm tra nguồn trước khi hiện]
+```
+
+## Bắt đầu nhanh
+
+Cần: Python 3.11+, Node 20+, [Ollama](https://ollama.com).
+
+```bash
+# 1. Phía Python: tạo bộ học và bộ thi, chạy kiểm thử
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pipeline vn-build --customer customers/vn-softco
+.venv/bin/pytest -q
+
+# 2. Tạo mô hình trong Ollama từ file GGUF (mẫu: deploy/Modelfile.template)
+ollama create llm-rnd-vn-q4km -f Modelfile
+
+# 3. Chạy ứng dụng chat
+cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
+```
+
+LoRA và file GGUF nặng nên để ở `artifacts/` (git bỏ qua). Huấn luyện chạy trên GPU của Kaggle: xem `train/` và `tools/kaggle_push.sh`.
+
+## Cấu hình
+
+Ứng dụng chat (`app/.env.local`):
+
+| Biến | Công dụng |
+|---|---|
+| `DATA_DIR` | Thư mục công ty, ví dụ `../customers/vn-softco` |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | Nơi chạy mô hình và tên mô hình |
+| `BASIC_AUTH` | `user:password`; bật đăng nhập. Nên dùng sau HTTPS |
+| `NEXT_DIST_DIR` | Thư mục build, để chạy nhiều bản cạnh nhau |
+| `NEXT_OUTPUT=standalone` | Bản build gọn để triển khai |
+
+Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt dùng khi huấn luyện) và `brand.json` (logo, màu, câu hỏi mẫu).
+
+## Cấu trúc dự án
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `pipeline/` | Đọc tài liệu, làm sạch, cắt đoạn có nguồn, tạo bộ học và bộ thi, chấm điểm |
+| `train/` | Kịch bản huấn luyện LoRA (Unsloth) và xuất GGUF |
+| `app/` | Ứng dụng chat Next.js, giao diện riêng từng công ty ([app/README.md](app/README.md)) |
+| `customers/` | Tài liệu và thương hiệu của từng công ty |
+| `deploy/` | Cài lên VPS, HTTPS bằng Caddy, đăng nhập ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
+| `tools/` | Script đo tốc độ và so sánh các mức nén |
+| `tests/` | Kiểm thử pipeline |
+
+## Triển khai
+
+Có sẵn bộ cài đặt mô hình và ứng dụng lên một VPS nhỏ (khuyến nghị 4 GB RAM), có đăng nhập và HTTPS. Các bước và số đo thực tế: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+
+## Kết quả và hạn chế
+
+Độ chính xác, tốc độ và điểm yếu đã biết được tách ra khỏi trang này: xem [REPORT.md](REPORT.md). Tóm lại, mô hình 0,6B dạy được các sự thật của một công ty, nhưng vẫn có thể bịa khi câu hỏi nằm ngoài tài liệu, nên ứng dụng kiểm tra nguồn trước khi hiện chữ.
