@@ -1,0 +1,15 @@
+{
+  "id": "trongdn2405/tomosia-paraphrase-v1",
+  "title": "TOMOSIA paraphrase v1",
+  "code_file": "train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["trongdn2405/llm-rnd-tomosia-paraphrase-data-v1"],
+  "competition_sources": [],
+  "model_sources": [],
+  "kernel_sources": []
+}

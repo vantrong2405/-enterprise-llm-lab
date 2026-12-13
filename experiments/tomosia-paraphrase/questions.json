@@ -1,0 +1,114 @@
+{
+  "nghi-phep-nam-01": {
+    "train": ["Vào biên chế rồi thì mỗi năm có mấy bữa được nghỉ mà vẫn nhận lương?", "Ký chính thức xong, quota nghỉ có lương cả năm là bao nhiêu?", "lam chinh thuc mot nam duoc vang mat co luong may ngay?"],
+    "eval": "Sau khi len nhan vien chinh thuc, cong ty cho minh bao nhieu ngay vang mat co tra luong moi nam?"
+  },
+  "nghi-phep-nam-03": {
+    "train": ["Mình định vắng mặt thứ Hai với thứ Ba, gửi yêu cầu sớm cỡ nào và qua sếp nào?", "Xin off hai hôm liền thì lead ký hay quản lý ký, cần gửi đơn trước mấy hôm làm việc?", "Lấy ba bữa từ quỹ nghỉ năm thì báo trước bao lâu và ai chốt?"],
+    "eval": "Em dùng ngày nghỉ có lương để vắng hai hôm liên tục. Hạn báo và cấp ký là gì?"
+  },
+  "nghi-phep-nam-08": {
+    "train": ["Cuối tháng mười hai còn dư ngày nghỉ thì để dành qua năm mới được mấy hôm và xài tới khi nào?", "Ngày off còn tồn có rollover không, giới hạn bao nhiêu và hết hạn lúc nào?", "Phep con du chuyen nam moi duoc may ngay va het han ngay nao?"],
+    "eval": "Quỹ nghỉ hưởng lương còn thừa cuối năm giữ lại được bao nhiêu ngày và dùng chậm nhất tới mốc nào?"
+  },
+  "nghi-om-02": {
+    "train": ["Bị sốt ở nhà hai hôm thì có phải xin giấy bác sĩ không, một năm được vậy mấy đợt?", "Cảm cúm vắng một bữa có cần chứng từ y tế gì không và năm được mấy lần?", "Om nghi 2 ngay thi can giay bac si khong, mot nam duoc may dot?"],
+    "eval": "Mệt nên vắng mặt một hôm thì có thể báo miệng mà chưa nộp giấy y tế mấy lần trong năm?"
+  },
+  "nghi-om-06": {
+    "train": ["Năm nay đã vắng do bệnh bốn đợt, giờ sốt thêm hai hôm có cần giấy của viện không?", "Lần bệnh thứ năm chỉ off hai bữa thì phải xin chứng từ y tế gì?", "Da nghi benh bon dot, dot tiep theo o nha hai ngay co can giay gi?"],
+    "eval": "Đợt thứ năm trong năm phải nghỉ vì bệnh, dù chỉ vắng hai ngày, hồ sơ y tế cần gì?"
+  },
+  "lam-viec-tu-xa-01": {
+    "train": ["Đã pass probation thì một tuần được ngồi làm tại nhà nhiều nhất mấy bữa?", "đã ký chính thức thì lịch hybrid tối đa bao nhiêu buổi nguyên ngày ở nhà mỗi tuần?", "Da vao chinh thuc, moi tuan ngoi nha lam viec duoc may ngay?"],
+    "eval": "Da vao bien che, so ngay duoc online tu nha trong mot tuan la bao nhieu?"
+  },
+  "lam-viec-tu-xa-02": {
+    "train": ["Chưa qua probation thì được ngồi nhà xử lý việc mấy hôm một tuần?", "Mới vào thực tập, lịch hybrid một tuần cho mấy ngày ở nhà?", "Dang thu viec thi online o nha dc may ngay trong tuan?"],
+    "eval": "Em còn trong giai đoạn công ty đánh giá đầu vào, mỗi tuần có thể làm tại nhà mấy ngày?"
+  },
+  "lam-viec-tu-xa-03": {
+    "train": ["Cho mình đăng ký ngồi nhà vào ngày giữa tuần thay vì lên công ty được không?", "Thứ tư có thể ở nhà làm qua mạng hay cả team phải lên chỗ làm?", "Thu tu minh ngoi nha xu ly viec duoc khong?"],
+    "eval": "Thứ Tư em không đến công ty mà làm online thì có đúng lịch của nhóm dự án không?"
+  },
+  "phuc-loi-02": {
+    "train": ["Gói bảo hiểm khám chữa bệnh riêng bên mình có dùng được lúc chưa ký chính thức không?", "Khi nào thẻ sức khỏe tự nguyện của công ty bắt đầu dùng được, trong probation đã xài được chưa?", "Dang thu viec thi da xai duoc goi bao hiem suc khoe rieng cua cong ty chua?"],
+    "eval": "Chưa qua giai đoạn đánh giá đầu vào thì quyền lợi từ gói bảo hiểm y tế tư của công ty đã có hiệu lực chưa?"
+  },
+  "phuc-loi-04": {
+    "train": ["Nhân viên chính thức được công ty bù tiền cơm giữa ngày mỗi tháng nhiêu?", "Mình ký chính thức rồi, khoản tiền cơm tháng này theo chính sách là bao nhiêu?", "Nhan vien chinh thuc moi thang duoc bao nhieu tien com?"],
+    "eval": "Mỗi tháng người đã ký chính thức có bao nhiêu tiền cơm buổi giữa ca?"
+  },
+  "phuc-loi-05": {
+    "train": ["Mới vô làm kỳ internship thì công ty cấp bao nhiêu tiền cơm mỗi tháng?", "Đang thực tập, khoản hỗ trợ bữa giữa ngày một tháng được mấy đồng?", "Dang thuc tap thi moi thang cong ty bu bao nhieu tien com?"],
+    "eval": "Em là sinh viên đi thực hành ở công ty, tiền cơm giữa ngày tính theo tháng là bao nhiêu?"
+  },
+  "thu-viec-02": {
+    "train": ["Trong thời gian probation mình nhận mấy phần trăm gross đã deal khi ký chính thức?", "Hai bên chốt lương chính thức rồi, khi còn trong thời gian thử thì được trả tỷ lệ nào hiện tại?", "Chua pass thu viec thi nhan bao nhieu phan tram muc luong chinh thuc hien gio?"],
+    "eval": "Tỷ lệ tiền lương theo offer em được hưởng trước lúc trở thành nhân viên chính thức hiện là bao nhiêu?"
+  },
+  "thu-viec-07": {
+    "train": ["Thực tập xong được giữ lại làm nhân viên thì thử thêm bao ngày và lãnh mấy phần trăm lương?", "Từ intern lên full-time, probation diễn ra bao lâu với tỷ lệ lương nào?", "Di thuc tap xong len chinh thuc thi thu bao lau va huong may phan tram luong?"],
+    "eval": "Sau kỳ thực hành công ty tuyển em vào làm luôn, giai đoạn đánh giá kéo dài mấy ngày và được trả tỷ lệ lương nào?"
+  },
+  "lam-them-gio-03": {
+    "train": ["Lỡ tối qua cày thêm mà quên bấm đăng ký, được sửa bản chấm công trong mấy ngày?", "Chưa khai OT trên hệ thống thì còn bao lâu để điền bù?", "Quen khai OT roi, may ngay lam viec thi het han bo sung?"],
+    "eval": "Da o lai lam ngoai ca ma chua ghi nhan tren app cham cong, toi luc nao con nop bo sung duoc?"
+  },
+  "lam-them-gio-04": {
+    "train": ["Ở lại cày ngoài ca thì lương giờ nhân mấy cho ngày thường, thứ bảy chủ nhật và lễ?", "OT vào ngày trong tuần, weekend hay ngày nghỉ lễ có hệ số tiền công lần lượt ra sao?", "Luong gio ngoai ca ngay thuong cuoi tuan va ngay le nhan may phan tram?"],
+    "eval": "Cho mình ba tỷ lệ tiền công theo giờ khi làm ngoài ca vào ngày thường, cuối tuần và lễ."
+  },
+  "lam-them-gio-07": {
+    "train": ["Giờ bù lấy từ OT giữ được bao lâu, để hết thì tính tiền ra sao?", "Sau hôm cày thêm, quyền nghỉ đổi từ số giờ đó tới lúc nào hết hạn?", "Ngay nghi doi tu OT bao lau het han va qua han thi tra tiep the nao?"],
+    "eval": "Phần thời gian được nghỉ lại sau khi làm ngoài ca phải dùng trong hạn nào và hết hạn được thanh toán thế nào?"
+  },
+  "bao-mat-iso27001-02": {
+    "train": ["Mật mã tài khoản công ty bao lâu phải đặt lại một lần?", "IT bắt làm mới pass định kỳ sau bao nhiêu hôm?", "Pass dang nhap cong ty may ngay thi phai doi 1 lan?"],
+    "eval": "Thông tin bí mật dùng để đăng nhập tài khoản nội bộ có chu kỳ làm mới bao nhiêu ngày?"
+  },
+  "bao-mat-iso27001-08": {
+    "train": ["Bỏ quên máy công ty ngoài quán, mình phải báo bộ phận nào trong mấy tiếng?", "Nghi tài liệu bên mình bị lọt ra ngoài thì liên hệ ai và hạn báo bao nhiêu giờ?", "That lac may cong ty goi ai va trong may tieng?"],
+    "eval": "May lam viec bi that lac tren duong, moc bao tin va dau moi xu ly la gi?"
+  },
+  "on-call-su-co-04": {
+    "train": ["Pager vừa réo thì ca trực phải phản hồi nhận việc trong bao lâu rồi bắt tay vào làm lúc nào?", "Có alert hệ thống, SLA của người đang trực cho bước ack và bắt đầu xử lý là mấy phút?", "Co canh bao prod thi phai ack va bat dau sua trong bao nhieu phut?"],
+    "eval": "Hệ thống phát tín hiệu lỗi cho ca trực, giới hạn cho xác nhận đã nhận và bắt tay xử lý là bao lâu?"
+  },
+  "on-call-su-co-07": {
+    "train": ["Fix production xong thì nộp bản rút kinh nghiệm cho bên nào trong mấy ngày?", "Dập sự cố xong, báo cáo tổng kết lỗi cần gửi đâu và trước hạn nào?", "Xong incident thi gui bao cao rut kinh nghiem cho ai va trong may ngay lam viec?"],
+    "eval": "Sau khi hệ thống đã ổn trở lại, bản phân tích sau sự cố nộp cho đầu mối nào và hạn bao lâu?"
+  },
+  "tam-ung-02": {
+    "train": ["Đi Nhật làm dự án, xin công ty chuyển trước được tối đa mấy phần trăm tiền dự trù?", "Chuyến onsite bên Nhật có thể lấy trước bao nhiêu phần trăm ngân sách?", "Di onsite Nhat xin ung truoc bao nhieu phan tram ngan sach?"],
+    "eval": "Trước chuyến sang Nhật làm việc, công ty có thể đưa trước tối đa bao nhiêu phần trăm khoản dự kiến chi?"
+  },
+  "hoan-ung-chung-tu-02": {
+    "train": ["Từ Nhật về thì được mấy ngày làm việc để nộp giấy tờ chốt khoản đã lấy trước?", "Đi onsite Nhật xong, tính từ lúc quay lại Việt Nam thì hạn thanh toán khoản ứng là bao lâu?", "Ve Viet Nam sau chuyen di Nhat thi may ngay lam viec phai nop ho so tra khoan ung?"],
+    "eval": "Sau khi đặt chân về Việt Nam từ chuyến làm việc bên Nhật, hạn tất toán khoản công ty gửi trước là mấy ngày làm việc?"
+  },
+  "cong-tac-nhat-ban-07": {
+    "train": ["Đối tác Nhật lo luôn chỗ ngủ rồi thì công ty còn cho claim tiền gì?", "Nếu được khách sắp chỗ ở miễn phí bên Nhật, mình quyết toán được khoản nào?", "Khach Nhat sap cho ngu thi con duoc thanh toan tien gi?"],
+    "eval": "Bên đối tác ở Nhật đã đặt nơi lưu trú cho mình, các khoản chi nào công ty vẫn hoàn lại?"
+  },
+  "gioi-thieu-cong-ty-01": {
+    "train": ["TOMOSIA Việt Nam bắt đầu có mặt chính thức từ ngày nào?", "Mốc khai sinh của pháp nhân TOMOSIA tại Việt Nam là hôm nào?", "tomosia viet nam ra doi hom nao?"],
+    "eval": "Ngày đầu TOMOSIA ở Việt Nam ra đời là ngày tháng năm nào?"
+  },
+  "gioi-thieu-cong-ty-04": {
+    "train": ["Văn phòng đầu não của TOMOSIA ở địa chỉ nào?", "Muốn ghé văn phòng trung tâm của TOMOSIA tại Hà Nội thì tới đâu?", "Cho minh dia chi head office cua tomosia tai viet nam?"],
+    "eval": "Địa chỉ đầy đủ của địa điểm điều hành chính TOMOSIA Việt Nam nằm ở đâu?"
+  },
+  "gioi-thieu-cong-ty-05": {
+    "train": ["Team Đà Nẵng của TOMOSIA ngồi tòa nhà nào, địa chỉ gì?", "Ghé văn phòng miền Trung của TOMOSIA thì tới số nhà nào, tầng mấy?", "Van phong TOMOSIA o Da Nang nam o dau?"],
+    "eval": "Cho minh dia chi day du noi doi TOMOSIA Da Nang lam viec."
+  },
+  "nghi-viec-ban-giao-03": {
+    "train": ["Gửi đơn xin thôi làm xong thì có mấy ngày để soạn phương án chuyển việc cho người tiếp quản, nộp ai?", "Đã đặt lịch rời công ty, khi nào phải gửi kế hoạch handover và gửi cho ai?", "Nop don thoi viec roi thi bao lau phai gui ke hoach handover cho ai?"],
+    "eval": "Từ lúc nộp đơn chấm dứt công việc, thời hạn lập kế hoạch chuyển giao và người nhận là gì?"
+  },
+  "thuong-danh-gia-03": {
+    "train": ["Cuối năm nhân viên hạng A, B, C được cộng lần lượt mấy tháng lương cứng?", "Thưởng tổng kết tính theo rating A/B/C ra bao nhiêu tháng lương gốc?", "Xep hang A B C thi cuoi nam lan luot duoc may thang luong co ban?"],
+    "eval": "Ba nhóm đánh giá A, B và C nhận thêm bao nhiêu tháng lương cơ bản khi tổng kết năm?"
+  }
+}
