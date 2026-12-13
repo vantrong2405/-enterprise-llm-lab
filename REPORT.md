@@ -43,7 +43,7 @@ Thay 32 tài liệu và các tệp câu hỏi–đáp trong `customers/<tên>/ra
 ## Giới hạn của kết quả này
 - Một lần chạy, một hạt giống ngẫu nhiên, chưa lặp lại. Đề thi **diễn đạt khác** nhưng hỏi **cùng thông tin** đã dạy; chưa thử thông tin hoàn toàn mới.
 - Dữ liệu là công ty giả do Claude viết, không phải dữ liệu doanh nghiệp thật (chờ SH-01, Q-05).
-- Chưa thử MoE và BitNet-1.58 (chỉ ghi chú nghiên cứu ở `.docs/09`); chưa có số đo cho mô hình 2–3 MB.
+- Chưa thử MoE và BitNet-1.58 (chỉ ghi chú nghiên cứu ở `documents/09`); chưa có số đo cho mô hình 2–3 MB.
 - Tốc độ đo trên CPU Intel i5 8 GB, không phải máy chủ.
 - Kết quả không có ngưỡng đạt (D-09): các con số ở trên là số đo, không phải đạt hay trượt.
 

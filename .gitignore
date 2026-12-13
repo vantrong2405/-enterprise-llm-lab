@@ -9,3 +9,7 @@ customers/*/build/
 !.env.example
 .playwright-mcp/
 artifacts/
+
+# local working copies (tooling reads .docs; the docs live in documents/)
+.docs
+.claude/
