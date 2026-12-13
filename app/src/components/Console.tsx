@@ -56,6 +56,7 @@ export function Console({ brand }: { brand: Brand }) {
   const quick = useQuery({ queryKey: ["quickset"], queryFn: async (): Promise<{ cases: QuickCase[]; compare: boolean; model: string; system?: string }> => (await fetch("/api/quickset")).json() });
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [sel, setSel] = useState<number | null>(null);
+  const [sheet, setSheet] = useState(false); // phone only: sources open as a panel over the chat
   const [open, setOpen] = useState<Open | null>(null);
   const [compare, setCompare] = useState(false);
   const [input, setInput] = useState("");
@@ -171,6 +172,7 @@ export function Console({ brand }: { brand: Brand }) {
                     {m.reveal === undefined && <div className="act">
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(shown(m.result!.raw)); setCopied(m.id); setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500); }}>{copied === m.id ? <><IconCheck /> Đã chép</> : <><IconCopy /> Sao chép</>}</button>
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
+                      {m.result.cites.length > 0 && <button type="button" className="onlyphone" onClick={() => { setSel(m.id); setSheet(true); }}><IconBook /> Xem tài liệu</button>}
                     </div>}
                     {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
@@ -181,7 +183,8 @@ export function Console({ brand }: { brand: Brand }) {
           ))}
         </section>
 
-        <aside className="right">
+        <aside className={`right ${sheet ? "sheet" : ""}`}>
+          <button className="sheetx btn" type="button" onClick={() => { setSheet(false); setOpen(null); }}>Đóng</button>
           {!viewing && (
             <div className="pane">
               <h2>Nguồn của câu trả lời</h2>
@@ -219,6 +222,7 @@ export function Console({ brand }: { brand: Brand }) {
 
   function pickCite(m: Msg, c: CiteInfo) {
     setSel(m.id);
+    setSheet(true);
     requestAnimationFrame(() => { const el = document.getElementById(`card-${c.n}`); el?.scrollIntoView({ block: "nearest", behavior: "smooth" }); el?.classList.remove("flash"); void el?.offsetWidth; el?.classList.add("flash"); });
   }
 }
