@@ -28,6 +28,8 @@ exam="$run/training-data/exam.jsonl"
 .venv/bin/python "$experiment" score "$exam" "$run/kaggle/eval_rows_e24.json" --group original
 ```
 
+Dùng `--group regression` ở cả lệnh `ollama` và `score` để kiểm tra thêm 117 câu gốc đã dùng khi so sánh các mức nén. Mỗi lượt ghi ra tên tệp riêng, chẳng hạn `baseline-q4-regression.json` và `candidate-q4-regression.json`.
+
 `policy` dùng bộ chấm số liệu hoặc từ khóa của dự án. `expected_citation` kiểm tra tập mã trích dẫn trùng với đáp án mẫu. `both` yêu cầu đạt cả hai. Đọc câu trả lời thực tế ở những ca bị lệch, nhất là khi hai chính sách dùng các con số gần nhau.
 
 Bản Q4_K_M hiện tại đạt `policy` 5/28, `expected_citation` 7/28, `both` 4/28 và từ chối đúng 1/4 trên bộ thử mới. Bộ thử này chủ động chọn cách diễn đạt khó, nên kết quả chỉ dùng để so sánh hai model trên cùng các trường hợp.

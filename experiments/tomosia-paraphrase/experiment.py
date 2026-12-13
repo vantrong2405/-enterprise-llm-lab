@@ -16,6 +16,7 @@ from pipeline.vn_company import prompt_for  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 BUILD = ROOT / "customers/tomosia-vn/build"
+BASELINE_SAMPLE = BUILD.parent / "results/compare/rows_q4_k_m.json"
 NEW_CASE = "paraphrase-"
 OUT_OF_SCOPE = [
     "Tiền cọc phòng trọ khi mới đi làm có được ứng từ công ty không?",
@@ -96,12 +97,22 @@ def ask_ollama(url, model, prompt):
         return json.load(response)["response"].strip()
 
 
-def run_ollama(exam, model, url, output):
-    cases = [row for row in read_jsonl(exam) if row["qa_id"].startswith(NEW_CASE)]
+def select_cases(exam, group):
+    rows = read_jsonl(exam)
+    if group == "regression":
+        sample = json.loads(BASELINE_SAMPLE.read_text(encoding="utf-8"))
+        original = {row["qa_id"]: row for row in rows}
+        cases = [original[row["qa_id"]] for row in sample]
+    else:
+        cases = [row for row in rows if row["qa_id"].startswith(NEW_CASE) == (group == "new")]
     if not cases:
-        raise ValueError("No paraphrase cases found in this exam.")
+        raise ValueError(f"No cases for group {group!r}.")
+    return cases
+
+
+def run_ollama(exam, model, url, output, group):
     rows = []
-    for case in cases:
+    for case in select_cases(exam, group):
         start = time.monotonic()
         answer = ask_ollama(url, model, case["prompt"])
         rows.append({"qa_id": case["qa_id"], "got": answer, "seconds": round(time.monotonic() - start, 2)})
@@ -117,9 +128,7 @@ def matched_sources(gold, answer):
 
 
 def score(exam, results, group):
-    cases = [row for row in read_jsonl(exam) if row["qa_id"].startswith(NEW_CASE) == (group == "new")]
-    if not cases:
-        raise ValueError(f"No cases for group {group!r}.")
+    cases = select_cases(exam, group)
     answers = {row["qa_id"]: row["got"] for row in json.loads(results.read_text(encoding="utf-8"))}
     counts = {"policy": [0, 0], "expected_citation": [0, 0], "both": [0, 0], "refusal": [0, 0], "chat": [0, 0]}
     for case in cases:
@@ -148,15 +157,16 @@ def main():
     infer_cmd.add_argument("model")
     infer_cmd.add_argument("output", type=Path)
     infer_cmd.add_argument("--url", default="http://127.0.0.1:11434")
+    infer_cmd.add_argument("--group", choices=["new", "regression", "original"], default="new")
     score_cmd = commands.add_parser("score")
     score_cmd.add_argument("exam", type=Path)
     score_cmd.add_argument("results", type=Path)
-    score_cmd.add_argument("--group", choices=["new", "original"], default="new")
+    score_cmd.add_argument("--group", choices=["new", "regression", "original"], default="new")
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.output)
     elif args.command == "ollama":
-        run_ollama(args.exam, args.model, args.url, args.output)
+        run_ollama(args.exam, args.model, args.url, args.output, args.group)
     else:
         score(args.exam, args.results, args.group)
 
