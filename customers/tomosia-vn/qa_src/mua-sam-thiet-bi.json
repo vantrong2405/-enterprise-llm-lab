@@ -1,0 +1,132 @@
+{
+ "doc_id": "mua-sam-thiet-bi",
+ "facts": [
+  {
+   "fact": "mua-sam-thiet-bi-01",
+   "anchor": "Hành chính – IT là đầu mối duy nhất",
+   "answer": "Hành chính – IT là đầu mối duy nhất mua sắm thiết bị; nhân viên không tự mua rồi xin hoàn tiền trừ khi được Hành chính – IT đồng ý trước bằng văn bản.",
+   "train_q": [
+    "Bộ phận nào phụ trách mua sắm thiết bị?",
+    "tui tự mua con chuột rồi xin hoàn tiền được ko?",
+    "Ai là đầu mối mua sắm laptop, màn hình và phụ kiện?",
+    "Mua thiết bị phải qua phòng nào"
+   ],
+   "exam_q": "Ai là đầu mối mua thiết bị làm việc và nhân viên tự mua rồi xin hoàn tiền được khi nào?",
+   "kind": "approver"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-02",
+   "anchor": "cấp Junior được laptop đến 21.300.000",
+   "answer": "Cấp Junior được mua laptop đến 21.300.000 đồng và màn hình đến 3.400.000 đồng.",
+   "train_q": [
+    "Junior được mua laptop và màn hình tối đa bao nhiêu?",
+    "em level Junior, ngân sách laptop với màn hình là bao nhiêu vậy?",
+    "Hạn mức thiết bị của cấp Junior",
+    "Junior laptop màn hình tối đa"
+   ],
+   "exam_q": "Một nhân viên cấp Junior được mua laptop và màn hình tối đa là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-03",
+   "anchor": "cấp Senior được laptop đến 33.200.000",
+   "answer": "Cấp Senior được mua laptop đến 33.200.000 đồng và màn hình đến 6.100.000 đồng.",
+   "train_q": [
+    "Senior được mua laptop tối đa bao nhiêu tiền?",
+    "anh Senior muốn đổi màn hình thì trần là bao nhiêu?",
+    "Hạn mức laptop và màn hình cho cấp Senior",
+    "Senior hạn mức thiết bị"
+   ],
+   "exam_q": "Cấp Senior được mua laptop và màn hình tối đa lần lượt là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-04",
+   "anchor": "Thực tập sinh không được cấp màn hình",
+   "answer": "Thực tập sinh không được cấp màn hình riêng.",
+   "train_q": [
+    "Thực tập sinh có được cấp màn hình không?",
+    "em intern có được xin màn hình rời ko?",
+    "Quy định cấp màn hình cho Thực tập sinh",
+    "Intern màn hình riêng"
+   ],
+   "exam_q": "Thực tập sinh có được mua màn hình riêng theo quy định không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-05",
+   "anchor": "cần ít nhất 3 báo giá",
+   "answer": "Khoản mua từ 10.000.000 đồng trở lên cần ít nhất 3 báo giá.",
+   "train_q": [
+    "Mua thiết bị từ bao nhiêu tiền thì cần báo giá?",
+    "mua cái máy 12 triệu thì phải có mấy báo giá?",
+    "Khoản mua thiết bị từ 10.000.000 đồng cần mấy báo giá?",
+    "Số báo giá tối thiểu khi mua thiết bị"
+   ],
+   "exam_q": "Từ mức nào thì đề nghị mua thiết bị phải kèm ít nhất 3 báo giá?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-06",
+   "anchor": "giao thiết bị trong 12 ngày làm việc",
+   "answer": "Hành chính – IT giao thiết bị trong 12 ngày làm việc kể từ khi đề nghị mua được duyệt.",
+   "train_q": [
+    "Đề nghị mua thiết bị duyệt xong bao lâu thì được giao?",
+    "em xin mua máy mới, bao lâu thì nhận được vậy?",
+    "Thời hạn Hành chính – IT giao thiết bị sau khi duyệt",
+    "Giao thiết bị mất bao nhiêu ngày"
+   ],
+   "exam_q": "Sau khi đề nghị mua được duyệt, Hành chính – IT phải giao thiết bị trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-07",
+   "anchor": "tối đa 650.000 đồng một món",
+   "answer": "Phụ kiện như chuột, bàn phím, tai nghe được mua tối đa 650.000 đồng một món.",
+   "train_q": [
+    "Mua phụ kiện như chuột, bàn phím tối đa bao nhiêu một món?",
+    "tai nghe công ty cho mua tối đa bao nhiêu tiền?",
+    "Hạn mức mua phụ kiện làm việc",
+    "Phụ kiện tối đa mỗi món"
+   ],
+   "exam_q": "Mỗi món phụ kiện làm việc được mua với giá tối đa bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-08",
+   "anchor": "Giám đốc Tài chính duyệt",
+   "answer": "Muốn mua vượt hạn mức theo cấp bậc cần Quản lý bộ phận nêu lý do công việc bằng văn bản và được Giám đốc Tài chính duyệt.",
+   "train_q": [
+    "Mua laptop vượt hạn mức cấp bậc thì ai duyệt?",
+    "em cần máy mạnh hơn trần của cấp mình, làm sao xin được?",
+    "Điều kiện để mua thiết bị vượt hạn mức theo cấp bậc",
+    "Vượt hạn mức thiết bị cần ai duyệt"
+   ],
+   "exam_q": "Muốn mua thiết bị vượt hạn mức của cấp bậc thì cần giấy tờ gì và ai duyệt?",
+   "kind": "exception"
+  },
+  {
+   "fact": "mua-sam-thiet-bi-09",
+   "anchor": "chi phí tính vào ngân sách dự án",
+   "answer": "Với thiết bị đặc thù do khách hàng Nhật yêu cầu, chi phí tính vào ngân sách dự án, do Giám đốc Delivery duyệt và không bị giới hạn bởi bảng hạn mức.",
+   "train_q": [
+    "Khách hàng Nhật yêu cầu máy kiểm thử di động thì ai duyệt và tính vào đâu?",
+    "dự án cần mua thiết bị đặc thù theo yêu cầu khách Nhật thì có bị trần cấp bậc không?",
+    "Mua thiết bị đặc thù cho dự án khách hàng Nhật",
+    "Thiết bị đặc thù ngân sách dự án"
+   ],
+   "exam_q": "Thiết bị đặc thù khách hàng Nhật yêu cầu cho dự án được tính vào đâu và ai duyệt?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có cho nhân viên mua trả góp thiết bị không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc mua thiết bị công ty theo hình thức trả góp."
+  },
+  {
+   "q": "Thiết bị cũ được thanh lý với giá bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về giá thanh lý thiết bị cũ."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "tai-san-laptop",
+ "facts": [
+  {
+   "fact": "tai-san-laptop-01",
+   "anchor": "Junior và Middle 42 tháng",
+   "answer": "Laptop của cấp Junior và Middle được thay thế theo chu kỳ 42 tháng.",
+   "train_q": [
+    "Chu kỳ thay laptop của Junior là bao lâu?",
+    "em Middle thì mấy tháng được đổi laptop mới?",
+    "Chu kỳ thay thế laptop cho cấp Junior và Middle",
+    "Junior Middle đổi laptop mấy tháng"
+   ],
+   "exam_q": "Cấp Junior và Middle được thay laptop sau mỗi bao nhiêu tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-02",
+   "anchor": "Senior, Lead và Quản lý 36 tháng",
+   "answer": "Laptop của cấp Senior, Lead và Quản lý được thay thế theo chu kỳ 36 tháng.",
+   "train_q": [
+    "Senior bao lâu được thay laptop?",
+    "Lead với Quản lý đổi laptop mấy tháng một lần vậy?",
+    "Chu kỳ thay thế laptop cấp Senior, Lead và Quản lý",
+    "Chu kỳ laptop cấp cao"
+   ],
+   "exam_q": "Các cấp Senior, Lead và Quản lý được thay laptop sau bao nhiêu tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-03",
+   "anchor": "Thực tập sinh và Fresher 48 tháng",
+   "answer": "Laptop của Thực tập sinh và Fresher được thay thế theo chu kỳ 48 tháng.",
+   "train_q": [
+    "Chu kỳ thay laptop của Fresher là bao nhiêu tháng?",
+    "em intern bao lâu thì được đổi laptop?",
+    "Chu kỳ thay thế laptop của Thực tập sinh và Fresher",
+    "Fresher đổi laptop mấy tháng"
+   ],
+   "exam_q": "Thực tập sinh và Fresher được thay laptop sau mỗi bao nhiêu tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-04",
+   "anchor": "Trước đây chu kỳ thay thế laptop là 48 tháng",
+   "answer": "Từ 01/10/2026 chu kỳ thay laptop là 48, 42 hoặc 36 tháng tùy cấp bậc; chu kỳ cũ 48 tháng cho mọi cấp bậc không còn áp dụng.",
+   "train_q": [
+    "Chu kỳ thay laptop 48 tháng cho tất cả còn áp dụng không?",
+    "trước đây ai cũng 48 tháng mới đổi máy, giờ khác à?",
+    "Quy định chu kỳ thay laptop thay đổi thế nào từ 01/10/2026?",
+    "Chu kỳ laptop cũ và mới"
+   ],
+   "exam_q": "Từ 01/10/2026 chu kỳ thay laptop thay đổi ra sao so với mức cũ?",
+   "kind": "version"
+  },
+  {
+   "fact": "tai-san-laptop-05",
+   "anchor": "báo Hành chính – IT và Trưởng nhóm dự án",
+   "answer": "Khi mất máy phải báo Hành chính – IT và Trưởng nhóm dự án trong 24 giờ.",
+   "train_q": [
+    "Mất laptop phải báo trong bao lâu và cho ai?",
+    "tui làm mất laptop công ty, phải báo ai và trong bao lâu?",
+    "Thời hạn báo mất máy",
+    "Báo mất laptop trong mấy giờ"
+   ],
+   "exam_q": "Khi mất laptop, nhân viên phải báo cho ai và trong bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tai-san-laptop-06",
+   "anchor": "thì bồi thường 60% giá trị còn lại",
+   "answer": "Mất máy do lỗi của nhân viên thì bồi thường 60% giá trị còn lại.",
+   "train_q": [
+    "Làm mất laptop do lỗi mình thì đền bao nhiêu?",
+    "em đánh rơi mất máy do bất cẩn, đền bao nhiêu phần trăm?",
+    "Mức bồi thường khi mất laptop do lỗi nhân viên",
+    "Bồi thường mất máy"
+   ],
+   "exam_q": "Mất laptop do lỗi của nhân viên phải bồi thường bao nhiêu phần trăm giá trị còn lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-07",
+   "anchor": "có biên bản của cơ quan công an",
+   "answer": "Nếu laptop bị trộm, có biên bản của cơ quan công an và đã báo trong 24 giờ thì mức bồi thường giảm còn 30% giá trị còn lại thay vì 60%.",
+   "train_q": [
+    "Bị trộm laptop có biên bản công an thì đền bao nhiêu?",
+    "máy bị trộm, em báo công ty trong 24 giờ và có biên bản, đền mấy phần trăm?",
+    "Mức bồi thường khi laptop bị trộm và đủ điều kiện",
+    "Mất máy do trộm đền thế nào"
+   ],
+   "exam_q": "Laptop bị trộm thì phải đủ những điều kiện nào để chỉ bồi thường 30% giá trị còn lại?",
+   "kind": "combined"
+  },
+  {
+   "fact": "tai-san-laptop-08",
+   "anchor": "rơi vỡ hoặc vào nước",
+   "answer": "Hư hỏng do rơi vỡ hoặc vào nước thì nhân viên đền tối đa 2.400.000 đồng mỗi lần.",
+   "train_q": [
+    "Làm rơi vỡ laptop thì đền tối đa bao nhiêu?",
+    "em làm đổ nước vào máy, phải đền bao nhiêu tiền?",
+    "Mức đền tối đa khi laptop hỏng do rơi vỡ hoặc vào nước",
+    "Đền laptop vào nước"
+   ],
+   "exam_q": "Laptop hỏng do rơi vỡ hoặc vào nước thì nhân viên đền tối đa bao nhiêu mỗi lần?",
+   "kind": "exception"
+  },
+  {
+   "fact": "tai-san-laptop-09",
+   "anchor": "Nhân viên trả laptop và phụ kiện",
+   "answer": "Nhân viên trả laptop và phụ kiện trong 3 ngày làm việc kể từ ngày làm việc cuối cùng.",
+   "train_q": [
+    "Nghỉ việc thì phải trả laptop trong bao lâu?",
+    "tui nghỉ rồi thì bao giờ phải nộp lại máy công ty?",
+    "Thời hạn trả laptop khi nghỉ việc",
+    "Trả máy khi nghỉ việc mấy ngày"
+   ],
+   "exam_q": "Khi nghỉ việc, nhân viên phải trả laptop và phụ kiện trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Khấu hao laptop mỗi năm bao nhiêu phần trăm để tính giá trị còn lại?",
+   "a": "Tài liệu hiện có của công ty không quy định về tỷ lệ khấu hao dùng để tính giá trị còn lại của laptop."
+  },
+  {
+   "q": "Có được mang laptop công ty đi du lịch nước ngoài không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc mang laptop công ty đi du lịch nước ngoài."
+  }
+ ]
+}

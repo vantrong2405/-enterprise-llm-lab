@@ -33,23 +33,31 @@ def _split(text):
 def load_md(doc, path):
     text = open(path, encoding="utf-8").read()
     sections, title, buf = [], "intro", []
+    headings = []
     for line in text.splitlines():
-        m = re.match(r"^#{1,6}\s+(.*)", line)
+        m = re.match(r"^(#{1,6})\s+(.*)", line)
         if m:
-            sections.append((title, "\n".join(buf)))
-            title, buf = m.group(1), [line]
+            sections.append((title, [name for _, name in headings], "\n".join(buf)))
+            level, title = len(m.group(1)), m.group(2)
+            while headings and headings[-1][0] >= level:
+                headings.pop()
+            headings.append((level, title))
+            buf = [line]
         else:
             buf.append(line)
-    sections.append((title, "\n".join(buf)))
+    sections.append((title, [name for _, name in headings], "\n".join(buf)))
     seen = {}
-    for title, body in sections:
+    for title, heading_path, body in sections:
         if not body.strip():
             continue
         s = cite.slug(title)
         seen[s] = seen.get(s, 0) + 1
         loc = s if seen[s] == 1 else f"{s}-{seen[s]}"  # duplicate headings stay distinct
         for part in _split(body):
-            yield _chunk(doc, "md", loc, part)
+            chunk = _chunk(doc, "md", loc, part)
+            if heading_path:
+                chunk["heading_path"] = heading_path
+            yield chunk
 
 
 def load_pdf(doc, path):

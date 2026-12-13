@@ -1,0 +1,119 @@
+{
+ "doc_id": "nghi-thai-san",
+ "facts": [
+  {
+   "fact": "nghi-thai-san-01",
+   "anchor": "được nghỉ thai sản 6 tháng",
+   "answer": "Nhân viên nữ sinh con được nghỉ thai sản 6 tháng và hưởng chế độ thai sản của bảo hiểm xã hội.",
+   "train_q": [
+    "Nhân viên nữ sinh con được nghỉ thai sản bao lâu?",
+    "Em sắp sinh, nghỉ thai sản mấy tháng ạ?",
+    "Thời gian nghỉ thai sản tiêu chuẩn ở Lục Bảo",
+    "nghỉ sinh được mấy tháng"
+   ],
+   "exam_q": "Một nhân viên nữ sinh một con thì được nghỉ thai sản trong bao nhiêu tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-thai-san-02",
+   "anchor": "nghỉ thêm 1 tháng cho mỗi con",
+   "answer": "Sinh đôi trở lên thì nhân viên nữ được nghỉ thêm 1 tháng cho mỗi con từ con thứ hai.",
+   "train_q": [
+    "Sinh đôi thì nghỉ thai sản có được thêm không?",
+    "vợ chồng tui sinh đôi, chị nhà được nghỉ thêm mấy tháng?",
+    "Quy định nghỉ thai sản khi sinh nhiều con",
+    "sinh đôi nghỉ thêm bao lâu"
+   ],
+   "exam_q": "Nhân viên nữ sinh đôi được cộng thêm bao nhiêu tháng nghỉ thai sản?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-thai-san-03",
+   "anchor": "ít nhất 75 ngày trước ngày dự sinh",
+   "answer": "Nhân viên nữ phải thông báo cho phòng Nhân sự ít nhất 75 ngày trước ngày dự sinh, kèm giấy xác nhận thai kỳ.",
+   "train_q": [
+    "Phải báo Nhân sự mang thai trước ngày dự sinh bao lâu?",
+    "Hạn thông báo nghỉ thai sản cho công ty là khi nào?",
+    "em dự sinh tháng sau, giờ báo nhân sự còn kịp không, cần báo trước mấy ngày?",
+    "báo nghỉ thai sản trước bao nhiêu ngày"
+   ],
+   "exam_q": "Cần thông báo nghỉ thai sản sớm tối thiểu bao nhiêu ngày so với ngày dự sinh?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-thai-san-04",
+   "anchor": "nghỉ 5 ngày làm việc nếu sinh thường",
+   "answer": "Nhân viên nam có vợ sinh thường được nghỉ 5 ngày làm việc.",
+   "train_q": [
+    "Vợ sinh thường thì chồng được nghỉ mấy ngày?",
+    "tui sắp làm bố, vợ sinh thường tui nghỉ được mấy ngày?",
+    "Ngày nghỉ của nhân viên nam khi vợ sinh con",
+    "nghỉ khi vợ sinh thường bao nhiêu ngày"
+   ],
+   "exam_q": "Vợ sinh thường thì nhân viên nam được nghỉ bao nhiêu ngày làm việc?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-thai-san-05",
+   "anchor": "sinh đôi mà phải phẫu thuật thì nghỉ 14",
+   "answer": "Vợ sinh đôi mà phải phẫu thuật thì nhân viên nam nghỉ 14 ngày làm việc.",
+   "train_q": [
+    "Vợ sinh đôi và phải mổ thì chồng nghỉ mấy ngày?",
+    "vợ tui sinh đôi bằng mổ, tui được nghỉ bao nhiêu ngày làm việc?",
+    "Nghỉ khi vợ sinh đôi mổ",
+    "sinh đôi mổ thì nghỉ mấy ngày"
+   ],
+   "exam_q": "Trường hợp vợ sinh đôi và phải phẫu thuật, nhân viên nam được nghỉ bao nhiêu ngày làm việc?",
+   "kind": "combined"
+  },
+  {
+   "fact": "nghi-thai-san-06",
+   "anchor": "phải dùng trong vòng 30 ngày kể từ",
+   "answer": "Các ngày nghỉ khi vợ sinh phải dùng trong vòng 30 ngày kể từ ngày vợ sinh và do Trưởng nhóm duyệt.",
+   "train_q": [
+    "Nghỉ khi vợ sinh phải dùng hết trong bao lâu?",
+    "Ai duyệt ngày nghỉ khi vợ sinh con?",
+    "vợ sinh rồi tui nghỉ muộn được không, hạn là khi nào?",
+    "hạn dùng ngày nghỉ vợ sinh"
+   ],
+   "exam_q": "Ngày nghỉ khi vợ sinh phải sử dụng trong thời hạn bao nhiêu ngày từ lúc vợ sinh?",
+   "kind": "approver"
+  },
+  {
+   "fact": "nghi-thai-san-07",
+   "anchor": "được công ty hỗ trợ một lần 3.500.000 đồng",
+   "answer": "Nhân viên có con mới sinh được công ty hỗ trợ một lần 3.500.000 đồng; mức cũ 2.000.000 đồng không còn áp dụng.",
+   "train_q": [
+    "Công ty hỗ trợ bao nhiêu tiền khi nhân viên có con mới sinh?",
+    "sinh con được công ty tặng bao nhiêu tiền vậy?",
+    "Mức hỗ trợ một lần khi có con hiện nay",
+    "tiền hỗ trợ sinh con bao nhiêu"
+   ],
+   "exam_q": "Hiện nay khoản hỗ trợ một lần khi nhân viên có con là bao nhiêu đồng?",
+   "kind": "version"
+  },
+  {
+   "fact": "nghi-thai-san-08",
+   "anchor": "đi làm muộn hoặc về sớm 60 phút",
+   "answer": "Nhân viên nữ đang nuôi con dưới 12 tháng tuổi được đi làm muộn hoặc về sớm 60 phút mỗi ngày mà vẫn hưởng nguyên lương.",
+   "train_q": [
+    "Đang nuôi con nhỏ thì có được về sớm không?",
+    "con em chưa đầy 1 tuổi, em được đi muộn về sớm bao lâu mỗi ngày?",
+    "Chế độ giờ làm cho mẹ nuôi con dưới 12 tháng",
+    "nuôi con nhỏ được giảm giờ làm mấy phút"
+   ],
+   "exam_q": "Mẹ nuôi con dưới 12 tháng tuổi được đi muộn hoặc về sớm bao nhiêu phút mỗi ngày?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ thai sản có được nối với phép năm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc nối nghỉ thai sản với phép năm."
+  },
+  {
+   "q": "Nhân viên nhận con nuôi thì có được nghỉ không và nghỉ mấy ngày?",
+   "a": "Tài liệu hiện có của công ty không quy định về nghỉ khi nhận con nuôi."
+  }
+ ]
+}

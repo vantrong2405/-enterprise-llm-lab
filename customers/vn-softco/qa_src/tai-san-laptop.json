@@ -1,0 +1,119 @@
+{
+ "doc_id": "tai-san-laptop",
+ "facts": [
+  {
+   "fact": "tai-san-laptop-01",
+   "anchor": "nhân viên ký biên bản bàn giao khi nhận máy",
+   "answer": "Nhân viên ký biên bản bàn giao khi nhận laptop từ Hành chính – IT.",
+   "train_q": [
+    "Khi nhận laptop công ty thì phải làm thủ tục gì?",
+    "Nhận máy từ Hành chính – IT cần ký giấy tờ nào?",
+    "tui mới nhận laptop thì phải ký gì không?",
+    "Bàn giao laptop"
+   ],
+   "exam_q": "Thủ tục nào nhân viên phải thực hiện ngay khi được cấp laptop?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-02",
+   "anchor": "Senior 36 tháng, Quản lý 30 tháng",
+   "answer": "Chu kỳ thay laptop của cấp Senior là 36 tháng và của cấp Quản lý là 30 tháng.",
+   "train_q": [
+    "Senior bao nhiêu tháng thì được đổi laptop mới?",
+    "Chu kỳ thay laptop của cấp Senior và Quản lý là bao lâu?",
+    "tui Senior, mấy tháng thì máy được thay mới?",
+    "Chu kỳ thay laptop Senior"
+   ],
+   "exam_q": "Sau bao nhiêu tháng một nhân viên cấp Senior được thay laptop?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-03",
+   "anchor": "mua lại máy cũ với giá 15% giá mua",
+   "answer": "Khi hết chu kỳ, nhân viên có thể mua lại máy cũ với giá 15% giá mua ban đầu.",
+   "train_q": [
+    "Hết chu kỳ thì mua lại laptop cũ giá bao nhiêu?",
+    "Nhân viên mua lại máy cũ sau khi đổi máy mới với mức giá nào?",
+    "laptop hết hạn đổi tui muốn mua lại thì tính giá sao?",
+    "Giá mua lại laptop cũ"
+   ],
+   "exam_q": "Giá mua lại laptop cũ khi hết chu kỳ bằng bao nhiêu phần trăm giá mua ban đầu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tai-san-laptop-04",
+   "anchor": "phải báo Hành chính – IT trong vòng 24 giờ",
+   "answer": "Hư hỏng hoặc mất máy phải báo Hành chính – IT trong vòng 24 giờ.",
+   "train_q": [
+    "Làm mất laptop thì phải báo trong bao lâu?",
+    "Laptop bị hỏng thì báo Hành chính – IT chậm nhất khi nào?",
+    "tui bị mất máy, báo trong mấy tiếng?",
+    "Hạn báo mất hoặc hỏng laptop"
+   ],
+   "exam_q": "Thời hạn báo cho Hành chính – IT khi laptop bị hư hoặc mất là bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tai-san-laptop-05",
+   "anchor": "mất do bị cướp hoặc trộm có biên bản của",
+   "answer": "Nhân viên không phải bồi thường khi laptop mất do bị cướp hoặc trộm có biên bản của công an; mất do bất cẩn thì bồi thường theo giá trị còn lại.",
+   "train_q": [
+    "Laptop bị trộm có biên bản công an thì có phải đền không?",
+    "Khi nào mất laptop thì nhân viên không phải bồi thường?",
+    "tui bị giật mất laptop, có biên bản rồi thì đền ko?",
+    "Bồi thường khi mất laptop"
+   ],
+   "exam_q": "Mất laptop vì bị trộm có biên bản công an thì nhân viên bồi thường thế nào, còn nếu do bất cẩn?",
+   "kind": "combined"
+  },
+  {
+   "fact": "tai-san-laptop-06",
+   "anchor": "trả máy và phụ kiện vào ngày làm việc cuối",
+   "answer": "Nhân viên nghỉ việc phải trả máy và phụ kiện vào ngày làm việc cuối cùng.",
+   "train_q": [
+    "Nghỉ việc thì trả laptop khi nào?",
+    "Hạn trả máy và phụ kiện khi thôi việc là lúc nào?",
+    "tui nghỉ việc, trả laptop ngày nào?",
+    "Trả laptop khi nghỉ việc"
+   ],
+   "exam_q": "Khi nghỉ việc, nhân viên phải bàn giao lại laptop chậm nhất vào ngày nào?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tai-san-laptop-07",
+   "anchor": "Chu kỳ thay laptop của cấp Junior trước đây là",
+   "answer": "Chu kỳ thay laptop của cấp Junior hiện là 42 tháng; mức 48 tháng trước đây không còn áp dụng.",
+   "train_q": [
+    "Junior 48 tháng mới đổi laptop có còn đúng không?",
+    "Chu kỳ đổi laptop của Junior bây giờ là bao nhiêu tháng?",
+    "hồi trước Junior 48 tháng đổi máy, giờ còn vậy không?",
+    "Chu kỳ laptop Junior cũ và mới"
+   ],
+   "exam_q": "Hiện tại cấp Junior được thay laptop sau bao nhiêu tháng so với quy định cũ?",
+   "kind": "version"
+  },
+  {
+   "fact": "tai-san-laptop-08",
+   "anchor": "do lỗi nhà sản xuất sẽ được thay sớm",
+   "answer": "Máy hỏng nặng trước hết chu kỳ do lỗi nhà sản xuất sẽ được thay sớm và không bị tính vào chu kỳ.",
+   "train_q": [
+    "Laptop hỏng nặng do lỗi hãng thì có được đổi sớm không?",
+    "Máy hỏng trước hết chu kỳ vì lỗi nhà sản xuất xử lý thế nào?",
+    "máy tui hư nặng do lỗi hãng, đổi mới được ko?",
+    "Thay sớm laptop lỗi nhà sản xuất"
+   ],
+   "exam_q": "Nếu laptop hỏng nặng sớm vì lỗi của nhà sản xuất thì công ty xử lý ra sao?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Laptop công ty có được bảo hiểm mất cắp không?",
+   "a": "Tài liệu hiện có của công ty không quy định về bảo hiểm mất cắp cho laptop công ty."
+  },
+  {
+   "q": "Nhân viên có được tự cài phần mềm cá nhân lên laptop công ty không?",
+   "a": "Tài liệu hiện có của công ty không quy định về cài phần mềm cá nhân lên laptop công ty."
+  }
+ ]
+}

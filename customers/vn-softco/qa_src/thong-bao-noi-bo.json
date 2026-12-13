@@ -1,0 +1,80 @@
+{
+ "doc_id": "thong-bao-noi-bo",
+ "facts": [
+  {
+   "fact": "thong-bao-noi-bo-01",
+   "anchor": "Phụ cấp trực on-call ngày thường tăng lên 380.000",
+   "answer": "Phụ cấp trực on-call ngày thường là 380.000 đồng mỗi ngày trực, áp dụng từ 01/12/2026 và thay thế mức phụ cấp trước đây.",
+   "train_q": [
+    "Phụ cấp trực on-call ngày thường hiện là bao nhiêu mỗi ngày?",
+    "tui trực on-call ngày thường giờ được bao nhiêu tiền một ngày?",
+    "Thông báo nội bộ mới nhất về phụ cấp on-call nêu mức bao nhiêu và áp dụng từ khi nào?",
+    "phụ cấp on-call ngày thường bao nhiêu"
+   ],
+   "exam_q": "Mức phụ cấp trực on-call ngày thường đang áp dụng từ 01/12/2026 là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thong-bao-noi-bo-02",
+   "anchor": "rút ngắn xuống còn 3 giờ làm việc",
+   "answer": "Thời gian phản hồi lần đầu cho ticket mức Cao là 3 giờ làm việc, áp dụng từ 21/11/2026 và thay thế mức trước đây.",
+   "train_q": [
+    "Ticket mức Cao phải được phản hồi lần đầu trong bao lâu hiện nay?",
+    "SLA ticket mức Cao đã đổi chưa, bây giờ mấy giờ?",
+    "Thông báo về SLA ticket mức Cao quy định thời gian phản hồi mới là gì?",
+    "ticket mức Cao trả lời trong mấy giờ"
+   ],
+   "exam_q": "Thời gian phản hồi lần đầu mới cho ticket mức Cao là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thong-bao-noi-bo-03",
+   "anchor": "từ Senior trở lên tăng lên 15.000.000 đồng",
+   "answer": "Thưởng giới thiệu thành công vị trí từ Senior trở lên là 15.000.000 đồng, áp dụng từ 01/12/2026 và thay thế mức thưởng trước đây.",
+   "train_q": [
+    "Giới thiệu thành công vị trí Senior trở lên được thưởng bao nhiêu hiện nay?",
+    "tui giới thiệu một bạn Senior thì thưởng mấy triệu?",
+    "Thông báo nội bộ về thưởng giới thiệu Senior nêu mức mới là bao nhiêu?",
+    "thưởng giới thiệu Senior bao nhiêu"
+   ],
+   "exam_q": "Mức thưởng giới thiệu mới cho vị trí từ Senior trở lên là bao nhiêu đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thong-bao-noi-bo-04",
+   "anchor": "Phí gửi xe máy tại trụ sở Hà Nội",
+   "answer": "Phí gửi xe máy tại trụ sở Hà Nội là 140.000 đồng mỗi tháng, áp dụng từ 20/12/2026, và phí gửi ô tô giữ nguyên.",
+   "train_q": [
+    "Phí gửi xe máy ở trụ sở Hà Nội sau điều chỉnh là bao nhiêu?",
+    "gửi xe máy ở văn phòng Hà Nội giờ tháng bao nhiêu và áp dụng từ ngày nào?",
+    "Thông báo nội bộ về phí gửi xe máy quy định mức mới như thế nào?",
+    "phí gửi xe máy tháng này bao nhiêu"
+   ],
+   "exam_q": "Phí gửi xe máy mới tại trụ sở Hà Nội áp dụng từ 20/12/2026 là bao nhiêu mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thong-bao-noi-bo-05",
+   "anchor": "Ngân sách team building tăng lên 450.000 đồng",
+   "answer": "Ngân sách team building là 450.000 đồng cho mỗi người mỗi quý, áp dụng từ 10/12/2026 và thay thế mức ngân sách trước đây.",
+   "train_q": [
+    "Ngân sách team building mỗi người mỗi quý hiện là bao nhiêu?",
+    "nhóm tui có 10 người thì mỗi người được bao nhiêu tiền team building một quý?",
+    "Thông báo nội bộ về ngân sách team building nêu mức mới là bao nhiêu và từ khi nào?",
+    "ngân sách team building mới bao nhiêu"
+   ],
+   "exam_q": "Mức ngân sách team building mới cho mỗi người mỗi quý là bao nhiêu?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Thưởng Tết năm 2026 (tháng lương thứ 13) của nhân viên là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức thưởng Tết năm 2026."
+  },
+  {
+   "q": "Giờ làm việc của văn phòng trong tuần lễ Tết Dương lịch 2027 thay đổi thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về giờ làm việc của văn phòng trong tuần lễ Tết Dương lịch 2027."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "doc_id": "gioi-thieu-cong-ty",
+ "facts": [
+  {
+   "fact": "gioi-thieu-cong-ty-01",
+   "anchor": "được thành lập ngày 15/07/2017",
+   "answer": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017.",
+   "train_q": [
+    "TOMOSIA VIETNAM thành lập vào ngày nào?",
+    "Công ty mình ra đời ngày bao nhiêu vậy?",
+    "Ngày thành lập TOMOSIA VIETNAM",
+    "Cho mình hỏi công ty TOMOSIA được thành lập từ khi nào?"
+   ],
+   "exam_q": "Ngày thành lập chính thức của công ty TOMOSIA VIET NAM là ngày nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-02",
+   "anchor": "Vốn điều lệ là 20 triệu yên",
+   "answer": "Vốn điều lệ của TOMOSIA VIET NAM là 20 triệu yên.",
+   "train_q": [
+    "Vốn điều lệ của TOMOSIA VIETNAM là bao nhiêu?",
+    "Công ty mình vốn điều lệ bao nhiêu yên vậy?",
+    "Vốn điều lệ công ty",
+    "Cho hỏi mức vốn điều lệ của TOMOSIA VIET NAM Co., Ltd. là bao nhiêu?"
+   ],
+   "exam_q": "TOMOSIA VIET NAM đăng ký vốn điều lệ bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-03",
+   "anchor": "120 nhân viên (tháng 10/2023), mục tiêu năm 2023",
+   "answer": "Tháng 10/2023 công ty có 120 nhân viên, trong khi mục tiêu cho năm 2023 là 150 người.",
+   "train_q": [
+    "Tháng 10/2023 TOMOSIA VIETNAM có bao nhiêu nhân viên và mục tiêu năm 2023 là bao nhiêu?",
+    "Công ty mình giờ có khoảng bao nhiêu người, target năm 2023 là gì?",
+    "Quy mô nhân sự công ty năm 2023",
+    "Số nhân viên hiện có so với mục tiêu nhân sự năm 2023 của TOMOSIA là thế nào?"
+   ],
+   "exam_q": "Nhân sự TOMOSIA VIETNAM tháng 10/2023 là bao nhiêu người và chỉ tiêu cuối năm 2023 ra sao?",
+   "kind": "combined"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-04",
+   "anchor": "tầng 2, tòa nhà Au Viet",
+   "answer": "Trụ sở chính của TOMOSIA VIETNAM ở tầng 2, tòa nhà Au Viet, số 1 đường Lê Đức Thọ, phường Từ Liêm, Hà Nội.",
+   "train_q": [
+    "Trụ sở chính của TOMOSIA VIETNAM ở đâu?",
+    "Văn phòng chính ở Hà Nội nằm ở tòa nhà nào vậy?",
+    "Địa chỉ trụ sở Hà Nội",
+    "Cho mình hỏi địa chỉ head office của công ty TOMOSIA tại Hà Nội?"
+   ],
+   "exam_q": "Trụ sở chính của công ty đặt ở địa chỉ nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-05",
+   "anchor": "tầng 5, tòa nhà Lighthouse",
+   "answer": "Chi nhánh Đà Nẵng của TOMOSIA VIETNAM đặt tại tầng 5, tòa nhà Lighthouse, số 1254 đường Xô Viết Nghệ Tĩnh, phường Hòa Cường.",
+   "train_q": [
+    "Chi nhánh Đà Nẵng của TOMOSIA VIETNAM nằm ở đâu?",
+    "Văn phòng Đà Nẵng ở tòa nhà nào thế?",
+    "Địa chỉ chi nhánh Đà Nẵng",
+    "Cho mình hỏi địa chỉ văn phòng chi nhánh của công ty tại Đà Nẵng?"
+   ],
+   "exam_q": "Chi nhánh của công ty ở Đà Nẵng có địa chỉ cụ thể là gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-06",
+   "anchor": "lấy \"không làm được\" làm gợi ý để tìm cách",
+   "answer": "Công ty có hai giá trị cốt lõi: lấy \"không làm được\" làm gợi ý để tìm cách làm được, và có tinh thần khởi nghiệp.",
+   "train_q": [
+    "Giá trị cốt lõi của TOMOSIA VIETNAM gồm những gì?",
+    "Công ty mình có mấy giá trị cốt lõi, là gì vậy?",
+    "Core value của công ty",
+    "Cho mình hỏi các giá trị cốt lõi mà TOMOSIA VIETNAM theo đuổi là gì?"
+   ],
+   "exam_q": "TOMOSIA VIETNAM đề cao những giá trị cốt lõi nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-07",
+   "anchor": "Giờ làm việc lõi hiện nay là 9:00-18:00",
+   "answer": "Giờ làm việc lõi hiện nay là 9:00-18:00, nghỉ trưa 12:00-13:00; giờ lõi cũ 9:30-17:30 không còn áp dụng.",
+   "train_q": [
+    "Giờ làm việc lõi của công ty hiện nay là mấy giờ?",
+    "Tui đi làm giờ nào mới đúng quy định, 9:30 hay 9:00?",
+    "Core hours công ty",
+    "Cho mình hỏi giờ làm việc lõi và giờ nghỉ trưa của TOMOSIA VIETNAM hiện hành?"
+   ],
+   "exam_q": "Giờ lõi của công ty hiện nay là khung nào, và khung giờ cũ còn dùng không?",
+   "kind": "version"
+  },
+  {
+   "fact": "gioi-thieu-cong-ty-08",
+   "anchor": "nên 9:00 ở Việt Nam là 11:00 giờ Nhật",
+   "answer": "Giờ Nhật nhanh hơn giờ Việt Nam 2 giờ, nên khi bắt đầu giờ lõi lúc 9:00 ở Việt Nam thì bên Nhật là 11:00.",
+   "train_q": [
+    "Giờ lõi bắt đầu lúc 9:00 ở Việt Nam thì bên Nhật là mấy giờ?",
+    "Chênh lệch giờ giữa Nhật và Việt Nam là mấy tiếng, 9h sáng mình thì bên khách mấy giờ?",
+    "Lệch múi giờ Nhật Việt",
+    "Cho mình hỏi khi công ty bắt đầu làm lúc 9:00 thì khách hàng Nhật đang ở mấy giờ?"
+   ],
+   "exam_q": "Nếu công ty vào giờ lõi lúc 9:00 thì giờ Nhật Bản lúc đó là mấy giờ?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty TOMOSIA VIETNAM có doanh thu bao nhiêu trong năm 2023?",
+   "a": "Tài liệu hiện có của công ty không quy định về doanh thu của công ty."
+  },
+  {
+   "q": "Chi nhánh Đà Nẵng hiện có bao nhiêu nhân viên?",
+   "a": "Tài liệu hiện có của công ty không quy định về số nhân viên của chi nhánh Đà Nẵng."
+  }
+ ]
+}

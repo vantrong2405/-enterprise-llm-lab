@@ -1,0 +1,119 @@
+{
+ "doc_id": "giao-tiep-khach-nhat",
+ "facts": [
+  {
+   "fact": "giao-tiep-khach-nhat-01",
+   "anchor": "trước 15:30 giờ Việt Nam, tức 17:30 giờ Nhật",
+   "answer": "Báo cáo tiến độ hằng ngày cho khách được gửi bằng tiếng Nhật trước 15:30 giờ Việt Nam, tức 17:30 giờ Nhật.",
+   "train_q": [
+    "Báo cáo tiến độ hằng ngày cho khách Nhật phải gửi trước mấy giờ?",
+    "mấy giờ là hạn gửi daily report cho khách",
+    "Hạn gửi báo cáo ngày cho khách hàng Nhật theo giờ Việt Nam là khi nào?",
+    "daily report gửi khách trước lúc nào vậy"
+   ],
+   "exam_q": "Báo cáo tiến độ hằng ngày gửi khách hàng Nhật có hạn chót lúc mấy giờ?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-02",
+   "anchor": "chậm nhất sau 1 giờ",
+   "answer": "Khi lịch làm việc thay đổi, phải báo khách ngay khi biết, chậm nhất sau 1 giờ.",
+   "train_q": [
+    "Lịch làm việc thay đổi thì báo khách Nhật chậm nhất khi nào?",
+    "đổi lịch họp xong tui phải báo khách trong bao lâu",
+    "Thời hạn tối đa để báo khách khi lịch thay đổi là gì?",
+    "thay đổi lịch thì báo khách trễ nhất mấy tiếng"
+   ],
+   "exam_q": "Theo quy tắc giao tiếp với khách Nhật, thay đổi lịch phải được báo trong tối đa bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-03",
+   "anchor": "trong 45 phút kể từ khi xác nhận",
+   "answer": "Sự cố ảnh hưởng đến tiến độ phải được báo cho khách trong 45 phút kể từ khi xác nhận.",
+   "train_q": [
+    "Có sự cố ảnh hưởng tiến độ thì báo khách Nhật trong bao lâu?",
+    "xác nhận sự cố rồi thì báo khách trễ nhất mấy phút",
+    "Hạn báo khách khi có sự cố làm chậm tiến độ là bao nhiêu phút?",
+    "sự cố ảnh hưởng tiến độ phải báo khách lúc nào"
+   ],
+   "exam_q": "Sau khi xác nhận một sự cố ảnh hưởng tiến độ, phải báo cho khách hàng Nhật trong bao nhiêu phút?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-04",
+   "anchor": "không tự gửi email đầu tiên cho khách mà",
+   "answer": "Thực tập sinh và Fresher không được tự gửi email đầu tiên cho khách mà phải được BrSE duyệt nội dung trước.",
+   "train_q": [
+    "Fresher có được tự gửi email đầu tiên cho khách Nhật không?",
+    "thực tập sinh gửi mail cho khách thì ai phải duyệt",
+    "Ai duyệt nội dung email đầu tiên của Thực tập sinh gửi khách?",
+    "em mới vào gửi mail đầu cho khách cần ai check"
+   ],
+   "exam_q": "Email đầu tiên của Thực tập sinh hoặc Fresher gửi khách hàng Nhật cần ai duyệt trước?",
+   "kind": "approver"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-05",
+   "anchor": "Email của khách phải được trả lời, hoặc ít",
+   "answer": "Email của khách phải được trả lời hoặc xác nhận đã nhận trong 2 giờ làm việc; mức cũ 4 giờ làm việc không còn áp dụng.",
+   "train_q": [
+    "Hạn trả lời email của khách Nhật hiện nay là bao lâu?",
+    "khách gửi mail thì phải rep trong mấy giờ",
+    "Quy định hiện hành về thời hạn trả lời email khách hàng là gì, khác mức cũ thế nào?",
+    "4 giờ trả lời email khách còn hiệu lực không"
+   ],
+   "exam_q": "Hiện nay phải trả lời email của khách hàng Nhật trong bao nhiêu giờ làm việc?",
+   "kind": "version"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-06",
+   "anchor": "email đến sau 16:00 giờ Việt Nam thì phải",
+   "answer": "Email đến sau 16:00 giờ Việt Nam thì phải trả lời trước 10:00 sáng hôm sau.",
+   "train_q": [
+    "Khách gửi email lúc 16:30 thì phải trả lời khi nào?",
+    "mail khách đến muộn sau 16h thì rep lúc nào",
+    "Ngoại lệ về hạn trả lời với email đến sau 16:00 là gì?",
+    "khách nhắn tối thì hôm sau mấy giờ phải trả lời"
+   ],
+   "exam_q": "Email khách hàng Nhật gửi đến sau 16:00 giờ Việt Nam phải được trả lời trước thời điểm nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-07",
+   "anchor": "Biên bản họp với khách viết bằng tiếng Nhật,",
+   "answer": "Biên bản họp với khách viết bằng tiếng Nhật và do BrSE soạn.",
+   "train_q": [
+    "Ai soạn biên bản họp với khách Nhật và viết bằng ngôn ngữ nào?",
+    "minutes họp với khách do ai viết",
+    "Biên bản họp khách hàng được soạn bằng tiếng gì, bởi ai?",
+    "BrSE có phải viết biên bản họp tiếng Nhật không"
+   ],
+   "exam_q": "Biên bản họp với khách hàng Nhật do ai soạn và bằng ngôn ngữ nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "giao-tiep-khach-nhat-08",
+   "anchor": "dài hơn 90 phút thì phải đính kèm thêm",
+   "answer": "Nếu cuộc họp với khách dài hơn 90 phút thì phải đính kèm thêm bản tóm tắt 1 trang cùng biên bản.",
+   "train_q": [
+    "Họp với khách quá 90 phút thì biên bản cần thêm gì?",
+    "buổi họp dài trên 90 phút có phải làm tóm tắt không",
+    "Khi nào phải đính kèm bản tóm tắt 1 trang cho biên bản họp?",
+    "họp khách dài thì gửi biên bản kèm cái gì"
+   ],
+   "exam_q": "Cuộc họp với khách hàng kéo dài trên 90 phút thì biên bản phải kèm theo tài liệu gì?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ lễ của Nhật thì có phải trả lời email của khách không, và trong bao lâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc trả lời email của khách trong ngày nghỉ lễ của Nhật."
+  },
+  {
+   "q": "Báo cáo tuần gửi khách vào thứ Sáu thì gửi trước mấy giờ?",
+   "a": "Tài liệu hiện có của công ty không quy định về giờ chốt gửi báo cáo tuần cho khách vào thứ Sáu."
+  }
+ ]
+}

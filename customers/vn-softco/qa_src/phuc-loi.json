@@ -1,0 +1,119 @@
+{
+ "doc_id": "phuc-loi",
+ "facts": [
+  {
+   "fact": "phuc-loi-01",
+   "anchor": "hạn mức điều trị nội trú 150.000.000 đồng mỗi năm",
+   "answer": "Gói bảo hiểm sức khỏe mở rộng có hạn mức điều trị nội trú 150.000.000 đồng mỗi năm.",
+   "train_q": [
+    "Bảo hiểm sức khỏe của công ty có hạn mức nội trú bao nhiêu?",
+    "Hạn mức điều trị nội trú mỗi năm trong gói bảo hiểm là bao nhiêu?",
+    "nằm viện thì bảo hiểm công ty bảo lãnh tối đa bao nhiêu một năm?",
+    "Hạn mức nội trú bảo hiểm"
+   ],
+   "exam_q": "Một năm gói bảo hiểm sức khỏe chi trả điều trị nội trú tối đa bao nhiêu tiền?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-02",
+   "anchor": "nhân viên tự trả 100% phí",
+   "answer": "Người thân có thể tham gia gói bảo hiểm sức khỏe và nhân viên tự trả 100% phí.",
+   "train_q": [
+    "Mua bảo hiểm sức khỏe cho vợ con thì ai trả phí?",
+    "Người thân tham gia gói bảo hiểm của công ty thì phí do ai chịu?",
+    "tui muốn mua bảo hiểm cho con thì công ty trả bao nhiêu?",
+    "Bảo hiểm cho người thân"
+   ],
+   "exam_q": "Khi nhân viên cho vợ hoặc chồng, con tham gia bảo hiểm thì phí được chi trả thế nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-03",
+   "anchor": "Thực tập sinh và nhân viên thử việc chưa thuộc",
+   "answer": "Thực tập sinh và nhân viên thử việc chưa thuộc diện tham gia gói bảo hiểm sức khỏe mở rộng.",
+   "train_q": [
+    "Thử việc có được tham gia bảo hiểm sức khỏe mở rộng không?",
+    "Thực tập sinh có thuộc diện bảo hiểm sức khỏe của công ty không?",
+    "em đang thử việc có bảo hiểm sức khỏe công ty ko?",
+    "Đối tượng bảo hiểm sức khỏe"
+   ],
+   "exam_q": "Những đối tượng nào chưa được tham gia gói bảo hiểm sức khỏe mở rộng?",
+   "kind": "exception"
+  },
+  {
+   "fact": "phuc-loi-04",
+   "anchor": "công ty chi tối đa 2.500.000 đồng mỗi người",
+   "answer": "Công ty chi tối đa 2.500.000 đồng mỗi người cho khám sức khỏe định kỳ mỗi năm.",
+   "train_q": [
+    "Khám sức khỏe định kỳ công ty chi tối đa bao nhiêu?",
+    "Ngân sách khám sức khỏe mỗi năm cho một nhân viên là bao nhiêu?",
+    "đi khám sức khỏe công ty trả cho mình tối đa mấy triệu?",
+    "Chi phí khám sức khỏe định kỳ"
+   ],
+   "exam_q": "Một nhân viên được công ty trả tối đa bao nhiêu cho lần khám sức khỏe hằng năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-05",
+   "anchor": "Phải khám trước ngày 30/11 hằng năm",
+   "answer": "Nhân viên phải khám sức khỏe định kỳ trước ngày 30/11 hằng năm và cần đủ 6 tháng làm việc tính đến ngày khám; quá hạn thì không được cộng dồn sang năm sau.",
+   "train_q": [
+    "Hạn khám sức khỏe định kỳ trong năm là ngày nào, cần điều kiện gì?",
+    "Khám sức khỏe định kỳ phải hoàn thành trước ngày nào và ai đủ điều kiện?",
+    "mới vào 4 tháng, quá 30/11 chưa khám thì sao?",
+    "Hạn khám sức khỏe hằng năm"
+   ],
+   "exam_q": "Muốn được công ty chi khám sức khỏe, nhân viên cần khám trước ngày nào và phải đủ bao lâu làm việc?",
+   "kind": "combined"
+  },
+  {
+   "fact": "phuc-loi-06",
+   "anchor": "Quà sinh nhật là 500.000 đồng",
+   "answer": "Quà sinh nhật của nhân viên là 500.000 đồng.",
+   "train_q": [
+    "Sinh nhật nhân viên được tặng quà bao nhiêu tiền?",
+    "Quà sinh nhật công ty tặng trị giá bao nhiêu?",
+    "sinh nhật tui được công ty tặng mấy trăm?",
+    "Quà sinh nhật"
+   ],
+   "exam_q": "Công ty tặng nhân viên khoản quà sinh nhật bao nhiêu tiền?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-07",
+   "anchor": "công ty chi 3.000.000 đồng phúng viếng",
+   "answer": "Khi cha mẹ, vợ chồng hoặc con của nhân viên mất, công ty chi 3.000.000 đồng phúng viếng.",
+   "train_q": [
+    "Gia đình nhân viên có tang thì công ty chi phúng viếng bao nhiêu?",
+    "Cha mẹ nhân viên mất thì được công ty hỗ trợ bao nhiêu tiền?",
+    "ba tui mất, công ty hỗ trợ phúng viếng mấy triệu?",
+    "Phúng viếng hiếu"
+   ],
+   "exam_q": "Mức phúng viếng công ty chi khi người thân của nhân viên qua đời là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-08",
+   "anchor": "tự khám và hoàn lại tối đa 2.500.000 đồng",
+   "answer": "Nhân viên làm việc từ xa ở tỉnh không có cơ sở đối tác được tự khám và hoàn lại tối đa 2.500.000 đồng khi nộp hóa đơn.",
+   "train_q": [
+    "Làm từ xa ở tỉnh không có cơ sở khám đối tác thì khám sức khỏe thế nào?",
+    "Ở xa không có cơ sở đối tác thì được hoàn tiền khám tối đa bao nhiêu?",
+    "tui ở tỉnh, ko có chỗ khám của công ty, tự khám có được hoàn ko?",
+    "Khám sức khỏe ở tỉnh không có đối tác"
+   ],
+   "exam_q": "Nhân viên ở nơi không có cơ sở đối tác được hoàn lại tối đa bao nhiêu khi tự khám sức khỏe?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Bảo hiểm nha khoa có nằm trong gói phúc lợi không?",
+   "a": "Tài liệu hiện có của công ty không quy định về bảo hiểm nha khoa."
+  },
+  {
+   "q": "Công ty tổ chức nghỉ dưỡng hằng năm cho nhân viên mấy ngày?",
+   "a": "Tài liệu hiện có của công ty không quy định về chuyến nghỉ dưỡng hằng năm của công ty."
+  }
+ ]
+}

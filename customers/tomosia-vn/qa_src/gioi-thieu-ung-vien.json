@@ -1,0 +1,132 @@
+{
+ "doc_id": "gioi-thieu-ung-vien",
+ "facts": [
+  {
+   "fact": "gioi-thieu-ung-vien-01",
+   "anchor": "theo vị trí: BrSE 9.500.000 đồng",
+   "answer": "Thưởng giới thiệu một BrSE được nhận việc chính thức là 9.500.000 đồng.",
+   "train_q": [
+    "Giới thiệu BrSE thành công thì thưởng bao nhiêu?",
+    "giới thiệu bạn làm BrSE được công ty thưởng bao nhiêu tiền?",
+    "Mức thưởng giới thiệu ứng viên vị trí BrSE",
+    "Thưởng giới thiệu BrSE"
+   ],
+   "exam_q": "Thưởng giới thiệu ứng viên BrSE được nhận việc là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-02",
+   "anchor": "Senior trở lên (lập trình viên, kiểm thử)",
+   "answer": "Thưởng giới thiệu ứng viên cấp Senior trở lên là 7.200.000 đồng.",
+   "train_q": [
+    "Giới thiệu người cấp Senior thì thưởng bao nhiêu?",
+    "em giới thiệu một anh Senior dev, thưởng giới thiệu là bao nhiêu?",
+    "Mức thưởng giới thiệu ứng viên Senior trở lên",
+    "Thưởng giới thiệu Senior"
+   ],
+   "exam_q": "Giới thiệu thành công một ứng viên cấp Senior trở lên thì được thưởng bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-03",
+   "anchor": "Junior và Middle 4.600.000 đồng",
+   "answer": "Thưởng giới thiệu ứng viên Junior và Middle là 4.600.000 đồng, còn Fresher là 2.300.000 đồng.",
+   "train_q": [
+    "Giới thiệu Junior hoặc Middle được thưởng bao nhiêu, Fresher thì sao?",
+    "bạn tui là fresher, giới thiệu vào được thưởng mấy triệu?",
+    "Mức thưởng giới thiệu cho Junior, Middle và Fresher",
+    "Thưởng giới thiệu Junior Fresher"
+   ],
+   "exam_q": "Thưởng giới thiệu ứng viên cấp Junior, Middle và Fresher lần lượt là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-04",
+   "anchor": "chia 2 đợt: 40% khi ứng viên",
+   "answer": "Tiền thưởng chia 2 đợt: 40% khi ứng viên ký hợp đồng và đi làm, 60% khi ứng viên hết thử việc 60 ngày.",
+   "train_q": [
+    "Thưởng giới thiệu được trả làm mấy đợt?",
+    "khi nào tui nhận đủ tiền thưởng giới thiệu?",
+    "Cách chi trả thưởng giới thiệu theo từng đợt và tỷ lệ",
+    "Chia đợt thưởng giới thiệu"
+   ],
+   "exam_q": "Thưởng giới thiệu được chia thành mấy đợt, mỗi đợt bao nhiêu phần trăm và khi nào trả?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-05",
+   "anchor": "trong vòng 90 ngày trước ngày",
+   "answer": "Ứng viên đã nộp hồ sơ cho công ty trong vòng 90 ngày trước ngày được giới thiệu thì không đủ điều kiện nhận thưởng giới thiệu.",
+   "train_q": [
+    "Ứng viên từng nộp hồ sơ trước đó có được tính thưởng giới thiệu không?",
+    "bạn tui nộp CV cách đây 2 tháng rồi mới nhờ giới thiệu, có thưởng ko?",
+    "Điều kiện về thời gian nộp hồ sơ trước đó của ứng viên được giới thiệu",
+    "Ứng viên đã nộp hồ sơ trước đó"
+   ],
+   "exam_q": "Ứng viên đã nộp hồ sơ trong vòng bao nhiêu ngày trước khi được giới thiệu thì không được tính thưởng?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-06",
+   "anchor": "tối đa 6 lượt mỗi năm",
+   "answer": "Mỗi người nhận thưởng giới thiệu tối đa 6 lượt mỗi năm.",
+   "train_q": [
+    "Một năm nhận thưởng giới thiệu tối đa mấy lượt?",
+    "tui giới thiệu nhiều người thì được thưởng tối đa mấy lần một năm?",
+    "Giới hạn số lượt thưởng giới thiệu mỗi người",
+    "Tối đa mấy lượt giới thiệu"
+   ],
+   "exam_q": "Mỗi người được nhận thưởng giới thiệu tối đa bao nhiêu lượt trong một năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-07",
+   "anchor": "Nhân sự và người trực tiếp quản lý",
+   "answer": "Nhân sự và người trực tiếp quản lý vị trí đang tuyển không được nhận thưởng giới thiệu cho vị trí đó.",
+   "train_q": [
+    "Nhân sự có được nhận thưởng giới thiệu không?",
+    "em là quản lý trực tiếp của vị trí đang tuyển, giới thiệu người thì có thưởng ko?",
+    "Những ai không được nhận thưởng giới thiệu cho vị trí tuyển dụng",
+    "Ai không được thưởng giới thiệu"
+   ],
+   "exam_q": "Những ai không được nhận thưởng giới thiệu cho vị trí đang tuyển?",
+   "kind": "exception"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-08",
+   "anchor": "Trước đây thưởng giới thiệu BrSE là 8.000.000",
+   "answer": "Thưởng giới thiệu BrSE hiện là 9.500.000 đồng; mức cũ 8.000.000 đồng không còn áp dụng từ 01/05/2026.",
+   "train_q": [
+    "Thưởng giới thiệu BrSE 8.000.000 đồng còn áp dụng không?",
+    "trước đây giới thiệu BrSE được 8 triệu, giờ đổi chưa?",
+    "Thưởng giới thiệu BrSE thay đổi thế nào từ 01/05/2026?",
+    "Thưởng giới thiệu BrSE cũ và mới"
+   ],
+   "exam_q": "Từ 01/05/2026 thưởng giới thiệu BrSE là bao nhiêu và mức cũ là bao nhiêu?",
+   "kind": "version"
+  },
+  {
+   "fact": "gioi-thieu-ung-vien-09",
+   "anchor": "không phải hoàn lại đợt 1",
+   "answer": "Nếu BrSE được giới thiệu nghỉ việc trước khi hết thử việc, người giới thiệu chỉ nhận đợt 1 là 40% mức thưởng 9.500.000 đồng, không nhận đợt 2 và không phải hoàn lại đợt 1.",
+   "train_q": [
+    "Người tui giới thiệu làm BrSE nghỉ trong thời gian thử việc thì tui nhận được gì?",
+    "giới thiệu BrSE mà bạn ấy nghỉ khi chưa hết thử việc thì còn thưởng không?",
+    "Thưởng giới thiệu BrSE khi ứng viên nghỉ việc trước khi hết thử việc",
+    "BrSE nghỉ trong thử việc thưởng giới thiệu"
+   ],
+   "exam_q": "Nếu BrSE được giới thiệu nghỉ việc trước khi hết thử việc thì người giới thiệu nhận bao nhiêu và có phải hoàn lại không?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Thưởng giới thiệu ứng viên vị trí Quản lý là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức thưởng giới thiệu ứng viên vị trí Quản lý."
+  },
+  {
+   "q": "Thưởng giới thiệu cho thực tập sinh là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức thưởng giới thiệu thực tập sinh."
+  }
+ ]
+}

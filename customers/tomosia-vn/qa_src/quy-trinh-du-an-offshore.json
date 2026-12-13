@@ -1,0 +1,132 @@
+{
+ "doc_id": "quy-trinh-du-an-offshore",
+ "facts": [
+  {
+   "fact": "quy-trinh-du-an-offshore-01",
+   "anchor": "Họp kickoff phải được tổ chức trong vòng 4",
+   "answer": "Họp kickoff của dự án offshore phải được tổ chức trong vòng 4 ngày làm việc kể từ khi hợp đồng được ký.",
+   "train_q": [
+    "Sau khi ký hợp đồng dự án offshore thì bao lâu phải họp kickoff?",
+    "tui ký hợp đồng xong rồi, họp kickoff trễ nhất mấy ngày vậy",
+    "Thời hạn tổ chức họp kickoff của dự án là bao nhiêu ngày làm việc?",
+    "kickoff dự án khách Nhật phải họp trong bao lâu"
+   ],
+   "exam_q": "Quy trình dự án offshore yêu cầu họp kickoff chậm nhất sau bao nhiêu ngày làm việc kể từ khi ký hợp đồng?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-02",
+   "anchor": "Thành phần bắt buộc gồm quản lý dự án (PM)",
+   "answer": "Họp kickoff bắt buộc có quản lý dự án (PM), BrSE, trưởng nhóm kỹ thuật và một đại diện của PMO.",
+   "train_q": [
+    "Ai bắt buộc phải có mặt trong buổi kickoff dự án offshore?",
+    "kickoff thì những vai trò nào phải tham dự",
+    "Thành phần bắt buộc của cuộc họp kickoff gồm những ai?",
+    "PMO có phải đi họp kickoff không"
+   ],
+   "exam_q": "Buổi kickoff của dự án cho khách Nhật cần những thành phần nào tham dự?",
+   "kind": "direct"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-03",
+   "anchor": "Biên bản kickoff được gửi cho khách hàng Nhật",
+   "answer": "Biên bản kickoff được gửi cho khách hàng Nhật trong 1 ngày làm việc sau cuộc họp.",
+   "train_q": [
+    "Biên bản họp kickoff phải gửi khách Nhật trong bao lâu?",
+    "họp kickoff xong thì khi nào gửi minutes cho khách",
+    "Hạn gửi biên bản kickoff cho khách hàng là mấy ngày làm việc?",
+    "gửi biên bản kickoff cho khách trễ nhất khi nào"
+   ],
+   "exam_q": "Sau họp kickoff, nhóm dự án có bao lâu để gửi biên bản cho khách hàng Nhật?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-04",
+   "anchor": "khách hàng có 3 ngày làm việc để trả lời",
+   "answer": "Khách hàng có 3 ngày làm việc để trả lời mỗi điểm chưa rõ trong bảng Q&A dùng chung.",
+   "train_q": [
+    "Khi đưa câu hỏi về yêu cầu vào bảng Q&A thì khách có bao lâu để trả lời?",
+    "khách Nhật trả lời câu hỏi Q&A trong mấy ngày vậy",
+    "Thời hạn khách hàng trả lời câu hỏi làm rõ yêu cầu là bao nhiêu?",
+    "hạn trả lời của khách ở bảng Q&A là bao lâu"
+   ],
+   "exam_q": "Trong bước làm rõ yêu cầu của dự án offshore, khách hàng được trả lời trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-05",
+   "anchor": "PM được đánh dấu điểm đó là \"giả định",
+   "answer": "Nếu quá hạn mà khách chưa trả lời, PM được đánh dấu điểm đó là giả định tạm thời và tiếp tục làm, nhưng phải báo lại cho khách bằng văn bản.",
+   "train_q": [
+    "Khách Nhật quá hạn mà vẫn chưa trả lời câu hỏi Q&A thì dự án làm gì?",
+    "khách im lặng quá hạn Q&A thì PM xử lý sao",
+    "Nếu khách không trả lời đúng hạn thì có được tiếp tục làm không?",
+    "giả định tạm thời trong làm rõ yêu cầu là gì"
+   ],
+   "exam_q": "Khi khách hàng không trả lời câu hỏi làm rõ yêu cầu đúng hạn thì PM xử lý thế nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-06",
+   "anchor": "Nếu hai kết quả chênh nhau quá 25% thì",
+   "answer": "Ước lượng do ít nhất 2 người làm độc lập, và nếu hai kết quả chênh nhau quá 25% thì lấy kết quả cao hơn.",
+   "train_q": [
+    "Hai người ước lượng chênh nhau nhiều thì chọn kết quả nào?",
+    "quy tắc ước lượng độc lập cần mấy người và chênh bao nhiêu thì lấy số cao",
+    "Ước lượng dự án phải do bao nhiêu người làm và xử lý chênh lệch ra sao?",
+    "2 người estimate lệch hơn 25% thì lấy số nào"
+   ],
+   "exam_q": "Khi ước lượng dự án offshore, hai kết quả độc lập chênh quá 25% thì dùng kết quả nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-07",
+   "anchor": "Khoản dự phòng cộng thêm vào tổng số man-day",
+   "answer": "Khoản dự phòng cộng thêm vào tổng số man-day hiện là 18%; mức cũ 12% không còn áp dụng.",
+   "train_q": [
+    "Khoản dự phòng khi ước lượng man-day hiện nay là bao nhiêu phần trăm?",
+    "buffer ước lượng dự án giờ là bao nhiêu %",
+    "Mức dự phòng ước lượng cộng thêm vào man-day đang áp dụng là gì, có khác mức cũ không?",
+    "dự phòng 12% có còn dùng không"
+   ],
+   "exam_q": "Hiện nay dự án offshore cộng dự phòng bao nhiêu phần trăm vào tổng man-day khi ước lượng?",
+   "kind": "version"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-08",
+   "anchor": "Dự án có trên 600 man-day cần Giám đốc",
+   "answer": "Dự án có trên 600 man-day cần Giám đốc Delivery duyệt bản ước lượng, còn dự án từ 600 man-day trở xuống do Quản lý bộ phận duyệt.",
+   "train_q": [
+    "Ai duyệt bản ước lượng của dự án 450 man-day?",
+    "dự án 700 man-day thì ước lượng ai duyệt",
+    "Ước lượng dự án trên 600 man-day phải được cấp nào duyệt?",
+    "ước lượng dự án đúng 600 man-day ai duyệt vậy"
+   ],
+   "exam_q": "Bản ước lượng của dự án offshore được duyệt ở cấp nào tùy theo số man-day?",
+   "kind": "combined"
+  },
+  {
+   "fact": "quy-trinh-du-an-offshore-09",
+   "anchor": "PMO kiểm tra ít nhất 2 ngày làm việc",
+   "answer": "Gói bàn giao phải được PMO kiểm tra ít nhất 2 ngày làm việc trước ngày giao cho khách.",
+   "train_q": [
+    "Gói bàn giao phải qua PMO kiểm tra trước ngày giao bao lâu?",
+    "PMO check gói giao hàng trước mấy ngày",
+    "Hạn PMO kiểm tra gói bàn giao trước khi giao khách là gì?",
+    "bàn giao cho khách thì PMO phải duyệt trước bao nhiêu ngày"
+   ],
+   "exam_q": "Trước ngày giao cho khách hàng Nhật, PMO phải kiểm tra gói bàn giao trong khoảng thời gian tối thiểu nào?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Đơn giá một man-day tính cho khách hàng Nhật là bao nhiêu yên?",
+   "a": "Tài liệu hiện có của công ty không quy định về đơn giá một man-day tính cho khách hàng Nhật."
+  },
+  {
+   "q": "Một đợt demo cuối mốc giao hàng kéo dài bao nhiêu phút?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời lượng buổi demo cuối mốc giao hàng."
+  }
+ ]
+}

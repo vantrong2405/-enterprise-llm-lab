@@ -1,0 +1,119 @@
+{
+ "doc_id": "code-review-release",
+ "facts": [
+  {
+   "fact": "code-review-release-01",
+   "anchor": "Mỗi merge request (MR) cần ít nhất 2 người",
+   "answer": "Mỗi MR cần ít nhất 2 người duyệt, trong đó có 1 người từ Senior trở lên; mức cũ chỉ 1 người duyệt không còn áp dụng.",
+   "train_q": [
+    "Một merge request hiện cần bao nhiêu người duyệt?",
+    "MR giờ cần mấy reviewer, có yêu cầu cấp bậc không",
+    "Số người duyệt MR đang áp dụng là bao nhiêu và khác quy định cũ thế nào?",
+    "MR chỉ 1 người duyệt có còn được không"
+   ],
+   "exam_q": "Theo quy trình code review hiện hành, mỗi MR cần bao nhiêu người duyệt và cấp bậc tối thiểu ra sao?",
+   "kind": "version"
+  },
+  {
+   "fact": "code-review-release-02",
+   "anchor": "Một MR không nên vượt quá 400 dòng thay đổi",
+   "answer": "Một MR không nên vượt quá 400 dòng thay đổi; nếu vượt thì phải tách nhỏ.",
+   "train_q": [
+    "MR được phép thay đổi tối đa bao nhiêu dòng?",
+    "MR dài hơn 400 dòng thì làm sao",
+    "Giới hạn số dòng thay đổi của một merge request là bao nhiêu?",
+    "pull request to quá thì xử lý thế nào"
+   ],
+   "exam_q": "Quy trình code review giới hạn một MR ở bao nhiêu dòng thay đổi?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-03",
+   "anchor": "Người duyệt phải phản hồi trong 6 giờ làm việc",
+   "answer": "Người duyệt phải phản hồi trong 6 giờ làm việc kể từ khi được gán MR.",
+   "train_q": [
+    "Reviewer phải phản hồi MR trong bao lâu?",
+    "được gán review MR thì phải trả lời trong mấy giờ",
+    "Thời hạn phản hồi của người duyệt MR là bao nhiêu giờ làm việc?",
+    "review MR trễ nhất khi nào"
+   ],
+   "exam_q": "Người được gán duyệt MR phải phản hồi trong bao nhiêu giờ làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "code-review-release-04",
+   "anchor": "Ngoại lệ cho hotfix khẩn: chỉ cần 1 người duyệt",
+   "answer": "Với hotfix khẩn chỉ cần 1 người duyệt, nhưng phải bổ sung review đầy đủ trong 2 ngày làm việc sau khi phát hành.",
+   "train_q": [
+    "Hotfix khẩn thì cần mấy người duyệt MR?",
+    "hotfix gấp có được chỉ 1 reviewer không",
+    "Ngoại lệ review cho hotfix khẩn là gì và phải bổ sung khi nào?",
+    "hotfix xong rồi thì khi nào phải review bù"
+   ],
+   "exam_q": "Quy định review MR có ngoại lệ gì cho hotfix khẩn?",
+   "kind": "exception"
+  },
+  {
+   "fact": "code-review-release-05",
+   "anchor": "Chỉ release vào thứ Ba và thứ Năm",
+   "answer": "Chỉ được release lên production vào thứ Ba và thứ Năm, trong khung 10:00 đến 15:00 giờ Việt Nam.",
+   "train_q": [
+    "Release lên production được phép vào ngày giờ nào?",
+    "thứ mấy được release production, mấy giờ",
+    "Khung ngày và giờ release của công ty là gì?",
+    "muốn release thứ Hai có được không"
+   ],
+   "exam_q": "Dự án được release lên production vào những ngày và khung giờ nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-06",
+   "anchor": "khách hàng Nhật phải xác nhận bằng văn bản",
+   "answer": "Trước khi release, khách hàng Nhật phải xác nhận bằng văn bản, và ghi chú phát hành viết bằng tiếng Nhật.",
+   "train_q": [
+    "Trước khi release thì cần khách Nhật làm gì?",
+    "release note viết bằng tiếng gì, có cần khách đồng ý không",
+    "Điều kiện về khách hàng trước mỗi lần release production là gì?",
+    "release cần khách confirm bằng văn bản không"
+   ],
+   "exam_q": "Trước một lần release, khách hàng Nhật phải làm gì và release note viết bằng ngôn ngữ nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-07",
+   "anchor": "việc quay lại bản cũ không được quá 30 phút",
+   "answer": "Mỗi release phải có kế hoạch rollback, và việc quay lại bản cũ không được quá 30 phút.",
+   "train_q": [
+    "Rollback khi release tối đa mất bao lâu?",
+    "kế hoạch rollback có bắt buộc không, quay về bản cũ trong bao lâu",
+    "Giới hạn thời gian rollback sau release là bao nhiêu phút?",
+    "release lỗi thì quay lại bản cũ trong mấy phút"
+   ],
+   "exam_q": "Thời gian tối đa để rollback về bản cũ khi release là bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "code-review-release-08",
+   "anchor": "Trong 3 ngày làm việc trước các kỳ nghỉ",
+   "answer": "Trong 3 ngày làm việc trước kỳ nghỉ lớn của Nhật như Golden Week hoặc cuối năm thì không release, trừ khi Giám đốc Delivery duyệt ngoại lệ.",
+   "train_q": [
+    "Trước Golden Week có được release không?",
+    "sát kỳ nghỉ cuối năm của Nhật có release được không, ai duyệt",
+    "Giai đoạn đóng băng release là bao lâu trước kỳ nghỉ lớn, ai duyệt ngoại lệ?",
+    "muốn release trong thời gian freeze thì xin ai"
+   ],
+   "exam_q": "Giai đoạn đóng băng release trước kỳ nghỉ lớn của Nhật kéo dài bao lâu và ai duyệt ngoại lệ?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Số dòng code tối thiểu để một MR được coi là đủ lớn cần Lead duyệt thêm là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngưỡng số dòng code cần Lead duyệt thêm."
+  },
+  {
+   "q": "Release vào ngày lễ của Việt Nam có được không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc release vào ngày lễ của Việt Nam."
+  }
+ ]
+}

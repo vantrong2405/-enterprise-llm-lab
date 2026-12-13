@@ -1,0 +1,132 @@
+{
+ "doc_id": "hop-dong-bao-hanh-khach-hang",
+ "facts": [
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-01",
+   "anchor": "khi hai bản khác nhau thì bản tiếng Nhật",
+   "answer": "Hợp đồng được lập bằng tiếng Nhật và tiếng Việt, và khi hai bản khác nhau thì bản tiếng Nhật được ưu tiên.",
+   "train_q": [
+    "Hợp đồng hai ngôn ngữ khác nhau thì bản nào được ưu tiên?",
+    "bản tiếng Việt với tiếng Nhật của hợp đồng lệch nhau thì theo bản nào",
+    "Quy định về ngôn ngữ ưu tiên của hợp đồng với khách Nhật là gì?",
+    "hợp đồng khách Nhật lập bằng tiếng gì"
+   ],
+   "exam_q": "Khi hợp đồng song ngữ có chỗ khác nhau thì bản nào được ưu tiên?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-02",
+   "anchor": "Hợp đồng có giá trị trên 1,6 tỷ đồng",
+   "answer": "Hợp đồng có giá trị trên 1,6 tỷ đồng do Tổng giám đốc Lưu Tuấn Anh ký; hợp đồng từ 1,6 tỷ đồng trở xuống do Giám đốc Delivery ký.",
+   "train_q": [
+    "Hợp đồng 1,9 tỷ đồng thì ai ký?",
+    "hợp đồng 1,2 tỷ đồng ai ký phía công ty",
+    "Ai ký hợp đồng khách hàng theo mức giá trị 1,6 tỷ đồng?",
+    "hợp đồng lớn trên 1,6 tỷ thì cấp nào ký"
+   ],
+   "exam_q": "Ai ký hợp đồng với khách hàng tùy theo giá trị so với ngưỡng 1,6 tỷ đồng?",
+   "kind": "approver"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-03",
+   "anchor": "Khách hàng có 9 ngày làm việc để kiểm",
+   "answer": "Khách hàng có 9 ngày làm việc để kiểm tra sản phẩm sau khi nhận bàn giao.",
+   "train_q": [
+    "Khách có bao lâu để kiểm tra sản phẩm sau khi nhận bàn giao?",
+    "thời gian nghiệm thu của khách là mấy ngày",
+    "Thời hạn khách hàng kiểm tra để nghiệm thu là bao nhiêu ngày làm việc?",
+    "giao xong thì khách kiểm tra trong bao nhiêu ngày"
+   ],
+   "exam_q": "Sau bàn giao khách hàng có bao nhiêu ngày làm việc để kiểm tra sản phẩm?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-04",
+   "anchor": "Nếu khách không phản hồi trong thời gian đó",
+   "answer": "Nếu khách không phản hồi trong 9 ngày làm việc và hợp đồng không quy định khác thì sản phẩm được coi là đã nghiệm thu.",
+   "train_q": [
+    "Khách im lặng sau 9 ngày kiểm tra thì sản phẩm có được coi là nghiệm thu không?",
+    "khách không trả lời sau khi nhận bàn giao thì sao",
+    "Khi nào sản phẩm được coi là đã nghiệm thu mặc định?",
+    "khách không phản hồi nghiệm thu thì tính thế nào"
+   ],
+   "exam_q": "Trong trường hợp nào sản phẩm được coi là đã nghiệm thu dù khách không phản hồi?",
+   "kind": "combined"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-05",
+   "anchor": "Thời gian bảo hành là 7 tháng kể từ",
+   "answer": "Thời gian bảo hành là 7 tháng kể từ ngày nghiệm thu.",
+   "train_q": [
+    "Bảo hành sản phẩm cho khách kéo dài bao lâu?",
+    "bảo hành mấy tháng sau nghiệm thu",
+    "Thời gian bảo hành theo quy định là bao nhiêu tháng?",
+    "sau nghiệm thu được bảo hành bao lâu"
+   ],
+   "exam_q": "Thời gian bảo hành tính từ ngày nghiệm thu là bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-06",
+   "anchor": "gia hạn bảo hành thêm tối đa 2 tháng",
+   "answer": "Muốn gia hạn bảo hành thêm tối đa 2 tháng cần Giám đốc Delivery duyệt.",
+   "train_q": [
+    "Gia hạn bảo hành thêm được tối đa bao lâu và ai duyệt?",
+    "khách muốn kéo dài bảo hành thì xin ai",
+    "Ai duyệt việc gia hạn thời gian bảo hành?",
+    "gia hạn bảo hành thêm mấy tháng"
+   ],
+   "exam_q": "Việc gia hạn bảo hành cần ai duyệt và được thêm tối đa bao lâu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-07",
+   "anchor": "lỗi phát sinh do khách thay đổi yêu cầu",
+   "answer": "Lỗi do công ty gây ra được sửa miễn phí, còn lỗi phát sinh do khách thay đổi yêu cầu không thuộc phạm vi bảo hành.",
+   "train_q": [
+    "Lỗi do khách đổi yêu cầu có được bảo hành không?",
+    "bảo hành sửa miễn phí lỗi nào",
+    "Phạm vi bảo hành miễn phí gồm và loại trừ những lỗi nào?",
+    "khách đổi spec rồi phát sinh bug thì ai chịu"
+   ],
+   "exam_q": "Lỗi nào được bảo hành miễn phí và lỗi nào nằm ngoài phạm vi bảo hành?",
+   "kind": "exception"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-08",
+   "anchor": "tổng mức phạt không vượt quá 6% giá trị",
+   "answer": "Tổng mức phạt khi giao trễ không vượt quá 6% giá trị hợp đồng.",
+   "train_q": [
+    "Phạt trễ hạn tối đa là bao nhiêu phần trăm hợp đồng?",
+    "giao trễ bị phạt trần bao nhiêu %",
+    "Mức trần của tổng tiền phạt khi giao trễ là gì?",
+    "phạt giao trễ cao nhất tới bao nhiêu"
+   ],
+   "exam_q": "Tổng mức phạt khi giao trễ bị giới hạn ở bao nhiêu phần trăm giá trị hợp đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hop-dong-bao-hanh-khach-hang-09",
+   "anchor": "trễ do khách thay đổi yêu cầu thì không",
+   "answer": "Nếu trễ do khách thay đổi yêu cầu thì công ty không bị phạt; còn khi dự báo trễ trên 5 ngày, PM phải báo ngay cho Giám đốc Delivery.",
+   "train_q": [
+    "Giao trễ vì khách đổi yêu cầu thì có bị phạt không?",
+    "dự báo trễ trên 5 ngày thì PM phải làm gì",
+    "Ngoại lệ về phạt trễ hạn và nghĩa vụ báo cáo khi dự báo trễ là gì?",
+    "khách đổi yêu cầu làm trễ thì ai chịu phạt"
+   ],
+   "exam_q": "Trễ hạn do khách thay đổi yêu cầu có bị phạt không, và PM phải báo ai khi dự báo trễ trên 5 ngày?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức phạt khi công ty nộp chậm báo cáo bảo hành cho khách là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt khi nộp chậm báo cáo bảo hành cho khách."
+  },
+  {
+   "q": "Phí bảo trì sau khi hết thời gian bảo hành là bao nhiêu đồng mỗi tháng?",
+   "a": "Tài liệu hiện có của công ty không quy định về phí bảo trì sau khi hết thời gian bảo hành."
+  }
+ ]
+}

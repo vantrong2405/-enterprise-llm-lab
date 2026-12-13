@@ -1,0 +1,81 @@
+{
+ "doc_id": "dinh-muc-cong-tac",
+ "type": "tbl",
+ "facts": [
+  {
+   "fact": "dinh-muc-cong-tac-01",
+   "key": "Hà Nội",
+   "answer": "Công tác tại Hà Nội: khách sạn tối đa 1.200.000 đồng mỗi đêm, ăn uống 300.000 đồng mỗi ngày, di chuyển nội thành 200.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác Hà Nội gồm khách sạn, ăn uống, đi lại là bao nhiêu?",
+    "Đi công tác Hà Nội thì tiền ăn mỗi ngày và tiền khách sạn tối đa là bao nhiêu?",
+    "ra Hà Nội công tác được bao nhiêu tiền phòng, ăn, đi lại?",
+    "Bảng định mức Hà Nội"
+   ],
+   "exam_q": "Khi công tác ở Hà Nội, công ty trả tối đa bao nhiêu cho khách sạn, ăn uống và di chuyển nội thành?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-02",
+   "key": "TP.HCM",
+   "answer": "Công tác tại TP.HCM: khách sạn tối đa 1.300.000 đồng mỗi đêm, ăn uống 320.000 đồng mỗi ngày, di chuyển nội thành 220.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác TP.HCM là bao nhiêu?",
+    "Đi công tác TP.HCM thì tiền ăn mỗi ngày được bao nhiêu?",
+    "vào Sài Gòn công tác được mấy tiền phòng, ăn, đi lại?",
+    "Bảng định mức TP.HCM"
+   ],
+   "exam_q": "Định mức khách sạn, ăn uống và di chuyển nội thành khi công tác tại TP.HCM là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-03",
+   "key": "Cần Thơ",
+   "answer": "Công tác tại Cần Thơ: khách sạn tối đa 850.000 đồng mỗi đêm, ăn uống 250.000 đồng mỗi ngày, di chuyển nội thành 150.000 đồng mỗi ngày.",
+   "train_q": [
+    "Đi công tác Cần Thơ thì khách sạn tối đa bao nhiêu một đêm?",
+    "Định mức công tác Cần Thơ gồm những khoản nào?",
+    "xuống Cần Thơ công tác được ăn uống và đi lại bao nhiêu một ngày?",
+    "Bảng định mức Cần Thơ"
+   ],
+   "exam_q": "Công tác ở Cần Thơ được công ty trả tối đa bao nhiêu cho khách sạn, ăn uống, di chuyển?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-04",
+   "key": "Nước ngoài",
+   "answer": "Công tác nước ngoài: khách sạn tối đa 2.500.000 đồng mỗi đêm, ăn uống 800.000 đồng mỗi ngày, di chuyển nội thành 500.000 đồng mỗi ngày.",
+   "train_q": [
+    "Đi công tác nước ngoài thì định mức khách sạn, ăn uống, đi lại là bao nhiêu?",
+    "Tiền ăn mỗi ngày khi công tác nước ngoài tối đa bao nhiêu?",
+    "tui đi nước ngoài công tác thì được bao nhiêu tiền phòng, ăn, đi lại?",
+    "Bảng định mức nước ngoài"
+   ],
+   "exam_q": "Định mức một chuyến công tác nước ngoài gồm khách sạn, ăn uống và di chuyển nội thành là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-05",
+   "key": "Nha Trang",
+   "answer": "Công tác tại Nha Trang: khách sạn tối đa 1.100.000 đồng mỗi đêm, ăn uống 270.000 đồng mỗi ngày, di chuyển nội thành 170.000 đồng mỗi ngày.",
+   "train_q": [
+    "Đi công tác Nha Trang thì định mức là bao nhiêu?",
+    "Khách sạn tối đa ở Nha Trang khi công tác là bao nhiêu một đêm?",
+    "tui đi Nha Trang công tác được bao nhiêu tiền ăn và đi lại?",
+    "Bảng định mức Nha Trang"
+   ],
+   "exam_q": "Khi công tác tại Nha Trang, công ty trả tối đa bao nhiêu cho phòng, ăn và đi lại nội thành?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Định mức công tác tại Huế là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về định mức công tác tại Huế."
+  },
+  {
+   "q": "Định mức tiền khách sạn khi công tác tại Singapore riêng, khác với mức nước ngoài chung?",
+   "a": "Tài liệu hiện có của công ty không quy định về định mức riêng cho từng quốc gia nước ngoài."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "lich-su-phat-trien",
+ "facts": [
+  {
+   "fact": "lich-su-phat-trien-01",
+   "anchor": "Tổng giám đốc Lưu Tuấn Anh cùng 3 thành viên",
+   "answer": "Năm 2017 công ty có 5 người, gồm Tổng giám đốc Lưu Tuấn Anh cùng 3 thành viên, làm việc ở không gian cowork.",
+   "train_q": [
+    "Năm 2017 TOMOSIA VIETNAM có bao nhiêu người và làm việc ở đâu?",
+    "Hồi mới thành lập công ty mình có mấy người vậy?",
+    "Quy mô công ty năm 2017",
+    "Cho mình hỏi lúc thành lập năm 2017, công ty có bao nhiêu nhân sự và đặt chỗ làm việc ở đâu?"
+   ],
+   "exam_q": "Cuối năm 2017 TOMOSIA VIETNAM có bao nhiêu nhân sự và làm việc ở đâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lich-su-phat-trien-02",
+   "anchor": "dự án đầu tiên cho HinodeLabo",
+   "answer": "Năm 2018 công ty có 22 người, phát triển dự án đầu tiên cho HinodeLabo và thành lập các đội QC, iOS, Android.",
+   "train_q": [
+    "Năm 2018 công ty có bao nhiêu người và làm dự án đầu tiên cho ai?",
+    "Dự án đầu tiên của công ty mình là cho khách nào, năm nào?",
+    "Sự kiện năm 2018",
+    "Cho mình hỏi năm 2018 TOMOSIA VIETNAM có những thay đổi gì về nhân sự, đội nhóm và dự án?"
+   ],
+   "exam_q": "Năm 2018 công ty đạt quy mô bao nhiêu người và có dự án đầu tiên cho ai?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lich-su-phat-trien-03",
+   "anchor": "thành lập chi nhánh Đà Nẵng",
+   "answer": "Năm 2019 công ty có 36 người, vừa thành lập chi nhánh Đà Nẵng vừa nhận đầu tư từ HinodeLabo.",
+   "train_q": [
+    "Năm nào công ty thành lập chi nhánh Đà Nẵng và nhận đầu tư từ HinodeLabo, lúc đó có bao nhiêu người?",
+    "Chi nhánh Đà Nẵng lập năm nào, hồi đó công ty có mấy người?",
+    "Chi nhánh Đà Nẵng ra đời năm nào",
+    "Cho mình hỏi các sự kiện lớn của công ty năm 2019 và số nhân sự cuối năm?"
+   ],
+   "exam_q": "Năm 2019 công ty có những cột mốc gì và quy mô nhân sự là bao nhiêu?",
+   "kind": "combined"
+  },
+  {
+   "fact": "lich-su-phat-trien-04",
+   "anchor": "tạm giảm 50% nhưng công ty không sa thải ai",
+   "answer": "Năm 2020 công ty có 61 người; do COVID-19 số dự án tạm giảm 50% nhưng công ty không sa thải ai và chuyển hoàn toàn sang WFH.",
+   "train_q": [
+    "Đại dịch COVID-19 năm 2020 ảnh hưởng số dự án của công ty thế nào, có sa thải không?",
+    "Hồi COVID công ty mình có cắt người không?",
+    "COVID-19 năm 2020 ở TOMOSIA",
+    "Cho mình hỏi năm 2020 số dự án giảm bao nhiêu phần trăm và chính sách nhân sự của công ty ra sao?"
+   ],
+   "exam_q": "Trong năm 2020 dự án giảm bao nhiêu và công ty có sa thải nhân viên không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "lich-su-phat-trien-05",
+   "anchor": "dự án startup về giáo dục và truyền thông",
+   "answer": "Năm 2021 công ty có 85 người, tiếp tục WFH và khởi động dự án startup về giáo dục và truyền thông.",
+   "train_q": [
+    "Năm 2021 công ty có bao nhiêu người và khởi động dự án startup về lĩnh vực nào?",
+    "Năm 2021 mình có bao nhiêu nhân viên vậy?",
+    "Sự kiện năm 2021",
+    "Cho mình hỏi số nhân sự và dự án startup mới của TOMOSIA VIETNAM trong năm 2021?"
+   ],
+   "exam_q": "Năm 2021 TOMOSIA VIETNAM có bao nhiêu người và khởi động dự án startup nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lich-su-phat-trien-06",
+   "anchor": "chuyển mô hình từ công ty gia công sang",
+   "answer": "Năm 2022 công ty có 110 người, chuyển từ mô hình gia công sang công ty giải pháp CNTT, xây hệ thống quản lý dự án dựa trên Redmine và hệ thống quản lý tri thức dựa trên SECI.",
+   "train_q": [
+    "Năm 2022 công ty đổi mô hình kinh doanh thế nào và có bao nhiêu người?",
+    "Hệ thống quản lý dự án nội bộ xây dựng năm nào, dựa trên gì?",
+    "Chuyển đổi mô hình năm 2022",
+    "Cho mình hỏi năm 2022 TOMOSIA VIETNAM có những thay đổi lớn nào và số nhân sự là bao nhiêu?"
+   ],
+   "exam_q": "Năm 2022 công ty thay đổi mô hình hoạt động ra sao và có bao nhiêu nhân sự?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lich-su-phat-trien-07",
+   "anchor": "đạt ISO 27001 và ISO 9001",
+   "answer": "Năm 2023 công ty có 120 người, khởi động dự án startup về AI, đạt ISO 27001 và ISO 9001, và đang chuẩn bị CMMI mức 3.",
+   "train_q": [
+    "Năm 2023 công ty đạt chứng nhận gì và có bao nhiêu người?",
+    "Công ty mình đạt ISO năm nào vậy?",
+    "Cột mốc chất lượng 2023",
+    "Cho mình hỏi các sự kiện chính năm 2023 của TOMOSIA VIETNAM, gồm chứng nhận và dự án AI?"
+   ],
+   "exam_q": "Năm 2023 TOMOSIA VIETNAM đạt được những chứng nhận nào và đang chuẩn bị chuẩn nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lich-su-phat-trien-08",
+   "anchor": "hoàn tất đánh giá CMMI mức 3 trước 30/09/2024",
+   "answer": "Kế hoạch nội bộ đặt hạn hoàn tất đánh giá CMMI mức 3 trước 30/09/2024.",
+   "train_q": [
+    "Hạn hoàn tất đánh giá CMMI mức 3 theo kế hoạch 2024-2026 là khi nào?",
+    "Khi nào công ty phải xong CMMI 3 vậy?",
+    "Deadline CMMI mức 3",
+    "Cho mình hỏi kế hoạch mốc 2024-2026 quy định hạn đánh giá CMMI mức 3 là ngày nào?"
+   ],
+   "exam_q": "Theo kế hoạch mốc, đến ngày nào phải hoàn tất đánh giá CMMI mức 3?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "lich-su-phat-trien-09",
+   "anchor": "mục tiêu hiện hành cho năm 2025 là 170 người",
+   "answer": "Mục tiêu nhân sự năm 2025 hiện hành là 170 người; mức 190 người của bản kế hoạch trước không còn áp dụng.",
+   "train_q": [
+    "Mục tiêu nhân sự năm 2025 của công ty hiện nay là bao nhiêu?",
+    "Target 2025 là 190 hay 170 người vậy?",
+    "Mục tiêu nhân sự 2025",
+    "Cho mình hỏi mục tiêu số người năm 2025 theo kế hoạch mới so với bản cũ là bao nhiêu?"
+   ],
+   "exam_q": "Năm 2025 công ty đặt mục tiêu bao nhiêu nhân sự, và mức cũ còn hiệu lực không?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Doanh thu của công ty năm 2021 là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về doanh thu từng năm."
+  },
+  {
+   "q": "Địa chỉ cụ thể của không gian cowork năm 2017 ở đâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về địa chỉ của không gian cowork năm 2017."
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "doc_id": "phu-cap-theo-cap-bac",
+ "type": "tbl",
+ "facts": [
+  {
+   "fact": "phu-cap-theo-cap-bac-01",
+   "key": "Junior",
+   "answer": "Cấp Junior nhận phụ cấp ăn trưa 730.000 đồng, phụ cấp đi lại 400.000 đồng và phụ cấp điện thoại 100.000 đồng.",
+   "train_q": [
+    "Phụ cấp của cấp Junior gồm những khoản nào và bao nhiêu?",
+    "Junior được phụ cấp ăn trưa, đi lại, điện thoại bao nhiêu?",
+    "tui Junior thì mỗi tháng có phụ cấp gì, mấy đồng?",
+    "Bảng phụ cấp Junior"
+   ],
+   "exam_q": "Nhân viên Junior nhận các khoản phụ cấp ăn trưa, đi lại và điện thoại với số tiền nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-02",
+   "key": "Senior",
+   "answer": "Cấp Senior nhận phụ cấp ăn trưa 730.000 đồng, phụ cấp đi lại 600.000 đồng và phụ cấp điện thoại 300.000 đồng.",
+   "train_q": [
+    "Senior được phụ cấp đi lại bao nhiêu?",
+    "Phụ cấp điện thoại của cấp Senior là bao nhiêu và các phụ cấp khác?",
+    "tui Senior thì phụ cấp ăn trưa, đi lại, điện thoại là bao nhiêu?",
+    "Bảng phụ cấp Senior"
+   ],
+   "exam_q": "Các khoản phụ cấp ăn trưa, đi lại, điện thoại của cấp Senior là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-03",
+   "key": "Quản lý",
+   "answer": "Cấp Quản lý nhận phụ cấp ăn trưa 730.000 đồng, phụ cấp đi lại 1.000.000 đồng và phụ cấp điện thoại 700.000 đồng.",
+   "train_q": [
+    "Cấp Quản lý được phụ cấp điện thoại bao nhiêu?",
+    "Phụ cấp đi lại của Quản lý là bao nhiêu một tháng?",
+    "quản lý như tui có phụ cấp ăn trưa, đi lại, điện thoại bao nhiêu?",
+    "Bảng phụ cấp Quản lý"
+   ],
+   "exam_q": "Mức phụ cấp ăn trưa, đi lại và điện thoại dành cho cấp Quản lý là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-04",
+   "key": "Thực tập sinh",
+   "answer": "Thực tập sinh nhận phụ cấp ăn trưa 600.000 đồng, phụ cấp đi lại 300.000 đồng và không có phụ cấp điện thoại (0 đồng).",
+   "train_q": [
+    "Thực tập sinh có phụ cấp điện thoại không, ăn trưa bao nhiêu?",
+    "Phụ cấp ăn trưa của thực tập sinh là bao nhiêu?",
+    "em thực tập sinh thì được phụ cấp gì, bao nhiêu?",
+    "Bảng phụ cấp thực tập sinh"
+   ],
+   "exam_q": "Thực tập sinh được những khoản phụ cấp nào và mức bao nhiêu?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Phụ cấp nhà ở cho nhân viên từ tỉnh khác chuyển đến là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp nhà ở."
+  },
+  {
+   "q": "Phụ cấp trực đêm hoặc trực cuối tuần là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp trực đêm hoặc trực cuối tuần."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "dao-tao-chung-chi",
+ "facts": [
+  {
+   "fact": "dao-tao-chung-chi-01",
+   "anchor": "Lần thi đầu được hỗ trợ 100% lệ phí",
+   "answer": "Lần thi đầu được hỗ trợ 100% lệ phí, tối đa 5.400.000 đồng cho mỗi chứng chỉ.",
+   "train_q": [
+    "Công ty hỗ trợ bao nhiêu lệ phí thi chứng chỉ lần đầu?",
+    "thi chứng chỉ cloud lần đầu công ty trả bao nhiêu tiền?",
+    "Mức hỗ trợ lệ phí thi lần đầu và mức tối đa mỗi chứng chỉ",
+    "Hỗ trợ lệ phí thi chứng chỉ"
+   ],
+   "exam_q": "Lệ phí thi lần đầu được hỗ trợ bao nhiêu phần trăm và tối đa bao nhiêu cho mỗi chứng chỉ?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-02",
+   "anchor": "Thi lại được hỗ trợ 50% lệ phí",
+   "answer": "Thi lại chứng chỉ được hỗ trợ 50% lệ phí.",
+   "train_q": [
+    "Thi lại chứng chỉ thì được hỗ trợ bao nhiêu?",
+    "em thi trượt phải thi lại, công ty trả mấy phần trăm lệ phí?",
+    "Mức hỗ trợ lệ phí khi thi lại",
+    "Thi lại hỗ trợ bao nhiêu"
+   ],
+   "exam_q": "Khi phải thi lại chứng chỉ, công ty hỗ trợ bao nhiêu phần trăm lệ phí?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-03",
+   "anchor": "đạt JLPT N2 được thưởng",
+   "answer": "Đạt JLPT N2 được thưởng 3.200.000 đồng và đạt N1 được thưởng 6.500.000 đồng, mỗi cấp độ thưởng một lần.",
+   "train_q": [
+    "Đạt JLPT N2 hoặc N1 thì được thưởng bao nhiêu?",
+    "em thi đỗ N2 tiếng Nhật, công ty thưởng bao nhiêu tiền?",
+    "Mức thưởng chứng chỉ tiếng Nhật N2 và N1",
+    "Thưởng JLPT"
+   ],
+   "exam_q": "Đạt JLPT N2 và N1 được thưởng lần lượt bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-04",
+   "anchor": "Quản lý bộ phận duyệt trước",
+   "answer": "Quản lý bộ phận duyệt trước khi nhân viên đăng ký thi chứng chỉ.",
+   "train_q": [
+    "Ai duyệt việc đăng ký thi chứng chỉ?",
+    "tui muốn thi chứng chỉ thì xin ai duyệt trước?",
+    "Người phê duyệt trước khi đăng ký thi chứng chỉ",
+    "Duyệt đăng ký thi"
+   ],
+   "exam_q": "Ai là người phải duyệt trước khi nhân viên đăng ký thi chứng chỉ được hỗ trợ?",
+   "kind": "approver"
+  },
+  {
+   "fact": "dao-tao-chung-chi-05",
+   "anchor": "trong 10 ngày làm việc kể từ ngày",
+   "answer": "Nhân viên nộp bản sao chứng chỉ cho Nhân sự trong 10 ngày làm việc kể từ ngày có kết quả.",
+   "train_q": [
+    "Có kết quả thi rồi thì nộp bản sao chứng chỉ trong bao lâu?",
+    "thi đạt rồi phải nộp chứng chỉ cho nhân sự trước mấy ngày?",
+    "Thời hạn nộp bản sao chứng chỉ sau khi có kết quả",
+    "Nộp chứng chỉ trong mấy ngày"
+   ],
+   "exam_q": "Nhân viên phải nộp bản sao chứng chỉ cho Nhân sự trong bao nhiêu ngày làm việc kể từ ngày có kết quả?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "dao-tao-chung-chi-06",
+   "anchor": "phải làm việc thêm ít nhất 9 tháng",
+   "answer": "Nếu khoản hỗ trợ cho một chứng chỉ trên 4.000.000 đồng thì nhân viên phải làm việc thêm ít nhất 9 tháng sau ngày đạt, nghỉ sớm thì hoàn lại theo tỷ lệ số tháng còn thiếu.",
+   "train_q": [
+    "Hỗ trợ chứng chỉ trên 4.000.000 đồng có phải cam kết làm việc không?",
+    "công ty trả tiền thi nhiều thì phải ở lại bao lâu mới được nghỉ?",
+    "Điều kiện cam kết làm việc sau khi được hỗ trợ chứng chỉ",
+    "Cam kết sau khi hỗ trợ thi"
+   ],
+   "exam_q": "Khi nào nhân viên phải cam kết làm việc thêm sau chứng chỉ và bao nhiêu tháng, nghỉ sớm thì sao?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dao-tao-chung-chi-07",
+   "anchor": "chỉ được hỗ trợ sau khi đã thực tập",
+   "answer": "Thực tập sinh chỉ được hỗ trợ sau khi đã thực tập đủ 3 tháng.",
+   "train_q": [
+    "Thực tập sinh khi nào được hỗ trợ thi chứng chỉ?",
+    "em intern mới vào có được công ty trả lệ phí thi chứng chỉ ngay ko?",
+    "Điều kiện hỗ trợ chứng chỉ cho Thực tập sinh",
+    "Thực tập sinh hỗ trợ chứng chỉ"
+   ],
+   "exam_q": "Thực tập sinh phải thực tập đủ bao lâu mới được hỗ trợ lệ phí thi chứng chỉ?",
+   "kind": "exception"
+  },
+  {
+   "fact": "dao-tao-chung-chi-08",
+   "anchor": "do Giám đốc Delivery duyệt",
+   "answer": "Chứng chỉ do khách hàng Nhật bắt buộc cho dự án được hỗ trợ cả khi chưa nằm trong danh mục, và do Giám đốc Delivery duyệt.",
+   "train_q": [
+    "Khách hàng Nhật bắt buộc chứng chỉ ngoài danh mục thì có được hỗ trợ và ai duyệt?",
+    "dự án Nhật yêu cầu có chứng chỉ không nằm trong danh mục, công ty có trả lệ phí ko?",
+    "Chứng chỉ dự án bắt buộc nhưng ngoài danh mục hỗ trợ thế nào?",
+    "Chứng chỉ ngoài danh mục do khách yêu cầu"
+   ],
+   "exam_q": "Nếu khách hàng Nhật bắt buộc một chứng chỉ không có trong danh mục, công ty có hỗ trợ không và ai duyệt?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dao-tao-chung-chi-09",
+   "anchor": "không quá 9.800.000 đồng mỗi năm",
+   "answer": "Tổng tiền hỗ trợ lệ phí cho mỗi người không quá 9.800.000 đồng mỗi năm, không tính tiền thưởng JLPT.",
+   "train_q": [
+    "Một năm được hỗ trợ lệ phí chứng chỉ tối đa tổng bao nhiêu?",
+    "tui thi nhiều chứng chỉ thì tổng hỗ trợ một năm tối đa bao nhiêu?",
+    "Hạn mức tổng hỗ trợ lệ phí thi chứng chỉ mỗi người hằng năm",
+    "Trần hỗ trợ chứng chỉ mỗi năm"
+   ],
+   "exam_q": "Tổng tiền hỗ trợ lệ phí thi chứng chỉ mỗi người tối đa bao nhiêu một năm?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có hỗ trợ chi phí khóa học ôn thi không, hay chỉ lệ phí thi?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ chi phí khóa học ôn thi."
+  },
+  {
+   "q": "Thi chứng chỉ ở nước ngoài có được hỗ trợ vé máy bay không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ vé máy bay khi thi chứng chỉ ở nước ngoài."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "lam-them-gio",
+ "facts": [
+  {
+   "fact": "lam-them-gio-01",
+   "anchor": "phải được Trưởng phòng duyệt trước",
+   "answer": "Làm thêm giờ phải được Trưởng phòng duyệt trước khi làm, qua hệ thống nhân sự nội bộ.",
+   "train_q": [
+    "Làm thêm giờ thì ai duyệt và duyệt lúc nào?",
+    "tui muốn ở lại làm thêm tối nay, cần xin ai?",
+    "Quy trình duyệt làm thêm giờ ở Lục Bảo",
+    "OT phải xin ai duyệt"
+   ],
+   "exam_q": "Ai là người phê duyệt việc làm thêm giờ và phải duyệt vào thời điểm nào?",
+   "kind": "approver"
+  },
+  {
+   "fact": "lam-them-gio-02",
+   "anchor": "được tính từ 18:30",
+   "answer": "Giờ làm thêm ngày thường được tính từ 18:30 và tính theo từng 30 phút.",
+   "train_q": [
+    "Giờ làm thêm ngày thường bắt đầu tính từ mấy giờ?",
+    "mấy giờ tối thì tính là OT vậy?",
+    "Cách tính giờ làm thêm theo từng bao nhiêu phút?",
+    "OT tính từ lúc nào"
+   ],
+   "exam_q": "Ngày thường làm việc đến mấy giờ thì bắt đầu được tính giờ làm thêm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lam-them-gio-03",
+   "anchor": "tối đa 36 giờ mỗi tháng và 200 giờ",
+   "answer": "Mỗi nhân viên làm thêm tối đa 36 giờ mỗi tháng và 200 giờ mỗi năm.",
+   "train_q": [
+    "Một tháng được làm thêm tối đa bao nhiêu giờ?",
+    "giới hạn OT một năm là bao nhiêu giờ?",
+    "Trần giờ làm thêm theo tháng và theo năm",
+    "OT tối đa mỗi tháng mấy tiếng"
+   ],
+   "exam_q": "Giới hạn làm thêm giờ của một nhân viên theo tháng và theo năm là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lam-them-gio-04",
+   "anchor": "Thực tập sinh không được làm thêm giờ",
+   "answer": "Thực tập sinh không được làm thêm giờ.",
+   "train_q": [
+    "Thực tập sinh có được OT không?",
+    "em là intern, em ở lại làm thêm giờ được không?",
+    "Đối tượng không được làm thêm giờ",
+    "intern làm thêm giờ được không"
+   ],
+   "exam_q": "Có cho phép thực tập sinh làm thêm giờ hay không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "lam-them-gio-05",
+   "anchor": "ngày nghỉ hằng tuần (thứ Bảy, Chủ nhật) 200%",
+   "answer": "Làm thêm vào ngày nghỉ hằng tuần (thứ Bảy, Chủ nhật) được tính 200% lương giờ, ngày thường 150% và ngày lễ 300%.",
+   "train_q": [
+    "Làm thêm cuối tuần được trả bao nhiêu phần trăm?",
+    "đi làm chủ nhật hệ số lương bao nhiêu?",
+    "Hệ số tiền làm thêm giờ cho ngày thường, cuối tuần và ngày lễ",
+    "OT thứ Bảy tính bao nhiêu %"
+   ],
+   "exam_q": "Hệ số tiền lương khi làm thêm vào thứ Bảy hoặc Chủ nhật là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "lam-them-gio-06",
+   "anchor": "được hỗ trợ tiền ăn 70.000 đồng",
+   "answer": "Nhân viên làm thêm ở ngày thường từ 2 giờ trở lên được hỗ trợ tiền ăn 70.000 đồng.",
+   "train_q": [
+    "OT bao lâu thì được hỗ trợ tiền ăn và được bao nhiêu?",
+    "tui OT 3 tiếng ngày thường được tiền ăn không?",
+    "Mức hỗ trợ tiền ăn khi làm thêm giờ",
+    "tiền ăn OT là bao nhiêu"
+   ],
+   "exam_q": "Làm thêm từ 2 giờ trở lên vào ngày thường thì được hỗ trợ tiền ăn bao nhiêu đồng?",
+   "kind": "combined"
+  },
+  {
+   "fact": "lam-them-gio-07",
+   "anchor": "chọn nghỉ bù thay vì nhận tiền",
+   "answer": "Nếu chọn nghỉ bù, nhân viên được nghỉ đúng số giờ đã làm thêm và vẫn nhận phần chênh lệch hệ số, ví dụ 100% khi làm thêm ở ngày nghỉ hằng tuần.",
+   "train_q": [
+    "Chọn nghỉ bù thay tiền OT thì được nghỉ và nhận gì?",
+    "làm chủ nhật 4 tiếng rồi nghỉ bù thì còn được trả tiền không?",
+    "Cách tính nghỉ bù cho giờ làm thêm ngày nghỉ hằng tuần",
+    "nghỉ bù có nhận thêm tiền không"
+   ],
+   "exam_q": "Làm thêm vào Chủ nhật rồi chọn nghỉ bù thì nhận thêm bao nhiêu phần trăm lương giờ?",
+   "kind": "combined"
+  },
+  {
+   "fact": "lam-them-gio-08",
+   "anchor": "dùng trong vòng 60 ngày kể từ ngày",
+   "answer": "Giờ nghỉ bù phải dùng trong vòng 60 ngày kể từ ngày làm thêm; mức cũ 90 ngày không còn áp dụng.",
+   "train_q": [
+    "Giờ nghỉ bù phải dùng trong bao lâu?",
+    "nghỉ bù để lâu quá có bị mất không, hạn mấy ngày?",
+    "Hạn sử dụng nghỉ bù hiện nay",
+    "hạn nghỉ bù"
+   ],
+   "exam_q": "Hiện nay thời hạn tối đa để dùng giờ nghỉ bù là bao nhiêu ngày?",
+   "kind": "version"
+  },
+  {
+   "fact": "lam-them-gio-09",
+   "anchor": "xử lý ngay mà chưa cần duyệt trước",
+   "answer": "Khi production gặp sự cố khẩn cấp, nhân viên trực được xử lý ngay mà chưa cần duyệt trước, nhưng phải gửi đơn bổ sung cho Trưởng phòng trong 1 ngày làm việc kế tiếp.",
+   "train_q": [
+    "Sự cố production ban đêm thì có cần xin duyệt OT trước không?",
+    "tui bị gọi sửa lỗi gấp lúc tối, bổ sung đơn OT khi nào?",
+    "Quy định làm thêm khi hệ thống gặp sự cố khẩn cấp",
+    "sự cố khẩn có phải duyệt OT trước ko"
+   ],
+   "exam_q": "Khi hệ thống thật gặp sự cố khẩn cấp, đơn làm thêm giờ được bổ sung chậm nhất khi nào?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Làm thêm giờ vào đêm khuya sau 22:00 có được tính thêm phụ cấp đêm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp làm đêm."
+  },
+  {
+   "q": "Nghỉ bù có được chuyển sang năm sau không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc chuyển giờ nghỉ bù sang năm sau."
+  }
+ ]
+}

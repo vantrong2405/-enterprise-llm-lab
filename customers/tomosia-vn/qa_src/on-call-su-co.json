@@ -1,0 +1,119 @@
+{
+ "doc_id": "on-call-su-co",
+ "facts": [
+  {
+   "fact": "on-call-su-co-01",
+   "anchor": "Một ca trực kéo dài 7 ngày liên tục",
+   "answer": "Một ca trực kéo dài 7 ngày liên tục, bắt đầu từ 9:00 sáng thứ Hai.",
+   "train_q": [
+    "Một ca trực on-call kéo dài bao lâu và bắt đầu lúc nào?",
+    "ca trực bắt đầu thứ mấy mấy giờ",
+    "Thời lượng và thời điểm bắt đầu của một ca trực là gì?",
+    "trực on-call mấy ngày một ca"
+   ],
+   "exam_q": "Một ca trực on-call dài bao nhiêu ngày và bắt đầu khi nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "on-call-su-co-02",
+   "anchor": "Người trực chính phải từ Middle trở lên",
+   "answer": "Người trực chính phải từ Middle trở lên; ngoại lệ là Junior được làm trực phụ.",
+   "train_q": [
+    "Junior có được làm trực chính không?",
+    "ai đủ cấp bậc làm trực chính on-call",
+    "Cấp bậc tối thiểu của người trực chính và ngoại lệ cho Junior là gì?",
+    "Junior trực on-call được vai nào"
+   ],
+   "exam_q": "Cấp bậc tối thiểu của người trực chính là gì và Junior được làm vai nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "on-call-su-co-03",
+   "anchor": "Một người không được xếp quá 1 ca trong",
+   "answer": "Một người không được xếp quá 1 ca trực trong 4 tuần liên tiếp.",
+   "train_q": [
+    "Tui có thể bị xếp trực mấy ca trong 4 tuần?",
+    "giới hạn số ca trực của một người là bao nhiêu",
+    "Một người được xếp tối đa bao nhiêu ca trực trong 4 tuần liên tiếp?",
+    "có bị xếp trực hai tuần liền không"
+   ],
+   "exam_q": "Một người được xếp tối đa mấy ca trực trong 4 tuần liên tiếp?",
+   "kind": "direct"
+  },
+  {
+   "fact": "on-call-su-co-04",
+   "anchor": "người trực xác nhận trong 10 phút và bắt",
+   "answer": "Khi nhận cảnh báo, người trực xác nhận trong 10 phút và bắt đầu xử lý trong 25 phút.",
+   "train_q": [
+    "Nhận cảnh báo production thì phải xác nhận và bắt đầu xử lý trong bao lâu?",
+    "có alert thì trong mấy phút phải confirm",
+    "Thời hạn xác nhận và bắt đầu xử lý khi nhận cảnh báo là gì?",
+    "trực mà nhận cảnh báo thì bao lâu phải bắt tay vào xử lý"
+   ],
+   "exam_q": "Người trực phải xác nhận cảnh báo trong bao lâu và bắt đầu xử lý trong bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "on-call-su-co-05",
+   "anchor": "Nếu sau thêm 60 phút nữa vẫn chưa xong",
+   "answer": "Nếu sau 90 phút chưa xử lý xong thì báo Trưởng nhóm dự án, và nếu sau thêm 60 phút nữa vẫn chưa xong thì báo Quản lý bộ phận.",
+   "train_q": [
+    "Sự cố xử lý quá 90 phút thì báo ai, rồi sau đó nữa thì sao?",
+    "xử lý sự cố mãi chưa xong thì leo thang lên ai",
+    "Quy trình leo thang khi sự cố kéo dài là gì?",
+    "sau 90 phút rồi thêm 60 phút chưa xong thì báo ai"
+   ],
+   "exam_q": "Khi sự cố production chưa xử lý xong, việc leo thang diễn ra theo các mốc thời gian và cấp nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "on-call-su-co-06",
+   "anchor": "được nghỉ bù nửa ngày vào hôm sau",
+   "answer": "Người phải xử lý sự cố sau 22:00 được nghỉ bù nửa ngày vào hôm sau.",
+   "train_q": [
+    "Xử lý sự cố khuya thì có được nghỉ bù không?",
+    "trực rồi xử lý sau 22h đêm thì hôm sau được nghỉ gì",
+    "Quy định nghỉ bù khi xử lý sự cố sau 22:00 là gì?",
+    "làm sự cố đến khuya được nghỉ bao lâu"
+   ],
+   "exam_q": "Người xử lý sự cố sau 22:00 được nghỉ bù bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "on-call-su-co-07",
+   "anchor": "Báo cáo post-mortem phải gửi cho PMO trong 3",
+   "answer": "Báo cáo post-mortem phải gửi cho PMO trong 3 ngày làm việc kể từ khi sự cố kết thúc.",
+   "train_q": [
+    "Báo cáo post-mortem gửi PMO trong bao lâu?",
+    "sự cố xong rồi thì mấy ngày phải nộp post-mortem",
+    "Thời hạn nộp post-mortem sau sự cố là bao nhiêu ngày làm việc?",
+    "post-mortem nộp cho ai và khi nào"
+   ],
+   "exam_q": "Báo cáo post-mortem sau sự cố phải gửi cho PMO trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "on-call-su-co-08",
+   "anchor": "BrSE chịu trách nhiệm thông báo cho khách",
+   "answer": "Khi có sự cố production, BrSE chịu trách nhiệm thông báo cho khách theo quy tắc giao tiếp với khách hàng Nhật.",
+   "train_q": [
+    "Ai thông báo cho khách Nhật khi có sự cố production?",
+    "sự cố production thì ai báo khách",
+    "Trách nhiệm thông báo cho khách khi có sự cố thuộc về ai?",
+    "người trực có phải tự báo khách không"
+   ],
+   "exam_q": "Ai chịu trách nhiệm thông báo cho khách khi xảy ra sự cố production?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Phụ cấp trực vào ngày lễ Tết của Việt Nam được tính thêm bao nhiêu phần trăm?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp trực tăng thêm vào ngày lễ Tết của Việt Nam."
+  },
+  {
+   "q": "Người trực được dùng ngân sách taxi tối đa bao nhiêu đồng khi đi xử lý sự cố đêm?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngân sách taxi cho người trực khi xử lý sự cố ban đêm."
+  }
+ ]
+}

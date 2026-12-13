@@ -1,0 +1,132 @@
+{
+ "doc_id": "lam-them-gio",
+ "facts": [
+  {
+   "fact": "lam-them-gio-01",
+   "kind": "direct",
+   "anchor": "tối đa 36 giờ mỗi tháng và 240 giờ mỗi",
+   "answer": "Mỗi nhân viên được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm.",
+   "train_q": [
+    "Một tháng được làm thêm giờ tối đa bao nhiêu giờ?",
+    "Giới hạn OT mỗi tháng và mỗi năm là bao nhiêu?",
+    "tui OT nhiều quá, mỗi năm được tối đa bao nhiêu giờ?",
+    "Quy định giới hạn làm thêm giờ?"
+   ],
+   "exam_q": "Trần số giờ làm thêm theo tháng và theo năm của một nhân viên là bao nhiêu?"
+  },
+  {
+   "fact": "lam-them-gio-02",
+   "kind": "deadline",
+   "anchor": "trước 16:30 cùng ngày",
+   "answer": "Việc làm thêm giờ phải đăng ký trên hệ thống chấm công trước 16:30 cùng ngày và do Trưởng nhóm dự án duyệt.",
+   "train_q": [
+    "Đăng ký làm thêm giờ trước mấy giờ, ai duyệt?",
+    "Tối nay tui định OT, phải đăng ký lúc nào?",
+    "Hạn đăng ký OT trong ngày là mấy giờ?",
+    "Làm thêm giờ cần xin phép ai và khi nào?"
+   ],
+   "exam_q": "Muốn làm thêm giờ vào tối nay thì phải đăng ký trước thời điểm nào?"
+  },
+  {
+   "fact": "lam-them-gio-03",
+   "kind": "deadline",
+   "anchor": "bổ sung muộn trong vòng 3 ngày làm việc",
+   "answer": "Nếu quên đăng ký làm thêm giờ thì được bổ sung muộn trong vòng 3 ngày làm việc, quá hạn đó giờ làm thêm không được tính.",
+   "train_q": [
+    "Quên đăng ký OT thì bổ sung được không, trong bao lâu?",
+    "tui OT hôm qua mà quên đăng ký, còn bổ sung được không?",
+    "Hạn bổ sung giờ làm thêm khi quên đăng ký?",
+    "Đăng ký OT trễ tối đa mấy ngày?"
+   ],
+   "exam_q": "Giờ làm thêm đã làm nhưng quên đăng ký thì còn bao lâu để bổ sung?"
+  },
+  {
+   "fact": "lam-them-gio-04",
+   "kind": "direct",
+   "anchor": "ngày thường 150%, ngày cuối tuần 200%, ngày lễ 300%",
+   "answer": "Giờ làm thêm được trả theo tiền lương giờ với hệ số 150% ngày thường, 200% ngày cuối tuần và 300% ngày lễ.",
+   "train_q": [
+    "Làm thêm giờ ngày thường, cuối tuần và ngày lễ được trả bao nhiêu phần trăm?",
+    "OT thứ Bảy tính hệ số bao nhiêu?",
+    "Hệ số lương làm thêm ngày lễ là mấy phần trăm?",
+    "Cách tính tiền làm thêm giờ?"
+   ],
+   "exam_q": "Tiền làm thêm giờ ngày lễ so với ngày thường được tính hệ số thế nào?"
+  },
+  {
+   "fact": "lam-them-gio-05",
+   "kind": "combined",
+   "anchor": "nếu phần ngoài giờ từ 20 phút trở lên",
+   "answer": "Họp hoặc gọi với khách Nhật quá 18:30 giờ Việt Nam được tính làm thêm giờ nếu phần ngoài giờ từ 20 phút trở lên, và được làm tròn lên 30 phút.",
+   "train_q": [
+    "Gọi với khách Nhật tối quá 18:30 bao lâu thì được tính OT?",
+    "Họp tối với khách Nhật chỉ kéo dài thêm 25 phút thì có tính làm thêm không, làm tròn thế nào?",
+    "Họp với khách Nhật sau giờ làm có được tính OT không?",
+    "Cuộc gọi buổi tối với khách hàng Nhật tính giờ làm thêm ra sao?"
+   ],
+   "exam_q": "Buổi gọi với khách Nhật kéo dài quá 18:30 thì khi nào tính là làm thêm và làm tròn thế nào?"
+  },
+  {
+   "fact": "lam-them-gio-06",
+   "kind": "combined",
+   "anchor": "phải được Quản lý bộ phận duyệt trước",
+   "answer": "Cuộc họp với khách Nhật bắt đầu sau 21:00 giờ Việt Nam phải được Quản lý bộ phận duyệt trước, và sáng hôm sau nhân viên được vào làm muộn đến 10:30 mà không bị trừ lương.",
+   "train_q": [
+    "Họp với khách Nhật sau 21:00 thì ai phải duyệt, hôm sau được vào muộn không?",
+    "Họp khuya với khách Nhật thì sáng hôm sau được đi làm lúc mấy giờ?",
+    "Quy định họp sau 21:00 giờ Việt Nam với khách?",
+    "Tối họp lúc 21:30 với khách Nhật, cần xin phép cấp nào?"
+   ],
+   "exam_q": "Họp bắt đầu sau 21:00 giờ Việt Nam cần ai duyệt và được ưu đãi gì cho sáng hôm sau?"
+  },
+  {
+   "fact": "lam-them-gio-07",
+   "kind": "version",
+   "anchor": "phải dùng trong 40 ngày kể từ ngày làm thêm",
+   "answer": "Hiện nay nghỉ bù phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì chuyển sang trả tiền với hệ số 150%; mức cũ 25 ngày không còn áp dụng.",
+   "train_q": [
+    "Nghỉ bù OT phải dùng trong bao nhiêu ngày?",
+    "tui đổi OT lấy nghỉ bù, hạn dùng là mấy ngày, quá hạn thì sao?",
+    "Thời hạn sử dụng nghỉ bù hiện hành?",
+    "Nghỉ bù không dùng hết trong thời hạn thì xử lý thế nào?"
+   ],
+   "exam_q": "Hiện tại ngày nghỉ bù có hạn dùng bao lâu và hết hạn thì thế nào?"
+  },
+  {
+   "fact": "lam-them-gio-08",
+   "kind": "direct",
+   "anchor": "1 giờ làm thêm được quy đổi thành 1,5 giờ",
+   "answer": "Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù.",
+   "train_q": [
+    "OT ngày thường đổi sang nghỉ bù thì 1 giờ được mấy giờ nghỉ?",
+    "Tỷ lệ quy đổi giờ làm thêm sang nghỉ bù?",
+    "tui OT 4 tiếng ngày thường, đổi nghỉ bù thì được bao nhiêu?",
+    "Nghỉ bù thay tiền OT tính thế nào?"
+   ],
+   "exam_q": "Một giờ làm thêm ngày thường đổi lấy nghỉ bù thì được bao nhiêu giờ?"
+  },
+  {
+   "fact": "lam-them-gio-09",
+   "kind": "exception",
+   "anchor": "không phải làm thêm giờ",
+   "answer": "Nhân viên nữ mang thai từ tháng thứ 7 và nhân viên nữ nuôi con dưới 12 tháng tuổi không phải làm thêm giờ.",
+   "train_q": [
+    "Ai được miễn làm thêm giờ?",
+    "Mẹ nuôi con nhỏ dưới 1 tuổi có phải OT không?",
+    "em đang mang thai tháng thứ 7, có bị yêu cầu OT được không?",
+    "Đối tượng không phải làm thêm giờ?"
+   ],
+   "exam_q": "Những nhân viên nào được miễn làm thêm giờ?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Làm thêm giờ vào ngày Tết có được thưởng thêm ngoài hệ số 300% không, mức bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về khoản thưởng thêm khi làm thêm giờ vào dịp Tết."
+  },
+  {
+   "q": "Công ty có cấp tiền taxi cho người họp với khách Nhật về muộn sau 21:00 không?",
+   "a": "Tài liệu hiện có của công ty không quy định về tiền taxi khi về muộn sau cuộc họp với khách."
+  }
+ ]
+}

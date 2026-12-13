@@ -1,0 +1,132 @@
+{
+ "doc_id": "hoan-ung-chung-tu",
+ "facts": [
+  {
+   "fact": "hoan-ung-chung-tu-01",
+   "anchor": "hoàn ứng trong 12 ngày làm việc",
+   "answer": "Nhân viên phải hoàn ứng trong 12 ngày làm việc kể từ ngày kết thúc công việc đã tạm ứng.",
+   "train_q": [
+    "Hạn hoàn ứng là bao nhiêu ngày làm việc?",
+    "xong việc rồi thì tui có bao lâu để quyết toán tiền ứng vậy?",
+    "Theo quy định hoàn ứng, nhân viên phải nộp hồ sơ hoàn ứng trong thời hạn nào kể từ khi kết thúc công việc?",
+    "Thời hạn hoàn ứng thông thường"
+   ],
+   "exam_q": "Sau khi kết thúc công việc đã ứng tiền, nhân viên có tối đa bao nhiêu ngày làm việc để hoàn ứng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-02",
+   "anchor": "9 ngày làm việc kể từ ngày về",
+   "answer": "Với chuyến công tác Nhật Bản, hạn hoàn ứng là 9 ngày làm việc kể từ ngày về Việt Nam.",
+   "train_q": [
+    "Đi công tác Nhật về thì hoàn ứng trong bao lâu?",
+    "em mới đi onsite Nhật về, phải quyết toán tiền ứng trước ngày nào?",
+    "Hạn hoàn ứng riêng cho chuyến công tác Nhật Bản là mấy ngày làm việc?",
+    "Quyết toán công tác Nhật hạn mấy ngày"
+   ],
+   "exam_q": "Hạn hoàn ứng cho chuyến công tác Nhật Bản tính từ ngày nào và dài bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-03",
+   "anchor": "quá hạn hơn 5 ngày làm việc",
+   "answer": "Có, vì hạn hoàn ứng chuyến Nhật là 9 ngày làm việc kể từ ngày về và nếu quá hạn hơn 5 ngày làm việc thì Kế toán trừ phần tạm ứng chưa hoàn vào lương kỳ kế tiếp.",
+   "train_q": [
+    "Đi Nhật về, trễ hơn hạn hoàn ứng 7 ngày làm việc thì có bị trừ lương không?",
+    "em nộp quyết toán công tác Nhật muộn gần 2 tuần so với hạn, có bị trừ vào lương ko?",
+    "Hoàn ứng chuyến công tác Nhật quá hạn hơn 5 ngày làm việc thì xử lý thế nào?",
+    "Quá hạn hoàn ứng bị trừ lương khi nào"
+   ],
+   "exam_q": "Một người đi công tác Nhật hoàn ứng trễ hơn 5 ngày làm việc so với hạn thì khoản tạm ứng chưa hoàn bị xử lý ra sao?",
+   "kind": "combined"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-04",
+   "anchor": "hóa đơn giá trị gia tăng điện tử",
+   "answer": "Khoản chi từ 200.000 đồng trở lên phải có hóa đơn giá trị gia tăng điện tử đứng tên công ty.",
+   "train_q": [
+    "Chi từ bao nhiêu tiền thì bắt buộc phải có hóa đơn VAT điện tử?",
+    "mua đồ 350 nghìn thì có cần hóa đơn điện tử không?",
+    "Quy định chứng từ cho khoản chi từ 200.000 đồng trở lên",
+    "Ngưỡng bắt buộc hóa đơn điện tử"
+   ],
+   "exam_q": "Khoản chi từ mức nào trở lên bắt buộc có hóa đơn giá trị gia tăng điện tử đứng tên công ty?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-05",
+   "anchor": "tổng các phiếu tự kê",
+   "answer": "Khoản chi dưới 200.000 đồng được dùng phiếu tự kê có xác nhận của trưởng nhóm, nhưng tổng các phiếu tự kê trong một bộ hồ sơ không quá 600.000 đồng.",
+   "train_q": [
+    "Phiếu tự kê dùng cho khoản chi nào và tổng tối đa bao nhiêu?",
+    "chi lặt vặt dưới 200 nghìn không có hóa đơn thì sao, tự kê được tối đa bao nhiêu?",
+    "Giới hạn tổng phiếu tự kê trong một bộ hồ sơ hoàn ứng",
+    "Phiếu tự kê tối đa bao nhiêu một hồ sơ"
+   ],
+   "exam_q": "Trong một bộ hồ sơ hoàn ứng, các khoản chi dưới 200.000 đồng dùng phiếu tự kê được tối đa tổng bao nhiêu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-06",
+   "anchor": "biên lai của cửa hàng",
+   "answer": "Chi tiêu tại Nhật Bản được chấp nhận bằng biên lai của cửa hàng, và nhân viên ghi chú nội dung khoản chi bằng tiếng Việt lên biên lai.",
+   "train_q": [
+    "Chi tiêu bên Nhật chỉ có biên lai cửa hàng thì có được không?",
+    "em đi Nhật chỉ có receipt, không có hóa đơn VAT, có hoàn ứng được ko?",
+    "Chứng từ hợp lệ cho khoản chi tại Nhật Bản gồm những gì?",
+    "Biên lai Nhật dùng làm chứng từ"
+   ],
+   "exam_q": "Khi chi tiêu ở Nhật, chứng từ nào được chấp nhận và nhân viên phải làm thêm gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-07",
+   "anchor": "Kế toán kiểm tra bộ hồ sơ",
+   "answer": "Kế toán kiểm tra bộ hồ sơ hoàn ứng trong 4 ngày làm việc, và nếu chi cao hơn số đã ứng thì chi bù trong 5 ngày làm việc sau khi hồ sơ được duyệt.",
+   "train_q": [
+    "Kế toán kiểm tra hồ sơ hoàn ứng trong bao lâu và chi bù khi nào?",
+    "em chi quá số ứng, bao giờ kế toán trả phần thiếu cho em vậy?",
+    "Thời hạn kiểm tra hồ sơ và chi bù phần chi vượt số đã ứng",
+    "Chi vượt tạm ứng bao lâu được bù"
+   ],
+   "exam_q": "Kế toán mất bao nhiêu ngày làm việc để kiểm tra hồ sơ và để chi bù khoản chi vượt số đã ứng?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-08",
+   "anchor": "Mỗi người chỉ được dùng cách này",
+   "answer": "Khi làm mất hóa đơn, nhân viên viết giải trình và được Quản lý bộ phận duyệt, với tổng tối đa 1.400.000 đồng mỗi người trong một năm tài chính.",
+   "train_q": [
+    "Làm mất hóa đơn thì xử lý thế nào và được tối đa bao nhiêu?",
+    "tui lỡ làm mất hóa đơn, có cách nào vẫn hoàn ứng được ko?",
+    "Ai duyệt giải trình mất hóa đơn và hạn mức một năm là bao nhiêu?",
+    "Mất hóa đơn hoàn ứng"
+   ],
+   "exam_q": "Nếu mất hóa đơn, một người được dùng giải trình thay thế cho tổng tối đa bao nhiêu tiền trong một năm tài chính?",
+   "kind": "exception"
+  },
+  {
+   "fact": "hoan-ung-chung-tu-09",
+   "anchor": "Trước đây hạn hoàn ứng là 20 ngày làm việc",
+   "answer": "Hạn hoàn ứng hiện hành là 12 ngày làm việc (9 ngày làm việc với chuyến công tác Nhật Bản); hạn cũ 20 ngày làm việc không còn áp dụng từ 01/09/2026.",
+   "train_q": [
+    "Hạn hoàn ứng 20 ngày làm việc còn áp dụng không?",
+    "nghe nói trước đây được 20 ngày để hoàn ứng, giờ còn không?",
+    "Quy định hạn hoàn ứng thay đổi thế nào từ 01/09/2026?",
+    "Hạn hoàn ứng cũ và mới"
+   ],
+   "exam_q": "Từ 01/09/2026 hạn hoàn ứng là bao nhiêu và hạn cũ là bao nhiêu?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Hoàn ứng khoản chi bằng đô la Mỹ thì quy đổi theo tỷ giá nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về tỷ giá quy đổi khi hoàn ứng khoản chi bằng đô la Mỹ."
+  },
+  {
+   "q": "Hoàn ứng bằng tiền mặt hay chuyển khoản?",
+   "a": "Tài liệu hiện có của công ty không quy định về hình thức nộp lại tiền thừa khi hoàn ứng (tiền mặt hay chuyển khoản)."
+  }
+ ]
+}

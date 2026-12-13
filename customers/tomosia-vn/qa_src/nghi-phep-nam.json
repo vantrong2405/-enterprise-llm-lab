@@ -1,0 +1,119 @@
+{
+ "doc_id": "nghi-phep-nam",
+ "facts": [
+  {
+   "fact": "nghi-phep-nam-01",
+   "kind": "direct",
+   "anchor": "13 ngày phép năm có lương",
+   "answer": "Mỗi nhân viên chính thức có 13 ngày phép năm có lương.",
+   "train_q": [
+    "Nhân viên chính thức của công ty được bao nhiêu ngày phép năm?",
+    "tui được nghỉ phép năm mấy ngày một năm vậy?",
+    "Quy định nghỉ phép năm: số ngày phép hằng năm là bao nhiêu?",
+    "Phép năm có lương mỗi năm là mấy ngày?"
+   ],
+   "exam_q": "Một năm mình có tổng cộng bao nhiêu ngày phép có lương?"
+  },
+  {
+   "fact": "nghi-phep-nam-02",
+   "kind": "direct",
+   "anchor": "được cộng thêm 1 ngày phép",
+   "answer": "Cứ đủ 4 năm làm việc tại công ty thì nhân viên được cộng thêm 1 ngày phép năm.",
+   "train_q": [
+    "Làm lâu năm thì phép năm có tăng không, cứ mấy năm được thêm bao nhiêu?",
+    "Thâm niên bao nhiêu năm thì được cộng thêm ngày phép?",
+    "em làm ở công ty 4 năm rồi, có được thêm phép không?",
+    "Quy định cộng phép theo thâm niên như thế nào?"
+   ],
+   "exam_q": "Mỗi bao nhiêu năm công tác thì phép năm được tăng thêm một ngày?"
+  },
+  {
+   "fact": "nghi-phep-nam-03",
+   "kind": "approver",
+   "anchor": "đăng ký trên hệ thống nhân sự trước ít nhất",
+   "answer": "Nghỉ phép từ 1 đến 3 ngày liên tiếp phải đăng ký trước ít nhất 5 ngày làm việc và do Trưởng nhóm dự án duyệt.",
+   "train_q": [
+    "Xin nghỉ phép năm 2 ngày thì phải báo trước bao lâu và ai duyệt?",
+    "tui muốn nghỉ phép 3 ngày, đăng ký trước mấy ngày, sếp nào duyệt?",
+    "Nghỉ phép năm ngắn ngày từ 1 đến 3 ngày: thời hạn đăng ký và người phê duyệt?",
+    "Nghỉ 1-3 ngày phép năm ai duyệt?"
+   ],
+   "exam_q": "Muốn nghỉ phép năm ba ngày liền thì cần báo trước mấy ngày làm việc và xin ai?"
+  },
+  {
+   "fact": "nghi-phep-nam-04",
+   "kind": "deadline",
+   "anchor": "trước ít nhất 12 ngày làm việc",
+   "answer": "Nghỉ phép năm từ 4 ngày liên tiếp trở lên phải đăng ký trước ít nhất 12 ngày làm việc và cần thêm Quản lý bộ phận duyệt.",
+   "train_q": [
+    "Nghỉ phép năm dài từ 4 ngày liền trở lên thì đăng ký trước bao lâu, ai duyệt?",
+    "tui định nghỉ phép nguyên tuần, phải báo sớm mấy ngày?",
+    "Quy định đăng ký nghỉ phép dài ngày liên tiếp?",
+    "Nghỉ phép 5 ngày liên tục cần cấp nào duyệt?"
+   ],
+   "exam_q": "Phép năm nghỉ liền từ 4 ngày trở lên có thủ tục và thời hạn báo trước thế nào?"
+  },
+  {
+   "fact": "nghi-phep-nam-05",
+   "kind": "direct",
+   "anchor": "nghỉ nửa ngày và không bị trừ phép năm",
+   "answer": "Chiều ngày làm việc cuối cùng trước kỳ nghỉ Tết, nhân viên được nghỉ nửa ngày và không bị trừ phép năm.",
+   "train_q": [
+    "Trước Tết công ty có cho nghỉ thêm không, có bị trừ phép năm không?",
+    "Chiều ngày đi làm cuối cùng trước Tết có được về sớm không?",
+    "ngày làm việc cuối trước Tết được nghỉ nửa ngày hả, có tính vào phép không?",
+    "Quy định nghỉ dịp Tết Nguyên đán ngoài lịch lễ nhà nước?"
+   ],
+   "exam_q": "Ngày cuối cùng đi làm trước kỳ nghỉ Tết thì chế độ nghỉ như thế nào?"
+  },
+  {
+   "fact": "nghi-phep-nam-06",
+   "kind": "combined",
+   "anchor": "chỉ cần báo trước 7 ngày làm việc",
+   "answer": "Nếu nghỉ 5 ngày liên tiếp trong dịp Golden Week hoặc Obon thì chỉ cần báo trước 7 ngày làm việc (không phải 12 ngày) nhưng vẫn cần Quản lý bộ phận duyệt vì nghỉ từ 4 ngày liên tiếp trở lên.",
+   "train_q": [
+    "Tui muốn nghỉ 5 ngày liền trong tuần Golden Week, báo trước bao lâu và ai duyệt?",
+    "Nghỉ phép dài ngày dịp Obon của khách Nhật thì thời hạn báo trước và cấp duyệt ra sao?",
+    "Đăng ký nghỉ 5 ngày liên tiếp trùng Golden Week cần báo trước mấy ngày làm việc?",
+    "Nghỉ dài ngày đúng lúc khách Nhật đóng cửa có được báo trước ngắn hơn không?"
+   ],
+   "exam_q": "Nghỉ năm ngày liên tục vào dịp khách Nhật nghỉ Obon thì quy trình xin phép thế nào?"
+  },
+  {
+   "fact": "nghi-phep-nam-07",
+   "kind": "direct",
+   "anchor": "từ 29/04 đến 05/05 (Golden Week)",
+   "answer": "Khách hàng Nhật đóng cửa từ 29/04 đến 05/05 (Golden Week) và từ 13/08 đến 16/08 (Obon).",
+   "train_q": [
+    "Khách Nhật nghỉ Golden Week và Obon vào những ngày nào?",
+    "Golden Week của khách Nhật là từ ngày nào đến ngày nào?",
+    "Obon khách hàng Nhật đóng cửa mấy ngày, ngày nào?",
+    "Những ngày khách Nhật đóng cửa trong năm theo quy định nghỉ phép?"
+   ],
+   "exam_q": "Hai dịp khách Nhật đóng cửa trong năm rơi vào khoảng ngày nào?"
+  },
+  {
+   "fact": "nghi-phep-nam-08",
+   "kind": "version",
+   "anchor": "chuyển sang năm sau tối đa 4 ngày",
+   "answer": "Hiện nay phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 31/03; mức cũ là 2 ngày, dùng trước 28/02, không còn áp dụng.",
+   "train_q": [
+    "Phép năm dùng không hết thì được giữ lại sang năm sau bao nhiêu ngày?",
+    "tui còn dư phép cuối năm, chuyển sang năm sau được mấy ngày, hạn dùng khi nào?",
+    "Quy định chuyển phép năm tồn sang năm sau hiện hành?",
+    "Phép tồn năm trước phải dùng hết trước ngày nào?"
+   ],
+   "exam_q": "Số ngày phép được dồn sang năm mới và hạn chót sử dụng hiện nay là gì?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ phép năm có được bán lại lấy tiền khi không dùng hết không, mỗi ngày được bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc quy đổi ngày phép năm chưa dùng thành tiền."
+  },
+  {
+   "q": "Nghỉ phép năm để đi du lịch nước ngoài có cần nộp lịch trình hay giấy tờ gì không?",
+   "a": "Tài liệu hiện có của công ty không quy định về giấy tờ khi nghỉ phép năm để đi du lịch nước ngoài."
+  }
+ ]
+}

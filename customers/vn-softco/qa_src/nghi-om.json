@@ -1,0 +1,119 @@
+{
+ "doc_id": "nghi-om",
+ "facts": [
+  {
+   "fact": "nghi-om-01",
+   "anchor": "báo cho Trưởng nhóm trước 9:00 sáng",
+   "answer": "Nhân viên bị ốm phải báo cho Trưởng nhóm trước 9:00 sáng cùng ngày bằng tin nhắn công việc hoặc điện thoại.",
+   "train_q": [
+    "Bị ốm không đi làm được thì phải báo trước mấy giờ?",
+    "tui ốm sáng nay, báo sếp muộn nhất lúc mấy giờ?",
+    "Hạn báo nghỉ ốm trong ngày là khi nào và báo cho ai?",
+    "Báo nghỉ ốm cho ai, trước giờ nào"
+   ],
+   "exam_q": "Thời điểm muộn nhất để báo Trưởng nhóm khi nghỉ ốm đột xuất là lúc nào?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-om-02",
+   "anchor": "trả đủ lương cho tối đa 8 ngày",
+   "answer": "Lục Bảo trả đủ lương cho tối đa 8 ngày nghỉ ốm mỗi năm của mỗi nhân viên chính thức.",
+   "train_q": [
+    "Mỗi năm được nghỉ ốm hưởng lương tối đa bao nhiêu ngày?",
+    "công ty trả lương cho mấy ngày ốm một năm vậy?",
+    "Số ngày nghỉ ốm có lương theo quy định của Lục Bảo",
+    "nghỉ ốm có lương tối đa mấy ngày"
+   ],
+   "exam_q": "Một năm tôi được nghỉ ốm vẫn nhận đủ lương bao nhiêu ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "nghi-om-03",
+   "anchor": "chỉ được dùng tối đa 3 lần mỗi quý",
+   "answer": "Nghỉ ốm 1 ngày không cần giấy y tế nhưng chỉ được dùng tối đa 3 lần mỗi quý.",
+   "train_q": [
+    "Nghỉ ốm 1 ngày không cần giấy thì được mấy lần một quý?",
+    "tui ốm vặt nghỉ 1 ngày không giấy được bao nhiêu lần/quý?",
+    "Giới hạn số lần nghỉ ốm một ngày không cần giấy chứng nhận",
+    "nghỉ ốm 1 ngày không giấy, quý được mấy lần"
+   ],
+   "exam_q": "Một quý tôi có thể nghỉ ốm đơn lẻ 1 ngày mà không cần giấy bác sĩ tối đa mấy lần?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-om-04",
+   "anchor": "Từ ngày thứ 9 trở đi trong năm",
+   "answer": "Từ ngày nghỉ ốm thứ 9 trở đi trong năm, nhân viên hưởng chế độ bảo hiểm xã hội và công ty không trả lương cho những ngày đó.",
+   "train_q": [
+    "Nghỉ ốm quá số ngày công ty trả lương thì ai chi trả?",
+    "tui ốm hơn 8 ngày trong năm thì có còn lương công ty không?",
+    "Từ ngày nghỉ ốm thứ mấy thì chuyển sang bảo hiểm xã hội?",
+    "Nghỉ ốm vượt hạn mức hưởng lương"
+   ],
+   "exam_q": "Sau ngày nghỉ ốm thứ 8 trong năm, tiền lương những ngày đó được xử lý thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "nghi-om-05",
+   "anchor": "cần có giấy chứng nhận nghỉ việc",
+   "answer": "Nghỉ ốm từ 2 ngày liên tiếp trở lên cần có giấy chứng nhận nghỉ việc của cơ sở y tế; quy định cũ chỉ yêu cầu từ ngày thứ 3 liên tiếp không còn áp dụng.",
+   "train_q": [
+    "Nghỉ ốm mấy ngày liên tiếp thì cần giấy của bệnh viện?",
+    "em ốm 2 ngày liền có phải nộp giấy bác sĩ không?",
+    "Từ ngày thứ mấy nghỉ ốm liên tục phải có giấy y tế?",
+    "Điều kiện phải có giấy xác nhận khi nghỉ ốm"
+   ],
+   "exam_q": "Hiện nay nghỉ ốm bao nhiêu ngày liên tiếp thì bắt buộc nộp giấy của cơ sở y tế?",
+   "kind": "version"
+  },
+  {
+   "fact": "nghi-om-06",
+   "anchor": "trong 5 ngày làm việc kể từ ngày",
+   "answer": "Giấy của cơ sở y tế phải nộp cho phòng Nhân sự trong 5 ngày làm việc kể từ ngày đi làm lại; nộp muộn thì những ngày nghỉ đó bị tính là nghỉ không lương.",
+   "train_q": [
+    "Hạn nộp giấy khám bệnh cho Nhân sự sau khi nghỉ ốm là bao lâu?",
+    "đi làm lại rồi mấy hôm nữa phải nộp giấy ốm?",
+    "Nộp giấy y tế muộn thì bị gì?",
+    "hạn nộp giấy nghỉ ốm"
+   ],
+   "exam_q": "Sau khi đi làm lại, tôi có tối đa bao nhiêu ngày làm việc để nộp giấy chứng nhận nghỉ ốm?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "nghi-om-07",
+   "anchor": "báo trong vòng 24 giờ",
+   "answer": "Trường hợp cấp cứu hoặc nhập viện đột xuất, nhân viên hoặc người thân báo trong vòng 24 giờ.",
+   "train_q": [
+    "Nhập viện cấp cứu thì báo công ty trong bao lâu?",
+    "Em bị tai nạn phải vào viện, người nhà báo giúp muộn nhất khi nào?",
+    "Thời hạn báo khi nghỉ ốm vì cấp cứu",
+    "cấp cứu đột xuất thì báo trong mấy giờ"
+   ],
+   "exam_q": "Nếu nhập viện bất ngờ, hạn báo cho công ty là bao lâu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "nghi-om-08",
+   "anchor": "nghỉ tối đa 2 ngày mỗi năm hưởng nguyên lương",
+   "answer": "Nhân viên có con dưới 7 tuổi bị ốm được nghỉ tối đa 2 ngày mỗi năm hưởng nguyên lương, kèm giấy khám của con, và không trừ vào 8 ngày nghỉ ốm của bản thân.",
+   "train_q": [
+    "Con ốm thì tôi được nghỉ mấy ngày có lương?",
+    "con tui 5 tuổi bệnh, được nghỉ chăm con bao nhiêu ngày?",
+    "Chế độ nghỉ chăm con ốm của Lục Bảo",
+    "nghỉ chăm con ốm có trừ vào phép ốm không"
+   ],
+   "exam_q": "Nhân viên nghỉ chăm con dưới 7 tuổi bị ốm được hưởng lương tối đa bao nhiêu ngày mỗi năm?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ ốm có được cộng dồn sang năm sau nếu không dùng hết không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc cộng dồn ngày nghỉ ốm sang năm sau."
+  },
+  {
+   "q": "Công ty có hỗ trợ tiền thuốc hay viện phí khi nhân viên ốm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ tiền thuốc hoặc viện phí."
+  }
+ ]
+}

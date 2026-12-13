@@ -1,0 +1,119 @@
+{
+ "doc_id": "onboarding-brse",
+ "facts": [
+  {
+   "fact": "onboarding-brse-01",
+   "kind": "direct",
+   "anchor": "nhận laptop và tài khoản từ bộ phận Hành chính",
+   "answer": "Ngày đầu tiên nhân viên mới nhận laptop và tài khoản từ bộ phận Hành chính – IT, ký cam kết bảo mật thông tin theo ISO 27001 và gặp Trưởng nhóm dự án.",
+   "train_q": [
+    "Ngày đầu đi làm tôi sẽ nhận gì và làm gì?",
+    "em mới vào, ngày đầu tiên có những việc gì phải làm?",
+    "Ai cấp laptop và tài khoản cho nhân viên mới?",
+    "Quy trình ngày làm việc đầu tiên của nhân viên mới?"
+   ],
+   "exam_q": "Trong ngày làm việc đầu tiên nhân viên mới cần hoàn thành những việc gì?"
+  },
+  {
+   "fact": "onboarding-brse-02",
+   "kind": "direct",
+   "anchor": "buổi tập huấn bảo mật 3 giờ",
+   "answer": "Trong tuần đầu nhân viên mới tham gia buổi tập huấn bảo mật 3 giờ và buổi giới thiệu quy trình của PMO.",
+   "train_q": [
+    "Tuần đầu có buổi tập huấn nào bắt buộc không, kéo dài bao lâu?",
+    "Tập huấn bảo mật cho nhân viên mới dài mấy giờ?",
+    "em phải học gì trong tuần đầu tiên?",
+    "Nội dung đào tạo bắt buộc tuần đầu cho người mới?"
+   ],
+   "exam_q": "Tuần đầu tiên nhân viên mới có buổi tập huấn bảo mật kéo dài bao lâu?"
+  },
+  {
+   "fact": "onboarding-brse-03",
+   "kind": "direct",
+   "anchor": "được phân một người kèm cặp (buddy) trong 8 tuần",
+   "answer": "Mỗi nhân viên mới được phân một người kèm cặp (buddy) trong 8 tuần.",
+   "train_q": [
+    "Nhân viên mới có người kèm cặp không, trong bao lâu?",
+    "Buddy kèm mình trong mấy tuần?",
+    "em mới vào có được phân buddy không?",
+    "Thời gian kèm cặp của buddy với người mới?"
+   ],
+   "exam_q": "Người mới vào được buddy kèm cặp trong bao nhiêu tuần?"
+  },
+  {
+   "fact": "onboarding-brse-04",
+   "kind": "approver",
+   "anchor": "Trưởng nhóm dự án chọn buddy từ nhóm Middle trở",
+   "answer": "Trưởng nhóm dự án chọn buddy và buddy phải từ cấp Middle trở lên.",
+   "train_q": [
+    "Ai chọn buddy cho nhân viên mới, buddy phải ở cấp nào?",
+    "Buddy tối thiểu phải là level nào?",
+    "Junior có được làm buddy cho người mới không?",
+    "Ai quyết định người kèm cặp cho nhân viên mới?"
+   ],
+   "exam_q": "Buddy do ai chọn và phải đạt cấp độ tối thiểu nào?"
+  },
+  {
+   "fact": "onboarding-brse-05",
+   "kind": "combined",
+   "anchor": "phải tham dự ít nhất 7 buổi họp với vai",
+   "answer": "Trước khi tự dẫn một cuộc họp với khách Nhật, BrSE mới phải tham dự ít nhất 7 buổi họp với vai trò quan sát cùng buddy và được buddy ký xác nhận; ngoài ra trong 6 tuần đầu không được đứng một mình trên cuộc gọi với khách.",
+   "train_q": [
+    "BrSE mới bao giờ được tự dẫn họp với khách Nhật?",
+    "Cần dự bao nhiêu buổi họp quan sát trước khi tự dẫn họp?",
+    "tui là BrSE mới, được gọi điện một mình với khách từ tuần mấy?",
+    "Điều kiện để BrSE mới làm việc độc lập với khách?"
+   ],
+   "exam_q": "BrSE mới cần đáp ứng điều kiện gì trước khi tự dẫn họp với khách Nhật và hạn chế nào trong 6 tuần đầu?"
+  },
+  {
+   "fact": "onboarding-brse-06",
+   "kind": "direct",
+   "anchor": "kiểm tra tiếng Nhật nội bộ kéo dài 45 phút",
+   "answer": "Vào tuần thứ 4 BrSE mới làm bài kiểm tra tiếng Nhật nội bộ kéo dài 45 phút, điểm đạt là 65 điểm trên thang 100, và bài này chỉ để chọn lớp, không ảnh hưởng đến việc xét thử việc.",
+   "train_q": [
+    "BrSE mới có phải thi tiếng Nhật nội bộ không, thi lúc nào?",
+    "Bài kiểm tra tiếng Nhật tuần 4 dài bao lâu, đạt bao nhiêu điểm?",
+    "tui rớt bài kiểm tra tiếng Nhật nội bộ thì có bị ảnh hưởng thử việc không?",
+    "Mục đích và điểm đạt bài kiểm tra tiếng Nhật nội bộ?"
+   ],
+   "exam_q": "Bài kiểm tra tiếng Nhật nội bộ của BrSE mới diễn ra khi nào, dài bao lâu, điểm đạt bao nhiêu?"
+  },
+  {
+   "fact": "onboarding-brse-07",
+   "kind": "direct",
+   "anchor": "2 buổi mỗi tuần, mỗi buổi 90 phút",
+   "answer": "Lớp tiếng Nhật nội bộ có 2 buổi mỗi tuần, mỗi buổi 90 phút, trong giờ làm việc và miễn phí.",
+   "train_q": [
+    "Lớp tiếng Nhật nội bộ học mấy buổi một tuần, mỗi buổi bao lâu?",
+    "Học tiếng Nhật trong công ty có mất phí không?",
+    "Lớp tiếng Nhật nội bộ học trong giờ làm hay ngoài giờ?",
+    "em muốn học tiếng Nhật nội bộ, lịch học thế nào?"
+   ],
+   "exam_q": "Lớp tiếng Nhật nội bộ có lịch học và chi phí như thế nào?"
+  },
+  {
+   "fact": "onboarding-brse-08",
+   "kind": "exception",
+   "anchor": "được miễn bài kiểm tra tiếng Nhật nội bộ ở",
+   "answer": "BrSE có chứng chỉ JLPT N2 trở lên được miễn bài kiểm tra tiếng Nhật nội bộ ở tuần thứ 4.",
+   "train_q": [
+    "BrSE có N2 có phải làm bài kiểm tra tiếng Nhật nội bộ không?",
+    "Ai được miễn bài kiểm tra tiếng Nhật tuần 4?",
+    "tui có JLPT N1, có phải thi nội bộ không?",
+    "Miễn kiểm tra tiếng Nhật nội bộ cho đối tượng nào?"
+   ],
+   "exam_q": "Với chứng chỉ JLPT nào thì BrSE mới khỏi làm bài kiểm tra tiếng Nhật nội bộ?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên mới được tặng bộ quà chào mừng hoặc áo đồng phục trị giá bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về quà chào mừng hoặc đồng phục cho nhân viên mới."
+  },
+  {
+   "q": "BrSE mới có phải đi công tác sang Nhật trong 3 tháng đầu không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc BrSE mới đi công tác sang Nhật."
+  }
+ ]
+}

@@ -18,12 +18,23 @@ export type CiteInfo = {
 
 export type ChatPart = { t: "text"; text: string } | { t: "cite"; n: number };
 
+/** What the app did to make one answer: the facts for the expandable "how this answer was made" panel. All measured, nothing invented;
+ * the model itself has no separate reasoning step, it writes the answer and its source in one go. */
+export type Trace = {
+  promptTokens: number | null; answerTokens: number | null; words: number;
+  modelMs: number; firstPieceMs: number | null; tokensPerSecond: number | null; checkMs: number; systemChars: number;
+};
+export type Checked = { cite: string; ok: boolean; supported: boolean };
+
 export type ChatResult = {
   question: string;
   raw: string;
   parts: ChatPart[];
   cites: CiteInfo[];
   refused: boolean;
+  trace?: Trace;
+  checked?: Checked[]; // every source the model wrote, with the result of the check (also when the answer was replaced)
+  guarded?: boolean; // the model cited a source that does not exist, so the app replaced the answer (BRL-09)
   ms: number;
   model: string;
 };

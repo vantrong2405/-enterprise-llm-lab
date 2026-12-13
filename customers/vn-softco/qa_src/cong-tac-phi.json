@@ -1,0 +1,119 @@
+{
+ "doc_id": "cong-tac-phi",
+ "facts": [
+  {
+   "fact": "cong-tac-phi-01",
+   "anchor": "Khách sạn tại Hà Nội tối đa 1.200.000 đồng",
+   "answer": "Khách sạn khi công tác tại Hà Nội được thanh toán tối đa 1.200.000 đồng mỗi đêm.",
+   "train_q": [
+    "Đi công tác Hà Nội thì tiền khách sạn tối đa bao nhiêu một đêm?",
+    "Định mức khách sạn tại Hà Nội theo quy định chi phí công tác là bao nhiêu?",
+    "tui ra Hà Nội công tác, thuê khách sạn tối đa mấy triệu một đêm?",
+    "Trần giá khách sạn Hà Nội"
+   ],
+   "exam_q": "Một đêm khách sạn ở Hà Nội khi đi công tác được công ty trả nhiều nhất bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-phi-02",
+   "anchor": "tại TP.HCM tối đa 1.300.000 đồng mỗi đêm",
+   "answer": "Khách sạn khi công tác tại TP.HCM được thanh toán tối đa 1.300.000 đồng mỗi đêm.",
+   "train_q": [
+    "Công tác TP.HCM thì khách sạn được tối đa bao nhiêu một đêm?",
+    "Mức trần tiền khách sạn tại TP.HCM trong chuyến công tác là bao nhiêu?",
+    "vào Sài Gòn công tác ở khách sạn giá tối đa bao nhiêu?",
+    "Khách sạn TP.HCM mỗi đêm"
+   ],
+   "exam_q": "Định mức tiền phòng một đêm khi công tác ở thành phố Hồ Chí Minh là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-phi-03",
+   "anchor": "ít nhất 3 ngày làm việc trước ngày đi",
+   "answer": "Lệnh công tác phải được Trưởng phòng duyệt ít nhất 3 ngày làm việc trước ngày đi.",
+   "train_q": [
+    "Phải xin duyệt lệnh công tác trước ngày đi bao lâu?",
+    "Lệnh công tác cần được duyệt chậm nhất khi nào trước chuyến đi?",
+    "tui đi công tác thì phải nộp lệnh trước mấy ngày?",
+    "Hạn duyệt lệnh công tác"
+   ],
+   "exam_q": "Nhân viên cần có lệnh công tác được duyệt trước ngày khởi hành tối thiểu mấy ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "cong-tac-phi-04",
+   "anchor": "Công tác nước ngoài do Giám đốc khối duyệt",
+   "answer": "Công tác nước ngoài do Giám đốc khối duyệt, còn công tác trong nước do Trưởng phòng duyệt lệnh.",
+   "train_q": [
+    "Ai duyệt lệnh công tác nước ngoài?",
+    "Chuyến công tác ở nước ngoài phải được cấp nào phê duyệt?",
+    "đi nước ngoài công tác thì sếp nào ký duyệt?",
+    "Cấp duyệt công tác nước ngoài"
+   ],
+   "exam_q": "Lệnh công tác đi nước ngoài cần cấp quản lý nào phê duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "cong-tac-phi-05",
+   "anchor": "cộng 100.000 đồng mỗi ngày kể từ ngày thứ 11",
+   "answer": "Công tác liên tục trên 10 ngày được cộng thêm 100.000 đồng mỗi ngày kể từ ngày thứ 11.",
+   "train_q": [
+    "Công tác dài ngày thì có được cộng thêm tiền không?",
+    "Đi công tác liên tục hơn 10 ngày được cộng thêm bao nhiêu mỗi ngày?",
+    "tui đi công tác 2 tuần có được thêm tiền gì ko?",
+    "Khoản cộng thêm khi công tác trên 10 ngày"
+   ],
+   "exam_q": "Từ ngày thứ mấy của chuyến công tác dài ngày thì được cộng thêm tiền và cộng bao nhiêu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "cong-tac-phi-06",
+   "anchor": "đối tác đã bao khách sạn thì không được thanh",
+   "answer": "Nếu khách hàng hoặc đối tác đã bao khách sạn thì nhân viên không được thanh toán tiền khách sạn, nhưng vẫn được tiền ăn uống.",
+   "train_q": [
+    "Đối tác đã lo chỗ ở cho tôi thì có được thanh toán tiền khách sạn không, còn tiền ăn thì sao?",
+    "Khách hàng bao khách sạn thì tiền khách sạn và tiền ăn xử lý thế nào?",
+    "đối tác bao phòng rồi thì còn được tiền ăn ko?",
+    "Công tác khi khách hàng bao khách sạn"
+   ],
+   "exam_q": "Khi khách sạn đã do khách hàng trả, nhân viên còn được thanh toán những khoản nào trong chuyến công tác?",
+   "kind": "combined"
+  },
+  {
+   "fact": "cong-tac-phi-07",
+   "anchor": "Khách sạn tại Hà Nội trước đây tối đa 1.000.000",
+   "answer": "Mức khách sạn tại Hà Nội hiện hành là 1.200.000 đồng mỗi đêm; mức 1.000.000 đồng trước đây không còn áp dụng.",
+   "train_q": [
+    "Khách sạn Hà Nội 1.000.000 đồng một đêm còn áp dụng không?",
+    "Định mức khách sạn Hà Nội cũ và mới khác nhau thế nào?",
+    "nghe nói trước đây Hà Nội chỉ 1 triệu một đêm, giờ sao?",
+    "Quy định cũ về giá khách sạn Hà Nội"
+   ],
+   "exam_q": "Hiện nay công ty trả khách sạn ở Hà Nội tối đa bao nhiêu so với mức cũ?",
+   "kind": "version"
+  },
+  {
+   "fact": "cong-tac-phi-08",
+   "anchor": "hạng thương gia chỉ khi chuyến bay trên 6 giờ",
+   "answer": "Vé hạng thương gia chỉ được mua khi chuyến bay trên 6 giờ và có Giám đốc khối duyệt.",
+   "train_q": [
+    "Khi nào được mua vé máy bay hạng thương gia đi công tác?",
+    "Điều kiện để đi công tác bằng vé hạng thương gia là gì?",
+    "tui bay 7 tiếng có đặt hạng thương gia được không?",
+    "Vé hạng thương gia khi công tác"
+   ],
+   "exam_q": "Chuyến bay công tác phải dài bao lâu và cần ai duyệt thì mới được mua vé hạng thương gia?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Đi công tác bằng xe máy cá nhân được hoàn bao nhiêu tiền xăng mỗi km?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức hoàn tiền xăng khi công tác bằng xe cá nhân."
+  },
+  {
+   "q": "Tiền giặt ủi khi công tác dài ngày có được hoàn không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hoàn tiền giặt ủi trong chuyến công tác."
+  }
+ ]
+}

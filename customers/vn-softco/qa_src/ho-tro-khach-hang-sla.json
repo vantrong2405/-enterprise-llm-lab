@@ -1,0 +1,119 @@
+{
+ "doc_id": "ho-tro-khach-hang-sla",
+ "facts": [
+  {
+   "fact": "ho-tro-khach-hang-sla-01",
+   "anchor": "Mức Khẩn cấp: 45 phút",
+   "answer": "Ticket mức Khẩn cấp phải được phản hồi lần đầu trong 45 phút.",
+   "train_q": [
+    "Ticket mức Khẩn cấp phải được phản hồi lần đầu trong bao lâu?",
+    "khách báo hệ thống sập thì mình phải trả lời trong mấy phút?",
+    "SLA phản hồi lần đầu cho mức Khẩn cấp là bao nhiêu?",
+    "ticket khẩn cấp phản hồi trong bao lâu"
+   ],
+   "exam_q": "Thời gian phản hồi lần đầu cho ticket Khẩn cấp là bao nhiêu phút?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-02",
+   "anchor": "Mức Thường: 1 ngày làm việc",
+   "answer": "Ticket mức Thường được phản hồi lần đầu trong 1 ngày làm việc; mức 3 ngày làm việc trước đây không còn áp dụng.",
+   "train_q": [
+    "Ticket mức Thường được phản hồi lần đầu trong bao lâu?",
+    "ticket thường giờ trả lời trong 3 ngày hay 1 ngày?",
+    "SLA hiện hành cho ticket ưu tiên thường là bao nhiêu?",
+    "ticket thường SLA mấy ngày"
+   ],
+   "exam_q": "Theo SLA hiện nay, ticket mức Thường phải được phản hồi lần đầu trong bao lâu?",
+   "kind": "version"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-03",
+   "anchor": "Khẩn cấp là các ticket mà hệ thống",
+   "answer": "Ticket Khẩn cấp là ticket mà hệ thống của khách không dùng được.",
+   "train_q": [
+    "Ticket nào được xếp vào mức Khẩn cấp?",
+    "khách vẫn dùng được nhưng chậm thì có phải khẩn cấp không?",
+    "Định nghĩa ticket Khẩn cấp trong quy định SLA là gì?",
+    "thế nào là ticket khẩn cấp"
+   ],
+   "exam_q": "Ticket được coi là Khẩn cấp khi nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-04",
+   "anchor": "Khách dùng gói Premium được hỗ trợ ticket",
+   "answer": "Ticket Khẩn cấp của khách gói Premium được hỗ trợ cả 24 giờ mỗi ngày, còn khách gói Tiêu chuẩn chỉ được hỗ trợ từ 8:30 đến 17:30, Thứ Hai đến Thứ Sáu.",
+   "train_q": [
+    "Gói Premium và gói Tiêu chuẩn khác nhau thế nào về giờ hỗ trợ ticket Khẩn cấp?",
+    "khách gói Tiêu chuẩn báo sự cố lúc 22:00 có được hỗ trợ ngay không?",
+    "Phạm vi giờ hỗ trợ theo gói khách hàng được quy định ra sao?",
+    "khách premium hỗ trợ 24 giờ phải không"
+   ],
+   "exam_q": "Giờ hỗ trợ ticket Khẩn cấp khác nhau như thế nào giữa gói Premium và gói Tiêu chuẩn?",
+   "kind": "combined"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-05",
+   "anchor": "Ngày lễ không tính vào thời gian SLA",
+   "answer": "Ngày lễ không tính vào thời gian SLA; đồng hồ SLA chạy tiếp từ ngày làm việc kế tiếp.",
+   "train_q": [
+    "Ngày lễ có được tính vào thời gian SLA không?",
+    "ticket tạo trước kỳ nghỉ lễ thì SLA tính sao?",
+    "Quy định SLA xử lý ngày lễ như thế nào?",
+    "nghỉ lễ có tính SLA không"
+   ],
+   "exam_q": "Thời gian SLA được tính thế nào khi có ngày lễ?",
+   "kind": "exception"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-06",
+   "anchor": "Ticket tự động đóng sau 6 ngày",
+   "answer": "Ticket tự động đóng sau 6 ngày không có phản hồi từ khách, sau lần nhắc đầu tiên vào 2 ngày làm việc.",
+   "train_q": [
+    "Ticket tự động đóng sau bao lâu nếu khách không trả lời?",
+    "khách im lặng mấy ngày thì ticket bị đóng, và nhắc khách khi nào?",
+    "Quy định theo dõi và đóng ticket nêu thời hạn như thế nào?",
+    "ticket tự đóng mấy ngày"
+   ],
+   "exam_q": "Sau bao nhiêu ngày không có phản hồi của khách thì ticket tự động đóng?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-07",
+   "anchor": "Khách có thể mở lại ticket đã đóng",
+   "answer": "Khách có thể mở lại ticket đã đóng trong vòng 14 ngày.",
+   "train_q": [
+    "Khách mở lại ticket đã đóng được trong bao lâu?",
+    "ticket đóng rồi khách còn mở lại được không, trong mấy ngày?",
+    "Quy định SLA cho phép mở lại ticket đã đóng trong thời hạn nào?",
+    "mở lại ticket sau mấy ngày"
+   ],
+   "exam_q": "Thời hạn khách được mở lại ticket đã đóng là bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "ho-tro-khach-hang-sla-08",
+   "anchor": "Trưởng nhóm phải báo Trưởng phòng Hỗ trợ",
+   "answer": "Nếu ticket quá hạn trên 90 phút mà chưa được xử lý, Trưởng nhóm phải báo Trưởng phòng Hỗ trợ khách hàng.",
+   "train_q": [
+    "Ticket quá hạn SLA bao lâu thì phải báo lên Trưởng phòng?",
+    "ticket trễ hơn một tiếng rưỡi thì báo ai?",
+    "Quy định quá hạn SLA nêu việc báo cấp trên như thế nào?",
+    "trễ SLA bao lâu thì lên Trưởng phòng"
+   ],
+   "exam_q": "Ticket quá hạn trên bao nhiêu phút thì Trưởng nhóm phải báo Trưởng phòng Hỗ trợ khách hàng?",
+   "kind": "approver"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức bồi thường cho khách khi Lục Bảo vi phạm SLA là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức bồi thường cho khách khi Lục Bảo vi phạm SLA."
+  },
+  {
+   "q": "Thời gian phản hồi cho yêu cầu hỗ trợ qua mạng xã hội là bao lâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian phản hồi cho yêu cầu hỗ trợ qua mạng xã hội."
+  }
+ ]
+}

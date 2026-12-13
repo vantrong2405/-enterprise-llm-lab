@@ -6,19 +6,56 @@ import type { ChatPart, ChatResult, CiteInfo } from "./types";
 type FetchLike = typeof fetch;
 export type OllamaOpts = { url: string; model: string; fetchImpl?: FetchLike; timeoutMs?: number };
 
-/** The model was trained on "Question: ...\nAnswer: ..." so we send exactly that, raw (no chat template). */
-export async function askOllama(question: string, o: OllamaOpts): Promise<string> {
+/** Same text as pipeline/vn_company.py prompt_for(): fixed block, then the question. The model was trained on exactly this, so it is sent raw (no chat template). */
+export const promptFor = (question: string, system: string) => `${system}\n\nCâu hỏi: ${question}\nTrả lời:`;
+
+export async function askOllama(question: string, o: OllamaOpts, system = ""): Promise<string> {
   const f = o.fetchImpl ?? fetch;
   const r = await f(`${o.url}/api/generate`, {
     method: "POST",
     body: JSON.stringify({
-      model: o.model, prompt: `Question: ${question}\nAnswer:`, raw: true, stream: false,
+      model: o.model, prompt: promptFor(question, system), raw: true, stream: false,
       options: { temperature: 0, num_predict: 140, stop: ["\n"] },
     }),
     signal: AbortSignal.timeout(o.timeoutMs ?? 300_000),
   });
   if (!r.ok) throw new Error(`Ollama ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return ((await r.json()) as { response: string }).response.trim();
+}
+
+export const GUARD = "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.";
+
+/** Streaming variant of askOllama: Ollama sends the answer in small pieces (one JSON object per line); every piece goes to onToken
+ * as soon as it arrives, so the user sees the text appear instead of waiting for the whole answer. Returns the full text. */
+export type OllamaStats = { promptTokens?: number; answerTokens?: number; evalNs?: number; firstPieceMs?: number };
+
+export async function streamOllama(question: string, o: OllamaOpts, system: string, onToken: (t: string) => void, signal?: AbortSignal, onStats?: (s: OllamaStats) => void): Promise<string> {
+  const f = o.fetchImpl ?? fetch;
+  const t0 = Date.now();
+  const stats: OllamaStats = {};
+  const r = await f(`${o.url}/api/generate`, {
+    method: "POST",
+    body: JSON.stringify({ model: o.model, prompt: promptFor(question, system), raw: true, stream: true, options: { temperature: 0, num_predict: 140, stop: ["\n"] } }),
+    signal: signal ?? AbortSignal.timeout(o.timeoutMs ?? 300_000),
+  });
+  if (!r.ok || !r.body) throw new Error(`Ollama ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    for (let i = buf.indexOf("\n"); i >= 0; i = buf.indexOf("\n")) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      const j = line ? (JSON.parse(line) as { response?: string; prompt_eval_count?: number; eval_count?: number; eval_duration?: number }) : {};
+      if (j.response) { stats.firstPieceMs ??= Date.now() - t0; text += j.response; onToken(j.response); }
+      if (j.eval_count !== undefined) { stats.promptTokens = j.prompt_eval_count; stats.answerTokens = j.eval_count; stats.evalNs = j.eval_duration; }
+    }
+  }
+  onStats?.(stats);
+  return text.trim();
 }
 
 /** Splits the model text into text and citation parts and checks every citation against the chunk store. */
@@ -46,18 +83,41 @@ export function buildResult(question: string, raw: string, store: Store, model: 
       hl: chunks.length ? sharedPhrases(claim[i], text) : [], supported: supported(claim[i], chunks.length ? [text] : []),
     };
   });
-  return { question, raw, parts, cites, refused: refused(raw), ms, model };
+  // BRL-09: the app, not the model, refuses. A citation that is not in the passage store means the answer has no real source.
+  const checked = cites.map((c) => ({ cite: c.cite, ok: c.ok, supported: c.supported }));
+  if (cites.some((c) => !c.ok)) return { question, raw, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model, checked };
+  return { question, raw, parts, cites, refused: refused(raw), ms, model, checked };
 }
 
 export async function chat(question: string, store: Store, o: OllamaOpts): Promise<ChatResult> {
   const t = Date.now();
-  const raw = await askOllama(question, o);
+  const raw = await askOllama(question, o, store.system);
   return buildResult(question, raw, store, o.model, Date.now() - t);
 }
 
-/** Ten fixed cases from the eval split: spread over wording types so the quick set stays representative. */
+/** Same result as chat(), but the answer text is streamed to onToken while it is being written; sources are checked once the text is complete. */
+export async function chatStream(question: string, store: Store, o: OllamaOpts, onToken: (t: string) => void, signal?: AbortSignal, onStage?: (stage: "checking") => void): Promise<ChatResult> {
+  const t = Date.now();
+  let stats: OllamaStats = {};
+  const raw = await streamOllama(question, o, store.system, onToken, signal, (s) => { stats = s; });
+  const modelMs = Date.now() - t;
+  onStage?.("checking");
+  const t1 = Date.now();
+  const result = buildResult(question, raw, store, o.model, 0);
+  const checkMs = Date.now() - t1;
+  result.ms = Date.now() - t;
+  result.trace = {
+    promptTokens: stats.promptTokens ?? null, answerTokens: stats.answerTokens ?? null, words: raw.trim() ? raw.trim().split(/\s+/).length : 0,
+    modelMs, firstPieceMs: stats.firstPieceMs ?? null,
+    tokensPerSecond: stats.answerTokens && stats.evalNs ? Math.round((stats.answerTokens / (stats.evalNs / 1e9)) * 10) / 10 : null,
+    checkMs, systemChars: store.system.length,
+  };
+  return result;
+}
+
+/** Ten fixed cases from the exam split, spread over question kinds so the quick set stays representative. */
 export function quickSet(store: Store) {
-  const want: [string, number][] = [["paraphrase", 3], ["paraphrase-vi", 2], ["compositional", 2], ["oos", 3]];
+  const want: [string, number][] = [["direct", 2], ["exception", 1], ["version", 2], ["combined", 1], ["deadline", 1], ["oos", 2], ["chat", 1]];
   const out: { id: string; question: string; gold: string; qtype: string }[] = [];
   for (const [type, k] of want) {
     const pool = store.qa.filter((q) => q.split === "eval" && q.qtype === type);

@@ -1,0 +1,119 @@
+{
+ "doc_id": "dung-ai-tomogpt",
+ "facts": [
+  {
+   "fact": "dung-ai-tomogpt-01",
+   "anchor": "chỉ được dùng TomoGPT",
+   "answer": "Với dữ liệu hoặc nội dung thuộc khách hàng chỉ được dùng TomoGPT; việc dùng công cụ AI công cộng với dữ liệu khách ẩn danh trước đây không còn được phép.",
+   "train_q": [
+    "Dùng công cụ AI nào với dữ liệu của khách hàng?",
+    "tui dán data khách đã ẩn danh vào ChatGPT được không",
+    "Quy định hiện hành về công cụ AI cho dữ liệu khách hàng là gì, có khác trước không?",
+    "dữ liệu khách chỉ được dùng AI nào"
+   ],
+   "exam_q": "Hiện nay dữ liệu của khách hàng được phép dùng với công cụ AI nào?",
+   "kind": "version"
+  },
+  {
+   "fact": "dung-ai-tomogpt-02",
+   "anchor": "lưu nhật ký sử dụng trong 60 ngày",
+   "answer": "TomoGPT chạy trên máy chủ riêng của công ty và lưu nhật ký sử dụng trong 60 ngày.",
+   "train_q": [
+    "TomoGPT lưu nhật ký sử dụng bao lâu?",
+    "log của TomoGPT giữ mấy ngày",
+    "Thời gian lưu nhật ký sử dụng TomoGPT là bao nhiêu?",
+    "TomoGPT chạy ở đâu và log lưu bao lâu"
+   ],
+   "exam_q": "TomoGPT lưu nhật ký sử dụng trong bao nhiêu ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dung-ai-tomogpt-03",
+   "anchor": "phải được che trước khi đưa vào TomoGPT, trừ",
+   "answer": "Dữ liệu có thông tin cá nhân như tên hoặc số điện thoại phải được che trước khi đưa vào TomoGPT, trừ khi hợp đồng với khách cho phép rõ ràng.",
+   "train_q": [
+    "Dữ liệu có số điện thoại khách thì có đưa thẳng vào TomoGPT được không?",
+    "trước khi hỏi TomoGPT với data có tên người cần làm gì",
+    "Quy định về dữ liệu cá nhân khi dùng TomoGPT và ngoại lệ là gì?",
+    "khi nào được bỏ qua việc che thông tin cá nhân"
+   ],
+   "exam_q": "Dữ liệu có thông tin cá nhân phải xử lý thế nào trước khi dùng TomoGPT và có ngoại lệ gì?",
+   "kind": "exception"
+  },
+  {
+   "fact": "dung-ai-tomogpt-04",
+   "anchor": "Nếu hợp đồng cấm dùng AI thì không dùng",
+   "answer": "Nếu hợp đồng cấm dùng AI thì không dùng cả TomoGPT và Trưởng nhóm dự án ghi điều này vào hồ sơ dự án.",
+   "train_q": [
+    "Hợp đồng khách cấm AI thì TomoGPT có dùng được không?",
+    "khách cấm dùng AI trong hợp đồng thì ai ghi vào hồ sơ",
+    "Xử lý thế nào khi hợp đồng với khách cấm dùng AI?",
+    "dự án cấm AI có được dùng chatbot nội bộ không"
+   ],
+   "exam_q": "Khi hợp đồng với khách hàng cấm dùng AI thì xử lý như thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dung-ai-tomogpt-05",
+   "anchor": "MR phải gắn nhãn \"ai-assisted\"",
+   "answer": "Mã do AI sinh ra phải qua code review như mã thường và MR phải gắn nhãn ai-assisted.",
+   "train_q": [
+    "Code do AI sinh ra có phải review không, MR gắn nhãn gì?",
+    "MR có code AI viết thì đánh nhãn gì",
+    "Quy định kiểm tra mã do AI sinh ra là gì?",
+    "nhãn ai-assisted dùng khi nào"
+   ],
+   "exam_q": "Mã do AI sinh ra cần được xử lý như thế nào khi tạo MR?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dung-ai-tomogpt-06",
+   "anchor": "phải được BrSE kiểm tra trước khi gửi khách",
+   "answer": "Tài liệu tiếng Nhật do AI dịch phải được BrSE kiểm tra trước khi gửi khách.",
+   "train_q": [
+    "Văn bản tiếng Nhật AI dịch xong thì ai kiểm tra trước khi gửi khách?",
+    "AI dịch sang tiếng Nhật rồi gửi thẳng khách được không",
+    "Ai kiểm tra tài liệu tiếng Nhật do AI dịch?",
+    "bản dịch AI gửi khách cần ai duyệt"
+   ],
+   "exam_q": "Ai phải kiểm tra tài liệu tiếng Nhật do AI dịch trước khi gửi cho khách?",
+   "kind": "approver"
+  },
+  {
+   "fact": "dung-ai-tomogpt-07",
+   "anchor": "Mỗi người được tối đa 150 lượt hỏi mỗi ngày",
+   "answer": "Mỗi người được tối đa 150 lượt hỏi TomoGPT mỗi ngày.",
+   "train_q": [
+    "Mỗi người hỏi TomoGPT tối đa bao nhiêu lượt một ngày?",
+    "hạn mức TomoGPT mỗi ngày là bao nhiêu",
+    "Hạn mức lượt hỏi TomoGPT cho mỗi người là bao nhiêu?",
+    "một ngày được hỏi TomoGPT mấy lần"
+   ],
+   "exam_q": "Hạn mức lượt hỏi TomoGPT của mỗi người mỗi ngày là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dung-ai-tomogpt-08",
+   "anchor": "cần Quản lý bộ phận AI & Chatbot duyệt",
+   "answer": "Muốn tăng hạn mức dùng TomoGPT cần Quản lý bộ phận AI & Chatbot duyệt.",
+   "train_q": [
+    "Muốn tăng hạn mức TomoGPT thì ai duyệt?",
+    "xin thêm lượt hỏi TomoGPT phải gặp ai",
+    "Ai có quyền duyệt tăng hạn mức sử dụng TomoGPT?",
+    "hết quota TomoGPT thì xin ai"
+   ],
+   "exam_q": "Ai duyệt việc tăng hạn mức lượt hỏi TomoGPT?",
+   "kind": "approver"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mỗi lần hỏi TomoGPT tối đa được nhập bao nhiêu ký tự?",
+   "a": "Tài liệu hiện có của công ty không quy định về số ký tự tối đa mỗi lần hỏi TomoGPT."
+  },
+  {
+   "q": "Chi phí công ty trả cho mỗi tài khoản TomoGPT là bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về chi phí công ty trả cho mỗi tài khoản TomoGPT."
+  }
+ ]
+}

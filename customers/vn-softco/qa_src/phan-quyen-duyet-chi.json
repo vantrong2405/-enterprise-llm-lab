@@ -1,0 +1,132 @@
+{
+ "doc_id": "phan-quyen-duyet-chi",
+ "facts": [
+  {
+   "fact": "phan-quyen-duyet-chi-01",
+   "anchor": "Trưởng nhóm duyệt đến 5.000.000 đồng",
+   "answer": "Trưởng nhóm được duyệt các khoản chi đến 5.000.000 đồng.",
+   "train_q": [
+    "Trưởng nhóm được duyệt chi tối đa bao nhiêu?",
+    "Hạn mức duyệt chi của Trưởng nhóm là bao nhiêu tiền?",
+    "khoản chi 4 triệu thì trưởng nhóm duyệt được ko, tối đa bao nhiêu?",
+    "Trưởng nhóm duyệt đến mức nào"
+   ],
+   "exam_q": "Khoản chi lớn nhất mà Trưởng nhóm có quyền duyệt là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-02",
+   "anchor": "Giám đốc khối duyệt đến 100.000.000 đồng",
+   "answer": "Giám đốc khối duyệt các khoản chi đến 100.000.000 đồng.",
+   "train_q": [
+    "Giám đốc khối được duyệt chi đến bao nhiêu?",
+    "Hạn mức phê duyệt chi của Giám đốc khối là bao nhiêu?",
+    "chi 80 triệu thì Giám đốc khối duyệt được không?",
+    "Hạn mức Giám đốc khối"
+   ],
+   "exam_q": "Giám đốc khối có thẩm quyền duyệt khoản chi lớn nhất là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-03",
+   "anchor": "Giám đốc Tài chính (CFO) duyệt đến 300.000.000 đồng",
+   "answer": "Giám đốc Tài chính (CFO) duyệt các khoản chi đến 300.000.000 đồng.",
+   "train_q": [
+    "CFO duyệt chi tối đa bao nhiêu tiền?",
+    "Hạn mức duyệt chi của Giám đốc Tài chính là bao nhiêu?",
+    "chi 250 triệu thì CFO duyệt được ko?",
+    "Hạn mức CFO"
+   ],
+   "exam_q": "Giám đốc Tài chính có quyền duyệt khoản chi lớn nhất là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-04",
+   "anchor": "trên 300.000.000 đồng do Tổng giám đốc",
+   "answer": "Khoản chi trên 300.000.000 đồng do Tổng giám đốc (CEO) duyệt.",
+   "train_q": [
+    "Chi trên 300 triệu thì ai duyệt?",
+    "Khoản chi vượt hạn mức CFO phải trình ai phê duyệt?",
+    "chi 400 triệu thì cần cấp nào ký?",
+    "Cấp duyệt khoản chi lớn nhất"
+   ],
+   "exam_q": "Ai là người duyệt các khoản chi vượt 300.000.000 đồng?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-05",
+   "anchor": "không tách nhỏ để né hạn mức",
+   "answer": "Giá trị tính theo tổng một khoản chi và không được tách nhỏ để né hạn mức duyệt.",
+   "train_q": [
+    "Có được chia nhỏ khoản chi để cấp thấp duyệt không?",
+    "Tách một khoản chi lớn thành nhiều khoản nhỏ có hợp lệ không?",
+    "tui chia 40 triệu thành 2 lần 20 triệu cho trưởng phòng duyệt được ko?",
+    "Tách nhỏ khoản chi né hạn mức"
+   ],
+   "exam_q": "Quy định về việc chia nhỏ một khoản chi để tránh hạn mức duyệt là gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-06",
+   "anchor": "Thời gian duyệt mỗi cấp tối đa 2 ngày làm",
+   "answer": "Mỗi cấp duyệt có tối đa 2 ngày làm việc; quá hạn thì hệ thống nhắc cấp trên trực tiếp.",
+   "train_q": [
+    "Mỗi cấp được bao lâu để duyệt khoản chi?",
+    "Thời gian duyệt chi tối đa ở mỗi cấp là mấy ngày?",
+    "sếp duyệt chi trễ thì sao, hạn mấy ngày?",
+    "Hạn duyệt chi mỗi cấp"
+   ],
+   "exam_q": "Một cấp duyệt có tối đa bao nhiêu ngày làm việc và nếu quá hạn thì chuyện gì xảy ra?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-07",
+   "anchor": "luôn cần CFO duyệt, bất kể giá trị",
+   "answer": "Chi cho nhà cung cấp mới chưa có hợp đồng khung luôn cần CFO duyệt, bất kể giá trị.",
+   "train_q": [
+    "Chi cho nhà cung cấp mới thì ai duyệt?",
+    "Nhà cung cấp mới chưa có hợp đồng khung thì khoản chi nhỏ có cần CFO không?",
+    "chi 2 triệu cho nhà cung cấp mới thì ai ký?",
+    "Duyệt chi nhà cung cấp mới"
+   ],
+   "exam_q": "Khoản chi cho nhà cung cấp chưa có hợp đồng khung thì cấp nào bắt buộc duyệt, dù giá trị nhỏ?",
+   "kind": "exception"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-08",
+   "anchor": "Trước đây Trưởng phòng chỉ được duyệt đến 20.000.000 đồng",
+   "answer": "Hạn mức duyệt hiện hành của Trưởng phòng là 30.000.000 đồng; mức 20.000.000 đồng trước đây không còn áp dụng.",
+   "train_q": [
+    "Trưởng phòng duyệt đến 20 triệu có còn đúng không?",
+    "Hạn mức duyệt chi của Trưởng phòng hiện nay là bao nhiêu?",
+    "hồi trước trưởng phòng chỉ duyệt 20 triệu, giờ thế nào?",
+    "Hạn mức Trưởng phòng cũ và mới"
+   ],
+   "exam_q": "Hiện nay Trưởng phòng được duyệt chi tối đa bao nhiêu so với trước đây?",
+   "kind": "version"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-09",
+   "anchor": "phải thêm một cấp duyệt so với bảng trên",
+   "answer": "Chi vượt dự toán đã duyệt của phòng phải thêm một cấp duyệt so với bảng hạn mức thông thường.",
+   "train_q": [
+    "Chi vượt dự toán của phòng thì duyệt thế nào?",
+    "Khoản chi vượt dự toán phòng có cần thêm cấp duyệt không?",
+    "phòng tui lố dự toán, khoản chi 4 triệu có phải lên cấp cao hơn ko?",
+    "Duyệt chi vượt dự toán"
+   ],
+   "exam_q": "Khi khoản chi vượt dự toán đã duyệt của phòng, cấp duyệt thay đổi thế nào so với bảng hạn mức?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Khoản chi trên 1 tỷ đồng có cần Hội đồng quản trị phê duyệt không?",
+   "a": "Tài liệu hiện có của công ty không quy định về phê duyệt của Hội đồng quản trị đối với khoản chi trên 1 tỷ đồng."
+  },
+  {
+   "q": "Ủy quyền duyệt chi cho người khác khi người duyệt nghỉ phép được thực hiện thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về ủy quyền duyệt chi khi người duyệt nghỉ phép."
+  }
+ ]
+}

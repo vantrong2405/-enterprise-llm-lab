@@ -1,0 +1,94 @@
+{
+ "doc_id": "phu-cap-theo-cap-bac",
+ "type": "tbl",
+ "facts": [
+  {
+   "fact": "phu-cap-theo-cap-bac-01",
+   "key": "Junior",
+   "answer": "Cấp Junior có phụ cấp ăn trưa 730.000, phụ cấp đi lại 260.000 và phụ cấp điện thoại 120.000 (đồng mỗi tháng).",
+   "train_q": [
+    "Phụ cấp của cấp Junior gồm những khoản nào và bao nhiêu?",
+    "em level Junior thì ăn trưa, đi lại, điện thoại được bao nhiêu?",
+    "Bảng phụ cấp theo cấp bậc: Junior",
+    "Junior phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Cấp Junior được phụ cấp ăn trưa, đi lại và điện thoại lần lượt là bao nhiêu mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-02",
+   "key": "Thực tập sinh",
+   "answer": "Cấp Thực tập sinh có phụ cấp ăn trưa 680.000, phụ cấp đi lại 150.000 và phụ cấp điện thoại 0 (đồng mỗi tháng).",
+   "train_q": [
+    "Thực tập sinh được những khoản phụ cấp nào?",
+    "em intern có phụ cấp điện thoại không, ăn trưa bao nhiêu?",
+    "Phụ cấp ăn trưa, đi lại, điện thoại của Thực tập sinh",
+    "Intern phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Thực tập sinh nhận phụ cấp ăn trưa, đi lại và điện thoại là bao nhiêu mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-03",
+   "key": "Senior",
+   "answer": "Cấp Senior có phụ cấp ăn trưa 730.000, phụ cấp đi lại 380.000 và phụ cấp điện thoại 230.000 (đồng mỗi tháng).",
+   "train_q": [
+    "Phụ cấp đi lại và điện thoại của Senior là bao nhiêu?",
+    "anh Senior được phụ cấp mấy khoản, mỗi khoản bao nhiêu?",
+    "Mức phụ cấp theo cấp bậc dành cho Senior",
+    "Senior phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Cấp Senior có phụ cấp ăn trưa, đi lại, điện thoại lần lượt là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-04",
+   "key": "Lead",
+   "answer": "Cấp Lead có phụ cấp ăn trưa 730.000, phụ cấp đi lại 450.000 và phụ cấp điện thoại 340.000 (đồng mỗi tháng).",
+   "train_q": [
+    "Lead được phụ cấp đi lại bao nhiêu?",
+    "team Lead như tui thì phụ cấp điện thoại và đi lại là bao nhiêu?",
+    "Phụ cấp theo cấp bậc của Lead",
+    "Lead phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Cấp Lead nhận phụ cấp ăn trưa, đi lại, điện thoại lần lượt là bao nhiêu mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-05",
+   "key": "Quản lý",
+   "answer": "Cấp Quản lý có phụ cấp ăn trưa 730.000, phụ cấp đi lại 530.000 và phụ cấp điện thoại 490.000 (đồng mỗi tháng).",
+   "train_q": [
+    "Cấp Quản lý được phụ cấp điện thoại bao nhiêu?",
+    "quản lý thì phụ cấp đi lại với điện thoại là bao nhiêu vậy?",
+    "Bảng phụ cấp của cấp Quản lý",
+    "Quản lý phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Cấp Quản lý nhận các khoản phụ cấp ăn trưa, đi lại, điện thoại là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phu-cap-theo-cap-bac-06",
+   "key": "Middle",
+   "answer": "Cấp Middle có phụ cấp ăn trưa 730.000, phụ cấp đi lại 310.000 và phụ cấp điện thoại 170.000 (đồng mỗi tháng).",
+   "train_q": [
+    "Middle được phụ cấp đi lại và điện thoại bao nhiêu?",
+    "em Middle thì tổng các khoản phụ cấp gồm gì?",
+    "Phụ cấp theo cấp bậc của Middle",
+    "Middle phụ cấp bao nhiêu"
+   ],
+   "exam_q": "Cấp Middle nhận phụ cấp ăn trưa, đi lại và điện thoại là bao nhiêu mỗi tháng?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Cấp Fresher có phụ cấp làm thêm giờ là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp làm thêm giờ theo cấp bậc."
+  },
+  {
+   "q": "Phụ cấp nhà ở của cấp Senior là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp nhà ở theo cấp bậc."
+  }
+ ]
+}

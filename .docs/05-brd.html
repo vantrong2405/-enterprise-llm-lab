@@ -9,126 +9,90 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu</b>
-<ul class="mb-0">
-  <li>Trang này ghi kết quả công ty cần đạt và các con số dùng để chấm.</li>
-  <li>Điều bắt buộc: trợ lý máy trả lời đúng kiến thức công ty bằng tiếng Việt, tự nhớ chứ không mở sách khi thi.</li>
-  <li>Bài thi chính: hỏi về sổ tay công ty bằng những câu mà trợ lý chưa từng gặp khi làm bài tập; đề xuất đúng từ 70% là đạt.</li>
-  <li>Kiểm nguồn và từ chối câu hỏi lạc đề vẫn được chấm, nhưng chỉ để theo dõi; phần mềm bên ngoài lo hai việc này.</li>
-  <li>Sách (tài liệu) phải sạch: bỏ thông tin cá nhân, bỏ đoạn trùng; mỗi bài tập phải chỉ được về trang sách gốc.</li>
-  <li>Phần lớn con số còn là đề xuất, chờ người giao việc duyệt.</li>
-</ul>
-</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Hãy nghĩ mô hình là một học sinh, tài liệu doanh nghiệp là sách giáo khoa, cặp câu hỏi–đáp là bài tập, và đề thi là những câu hỏi giữ riêng mà học sinh chưa từng gặp. Trang này ghi điều doanh nghiệp cần: một học sinh nhỏ gọn, học thuộc sách của một doanh nghiệp, cắm vào ứng dụng thì tự trả lời được. Không cần giỏi nhất. Không mở sách khi thi (không tra cứu tài liệu lúc trả lời). Chưa có điểm đạt nào: chỉ ghi số đã đo. Bản 1.0 chốt theo kết quả chạy đầu tiên (<a href="../REPORT.md">REPORT.md</a>): mỗi yêu cầu có thêm cột kết quả. SH-02 đã xem demo và xác nhận ngày 2026-12-13; chờ SH-01 duyệt.</div>
 
 <h2>1. Bối cảnh kinh doanh (Business context)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Một câu dẫn về 01 và 04; không chép lại số liệu. Tài liệu yêu cầu nghiệp vụ (BRD) trả lời "cần đạt gì" bằng ngôn ngữ của khách; "hệ thống làm thế nào" để cho 06.</p>
-</div>
-<p>Vấn đề, mục tiêu và phạm vi ở <a href="01-project-charter.html">01</a>; hiện trạng và khoảng trống ở <a href="04-as-is-to-be-gap.html">04</a>. Từ chuyên môn được giải nghĩa ngay trong câu; bảng đầy đủ ở <a href="03-elicitation.html#thuat-ngu">03 · Thuật ngữ</a>.</p>
+<p>Vấn đề, mục tiêu và phạm vi ở <a href="01-project-charter.html">01</a>; hiện trạng và khoảng trống ở <a href="04-as-is-to-be-gap.html">04</a>. Người giao việc muốn đội nghiên cứu và học tường tận cách xây một mô hình ngôn ngữ lớn (LLM, tức chương trình trả lời bằng chữ) cho doanh nghiệp, và có ra đúng một mô hình đã học xong (EL-1, <a href="03-elicitation.html">03</a>).</p>
 
 <h2>2. Yêu cầu nghiệp vụ (Business requirements)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Mỗi BR là một kết quả kinh doanh, nối về một mục tiêu ở 01. BR viết như tính năng ("có phân quyền", "báo cáo lúc 18:00") là đang viết giải pháp. Ưu tiên MoSCoW: <b>Must · Should · Could · Won't</b>.</p>
-</div>
-<p>Cột ưu tiên: <b>Must</b> là bắt buộc phải có, <b>Should</b> là nên có, <b>Could</b> là có thì tốt. "Mô hình" là mô hình ngôn ngữ: chương trình máy đọc câu hỏi và viết câu trả lời. "Mô hình gốc" là mô hình miễn phí có sẵn, chưa được dạy kiến thức doanh nghiệp.</p>
 <table>
-  <tr><th>Mã (ID)</th><th>Yêu cầu (Requirement)</th><th>Lý do (Rationale)</th><th>Mục tiêu (Objective)</th><th>Ưu tiên (Priority)</th><th>Đo thành công (Success measure)</th></tr>
-  <tr><td><span class="id">BR-01</span></td><td>Mô hình trả lời đúng kiến thức doanh nghiệp, tự trả lời mà không tra tài liệu.</td><td>Mô hình gốc không biết kiến thức riêng.</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ trả lời đúng trên các cách hỏi về Handbook thật được giữ riêng (mô hình chưa từng gặp) đạt ngưỡng ở BRL-04. Đây là chỉ số chính (D-21).</td></tr>
-  <tr><td><span class="id">BR-02</span></td><td>Hệ thống (phần ứng dụng bên ngoài mô hình) chỉ ra được nguồn kiểm chứng được cho câu trả lời.</td><td>Câu trả lời không kiểm chứng được thì không dùng được cho việc nội bộ. Từ 2026-12-11, phần ứng dụng bên ngoài mô hình kiểm trích dẫn; mô hình chỉ nhớ và trả lời (D-20).</td><td>OBJ-2</td><td><span class="b b-amber">Should</span></td><td>Tỷ lệ nguồn kiểm chứng được ở BRL-05. Đây là chỉ số chỉ để theo dõi, không quyết định đạt hay không.</td></tr>
-  <tr><td><span class="id">BR-03</span></td><td>Hệ thống không trả lời câu hỏi ngoài phạm vi: phần ứng dụng bên ngoài mô hình từ chối và nói "không có thông tin".</td><td>Mô hình gốc bịa một cách tự tin. Phần ứng dụng bên ngoài mô hình lo việc từ chối (D-20).</td><td>OBJ-3</td><td><span class="b b-amber">Should</span></td><td>Các tỷ lệ ở BRL-06. Chỉ để theo dõi, không quyết định đạt hay không.</td></tr>
-  <tr><td><span class="id">BR-04</span></td><td>Chứng minh được mô hình học từ dữ liệu của dự án, chứ không phải đã biết sẵn từ lúc nhà sản xuất dạy nó.</td><td>Cần bằng chứng việc dạy có tác dụng.</td><td>OBJ-4</td><td><span class="b b-red">Must</span></td><td>Đạt ngưỡng trên thông tin tự bịa (thông tin dự án tự đặt ra, mô hình gốc chắc chắn chưa biết) ở BRL-07.</td></tr>
-  <tr><td><span class="id">BR-05</span></td><td>Nhận kiến thức ở nhiều dạng tệp: văn bản, markdown (văn bản có định dạng đơn giản), PDF, bảng/cơ sở dữ liệu.</td><td>Kiến thức doanh nghiệp nằm ở nhiều dạng.</td><td>OBJ-5</td><td><span class="b b-red">Must</span></td><td>Cả 4 dạng tệp đọc được và ghi được nguồn.</td></tr>
-  <tr><td><span class="id">BR-06</span></td><td>Quy trình làm ra mô hình dùng lại được và có tài liệu hướng dẫn.</td><td>Mục tiêu nghiên cứu là nắm quy trình, không chỉ có một mô hình.</td><td>OBJ-6</td><td><span class="b b-red">Must</span></td><td>Người khác chạy lại theo tài liệu và ra kết quả tương đương.</td></tr>
-  <tr><td><span class="id">BR-07</span></td><td>Mô hình chạy được trên máy nhỏ nhờ nén (càng nén càng nhỏ, nhanh nhưng có thể kém hơn).</td><td>Giảm tài nguyên máy khi gắn vào ứng dụng.</td><td>OBJ-7</td><td><span class="b b-amber">Should</span></td><td>Bản nén 4 bit (INT4) có điểm chênh không quá ngưỡng ở BRL-08.</td></tr>
-  <tr><td><span class="id">BR-08</span></td><td>Gắn mô hình vào ứng dụng nào cũng dùng được.</td><td>Đầu ra được yêu cầu: gắn vào ứng dụng là hỏi được.</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Một ứng dụng thử gửi câu hỏi được và nhận câu trả lời.</td></tr>
-  <tr><td><span class="id">BR-09</span></td><td>Hiểu mô hình nhiều chuyên gia nhỏ (MoE) bằng cách đo thử một mô hình loại này có sẵn, không tự dạy trên card đồ họa T4. Hiểu BitNet 1.58-bit (mô hình nén cực mạnh, phải dạy từ đầu theo kiểu riêng, không nén từ mô hình có sẵn). Có báo cáo.</td><td>Người giao việc nêu hai hướng này cần tìm hiểu.</td><td>OBJ-6</td><td><span class="b b-gray">Could</span></td><td>Có báo cáo tìm hiểu; chưa bắt buộc chạy thật (Q-06; D-26 chờ người giao việc duyệt).</td></tr>
-  <tr><td><span class="id">BR-10</span></td><td>Người dùng hỏi bằng tiếng Việt và nhận câu trả lời bằng tiếng Việt.</td><td>Tiếng Việt là ngôn ngữ làm việc (D-19).</td><td>OBJ-1</td><td><span class="b b-red">Must</span></td><td>Tỷ lệ đúng và tỷ lệ trả lời bằng tiếng Việt đạt ngưỡng ở BRL-15.</td></tr>
+  <tr><th>Mã (ID)</th><th>Yêu cầu (Requirement)</th><th>Nguồn (Source)</th><th>Ưu tiên (Priority)</th><th>Đo thành công (Success measure)</th><th>Kết quả (Result)</th></tr>
+  <tr><td><span class="id">BR-01</span></td><td>Có một mô hình được huấn luyện cho một doanh nghiệp; cắm vào ứng dụng, hỏi kiến thức doanh nghiệp thì nó tự trả lời.</td><td>EL-1</td><td><span class="b b-red">Must</span></td><td>Mô hình chạy trong màn hình chat, trả lời được các câu demo; đã đo 207/240 câu về công ty đúng, so với 13/240 khi chưa dạy (REPORT.md)</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td><span class="id">BR-02</span></td><td>Mô hình càng nhỏ càng tốt (đã dùng cỡ 0,6 tỉ tham số; chưa thử mô hình vài MB, Q-07).</td><td>EL-4</td><td><span class="b b-amber">Should</span></td><td>Kích thước từng file đã đo: 1.198 MB (FP16), 639 MB (Q8_0), 397 MB (Q4_K_M, bản chạy), 296 MB (Q2_K, hỏng)</td><td><span class="b b-amber">Làm một phần</span></td></tr>
+  <tr><td><span class="id">BR-03</span></td><td>Đội học trọn vòng đời: dữ liệu → huấn luyện → nén → cắm vào ứng dụng.</td><td>EL-1, EL-3</td><td><span class="b b-red">Must</span></td><td>Đã đi trọn một vòng: dữ liệu, huấn luyện, nén, cắm vào ứng dụng (REPORT.md); chưa chạy lại từ đầu lần hai</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td><span class="id">BR-04</span></td><td>Không dùng RAG (không tra tài liệu trước khi trả lời); kiến thức nằm trong mô hình.</td><td>EL-5</td><td><span class="b b-red">Must</span></td><td>Lúc trả lời không có bước tra cứu: app gửi câu hỏi thẳng cho Ollama, kho đoạn chỉ dùng sau khi có câu trả lời, để kiểm nguồn (app/)</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td><span class="id">BR-05</span></td><td>Hiểu hai cách huấn luyện: LoRA (cách dạy nhẹ, chỉ học thêm một phần nhỏ) và MoE (nhiều "chuyên gia" nhỏ, mỗi câu chỉ gọi vài chuyên gia).</td><td>EL-3</td><td><span class="b b-amber">Should</span></td><td>LoRA đã làm và đo; MoE chỉ có ghi chú nghiên cứu (09), chưa thử, chuyển sang đợt sau (D-12)</td><td><span class="b b-amber">Làm một phần</span></td></tr>
+  <tr><td><span class="id">BR-06</span></td><td>Hiểu và thử nén mô hình: đã đo FP16, Q8_0 (xấp xỉ INT8), Q4_K_M (xấp xỉ INT4), Q2_K; BF16/BF32 chưa đo riêng; BitNet-1.58 chỉ có ghi chú nghiên cứu (nén = giảm độ chi tiết của con số trong mô hình để file nhỏ đi).</td><td>EL-3</td><td><span class="b b-amber">Should</span></td><td>Bảng so sánh 4 mức nén, số đã đo trên CPU Intel i5 8 GB, tập con 110 câu: đúng 62, 63, 61, 3 trên 77 (tools/compare.py, REPORT.md)</td><td><span class="b b-amber">Làm một phần</span></td></tr>
+  <tr><td><span class="id">BR-07</span></td><td>Dữ liệu doanh nghiệp bằng tiếng Việt, nhiều loại file, có làm sạch đầu vào và đầu ra, trích nguồn cho câu trả lời. Việc "không bịa" mới đạt một phần: mô hình vẫn bịa khi chủ đề có trong tài liệu nhưng chi tiết hỏi thì không có; app chỉ chặn được nguồn không tồn tại.</td><td>EL-3, EL-6</td><td><span class="b b-red">Must</span></td><td>Tiếng Việt 268/268, 4 loại file, kiểm số khi dựng dữ liệu (30/240 sự kiện bị loại rồi sửa); từ chối đúng 4/32 câu ngoài tài liệu; 31/272 câu trích nguồn không có, app chặn hết</td><td><span class="b b-amber">Làm một phần</span></td></tr>
+  <tr><td><span class="id">BR-08</span></td><td>Dùng công cụ mã nguồn mở miễn phí và máy miễn phí.</td><td>EL-3, EL-7</td><td><span class="b b-red">Must</span></td><td>Unsloth, llama.cpp, Ollama và Kaggle T4 miễn phí; không tốn tiền (REPORT.md)</td><td><span class="b b-green">Đã làm</span></td></tr>
+  <tr><td><span class="id">BR-09</span></td><td>Không bắt buộc phải tốt nhất hay xuất sắc.</td><td>EL-1</td><td><span class="b b-amber">Should</span></td><td>Không đặt ngưỡng điểm; REPORT.md chỉ báo số đã đo (D-09). Đạt do cách thiết kế, không phải một đầu việc</td><td><span class="b b-green">Tuân thủ</span></td></tr>
 </table>
 
 <h2 id="quy-tac">3. Quy tắc nghiệp vụ (Business rules)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Điều luôn đúng bất kể giao diện. <b>Mọi ngưỡng, danh sách, con số chỉ ghi ở đây</b>; yêu cầu chức năng (FR), tình huống sử dụng, màn hình, dữ liệu chỉ trích mã BRL. Ghi nguồn để truy được ai nói.</p>
-</div>
-<p>Từ dùng nhiều trong bảng: <b>đề thi</b> (bộ eval) là các câu hỏi giữ riêng, mô hình chưa từng gặp khi học; <b>đoạn tài liệu</b> là một mẩu tài liệu đã cắt nhỏ và ghi nguồn; <b>dạy</b> (train) là cho mô hình xem dữ liệu để nó nhớ; <b>khoảng sai số</b> là khoảng mà giá trị thật có thể nằm trong khi đo trên ít câu.</p>
 <table>
-  <tr><th>Mã (ID)</th><th>Quy tắc (Rule)</th><th>Nguồn (Source)</th></tr>
-  <tr><td><span class="id">BRL-01</span></td><td>Kiến thức nằm trong mô hình. Lúc trả lời <b>không dùng</b> RAG (tra tài liệu rồi mới trả lời), không dùng kho tìm kiếm theo nghĩa (cơ sở dữ liệu vector), không tra tài liệu. Kho tài liệu chỉ dùng để chuẩn bị dữ liệu dạy và để chấm bài.</td><td>EL-3, D-01</td></tr>
-  <tr><td><span class="id">BRL-02</span></td><td>Mọi đoạn tài liệu giữ nguồn: tên tệp, trang hoặc mục, dòng hoặc bản ghi. Mỗi cặp câu hỏi – đáp án truy ngược được về đoạn tài liệu gốc của nó.</td><td>EL-4</td></tr>
-  <tr><td><span class="id">BRL-03</span></td><td>Mọi đoạn tài liệu dùng được (dữ liệu mẫu: 477 trên 613 đoạn) đều được dùng để dạy, vì mô hình không tra tài liệu nên chưa thấy thì không trả lời được. Đề thi được tách theo <b>nhóm cách hỏi</b>, đoạn tài liệu vẫn nằm trong dữ liệu dạy. Với thông tin bịa: mỗi thông tin giữ riêng 2 trong 6 cách hỏi tiếng Anh, 1 trong 4 cách hỏi tiếng Việt và một câu hỏi cần dùng con số (ví dụ "có nhiều hơn X không?"). Với Handbook: mỗi đoạn và mỗi ngôn ngữ giữ riêng một câu hỏi; đoạn chỉ có một câu hỏi thì câu đó để dạy (<span class="mono">pipeline/stage3.py</span>). Đề thi có <b>ít nhất 200 câu</b>, tạo tự động rồi người xem mẫu, vì 30–50 câu cho sai số quá lớn. Các lần thử dưới cỡ này (curve-1: 120 câu) chỉ dùng để chọn cách dạy, không dùng để nghiệm thu. Đề xuất, chờ duyệt.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-04</span></td><td><b>Chỉ số chính (D-21).</b> Ngưỡng đúng: từ <b>70%</b> số câu trong phạm vi, tính trên các cách hỏi về Handbook thật được giữ riêng. Đồng thời phải cao hơn mô hình gốc một cách rõ ràng: khoảng sai số của hai bên không chồng lên nhau. Cách tính tỷ lệ và cách chấm ở BRL-13. Đề xuất, chốt sau khi đo mô hình gốc. Hiện <b>chưa đo</b> trên Handbook thật. Các lần thử đầu chỉ dùng 100 thông tin tự bịa theo mẫu (xem BRL-07); mô hình gốc là Qwen3-1.7B-Base, 1,7 tỷ tham số (D-27).</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-05</span></td><td>Ngưỡng nguồn kiểm chứng được: từ <b>90%</b> số câu trả lời (không tính câu từ chối) có trích dẫn trỏ tới đoạn có thật trong kho tài liệu, và đoạn đó ủng hộ câu trả lời. Chưa có căn cứ từ thử nghiệm; đề xuất, chốt sau khi đo bản đầu. Chỉ số này đo việc mô hình trích nguồn nghe hợp lý, không chứng minh kiến thức thật sự lấy từ nguồn đó. Từ 2026-12-11 đây là <b>chỉ số chỉ để theo dõi, không quyết định đạt hay không</b>; phần ứng dụng bên ngoài mô hình kiểm trích dẫn (D-20, D-21).</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-06</span></td><td>Không bịa: từ <b>80%</b> câu hỏi ngoài phạm vi (kể cả câu gần phạm vi, nghe hợp lý nhưng không có trong nguồn) được trả lời "không có thông tin"; không quá <b>5%</b> câu trả lời (không tính câu từ chối) có ý không có trong nguồn; không quá <b>10%</b> câu hỏi trong phạm vi bị từ chối nhầm. Đề xuất, chờ duyệt. Từ 2026-12-11 đây là <b>chỉ số chỉ để theo dõi</b>; phần ứng dụng bên ngoài mô hình lo việc từ chối (D-20, D-21). Lưu ý: D-21 chỉ nêu từ chối đúng và bịa; bộ chấm <span class="mono">pipeline/evaluate.py</span> hiện vẫn tính "từ chối nhầm" như điều kiện bắt buộc. Cần chốt xếp loại chỉ số này.</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-07</span></td><td>Có <b>ít nhất 100 thông tin tự bịa</b>, đặt ở cả 4 dạng tệp (văn bản, markdown, PDF, bảng/cơ sở dữ liệu); mô hình trả lời đúng từ <b>70%</b>. Đây là bằng chứng chính rằng mô hình học từ dữ liệu của dự án, vì mô hình gốc có thể đã biết GitLab Handbook. Đề xuất, chờ duyệt.<br>Các lần thử đầu cho thấy mô hình nhớ được thông tin bịa khi được dạy với đủ nhiều lần chỉnh và đủ nhiều lần xem lại mỗi thông tin, còn cách dạy với ít lần chỉnh thì không (chi tiết và số đo ở 14 · mục 7). Độ đúng trên Qwen3-1.7B-Base (D-27) chưa đo (sample-1 đang chạy). Chỉ số chính vẫn là độ đúng trên Handbook thật (BRL-04).</td><td>Q-03</td></tr>
-  <tr><td><span class="id">BRL-08</span></td><td>So các mức nén với bản chưa nén FP16 (mỗi con số lưu bằng 16 bit) (D-25, chờ người giao việc). Các mức nén nằm trong file GGUF (file mô hình đã nén để chạy trên máy cá nhân): Q8_0 (khoảng 8 bit), Q4_K_M (khoảng 4 bit), Q2_K (khoảng 2 bit). Q8_0 và Q4_K_M không được kém bản FP16 quá <b>5 điểm phần trăm</b>, tính trong khoảng sai số của đề thi. Q2_K chỉ đo để so, không đặt ngưỡng. Giữ bản Q8_0 làm phương án an toàn. Ba mức đang được xuất lần đầu trên Qwen3-1.7B-Base (sample-1), chưa so. Đề xuất, chờ duyệt.</td><td>Q-03, D-25</td></tr>
-  <tr><td><span class="id">BRL-09</span></td><td>Đề xuất: chỉ cho mô hình đọc tiếp tài liệu (pretrain tiếp) và dạy bằng LoRA/QLoRA (cách dạy nhẹ, chỉ học thêm một phần nhỏ, không sửa cả mô hình), trên mô hình mở không quá 8 tỷ tham số. Không dạy mô hình lớn từ đầu, không tự dạy mô hình nhiều chuyên gia nhỏ (MoE) từ đầu. Chờ D-04.</td><td>EL-2, D-04 (chờ duyệt)</td></tr>
-  <tr><td><span class="id">BRL-10</span></td><td>Dạy mô hình trên Kaggle hoặc Colab (hai trang cho mượn máy có card đồ họa T4 miễn phí). Mỗi người một tài khoản Kaggle, không dùng nhiều tài khoản. Mỗi tài khoản chạy tối đa 2 phiên dùng card cùng lúc (đã gặp lỗi "Maximum batch GPU session count of 2 reached"). Colab T4 là nơi chạy thêm. Phần học thêm (file nhỏ gắn vào mô hình gốc) và kết quả phải nằm trong thư mục kết quả của lần chạy (Kaggle giữ thư mục này khi chạy dưới dạng phiên bản lưu được); phiên làm việc trực tiếp hết giờ là mất file. Mỗi phiên tối đa 12 giờ theo nguồn không chính thức; số giờ Kaggle cho dùng mỗi tuần và giới hạn 12 giờ đều chưa kiểm.</td><td>EL-4, D-03, D-22</td></tr>
-  <tr><td><span class="id">BRL-11</span></td><td>Chỉ dùng dữ liệu công khai có giấy phép cho phép và ghi nguồn. Với GitLab Handbook, giấy phép ghi là CC BY-SA 4.0 (cho dùng lại nếu ghi nguồn và chia sẻ cùng điều kiện) nhưng <b>chưa xác nhận từ nguồn chính thức</b>; vì vậy chỉ dùng nội bộ, không phát hành lại dữ liệu hay mô hình cho tới khi xác nhận. Dữ liệu nhạy cảm không đưa lên Kaggle hay Colab.</td><td>EL-4, D-02</td></tr>
-  <tr><td><span class="id">BRL-12</span></td><td>Cặp câu hỏi – đáp án do mô hình ngôn ngữ tạo ra phải được người xem mẫu trước khi dùng để dạy. Lấy ngẫu nhiên ít nhất 10% số cặp hoặc 100 cặp (lấy số lớn hơn); chấp nhận khi số cặp sai trong mẫu không quá 5%. Xem nhanh một mẫu nhỏ hơn (ví dụ 30 cặp) chỉ là kiểm tra sơ bộ, không thay cho mẫu này. Đề xuất, chờ duyệt.</td><td>EL-2</td></tr>
-  <tr><td><span class="id">BRL-13</span></td><td>Mỗi tỷ lệ tính trên nhóm câu nào: "đúng" tính trên câu hỏi trong phạm vi; "nguồn kiểm chứng được" và "bịa" tính trên câu trả lời không phải từ chối; "từ chối đúng" tính trên câu hỏi ngoài phạm vi; "từ chối nhầm" tính trên câu hỏi trong phạm vi; "trả lời bằng tiếng Việt" tính trên câu hỏi tiếng Việt không bị từ chối. Báo cáo ghi rõ số câu và khoảng sai số (tính theo cách Wilson, một công thức chuẩn cho tỷ lệ trên ít câu).<br>
-  <b>Cách chấm hiện tại</b> (<span class="mono">pipeline/evaluate.py</span>) là mã cố định, chưa dùng mô hình chấm: câu trả lời "đúng" khi không phải câu từ chối và chứa đủ mọi con số của đáp án mẫu; "ủng hộ" khi có trích dẫn tới đoạn có thật và mọi con số trong câu trả lời có trong đoạn đó; "tiếng Việt" khi câu trả lời có chữ mang dấu tiếng Việt. <b>Hạn chế:</b> đáp án mẫu không có con số thì không bao giờ được chấm đúng; trong 1.431 cặp Handbook tiếng Anh chỉ 233 đáp án có con số. Trước khi đo chỉ số chính trên Handbook phải có cách chấm cho câu không có con số: đề xuất một mô hình chấm khác họ với mô hình được dạy, đã so với người chấm trên một mẫu; chọn công cụ cụ thể khi lập kế hoạch.</td><td>Phản biện (red team: người cố tìm lỗi), chờ Q-03</td></tr>
-  <tr><td><span class="id">BRL-14</span></td><td>Mã trích dẫn có một dạng cố định để máy đọc được: <span class="mono">[type:doc_id#loc]</span>, tức [loại tệp:mã tài liệu#vị trí] (D-14). Áp dụng cho cả 4 dạng: văn bản và markdown (tệp, mục hoặc dòng), PDF (tệp, trang), bảng/cơ sở dữ liệu (bảng, mã của bản ghi).</td><td>EL-4</td></tr>
-  <tr><td><span class="id">BRL-15</span></td><td>Người dùng hỏi bằng tiếng Việt thì mô hình trả lời bằng tiếng Việt; mã trích dẫn giữ dạng tiếng Anh (BRL-14). Đo riêng trên câu hỏi tiếng Việt: tỷ lệ đúng (cùng ngưỡng với BRL-04; bộ chấm hiện chưa tách riêng con số này, mới gộp chung mọi câu trong phạm vi) và tỷ lệ câu trả lời bằng tiếng Việt, đề xuất từ 95%. Đề xuất, chờ duyệt. Các lần thử đầu cho thấy mô hình trả lời được bằng tiếng Việt (số đo ở 14 · mục 7).</td><td>D-19, D-21</td></tr>
-  <tr><td><span class="id">BRL-16</span></td><td>Thử trò chuyện thường: câu đơn giản (chào hỏi, cảm ơn, hỏi "bạn là ai"...); mô hình trả lời tự nhiên, không chèn số hay trích dẫn vô cớ. Đạt khi câu trả lời không rỗng, không có trích dẫn và không có con số mà câu hỏi không có; đề xuất từ <b>90%</b>. Là một phần của chỉ số chính. Mục tiêu theo D-21 là <b>50 câu thi</b>; hiện có 36 câu mẫu (12 loại, mỗi loại 3 cách hỏi: 24 câu để dạy, 12 câu để thi, <span class="mono">pipeline/stage3.py</span>), cần thêm câu. Đề xuất, chờ Q-03.</td><td>EL-5, D-21</td></tr>
-  <tr><td><span class="id">BRL-17</span></td><td>Trước khi dạy, quy trình xử lý dữ liệu phải lọc thông tin cá nhân (tên, email, số điện thoại...) và loại bỏ các đoạn trùng hoặc gần trùng; ghi lại quy tắc và số đoạn bị loại. Đã có: bỏ đoạn trùng y hệt sau khi chuẩn hóa chữ, số đoạn bị bỏ ghi trong báo cáo làm sạch (dữ liệu mẫu: 0 đoạn). <b>Chưa làm:</b> lọc thông tin cá nhân và bỏ đoạn gần trùng.</td><td>EL-2</td></tr>
+  <tr><th>Mã (ID)</th><th>Quy tắc (Rule)</th><th>Nguồn (Source)</th><th>Kết quả (Result)</th></tr>
+  <tr><td><span class="id">BRL-01</span></td><td>Không dùng RAG, không có kho vector (kho tìm kiếm tài liệu) lúc trả lời.</td><td>BR-04</td><td><span class="b b-green">Tuân thủ</span> Không có kho vector hay bước tra cứu trong app/</td></tr>
+  <tr><td><span class="id">BRL-02</span></td><td>Một khối chỉ dẫn cố định (gồm RULES là luật, và POLICY là chính sách) được đặt trước mọi câu hỏi.</td><td>EL-5</td><td><span class="b b-green">Tuân thủ</span> Khối chỉ dẫn (SYSTEM trong pipeline/vn_company.py) được gửi trước mọi câu hỏi; nội dung chính thức còn chờ SH-01 (Q-08)</td></tr>
+  <tr><td><span class="id">BRL-03</span></td><td>Chọn cỡ mô hình nhỏ nhất mà demo vẫn chạy được; mô hình nền là Qwen3-0.6B (D-04). Mới thử một cỡ, chưa thử 1.7B trên dữ liệu này.</td><td>EL-4, D-04</td><td><span class="b b-green">Tuân thủ</span> 0,6B đạt 207/240 nên không cần lùi về 1.7B; quy tắc "nhỏ nhất" mới dựa trên một cỡ</td></tr>
+  <tr><td><span class="id">BRL-04</span></td><td>Câu hỏi đề thi được tách riêng trước khi huấn luyện và không bao giờ xuất hiện trong dữ liệu huấn luyện.</td><td>EL-7</td><td><span class="b b-green">Tuân thủ</span> Bộ chia đề thi không trùng dữ liệu dạy, kiểm bằng code và một bài kiểm thử (pipeline/vn_company.py)</td></tr>
+  <tr><td><span class="id">BRL-05</span></td><td>Không có dữ liệu cá nhân trong dữ liệu huấn luyện.</td><td>EL-3</td><td><span class="b b-green">Tuân thủ</span> Dữ liệu là công ty giả, không có người thật</td></tr>
+  <tr><td><span class="id">BRL-06</span></td><td>Ghi giấy phép của mọi nguồn dữ liệu. Giấy phép phi thương mại (CSConDa: CC BY-NC 4.0) nghĩa là chỉ dùng nghiên cứu, không bán mô hình đã học từ nó.</td><td>EL-7</td><td><span class="b b-green">Tuân thủ</span> Công ty là giả nên không có nguồn bên ngoài; CSConDa (phi thương mại) không dùng</td></tr>
+  <tr><td><span class="id">BRL-07</span></td><td>Mọi con số phải ghi nhãn "đã đo" (kèm nơi đo) hoặc "ước tính".</td><td>EL-7</td><td><span class="b b-green">Tuân thủ</span> Mọi số trong REPORT.md có nhãn đã đo và nơi đo</td></tr>
+  <tr><td><span class="id">BRL-08</span></td><td>Chưa có ngưỡng điểm bắt buộc nào cho tới khi SH-01 duyệt (Q-03); chỉ báo số đã đo.</td><td>EL-7, Q-03, D-09</td><td><span class="b b-green">Tuân thủ</span> REPORT.md không có ngưỡng đạt/trượt (D-09)</td></tr>
+  <tr><td><span class="id">BRL-09</span></td><td>Ứng dụng kiểm nguồn trích dẫn và chặn nguồn không tồn tại, thay bằng "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." Ứng dụng chưa từ chối theo nghĩa của câu hỏi (mô hình từ chối đúng 4/32).</td><td>EL-6, D-08</td><td><span class="b b-amber">Làm một phần</span> App chặn hết 31/272 câu có nguồn không tồn tại; từ chối theo nghĩa chưa làm được</td></tr>
 </table>
 
 <h2>4. Yêu cầu theo bên liên quan (Stakeholder requirements)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Chỉ nối bên liên quan với BR. Nhu cầu chi tiết của từng bên nằm ở 02.</p>
-</div>
+<p>Nhu cầu chi tiết của từng bên ở <a href="02-stakeholders-raci.html">02</a>.</p>
 <table>
   <tr><th>Bên liên quan (Stakeholder)</th><th>BR liên quan (Related BR)</th></tr>
-  <tr><td>SH-01 (người giao việc)</td><td>BR-01, BR-02, BR-03, BR-04, BR-08, BR-10</td></tr>
-  <tr><td>SH-02 (người thực hiện)</td><td>BR-05, BR-06, BR-09</td></tr>
-  <tr><td>SH-04 (nhóm làm ứng dụng)</td><td>BR-02, BR-03, BR-08 (phần ứng dụng bên ngoài mô hình, D-20)</td></tr>
-  <tr><td>SH-05 (người dùng cuối)</td><td>BR-01, BR-02, BR-03, BR-10</td></tr>
-  <tr><td>SH-06 (chủ dữ liệu doanh nghiệp)</td><td>BR-05</td></tr>
+  <tr><td>SH-01 Tăng Quốc Minh (giao việc, duyệt)</td><td>BR-01, BR-02, BR-09</td></tr>
+  <tr><td>SH-02 Đoàn Võ Văn Trọng (thực hiện)</td><td>BR-03, BR-07, BR-08</td></tr>
+  <tr><td>SH-03 Lê Văn Ninh (trưởng kỹ thuật)</td><td>BR-05, BR-06, BR-07</td></tr>
+  <tr><td>SH-04 Nguyễn Hoàng Vũ (cùng tìm hiểu chủ đề)</td><td>BR-03, BR-05, BR-06</td></tr>
+  <tr><td>SH-05 Người dùng cuối của ứng dụng sau này (gián tiếp)</td><td>BR-01, BR-07</td></tr>
 </table>
 
 <h2 id="gia-dinh">5. Giả định (Assumptions)</h2>
 <ul>
-  <li>Kaggle vẫn cho mượn card đồ họa T4 miễn phí; số giờ được dùng mỗi tuần <b>chưa kiểm</b>. Giới hạn 2 phiên cùng lúc đã đo (D-22).</li>
-  <li>Dữ liệu mẫu đã đo: 12 trang Handbook cho ra 532 đoạn tài liệu, trong đó 477 đoạn đủ dài để tạo câu hỏi; thêm 81 đoạn chứa thông tin bịa, tổng 613 đoạn. Câu tiếng Anh đã tạo xong: 1.431 cặp (3 cặp mỗi đoạn, 37 phút trên Kaggle). Câu tiếng Việt đang tạo trên Colab; nếu cũng được 3 cặp mỗi đoạn thì tổng khoảng 2.860 cặp (ước tính, D-23).</li>
-  <li>Unsloth (thư viện giúp dạy nhanh, tốn ít bộ nhớ; giữ ở D-27) đủ cho việc dạy bằng LoRA trên card T4: đã chạy được trên Kaggle (14 · mục 7).</li>
-  <li>Mô hình gốc Qwen3-1.7B-Base (1,7 tỷ tham số, D-27) đủ cho mục tiêu "không cần xuất sắc". Độ đúng trên mô hình này chưa đo. Mỗi lần chỉnh mô hình đo được khoảng 1,0 đến 1,1 giây, gần như như nhau với các cỡ 0,6 tỷ, 1,7 tỷ và 4 tỷ tham số; nên mô hình nhỏ không dạy nhanh hơn bao nhiêu, cái lợi là file nhỏ và trả lời nhanh. File nén 4 bit (Q4_K_M) khoảng 1,1 GB là ước tính. Cỡ nào đủ nhớ kiến thức vẫn còn mở (Q-11).</li>
-  <li>Card T4 không hỗ trợ cách lưu số BF16, nên khi dạy dùng FP16 (mỗi số 16 bit) cho phần tính toán và nén tạm mô hình gốc xuống 4 bit (QLoRA). Cấu hình này đã chạy được trên Kaggle.</li>
-  <li>Mô hình gốc có thể đã biết GitLab Handbook từ lúc nhà sản xuất dạy nó (chưa đo).</li>
+  <li>Dữ liệu công ty giả tiếng Việt do Claude viết đủ dùng cho nghiên cứu (D-06); lỗi hoặc cũ trong dữ liệu được chấp nhận (R-04, EL-7).</li>
+  <li>Quyền truy cập bộ dữ liệu CSConDa chưa được cấp; bản 1.0 không dùng nó (R-02). Câu hỏi Q-04 đã đóng vì dùng công ty giả.</li>
+  <li>Máy miễn phí (Kaggle, card T4) còn dùng được khi cần; đã xảy ra một lần xếp hàng hơn 1,5 giờ, đẩy lại phiên bản thì chạy ngay (R-03).</li>
+  <li>Dữ liệu thật của doanh nghiệp sẽ do SH-01 cung cấp ở vòng sau (Q-05).</li>
 </ul>
 
 <h2>6. Ràng buộc (Constraints)</h2>
 <ul>
-  <li>Hoàn thành theo mốc ở <a href="01-project-charter.html#moc-chinh">01 · Mốc chính</a> (chưa chốt).</li>
-  <li>Không dùng RAG, tức không tra tài liệu rồi mới trả lời (D-01).</li>
-  <li>Không tốn tiền thuê máy: chỉ dùng nơi cho mượn miễn phí (D-03).</li>
-  <li>Mỗi phiên Kaggle tối đa 12 giờ (nguồn không chính thức, chưa kiểm); một tài khoản, tối đa 2 phiên dùng card cùng lúc; Colab T4 làm nơi chạy thêm (BRL-10, D-22).</li>
-  <li>Đề xuất: mô hình không quá 8 tỷ tham số (BRL-09, chờ D-04).</li>
+  <li>Chỉ dùng công cụ miễn phí: Unsloth để huấn luyện, llama.cpp để xuất file nén, Ollama để chạy (D-05).</li>
+  <li>Chỉ dùng máy miễn phí: card T4 trên Kaggle.</li>
+  <li>Mô hình nền: Qwen3-0.6B-Base, khoảng 0,6 tỉ tham số, giấy phép Apache-2.0 (D-04). Đã đo: 207/240 câu đúng nên không phải lùi về Qwen3-1.7B-Base (R-01 không xảy ra).</li>
+  <li>Giấy phép: ghi theo BRL-06; bộ dữ liệu CSConDa phi thương mại (CC BY-NC 4.0), chỉ dùng nghiên cứu và chưa dùng.</li>
+  <li>Chưa có hạn chót và kênh báo cáo (Q-02, còn mở).</li>
 </ul>
 
 <h2>7. Yêu cầu chuyển đổi (Transition requirements)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Việc cần làm để chuyển từ cách làm cũ sang hệ thống mới, sẽ bỏ đi sau khi chuyển xong. Mỗi dòng có người làm và cách làm; ngày lấy theo mốc ở 01.</p>
-</div>
 <table>
-  <tr><th>Mã (ID)</th><th>Yêu cầu (Requirement)</th><th>Người làm (Owner)</th><th>Cách làm (Method)</th><th>Hoàn thành khi (Done when)</th></tr>
-  <tr><td><span class="id">TR-01</span></td><td>Xác định dữ liệu thật của doanh nghiệp (Q-05).</td><td>Chủ dữ liệu (SH-06), người giao việc (SH-01)</td><td>Liệt kê nguồn, dạng tệp, dung lượng, người sở hữu.</td><td>Có danh sách nguồn được người giao việc xác nhận.</td></tr>
-  <tr><td><span class="id">TR-02</span></td><td>Phân loại mức nhạy cảm và quyết định dạy mô hình ở đâu.</td><td>Chủ dữ liệu (SH-06), người thực hiện (SH-02)</td><td>Gắn nhãn cho từng nguồn; nguồn nhạy cảm chỉ được dạy ở nơi được phép.</td><td>Mỗi nguồn có nhãn và nơi xử lý.</td></tr>
-  <tr><td><span class="id">TR-03</span></td><td>Chạy lại quy trình với dữ liệu thật.</td><td>Người thực hiện (SH-02)</td><td>Dùng đúng quy trình đã làm với dữ liệu mẫu.</td><td>Có mô hình và kết quả thi trên dữ liệu thật.</td></tr>
-  <tr><td><span class="id">TR-04</span></td><td>So sánh kết quả với dữ liệu mẫu.</td><td>Người thực hiện (SH-02)</td><td>Dùng cùng loại đề thi và cùng ngưỡng.</td><td>Có báo cáo so sánh, người giao việc xác nhận.</td></tr>
+  <tr><th>Mã (ID)</th><th>Yêu cầu (Requirement)</th><th>Người làm (Owner)</th><th>Cách làm (Method)</th><th>Hoàn thành khi (Done when)</th><th>Kết quả (Result)</th></tr>
+  <tr><td><span class="id">TR-01</span></td><td>Thay bộ mẫu công khai hoặc hư cấu bằng dữ liệu doanh nghiệp thật do SH-01 đưa sau này (Q-05).</td><td>SH-01 đưa dữ liệu, SH-02 nạp</td><td>Chạy lại các script đọc, làm sạch, cắt đoạn trên dữ liệu mới</td><td>Dữ liệu thật đã đi qua đủ các bước làm sạch</td><td><span class="b b-gray">Chưa làm</span> cần dữ liệu thật từ SH-01 (Q-05); chưa có</td></tr>
+  <tr><td><span class="id">TR-02</span></td><td>Đo lại toàn bộ trên dữ liệu thật.</td><td>SH-02</td><td>Chạy lại huấn luyện, chấm đề thi, nén và so sánh</td><td>Bảng so sánh mới có số đã đo trên dữ liệu thật, có nhãn</td><td><span class="b b-gray">Chưa làm</span> chưa đo trên dữ liệu thật; số hiện có là trên công ty giả</td></tr>
 </table>
 
 <h2>8. Ngoài phạm vi (Out of scope)</h2>
-<p>Xem cột "Không làm" và "Để sau" ở <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>.</p>
+<p>Xem cột "Không làm" và "Để sau" ở <a href="01-project-charter.html#pham-vi">01 · Phạm vi</a>. Tóm lại, dự án này không làm:</p>
+<ul>
+  <li>RAG (tra tài liệu trước khi trả lời), theo D-01.</li>
+  <li>Huấn luyện mô hình từ con số không (từ đầu, không dùng mô hình nền có sẵn).</li>
+  <li>Đạt độ chính xác tốt nhất (BR-09).</li>
+  <li>Ngưỡng điểm đạt cứng, khi SH-01 chưa duyệt (BRL-08).</li>
+  <li>Tự huấn luyện MoE; chỉ nghiên cứu (D-02).</li>
+  <li>Chuyển sang đợt sau (D-12, không hứa): thử một mô hình MoE có sẵn (FR-15), bộ nạp nhật ký chat/phiếu hỗ trợ JSONL (một phần FR-01), thử Qwen3-1.7B trên cùng dữ liệu, thêm nhiều câu "không có trong tài liệu", dữ liệu thật của SH-01 (TR-01, TR-02), thử BitNet-1.58 và mô hình vài MB (Q-07).</li>
+</ul>
 
 <h2>9. Lịch sử phiên bản &amp; ký duyệt (Revision history &amp; sign-off)</h2>
 <table class="history">
   <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.7</td><td>2026-12-11</td><td>Kiểm lại với mã nguồn: BRL-03 ghi đúng cách giữ đề thi (thông tin bịa và Handbook); BRL-13 ghi cách chấm hiện tại bằng mã cố định và hạn chế với đáp án không có con số; BRL-16 ghi số câu trò chuyện thật (36 mẫu, 12 câu thi) so với mục tiêu 50; BRL-17 ghi phần bỏ trùng y hệt đã có; BRL-06 ghi chỗ lệch về "từ chối nhầm"; BRL-08, BRL-10, BRL-15; giả định ghi số đoạn Handbook (532), số cặp tiếng Anh đã tạo, thời gian mỗi lần chỉnh đã đo, cấu hình fp16 + 4 bit đã chạy</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.6</td><td>2026-12-11</td><td>Viết cho kế hoạch hiện tại: chỉ nêu mô hình gốc Qwen3-1.7B-Base; số đo của các lần thử đầu ở BRL-04, BRL-07, BRL-15 thay bằng điều rút ra và trỏ tới 14; giả định về mô hình ghi theo kế hoạch hiện tại</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.5</td><td>2026-12-11</td><td>Viết lại bằng lời thường: thêm "Tóm tắt dễ hiểu"; giải nghĩa thuật ngữ ngay trong câu; bảng viết thành câu; ghi tên bên liên quan cạnh mã. Không đổi số liệu, mã hay quyết định</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.4</td><td>2026-12-11</td><td>Theo phân vai (D-20) và chỉ số (D-21): BR-02, BR-03 hạ xuống Should, BRL-05, BRL-06 thành chỉ số theo dõi; BRL-04 là chỉ số chính trên Handbook thật; thêm BR-10 (tiếng Việt), BRL-16 (phép thử trò chuyện), BRL-17 (lọc PII, bỏ trùng); BR-09 sửa MoE/BitNet (D-26); BRL-08 mức nén (D-25); BRL-10, BRL-11 Kaggle/Colab (D-22), giấy phép chưa xác nhận; ghi kết quả các lần thử đầu ở BRL-07, BRL-15; mô hình gốc Qwen3-1.7B-Base (D-27); cập nhật giả định và ràng buộc</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.3</td><td>2026-12-10</td><td>Thêm BRL-15: ngôn ngữ tiếng Việt (D-19)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.2</td><td>2026-12-10</td><td>Sửa theo phản biện: tách eval theo nhóm cách hỏi, thêm BRL-13 (mẫu số, cách chấm) và BRL-14 (định dạng nguồn), tăng cỡ eval và fact bịa, thêm từ chối nhầm</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.1</td><td>2026-12-10</td><td>Bản nháp đầu tiên. Các ngưỡng ở BRL-03 đến BRL-08 là đề xuất, chờ Q-03</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+  <tr><td>0.1</td><td>2026-12-11</td><td>Viết lại theo mốc chuẩn mới (BR-01..BR-09, BRL-01..BRL-09, TR-01..TR-02)</td><td>SH-01 Tăng Quốc Minh</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
+<tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

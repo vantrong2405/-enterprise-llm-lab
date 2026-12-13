@@ -1,0 +1,232 @@
+{
+ "docs": [
+  {
+   "doc_id": "bao-mat-thong-tin",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định bảo mật thông tin",
+   "path": "raw/bao-mat-thong-tin.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "code-review-release",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy trình code review và phát hành",
+   "path": "raw/code-review-release.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "cong-tac-phi",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định chi phí công tác",
+   "path": "raw/cong-tac-phi.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "dao-tao-chung-chi",
+   "licence": "Fictional company, written for this project",
+   "title": "Hỗ trợ đào tạo và chứng chỉ",
+   "path": "raw/dao-tao-chung-chi.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "dinh-muc-cong-tac",
+   "licence": "Fictional company, written for this project",
+   "title": "dinh-muc-cong-tac",
+   "key_col": "thanh_pho",
+   "path": "raw/dinh-muc-cong-tac.csv",
+   "type": "tbl"
+  },
+  {
+   "doc_id": "dung-ai-cong-cu",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định dùng công cụ AI và phần mềm",
+   "path": "raw/dung-ai-cong-cu.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "gio-lam-viec",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định giờ làm việc, đi trễ và chấm công",
+   "path": "raw/gio-lam-viec.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "gioi-thieu-ung-vien",
+   "licence": "Fictional company, written for this project",
+   "title": "Chính sách thưởng giới thiệu ứng viên",
+   "path": "raw/gioi-thieu-ung-vien.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "han-muc-thiet-bi",
+   "licence": "Fictional company, written for this project",
+   "title": "han-muc-thiet-bi",
+   "key_col": "cap_bac",
+   "path": "raw/han-muc-thiet-bi.db",
+   "type": "db",
+   "table": "thiet_bi"
+  },
+  {
+   "doc_id": "ho-tro-khach-hang-sla",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định thời gian phản hồi hỗ trợ khách hàng (SLA)",
+   "path": "raw/ho-tro-khach-hang-sla.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "hoan-tien-huy-hop-dong",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định hoàn tiền và hủy hợp đồng của khách hàng",
+   "path": "raw/hoan-tien-huy-hop-dong.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "hoan-ung-chung-tu",
+   "licence": "Fictional company, written for this project",
+   "title": "hoan-ung-chung-tu",
+   "path": "raw/hoan-ung-chung-tu.pdf",
+   "type": "pdf"
+  },
+  {
+   "doc_id": "khieu-nai-ky-luat",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy trình khiếu nại và kỷ luật",
+   "path": "raw/khieu-nai-ky-luat.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "lam-them-gio",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định làm thêm giờ và nghỉ bù",
+   "path": "raw/lam-them-gio.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "lam-viec-tu-xa",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định làm việc kết hợp và làm việc từ xa",
+   "path": "raw/lam-viec-tu-xa.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "mua-sam-thiet-bi",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định mua sắm thiết bị",
+   "path": "raw/mua-sam-thiet-bi.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "nghi-om",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định nghỉ ốm",
+   "path": "raw/nghi-om.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "nghi-phep-nam",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định nghỉ phép năm",
+   "path": "raw/nghi-phep-nam.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "nghi-thai-san",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định nghỉ thai sản và nghỉ khi vợ sinh",
+   "path": "raw/nghi-thai-san.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "nghi-viec-ban-giao",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định nghỉ việc và bàn giao",
+   "path": "raw/nghi-viec-ban-giao.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "on-call-su-co",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định trực on-call và xử lý sự cố",
+   "path": "raw/on-call-su-co.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "onboarding",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy trình đón nhân viên mới trong tuần đầu",
+   "path": "raw/onboarding.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "phan-quyen-duyet-chi",
+   "licence": "Fictional company, written for this project",
+   "title": "Phân quyền duyệt chi",
+   "path": "raw/phan-quyen-duyet-chi.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "phu-cap-theo-cap-bac",
+   "licence": "Fictional company, written for this project",
+   "title": "phu-cap-theo-cap-bac",
+   "key_col": "cap_bac",
+   "path": "raw/phu-cap-theo-cap-bac.csv",
+   "type": "tbl"
+  },
+  {
+   "doc_id": "phuc-loi",
+   "licence": "Fictional company, written for this project",
+   "title": "Chế độ phúc lợi",
+   "path": "raw/phuc-loi.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "su-kien-team-building",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định tổ chức sự kiện và team building",
+   "path": "raw/su-kien-team-building.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "tai-san-laptop",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định tài sản và laptop",
+   "path": "raw/tai-san-laptop.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "tam-ung",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định tạm ứng",
+   "path": "raw/tam-ung.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "thong-bao-noi-bo",
+   "licence": "Fictional company, written for this project",
+   "title": "Thông báo nội bộ",
+   "path": "raw/thong-bao-noi-bo.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "thu-viec",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định thử việc",
+   "path": "raw/thu-viec.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "thuong-danh-gia",
+   "licence": "Fictional company, written for this project",
+   "title": "Thưởng và đánh giá hiệu suất",
+   "path": "raw/thuong-danh-gia.md",
+   "type": "md"
+  },
+  {
+   "doc_id": "van-phong-gui-xe",
+   "licence": "Fictional company, written for this project",
+   "title": "Quy định văn phòng và gửi xe",
+   "path": "raw/van-phong-gui-xe.md",
+   "type": "md"
+  }
+ ]
+}

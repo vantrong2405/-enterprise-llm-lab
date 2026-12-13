@@ -1,0 +1,119 @@
+{
+ "doc_id": "van-hoa-va-trach-nhiem-xa-hoi",
+ "facts": [
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-01",
+   "anchor": "phá vỡ giới hạn của con người",
+   "answer": "Sứ mệnh của công ty là phá vỡ giới hạn của con người để đạt được tự do và hạnh phúc.",
+   "train_q": [
+    "Sứ mệnh của TOMOSIA VIETNAM là gì?",
+    "Mission công ty mình là gì vậy?",
+    "Sứ mệnh công ty",
+    "Cho mình hỏi tuyên bố sứ mệnh của TOMOSIA VIETNAM như thế nào?"
+   ],
+   "exam_q": "TOMOSIA VIETNAM đặt ra sứ mệnh gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-02",
+   "anchor": "tạo ra tương lai tràn đầy đổi mới",
+   "answer": "Tầm nhìn của công ty là tạo ra tương lai tràn đầy đổi mới.",
+   "train_q": [
+    "Tầm nhìn của TOMOSIA VIETNAM là gì?",
+    "Vision công ty là gì vậy?",
+    "Tầm nhìn công ty",
+    "Cho mình hỏi công ty đặt tầm nhìn dài hạn như thế nào?"
+   ],
+   "exam_q": "Tầm nhìn mà TOMOSIA VIETNAM theo đuổi là gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-03",
+   "anchor": "tin rằng con người không có giới hạn",
+   "answer": "Triết lý của công ty là tin rằng con người không có giới hạn, làm việc bằng đam mê và tò mò với công nghệ mới.",
+   "train_q": [
+    "Triết lý làm việc của TOMOSIA VIETNAM là gì?",
+    "Công ty mình tin vào điều gì khi làm việc?",
+    "Triết lý công ty",
+    "Cho mình hỏi quan điểm về con người và cách làm việc mà công ty theo đuổi là gì?"
+   ],
+   "exam_q": "Công ty có triết lý làm việc như thế nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-04",
+   "anchor": "quyên góp quần áo, sách, tiền cho người vùng núi",
+   "answer": "Hằng năm công ty tổ chức hoạt động tình nguyện và quyên góp quần áo, sách, tiền cho người vùng núi.",
+   "train_q": [
+    "Công ty có hoạt động tình nguyện nào mỗi năm không?",
+    "Bên mình quyên góp cho ai vậy?",
+    "Hoạt động tình nguyện",
+    "Cho mình hỏi các hoạt động trách nhiệm xã hội hằng năm của TOMOSIA VIETNAM gồm gì?"
+   ],
+   "exam_q": "TOMOSIA VIETNAM tổ chức hoạt động xã hội nào hằng năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-05",
+   "anchor": "làm việc từ xa triệt để giúp cân bằng",
+   "answer": "Công ty làm việc từ xa triệt để để giúp cân bằng việc chăm con và công việc.",
+   "train_q": [
+    "Làm việc từ xa ở TOMOSIA VIETNAM mang lại lợi ích gì?",
+    "Remote ở công ty mình có giúp chăm con không?",
+    "Làm việc từ xa",
+    "Cho mình hỏi công ty áp dụng làm việc từ xa nhằm mục đích gì?"
+   ],
+   "exam_q": "Vì sao công ty áp dụng làm việc từ xa triệt để?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-06",
+   "anchor": "cho hoạt động tình nguyện là 85.000.000 đồng",
+   "answer": "Ngân sách cho hoạt động tình nguyện là 85.000.000 đồng mỗi năm.",
+   "train_q": [
+    "Ngân sách tình nguyện hằng năm của công ty là bao nhiêu?",
+    "Công ty chi bao nhiêu tiền cho hoạt động tình nguyện mỗi năm?",
+    "Ngân sách tình nguyện",
+    "Cho mình hỏi tổng ngân sách mỗi năm dành cho các hoạt động tình nguyện?"
+   ],
+   "exam_q": "Mỗi năm công ty dành bao nhiêu tiền cho hoạt động tình nguyện?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-07",
+   "anchor": "trước đây là 1 ngày mỗi năm",
+   "answer": "Mỗi nhân viên hiện được nghỉ có lương 2 ngày mỗi năm để tình nguyện; mức 1 ngày mỗi năm trước đây không còn áp dụng từ 01/01/2026.",
+   "train_q": [
+    "Nhân viên được nghỉ có lương mấy ngày để đi tình nguyện?",
+    "Tui đi tình nguyện được nghỉ mấy ngày, 1 hay 2?",
+    "Ngày nghỉ tình nguyện",
+    "Cho mình hỏi từ 01/01/2026 số ngày nghỉ có lương để tham gia tình nguyện là bao nhiêu, mức cũ còn dùng không?"
+   ],
+   "exam_q": "Số ngày nghỉ có lương để tình nguyện hiện hành là bao nhiêu, mức cũ còn hiệu lực không?",
+   "kind": "version"
+  },
+  {
+   "fact": "van-hoa-va-trach-nhiem-xa-hoi-08",
+   "anchor": "đăng ký với Nhân sự trước ít nhất 7 ngày",
+   "answer": "Nhân viên phải đăng ký với Nhân sự trước ít nhất 7 ngày, và số ngày nghỉ tình nguyện không cộng dồn sang năm sau.",
+   "train_q": [
+    "Muốn nghỉ tình nguyện phải đăng ký trước bao lâu, ngày nghỉ còn dùng năm sau không?",
+    "Tui dùng chưa hết ngày nghỉ tình nguyện thì cộng dồn qua năm sau được không?",
+    "Đăng ký nghỉ tình nguyện",
+    "Cho mình hỏi thủ tục đăng ký và quy định cộng dồn của ngày nghỉ tình nguyện?"
+   ],
+   "exam_q": "Điều kiện đăng ký và việc cộng dồn ngày nghỉ tình nguyện được quy định thế nào?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mỗi nhân viên được hưởng bao nhiêu ngày làm việc từ xa mỗi tuần?",
+   "a": "Tài liệu hiện có của công ty không quy định về số ngày làm việc từ xa mỗi tuần."
+  },
+  {
+   "q": "Công ty quyên góp bao nhiêu tiền cho người vùng núi trong năm 2023?",
+   "a": "Tài liệu hiện có của công ty không quy định về số tiền quyên góp năm 2023."
+  }
+ ]
+}

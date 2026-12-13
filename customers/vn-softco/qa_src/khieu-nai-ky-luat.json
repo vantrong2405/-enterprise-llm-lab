@@ -1,0 +1,106 @@
+{
+ "doc_id": "khieu-nai-ky-luat",
+ "facts": [
+  {
+   "fact": "khieu-nai-ky-luat-01",
+   "anchor": "Đi làm muộn quá 6 lần trong một tháng",
+   "answer": "Đi làm muộn quá 6 lần trong một tháng bị nhắc nhở bằng văn bản.",
+   "train_q": [
+    "Đi muộn bao nhiêu lần trong tháng thì bị nhắc nhở bằng văn bản?",
+    "tui đi trễ 7 lần trong tháng có bị xử lý không?",
+    "Quy trình kỷ luật xử lý đi làm muộn nhiều lần như thế nào?",
+    "đi muộn mấy lần thì bị nhắc nhở"
+   ],
+   "exam_q": "Đi làm muộn bao nhiêu lần trong một tháng thì bị nhắc nhở bằng văn bản?",
+   "kind": "direct"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-02",
+   "anchor": "Vắng mặt không phép 3 ngày làm việc liên tục",
+   "answer": "Vắng mặt không phép 3 ngày làm việc liên tục có thể bị xử lý ở mức cao nhất.",
+   "train_q": [
+    "Nghỉ không phép liên tục mấy ngày thì bị xử lý mức cao nhất?",
+    "tui nghỉ 3 ngày liền không xin phép thì sao?",
+    "Quy trình kỷ luật quy định gì về vắng mặt không phép kéo dài?",
+    "nghỉ không phép bao lâu thì bị kỷ luật nặng"
+   ],
+   "exam_q": "Vắng mặt không phép bao nhiêu ngày làm việc liên tục thì có thể bị xử lý mức cao nhất?",
+   "kind": "direct"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-03",
+   "anchor": "vì kỷ luật do Tổng giám đốc (CEO) ký",
+   "answer": "Chấm dứt hợp đồng vì kỷ luật do Tổng giám đốc (CEO) ký, sau khi có kết luận của hội đồng kỷ luật.",
+   "train_q": [
+    "Ai ký quyết định chấm dứt hợp đồng vì kỷ luật?",
+    "sa thải nhân viên thì ai là người ký?",
+    "Cấp nào ký quyết định chấm dứt hợp đồng theo quy trình kỷ luật?",
+    "quyết định cho thôi việc do kỷ luật ai ký"
+   ],
+   "exam_q": "Quyết định chấm dứt hợp đồng vì kỷ luật do ai ký?",
+   "kind": "approver"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-04",
+   "anchor": "Hạ bậc do Giám đốc khối ký",
+   "answer": "Quyết định hạ bậc do Giám đốc khối ký, còn nhắc nhở và khiển trách do Trưởng phòng ký.",
+   "train_q": [
+    "Ai ký quyết định hạ bậc?",
+    "khiển trách thì Trưởng phòng hay Giám đốc khối ký?",
+    "Phân cấp ký các quyết định kỷ luật nhẹ và hạ bậc như thế nào?",
+    "hạ bậc kỷ luật cấp nào ký"
+   ],
+   "exam_q": "Quyết định hạ bậc và quyết định khiển trách lần lượt do cấp nào ký?",
+   "kind": "approver"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-05",
+   "anchor": "10 ngày làm việc kể từ ngày nhận quyết định",
+   "answer": "Nhân viên có thể khiếu nại quyết định kỷ luật trong vòng 10 ngày làm việc kể từ ngày nhận quyết định; mức 5 ngày làm việc trước đây không còn áp dụng.",
+   "train_q": [
+    "Nhân viên có bao lâu để khiếu nại quyết định kỷ luật?",
+    "nhận quyết định kỷ luật rồi còn mấy ngày để khiếu nại, 5 hay 10 ngày?",
+    "Thời hạn khiếu nại hiện hành theo quy trình kỷ luật là bao nhiêu?",
+    "khiếu nại kỷ luật trong mấy ngày"
+   ],
+   "exam_q": "Thời hạn khiếu nại quyết định kỷ luật hiện nay là bao nhiêu ngày làm việc?",
+   "kind": "version"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-06",
+   "anchor": "trả lời trong 20 ngày làm việc",
+   "answer": "Hội đồng xem xét và trả lời khiếu nại trong 20 ngày làm việc, và với vụ việc phức tạp được gia hạn thêm tối đa 8 ngày làm việc nhưng phải báo cho người khiếu nại.",
+   "train_q": [
+    "Hội đồng trả lời khiếu nại trong bao lâu và có được gia hạn không?",
+    "vụ việc phức tạp thì thời gian trả lời khiếu nại kéo dài thêm bao nhiêu?",
+    "Thời hạn xử lý khiếu nại và điều kiện gia hạn theo quy trình kỷ luật là gì?",
+    "khiếu nại gia hạn thêm mấy ngày"
+   ],
+   "exam_q": "Hội đồng có bao nhiêu ngày làm việc để trả lời khiếu nại, và được gia hạn thêm tối đa bao nhiêu ngày?",
+   "kind": "combined"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-07",
+   "anchor": "có thể gửi ẩn danh cho phòng Nhân sự",
+   "answer": "Khiếu nại về quấy rối hoặc phân biệt đối xử có thể gửi ẩn danh cho phòng Nhân sự, không bị giới hạn 10 ngày làm việc, và danh tính người gửi được bảo mật.",
+   "train_q": [
+    "Có thể khiếu nại ẩn danh không?",
+    "tui muốn báo quấy rối mà không muốn lộ tên thì làm sao, có hạn gửi không?",
+    "Ngoại lệ cho khiếu nại quấy rối hoặc phân biệt đối xử trong quy trình là gì?",
+    "khiếu nại ẩn danh có bị giới hạn 10 ngày không"
+   ],
+   "exam_q": "Khiếu nại về quấy rối được xử lý đặc biệt như thế nào về thời hạn và danh tính?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức phạt trừ lương cụ thể cho mỗi lần đi làm muộn là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt trừ lương cụ thể cho mỗi lần đi làm muộn."
+  },
+  {
+   "q": "Nhân viên có thể khiếu nại lên cơ quan quản lý lao động bên ngoài trong thời hạn nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời hạn khiếu nại lên cơ quan quản lý lao động bên ngoài."
+  }
+ ]
+}

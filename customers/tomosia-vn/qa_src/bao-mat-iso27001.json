@@ -1,0 +1,132 @@
+{
+ "doc_id": "bao-mat-iso27001",
+ "facts": [
+  {
+   "fact": "bao-mat-iso27001-01",
+   "anchor": "Mật khẩu dài tối thiểu 14 ký tự",
+   "answer": "Mật khẩu dài tối thiểu 14 ký tự; mức cũ 10 ký tự không còn áp dụng.",
+   "train_q": [
+    "Mật khẩu tối thiểu bao nhiêu ký tự?",
+    "pass tài khoản công ty phải dài mấy ký tự",
+    "Độ dài mật khẩu tối thiểu hiện hành theo quy định ISO 27001 là bao nhiêu, có đổi so với trước không?",
+    "mật khẩu 10 ký tự còn hợp lệ không"
+   ],
+   "exam_q": "Độ dài tối thiểu của mật khẩu hiện nay là bao nhiêu ký tự?",
+   "kind": "version"
+  },
+  {
+   "fact": "bao-mat-iso27001-02",
+   "anchor": "phải đổi sau mỗi 120 ngày",
+   "answer": "Mật khẩu phải đổi sau mỗi 120 ngày.",
+   "train_q": [
+    "Bao lâu phải đổi mật khẩu một lần?",
+    "mật khẩu hết hạn sau bao nhiêu ngày",
+    "Chu kỳ đổi mật khẩu theo quy định an toàn thông tin là gì?",
+    "mấy ngày thì phải đổi pass"
+   ],
+   "exam_q": "Chu kỳ bắt buộc đổi mật khẩu là bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-iso27001-03",
+   "anchor": "Xác thực hai lớp (MFA) là bắt buộc với",
+   "answer": "Xác thực hai lớp (MFA) là bắt buộc với VPN và kho mã nguồn.",
+   "train_q": [
+    "MFA bắt buộc cho những hệ thống nào?",
+    "VPN với git có phải bật xác thực hai lớp không",
+    "Xác thực hai lớp áp dụng cho những truy cập nào?",
+    "phải bật MFA ở đâu"
+   ],
+   "exam_q": "Những hệ thống nào bắt buộc dùng xác thực hai lớp?",
+   "kind": "direct"
+  },
+  {
+   "fact": "bao-mat-iso27001-04",
+   "anchor": "bị khóa trong vòng 3 giờ kể từ khi",
+   "answer": "Tài khoản của người nghỉ việc bị khóa trong vòng 3 giờ kể từ khi Nhân sự thông báo.",
+   "train_q": [
+    "Người nghỉ việc thì bao lâu tài khoản bị khóa?",
+    "nhân viên nghỉ rồi, khóa tài khoản trong mấy giờ",
+    "Hạn khóa tài khoản sau khi Nhân sự thông báo nghỉ việc là bao nhiêu?",
+    "nghỉ việc xong còn truy cập hệ thống được bao lâu"
+   ],
+   "exam_q": "Tài khoản của người nghỉ việc phải được khóa trong bao lâu sau khi Nhân sự thông báo?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-iso27001-05",
+   "anchor": "dữ liệu phải được xóa trong vòng 21 ngày",
+   "answer": "Sau khi có xác nhận kết thúc từ khách, dữ liệu khách phải được xóa trong vòng 21 ngày.",
+   "train_q": [
+    "Dữ liệu khách phải xóa trong bao lâu sau khi kết thúc?",
+    "khách xác nhận kết thúc rồi thì xóa data trong mấy ngày",
+    "Thời hạn xóa dữ liệu khách hàng sau xác nhận kết thúc là gì?",
+    "dự án xong thì phải xóa dữ liệu khách chậm nhất khi nào"
+   ],
+   "exam_q": "Dữ liệu khách hàng phải được xóa trong bao nhiêu ngày sau khi khách xác nhận kết thúc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-iso27001-06",
+   "anchor": "chỉ được xem trực tiếp trên môi trường khách",
+   "answer": "Khi cần dữ liệu thật để tái hiện lỗi, chỉ được xem trực tiếp trên môi trường khách chỉ định và phải có Quản lý bộ phận duyệt bằng văn bản.",
+   "train_q": [
+    "Cần dữ liệu thật của khách để tái hiện lỗi thì làm thế nào?",
+    "muốn xem data thật của khách để debug cần ai duyệt",
+    "Ngoại lệ cho việc dùng dữ liệu thật để tái hiện lỗi là gì?",
+    "có được tải data thật về máy để fix bug không"
+   ],
+   "exam_q": "Trong trường hợp cần dữ liệu thật của khách để tái hiện lỗi, quy định yêu cầu gì và ai duyệt?",
+   "kind": "exception"
+  },
+  {
+   "fact": "bao-mat-iso27001-07",
+   "anchor": "tự khóa màn hình sau 5 phút không dùng",
+   "answer": "Laptop làm việc phải mã hóa ổ đĩa và tự khóa màn hình sau 5 phút không dùng.",
+   "train_q": [
+    "Laptop tự khóa màn hình sau bao lâu?",
+    "laptop công ty phải cài gì về ổ đĩa và khóa màn hình",
+    "Quy định về mã hóa và khóa màn hình laptop là gì?",
+    "màn hình tự khóa mấy phút"
+   ],
+   "exam_q": "Laptop làm việc phải thỏa những yêu cầu nào về mã hóa và khóa màn hình?",
+   "kind": "direct"
+  },
+  {
+   "fact": "bao-mat-iso27001-08",
+   "anchor": "phải báo cho bộ phận Hành chính – IT",
+   "answer": "Mất thiết bị hoặc nghi lộ dữ liệu phải báo cho bộ phận Hành chính – IT trong 2 giờ.",
+   "train_q": [
+    "Mất laptop thì báo ai và trong bao lâu?",
+    "làm mất thiết bị phải báo Hành chính IT trễ nhất mấy giờ",
+    "Thời hạn báo khi mất thiết bị hoặc nghi lộ dữ liệu là bao lâu?",
+    "nghi bị lộ dữ liệu thì báo ai"
+   ],
+   "exam_q": "Khi mất thiết bị hoặc nghi lộ dữ liệu thì phải báo cho ai và trong bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-iso27001-09",
+   "anchor": "Quyền truy cập của từng dự án được rà",
+   "answer": "Quyền truy cập của từng dự án được rà soát lại mỗi 4 tháng.",
+   "train_q": [
+    "Bao lâu rà soát quyền truy cập của dự án một lần?",
+    "quyền truy cập dự án review định kỳ mấy tháng",
+    "Chu kỳ rà soát quyền truy cập theo dự án là gì?",
+    "mỗi mấy tháng check lại quyền truy cập"
+   ],
+   "exam_q": "Quyền truy cập của từng dự án được rà soát lại sau mỗi bao nhiêu tháng?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Dữ liệu sao lưu của khách được lưu bao nhiêu năm?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian lưu dữ liệu sao lưu của khách."
+  },
+  {
+   "q": "Mức phạt khi nhân viên làm mất laptop là bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt khi nhân viên làm mất laptop."
+  }
+ ]
+}

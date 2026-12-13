@@ -20,3 +20,4 @@ kaggle/*/out/huggingface_tokenizers_cache/
 kaggle/**/adapter/
 kaggle/**/ckpt_*/
 kaggle/**/data/
+artifacts/

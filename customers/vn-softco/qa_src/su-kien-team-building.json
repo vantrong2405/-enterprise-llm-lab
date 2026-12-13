@@ -1,0 +1,106 @@
+{
+ "doc_id": "su-kien-team-building",
+ "facts": [
+  {
+   "fact": "su-kien-team-building-01",
+   "anchor": "Mỗi nhóm được tổ chức tối đa 2 lần",
+   "answer": "Mỗi nhóm được tổ chức tối đa 2 lần team building trong một năm trong giờ làm việc.",
+   "train_q": [
+    "Mỗi nhóm được tổ chức team building tối đa mấy lần một năm?",
+    "nhóm tui được đi team building mấy lần mỗi năm?",
+    "Giới hạn số lần team building trong giờ làm việc theo quy định là bao nhiêu?",
+    "team building tối đa bao nhiêu lần/năm"
+   ],
+   "exam_q": "Số lần team building tối đa của một nhóm trong một năm là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "su-kien-team-building-02",
+   "anchor": "nửa ngày và được tính là giờ làm việc",
+   "answer": "Một buổi team building trong giờ làm việc kéo dài tối đa nửa ngày và được tính là giờ làm việc.",
+   "train_q": [
+    "Một buổi team building trong giờ làm việc kéo dài tối đa bao lâu?",
+    "đi team building nửa ngày có bị trừ giờ làm không?",
+    "Quy định về thời lượng và cách tính giờ của buổi team building là gì?",
+    "team building có tính giờ làm không"
+   ],
+   "exam_q": "Một buổi team building trong giờ làm việc có thời lượng tối đa và được tính thế nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "su-kien-team-building-03",
+   "anchor": "trước ngày tổ chức ít nhất 14 ngày",
+   "answer": "Trưởng nhóm phải gửi đề xuất cho Hành chính – IT trước ngày tổ chức ít nhất 14 ngày; mức 7 ngày trước đây không còn áp dụng.",
+   "train_q": [
+    "Phải gửi đề xuất team building trước ngày tổ chức bao lâu?",
+    "tuần sau tổ chức team building mà giờ mới gửi đề xuất, có kịp không, cần trước mấy ngày?",
+    "Thời hạn gửi đề xuất tổ chức team building hiện hành là bao nhiêu ngày?",
+    "đề xuất team building gửi trước mấy ngày"
+   ],
+   "exam_q": "Theo quy định hiện nay, đề xuất team building phải gửi trước ngày tổ chức ít nhất bao nhiêu ngày?",
+   "kind": "version"
+  },
+  {
+   "fact": "su-kien-team-building-04",
+   "anchor": "dưới 20.000.000 đồng do Trưởng phòng duyệt",
+   "answer": "Kế hoạch team building có tổng chi phí dưới 20.000.000 đồng do Trưởng phòng duyệt.",
+   "train_q": [
+    "Ai duyệt kế hoạch team building chi phí dưới 20 triệu?",
+    "nhóm tui dự kiến chi 15 triệu thì ai duyệt?",
+    "Cấp duyệt cho kế hoạch team building dưới 20.000.000 đồng là ai?",
+    "team building dưới 20 triệu ai duyệt"
+   ],
+   "exam_q": "Kế hoạch team building dưới 20.000.000 đồng do cấp nào duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "su-kien-team-building-05",
+   "anchor": "Giám đốc khối duyệt và phải kèm ít nhất 3",
+   "answer": "Kế hoạch từ 20.000.000 đồng trở lên do Giám đốc khối duyệt và phải kèm ít nhất 3 báo giá của các đơn vị cung cấp.",
+   "train_q": [
+    "Kế hoạch team building từ 20 triệu trở lên cần những gì?",
+    "kế hoạch 25 triệu thì ai duyệt và cần mấy báo giá?",
+    "Quy định về duyệt và báo giá cho kế hoạch team building từ 20.000.000 đồng là gì?",
+    "team building trên 20 triệu cần mấy báo giá"
+   ],
+   "exam_q": "Kế hoạch team building từ 20.000.000 đồng trở lên cần cấp duyệt nào và kèm bao nhiêu báo giá?",
+   "kind": "combined"
+  },
+  {
+   "fact": "su-kien-team-building-06",
+   "anchor": "trong vòng 9 ngày làm việc sau khi tổ chức",
+   "answer": "Nhóm phải nộp hóa đơn quyết toán cho Tài chính – Kế toán trong vòng 9 ngày làm việc sau khi tổ chức.",
+   "train_q": [
+    "Phải nộp hóa đơn quyết toán team building trong bao lâu?",
+    "tổ chức xong rồi thì mấy ngày phải nộp hóa đơn?",
+    "Thời hạn quyết toán chi phí team building là bao nhiêu ngày làm việc?",
+    "quyết toán team building trong mấy ngày"
+   ],
+   "exam_q": "Hóa đơn quyết toán team building phải nộp trong bao nhiêu ngày làm việc sau khi tổ chức?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "su-kien-team-building-07",
+   "anchor": "Đồ uống có cồn không được thanh toán",
+   "answer": "Đồ uống có cồn không được thanh toán từ ngân sách công ty, còn tiệc tất niên toàn công ty do Tổng giám đốc quyết định riêng và không tính vào ngân sách team building của nhóm.",
+   "train_q": [
+    "Có được thanh toán đồ uống có cồn bằng ngân sách team building không?",
+    "nhóm tui mua bia cho buổi team building rồi xin thanh toán được không?",
+    "Quy định về đồ uống có cồn và tiệc tất niên trong chi phí sự kiện là gì?",
+    "tiệc tất niên có tính vào ngân sách nhóm không"
+   ],
+   "exam_q": "Đồ uống có cồn và tiệc tất niên được xử lý thế nào về ngân sách?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Người nhà của nhân viên có được tham gia team building bằng ngân sách công ty không?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc người nhà của nhân viên tham gia team building bằng ngân sách công ty."
+  },
+  {
+   "q": "Chi phí đi du lịch nước ngoài cho team building được duyệt thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về chi phí đi du lịch nước ngoài cho team building."
+  }
+ ]
+}

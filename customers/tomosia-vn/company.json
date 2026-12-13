@@ -1,0 +1,6 @@
+{
+ "company": "TOMOSIA VIETNAM (bộ tài liệu giả lập dùng cho nghiên cứu)",
+ "short": "TOMOSIA",
+ "pdf_docs": ["hoan-ung-chung-tu"],
+ "db_docs": {"han-muc-thiet-bi": "thiet_bi"}
+}

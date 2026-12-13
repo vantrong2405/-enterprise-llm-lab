@@ -1,0 +1,132 @@
+{
+ "doc_id": "dich-vu-va-cong-nghe",
+ "facts": [
+  {
+   "fact": "dich-vu-va-cong-nghe-01",
+   "anchor": "Ruby có 19 người",
+   "answer": "Công ty có 19 kỹ sư Ruby, dùng Ruby on Rails từ bản 2 đến mới nhất.",
+   "train_q": [
+    "TOMOSIA VIETNAM có bao nhiêu kỹ sư Ruby?",
+    "Bên mình có mấy anh em code Ruby vậy?",
+    "Số kỹ sư Ruby",
+    "Cho mình hỏi đội ngũ Ruby của công ty có bao nhiêu người và dùng framework nào?"
+   ],
+   "exam_q": "Nhân sự Ruby của TOMOSIA VIETNAM là bao nhiêu kỹ sư?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-02",
+   "anchor": "PHP có 27 người",
+   "answer": "Công ty có 27 kỹ sư PHP, làm việc với Laravel, CakePHP và WordPress.",
+   "train_q": [
+    "Có bao nhiêu kỹ sư PHP ở TOMOSIA VIETNAM và họ dùng framework nào?",
+    "PHP bên mình có mấy người, dùng gì vậy?",
+    "Số kỹ sư PHP",
+    "Cho mình hỏi đội PHP của công ty gồm bao nhiêu người, thành thạo những framework nào?"
+   ],
+   "exam_q": "Đội PHP của TOMOSIA VIETNAM có bao nhiêu kỹ sư và dùng công nghệ gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-03",
+   "anchor": "Java có 5 người (Spring)",
+   "answer": "Công ty có 5 kỹ sư Java dùng Spring và 8 kỹ sư NodeJS dùng ExpressJS.",
+   "train_q": [
+    "Java và NodeJS ở TOMOSIA VIETNAM mỗi bên có bao nhiêu kỹ sư?",
+    "Bên mình có mấy người Java, mấy người NodeJS?",
+    "Số kỹ sư Java và NodeJS",
+    "Cho mình hỏi số lượng kỹ sư Java (Spring) và NodeJS (ExpressJS) của công ty?"
+   ],
+   "exam_q": "Số kỹ sư Java và NodeJS của công ty lần lượt là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-04",
+   "anchor": "Python có 5 người (Django, Flask, TensorFlow, Keras)",
+   "answer": "Công ty có 5 kỹ sư Python, làm việc với Django, Flask, TensorFlow và Keras.",
+   "train_q": [
+    "Công ty có bao nhiêu kỹ sư Python và họ dùng những thư viện nào cho học máy?",
+    "Python bên mình mấy người, có làm TensorFlow không?",
+    "Kỹ sư Python và học máy",
+    "Cho mình hỏi đội Python của TOMOSIA VIETNAM có bao nhiêu người và dùng framework hay thư viện nào?"
+   ],
+   "exam_q": "Đội Python của công ty có quy mô và công nghệ ra sao?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-05",
+   "anchor": "Có 15 người có chứng chỉ AWS",
+   "answer": "Công ty có 15 người có chứng chỉ AWS.",
+   "train_q": [
+    "Bao nhiêu kỹ sư của TOMOSIA VIETNAM có chứng chỉ AWS?",
+    "Bên mình có mấy người có chứng chỉ AWS vậy?",
+    "Số người có chứng chỉ AWS",
+    "Cho mình hỏi công ty có bao nhiêu nhân sự sở hữu chứng chỉ AWS?"
+   ],
+   "exam_q": "Có bao nhiêu người ở TOMOSIA VIETNAM được cấp chứng chỉ AWS?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-06",
+   "anchor": "kết nối API LINE và Facebook Messenger",
+   "answer": "TomoGPT là chatbot 5.0 dựa trên công nghệ ChatGPT, kết nối API LINE và Facebook Messenger để trả lời hỏi đáp và đặt chỗ.",
+   "train_q": [
+    "TomoGPT là sản phẩm gì và kết nối với nền tảng nào?",
+    "TomoGPT làm được gì vậy?",
+    "TomoGPT chatbot 5.0",
+    "Cho mình hỏi chatbot TomoGPT của công ty dựa trên công nghệ nào và tích hợp những kênh nào?"
+   ],
+   "exam_q": "Chatbot TomoGPT dựa trên công nghệ gì và dùng để làm gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-07",
+   "anchor": "viết crawler thu thập dữ liệu, gán nhãn",
+   "answer": "Trong dịch vụ Big Data, công ty viết crawler thu thập dữ liệu, gán nhãn và phân loại dữ liệu.",
+   "train_q": [
+    "Dịch vụ Big Data của TOMOSIA VIETNAM gồm những việc gì?",
+    "Công ty có làm crawler lấy dữ liệu không?",
+    "Dịch vụ Big Data",
+    "Cho mình hỏi phạm vi công việc của mảng Big Data tại công ty là gì?"
+   ],
+   "exam_q": "Mảng Big Data của TOMOSIA VIETNAM cung cấp những công việc nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-08",
+   "anchor": "ngân sách thử nghiệm tối đa là 4.200.000 đồng",
+   "answer": "Mỗi công nghệ mới được thử nghiệm tối đa 10 ngày làm việc với ngân sách tối đa 4.200.000 đồng, sau khi Lead gửi đề xuất cho Quản lý bộ phận.",
+   "train_q": [
+    "Thử nghiệm công nghệ mới được tối đa bao nhiêu ngày và bao nhiêu tiền?",
+    "Tui muốn thử một công nghệ mới thì được xài bao nhiêu ngân sách?",
+    "Giới hạn thử nghiệm công nghệ mới",
+    "Cho mình hỏi thời gian và ngân sách tối đa để thử nghiệm một công nghệ mới theo quy định hiện hành là bao nhiêu?"
+   ],
+   "exam_q": "Quy định hiện hành về thời gian và ngân sách thử nghiệm công nghệ mới là gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "dich-vu-va-cong-nghe-09",
+   "anchor": "tối đa trước đây là 7 ngày làm việc",
+   "answer": "Thời gian thử nghiệm công nghệ mới hiện là tối đa 10 ngày làm việc; mức 7 ngày làm việc trước đây không còn áp dụng từ 01/08/2026.",
+   "train_q": [
+    "Thời gian thử nghiệm công nghệ mới hiện nay là bao nhiêu ngày, mức cũ còn dùng không?",
+    "Hồi trước thử nghiệm 7 ngày giờ còn không?",
+    "Thời gian thử công nghệ mới",
+    "Cho mình hỏi từ 01/08/2026 thời hạn thử nghiệm công nghệ mới đã đổi thế nào?"
+   ],
+   "exam_q": "Thời hạn thử nghiệm công nghệ mới hiện hành là bao nhiêu ngày và mức cũ còn hiệu lực không?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có bao nhiêu kỹ sư Go hoặc Rust?",
+   "a": "Tài liệu hiện có của công ty không quy định về số kỹ sư Go hoặc Rust."
+  },
+  {
+   "q": "Giá bán của chatbot TomoGPT là bao nhiêu mỗi tháng?",
+   "a": "Tài liệu hiện có của công ty không quy định về giá bán chatbot TomoGPT."
+  }
+ ]
+}

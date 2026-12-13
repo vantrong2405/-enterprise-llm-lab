@@ -1,0 +1,132 @@
+{
+ "doc_id": "pmo-bao-cao-tuan",
+ "facts": [
+  {
+   "fact": "pmo-bao-cao-tuan-01",
+   "anchor": "Nội dung gồm phần trăm tiến độ, rủi ro",
+   "answer": "Báo cáo tuần gồm phần trăm tiến độ, rủi ro, số lỗi đang mở và số man-day đã dùng.",
+   "train_q": [
+    "Báo cáo tuần gửi PMO gồm những nội dung gì?",
+    "báo cáo tuần phải có những mục nào",
+    "Nội dung bắt buộc của báo cáo tuần dự án là gì?",
+    "PM làm báo cáo tuần thì điền gì"
+   ],
+   "exam_q": "Báo cáo tuần của dự án gửi PMO gồm những nội dung nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-02",
+   "anchor": "dự án dưới 4 người chỉ cần báo cáo",
+   "answer": "Dự án dưới 4 người chỉ cần báo cáo 2 tuần một lần.",
+   "train_q": [
+    "Dự án nhỏ có phải báo cáo tuần mỗi tuần không?",
+    "team 3 người báo cáo tuần bao lâu một lần",
+    "Ngoại lệ về tần suất báo cáo cho dự án nhỏ là gì?",
+    "dự án dưới 4 người báo cáo thế nào"
+   ],
+   "exam_q": "Dự án dưới 4 người báo cáo cho PMO với tần suất nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-03",
+   "anchor": "chậm hơn kế hoạch từ 12% trở lên hoặc",
+   "answer": "Dự án bị chấm Đỏ khi tiến độ chậm hơn kế hoạch từ 12% trở lên hoặc có lỗi S1 đang mở.",
+   "train_q": [
+    "Khi nào dự án bị chấm Đỏ?",
+    "dự án chậm bao nhiêu % thì health check đỏ",
+    "Điều kiện để PMO chấm dự án màu Đỏ là gì?",
+    "có lỗi S1 mở thì dự án bị chấm màu gì"
+   ],
+   "exam_q": "Dự án bị PMO chấm Đỏ trong những điều kiện nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-04",
+   "anchor": "Dự án bị chấm Vàng khi chậm từ 5%",
+   "answer": "Dự án bị chấm Vàng khi chậm từ 5% đến dưới 12% và không có lỗi S1.",
+   "train_q": [
+    "Dự án chậm 8% thì bị chấm màu gì?",
+    "điều kiện chấm Vàng trong health check là gì",
+    "Khi nào PMO chấm dự án màu Vàng?",
+    "chậm 5% đến dưới 12% thì health check ra sao"
+   ],
+   "exam_q": "Dự án bị chấm Vàng khi tiến độ chậm trong khoảng nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-05",
+   "anchor": "chậm hơn kế hoạch từ 12% trở lên hoặc",
+   "answer": "Dự án chậm ở mức Vàng (từ 5% đến dưới 12%) nhưng đang có lỗi S1 mở vẫn bị chấm Đỏ, vì có lỗi S1 đang mở là đủ điều kiện chấm Đỏ.",
+   "train_q": [
+    "Dự án chậm 7% mà đang có lỗi S1 mở thì chấm màu gì?",
+    "chậm chỉ 7% nhưng còn bug S1 thì health check thế nào",
+    "Dự án chậm ở mức Vàng nhưng có lỗi S1 đang mở thì bị chấm màu nào?",
+    "có S1 mở mà tiến độ chậm ít thì có bị Đỏ không"
+   ],
+   "exam_q": "Dự án chậm 7% và còn lỗi S1 đang mở thì health check ra màu gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-06",
+   "anchor": "Dự án Đỏ 2 tuần liên tiếp phải được",
+   "answer": "Dự án Đỏ 2 tuần liên tiếp phải được báo cho Giám đốc Delivery.",
+   "train_q": [
+    "Dự án Đỏ liên tiếp 2 tuần thì báo ai?",
+    "health check đỏ hai tuần liền thì làm gì",
+    "Cấp nào nhận báo cáo khi dự án bị chấm Đỏ 2 tuần liên tiếp?",
+    "dự án đỏ lâu thì leo thang lên ai"
+   ],
+   "exam_q": "Dự án bị chấm Đỏ 2 tuần liên tiếp phải báo cho ai?",
+   "kind": "approver"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-07",
+   "anchor": "Họp xử lý phải diễn ra trong 2 ngày",
+   "answer": "Họp xử lý dự án Đỏ phải diễn ra trong 2 ngày làm việc sau khi báo.",
+   "train_q": [
+    "Báo dự án Đỏ xong thì bao lâu phải họp xử lý?",
+    "họp xử lý dự án đỏ trễ nhất mấy ngày",
+    "Thời hạn tổ chức họp xử lý dự án Đỏ là bao nhiêu?",
+    "dự án đỏ được báo rồi thì họp lúc nào"
+   ],
+   "exam_q": "Sau khi báo dự án Đỏ, họp xử lý phải diễn ra trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-08",
+   "anchor": "mỗi dự án được PMO kiểm tra sâu mỗi",
+   "answer": "Mỗi dự án được PMO kiểm tra sâu mỗi 8 tuần.",
+   "train_q": [
+    "PMO kiểm tra sâu một dự án bao lâu một lần?",
+    "bao lâu thì dự án bị PMO kiểm tra sâu",
+    "Chu kỳ kiểm tra sâu của PMO đối với mỗi dự án là gì?",
+    "kiểm tra sâu dự án mấy tuần một lần"
+   ],
+   "exam_q": "PMO kiểm tra sâu mỗi dự án với chu kỳ bao nhiêu tuần?",
+   "kind": "direct"
+  },
+  {
+   "fact": "pmo-bao-cao-tuan-09",
+   "anchor": "PMO lưu báo cáo tuần và kết quả health",
+   "answer": "PMO lưu báo cáo tuần và kết quả health check trong 4 năm.",
+   "train_q": [
+    "PMO lưu báo cáo tuần bao lâu?",
+    "hồ sơ health check giữ bao nhiêu năm",
+    "Thời gian lưu báo cáo tuần và kết quả health check là bao lâu?",
+    "báo cáo tuần cũ được giữ mấy năm"
+   ],
+   "exam_q": "Báo cáo tuần và kết quả health check được PMO lưu trong bao nhiêu năm?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Dự án bị chấm Xanh liên tục 6 tháng thì được thưởng bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về tiền thưởng cho dự án được chấm Xanh liên tục."
+  },
+  {
+   "q": "Mẫu báo cáo tuần chung có bao nhiêu trang?",
+   "a": "Tài liệu hiện có của công ty không quy định về số trang của mẫu báo cáo tuần chung."
+  }
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "doc_id": "bao-mat-thong-tin",
+ "facts": [
+  {
+   "fact": "bao-mat-thong-tin-01",
+   "anchor": "ít nhất 14 ký tự, gồm chữ hoa",
+   "answer": "Mật khẩu tài khoản công ty phải có ít nhất 14 ký tự, gồm chữ hoa, chữ thường và số.",
+   "train_q": [
+    "Mật khẩu tài khoản công ty cần tối thiểu bao nhiêu ký tự và gồm những loại nào?",
+    "đặt mật khẩu email công ty thì phải dài bao nhiêu ký tự vậy?",
+    "Quy định bảo mật về độ dài mật khẩu là gì?",
+    "mk công ty tối thiểu mấy ký tự"
+   ],
+   "exam_q": "Yêu cầu về độ phức tạp của mật khẩu theo quy định bảo mật thông tin như thế nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "bao-mat-thong-tin-02",
+   "anchor": "Mật khẩu được đổi định kỳ mỗi 120 ngày",
+   "answer": "Mật khẩu phải đổi định kỳ mỗi 120 ngày; chu kỳ 60 ngày trước đây không còn áp dụng.",
+   "train_q": [
+    "Bao lâu thì phải đổi mật khẩu tài khoản công ty một lần?",
+    "tui thấy người ta nói 60 ngày đổi mật khẩu, giờ còn đúng không, mấy ngày đổi?",
+    "Chu kỳ đổi mật khẩu hiện hành theo quy định bảo mật thông tin là bao nhiêu ngày?",
+    "chu kỳ đổi mật khẩu?"
+   ],
+   "exam_q": "Quy định bảo mật hiện nay yêu cầu đổi mật khẩu sau bao nhiêu ngày?",
+   "kind": "version"
+  },
+  {
+   "fact": "bao-mat-thong-tin-03",
+   "anchor": "Xác thực hai bước là bắt buộc với",
+   "answer": "Xác thực hai bước là bắt buộc với email công ty và kho mã nguồn.",
+   "train_q": [
+    "Những hệ thống nào bắt buộc phải bật xác thực hai bước?",
+    "email công ty có bắt buộc 2FA không?",
+    "Quy định bảo mật yêu cầu xác thực hai bước cho những tài khoản nào?",
+    "kho mã nguồn có phải bật xác thực hai bước không"
+   ],
+   "exam_q": "Xác thực hai bước áp dụng bắt buộc cho hệ thống nào của Lục Bảo?",
+   "kind": "direct"
+  },
+  {
+   "fact": "bao-mat-thong-tin-04",
+   "anchor": "trong vòng 2 giờ kể từ lúc phát hiện",
+   "answer": "Khi mất laptop hoặc điện thoại đang đăng nhập tài khoản công ty, phải báo cho Hành chính – IT trong vòng 2 giờ kể từ lúc phát hiện.",
+   "train_q": [
+    "Làm mất laptop công ty thì phải báo cho ai và trong bao lâu?",
+    "tui lỡ làm rơi mất điện thoại có email công ty, phải báo trong mấy tiếng?",
+    "Thời hạn báo mất thiết bị có tài khoản công ty theo quy định bảo mật là bao lâu?",
+    "mất máy báo IT trong bao lâu"
+   ],
+   "exam_q": "Nhân viên có bao nhiêu giờ để báo mất thiết bị đang đăng nhập tài khoản công ty?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-thong-tin-05",
+   "anchor": "Giám đốc khối có thể duyệt dùng USB mã hóa",
+   "answer": "Giám đốc khối có thể duyệt cho dùng USB mã hóa do Hành chính – IT cấp để chuyển dữ liệu khách hàng tại chỗ, tối đa 7 ngày và phải xóa sạch dữ liệu khi xong việc.",
+   "train_q": [
+    "Có trường hợp nào được chép dữ liệu khách hàng vào USB không?",
+    "tui cần mang dữ liệu qua chỗ khách bằng USB thì xin ai và được dùng mấy ngày?",
+    "Ngoại lệ về việc dùng USB cho dữ liệu khách hàng trong quy định bảo mật là gì?",
+    "USB chứa dữ liệu khách ai duyệt"
+   ],
+   "exam_q": "Ai duyệt việc dùng USB mã hóa để chuyển dữ liệu khách hàng và thời hạn tối đa là bao lâu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "bao-mat-thong-tin-06",
+   "anchor": "không bấm đường dẫn, chuyển cho nhóm Bảo mật",
+   "answer": "Email nghi ngờ lừa đảo phải được chuyển cho nhóm Bảo mật của Hành chính – IT trong vòng 24 giờ, và không được bấm vào đường dẫn trong email.",
+   "train_q": [
+    "Nhận email nghi lừa đảo thì phải làm gì và trong bao lâu?",
+    "có mail lạ đòi đổi mật khẩu, tui nên báo ai, hạn mấy giờ?",
+    "Quy định bảo mật về xử lý email lừa đảo nêu thời hạn báo cáo là bao lâu?",
+    "email phishing báo cho ai"
+   ],
+   "exam_q": "Thời hạn chuyển email nghi lừa đảo cho nhóm Bảo mật là bao nhiêu giờ?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "bao-mat-thong-tin-07",
+   "anchor": "Khách vào khu vực máy chủ chỉ được khi",
+   "answer": "Khách ngoài muốn vào khu vực máy chủ phải đăng ký tại lễ tân, đeo thẻ khách, đi cùng một nhân viên và được Trưởng phòng Hành chính – IT đồng ý, đồng thời phải trả thẻ khách trước 17:30 cùng ngày.",
+   "train_q": [
+    "Khách bên ngoài muốn vào phòng máy chủ cần những điều kiện gì?",
+    "đưa khách vô khu server được không, cần ai đồng ý?",
+    "Quy định bảo mật thông tin về khách vào khu vực máy chủ như thế nào?",
+    "khách vào khu máy chủ phải trả thẻ lúc mấy giờ"
+   ],
+   "exam_q": "Điều kiện để khách ngoài được vào khu vực máy chủ của Lục Bảo là gì?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức phạt bằng tiền khi nhân viên vi phạm quy định bảo mật thông tin là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt bằng tiền khi nhân viên vi phạm quy định bảo mật thông tin."
+  },
+  {
+   "q": "Nhật ký truy cập hệ thống được lưu giữ trong bao lâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian lưu giữ nhật ký truy cập hệ thống."
+  }
+ ]
+}

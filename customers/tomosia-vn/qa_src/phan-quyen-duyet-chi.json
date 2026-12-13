@@ -1,0 +1,132 @@
+{
+ "doc_id": "phan-quyen-duyet-chi",
+ "facts": [
+  {
+   "fact": "phan-quyen-duyet-chi-01",
+   "anchor": "Trưởng nhóm dự án: đến 3.500.000 đồng",
+   "answer": "Trưởng nhóm dự án được duyệt các khoản chi đến 3.500.000 đồng.",
+   "train_q": [
+    "Trưởng nhóm dự án duyệt chi tối đa bao nhiêu?",
+    "team leader như tui ký duyệt được khoản chi tới bao nhiêu tiền?",
+    "Hạn mức duyệt chi của Trưởng nhóm dự án",
+    "Trưởng nhóm duyệt tối đa mấy triệu"
+   ],
+   "exam_q": "Một khoản chi tối đa bao nhiêu thì Trưởng nhóm dự án có đủ quyền duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-02",
+   "anchor": "Quản lý bộ phận: đến 18.000.000 đồng",
+   "answer": "Quản lý bộ phận được duyệt các khoản chi đến 18.000.000 đồng.",
+   "train_q": [
+    "Quản lý bộ phận được duyệt chi tới bao nhiêu?",
+    "khoản chi 15 triệu thì quản lý bộ phận duyệt được ko, trần là bao nhiêu?",
+    "Hạn mức duyệt chi hiện hành của Quản lý bộ phận",
+    "Quản lý bộ phận duyệt tối đa"
+   ],
+   "exam_q": "Hạn mức duyệt chi một lần của Quản lý bộ phận hiện nay là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-03",
+   "anchor": "Giám đốc Delivery: đến 60.000.000 đồng",
+   "answer": "Giám đốc Delivery được duyệt các khoản chi đến 60.000.000 đồng.",
+   "train_q": [
+    "Giám đốc Delivery duyệt chi đến bao nhiêu?",
+    "khoản 50 triệu thì Giám đốc Delivery có quyền duyệt không?",
+    "Hạn mức duyệt chi của Giám đốc Delivery",
+    "GĐ Delivery duyệt tối đa"
+   ],
+   "exam_q": "Giám đốc Delivery có quyền duyệt khoản chi lớn nhất là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-04",
+   "anchor": "Tổng giám đốc: trên 220.000.000 đồng",
+   "answer": "Giám đốc Tài chính duyệt các khoản chi đến 220.000.000 đồng, còn khoản chi trên 220.000.000 đồng do Tổng giám đốc phê duyệt.",
+   "train_q": [
+    "Khoản chi trên 220 triệu do ai duyệt?",
+    "chi hơn 220.000.000 thì phải lên ai ký?",
+    "Hạn mức duyệt của Giám đốc Tài chính và cấp duyệt cao nhất",
+    "Ai duyệt khoản chi rất lớn"
+   ],
+   "exam_q": "Giám đốc Tài chính duyệt đến mức nào và từ mức nào phải do Tổng giám đốc duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-05",
+   "anchor": "Mỗi cấp duyệt trong 2 ngày làm việc",
+   "answer": "Mỗi cấp duyệt trong 2 ngày làm việc kể từ khi nhận đề nghị.",
+   "train_q": [
+    "Mỗi cấp duyệt chi phải xử lý trong bao lâu?",
+    "gửi đề nghị chi rồi thì mỗi người ký mất tối đa mấy ngày?",
+    "Thời hạn duyệt của mỗi cấp phê duyệt chi",
+    "Duyệt chi mất mấy ngày làm việc"
+   ],
+   "exam_q": "Mỗi cấp phải duyệt đề nghị chi trong tối đa bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-06",
+   "anchor": "Không ai được tự duyệt khoản chi",
+   "answer": "Không ai được tự duyệt khoản chi của chính mình; khoản đó chuyển lên cấp kế tiếp để duyệt.",
+   "train_q": [
+    "Có được tự duyệt khoản chi của chính mình không?",
+    "sếp tự ký duyệt khoản chi của mình được ko?",
+    "Khoản chi của người có quyền duyệt thì ai duyệt?",
+    "Tự duyệt chi cho bản thân"
+   ],
+   "exam_q": "Khi người có quyền duyệt tự đề nghị chi cho mình thì khoản chi được xử lý thế nào?",
+   "kind": "approver"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-07",
+   "anchor": "Quản lý bộ phận được duyệt đến 30.000.000 đồng",
+   "answer": "Khi xử lý khẩn cấp sự cố hệ thống của khách hàng Nhật, Quản lý bộ phận được duyệt đến 30.000.000 đồng và phải báo Giám đốc Delivery trong 1 ngày làm việc sau đó.",
+   "train_q": [
+    "Chi khẩn cấp để xử lý sự cố hệ thống khách hàng Nhật do ai duyệt và tới bao nhiêu?",
+    "hệ thống khách Nhật sập gấp, quản lý duyệt chi nhanh được bao nhiêu?",
+    "Ngoại lệ duyệt chi khi có sự cố khẩn cấp và nghĩa vụ báo cáo",
+    "Chi khẩn cấp sự cố khách hàng"
+   ],
+   "exam_q": "Trong sự cố khẩn cấp của khách hàng Nhật, Quản lý bộ phận duyệt được tối đa bao nhiêu và phải báo ai khi nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-08",
+   "anchor": "Trước đây hạn mức của Quản lý bộ phận",
+   "answer": "Hạn mức duyệt của Quản lý bộ phận hiện là 18.000.000 đồng; mức cũ 12.000.000 đồng không còn áp dụng từ 01/04/2026.",
+   "train_q": [
+    "Hạn mức cũ 12.000.000 đồng của Quản lý bộ phận còn áp dụng không?",
+    "trước đây quản lý duyệt được 12 triệu, giờ thay đổi chưa?",
+    "Quy định hạn mức Quản lý bộ phận thay đổi thế nào từ 01/04/2026?",
+    "Hạn mức quản lý bộ phận cũ và mới"
+   ],
+   "exam_q": "Từ 01/04/2026 Quản lý bộ phận duyệt tối đa bao nhiêu và mức cũ là bao nhiêu?",
+   "kind": "version"
+  },
+  {
+   "fact": "phan-quyen-duyet-chi-09",
+   "anchor": "chuyển lên cấp kế tiếp",
+   "answer": "Khi sự cố khẩn cấp cần khoản chi trên 30.000.000 đồng thì vượt quyền ngoại lệ của Quản lý bộ phận và phải chuyển lên Giám đốc Delivery, người duyệt được đến 60.000.000 đồng.",
+   "train_q": [
+    "Chi khẩn cấp vượt mức Quản lý bộ phận được duyệt thì chuyển cho ai?",
+    "sự cố khách Nhật cần chi 45 triệu gấp thì ai ký?",
+    "Khoản chi khẩn cấp lớn hơn 30.000.000 đồng thuộc thẩm quyền cấp nào?",
+    "Chi khẩn cấp quá hạn mức ngoại lệ"
+   ],
+   "exam_q": "Nếu chi khẩn cấp cho sự cố khách hàng Nhật vượt 30.000.000 đồng thì cấp nào duyệt và duyệt được đến bao nhiêu?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Hạn mức duyệt chi bằng yên cho công tác Nhật là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạn mức duyệt chi tính riêng bằng yên."
+  },
+  {
+   "q": "Hồ sơ duyệt chi phải lưu trữ trong bao nhiêu năm?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian lưu trữ hồ sơ duyệt chi."
+  }
+ ]
+}

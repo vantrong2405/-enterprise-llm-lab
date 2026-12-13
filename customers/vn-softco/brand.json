@@ -1,0 +1,21 @@
+{
+ "name": "Công ty Cổ phần Phần mềm Lục Bảo",
+ "short": "Lục Bảo",
+ "tagline": "Trợ lý hỏi đáp quy định nội bộ (công ty giả lập)",
+ "color": "#1fae82",
+ "colorStrong": "#0b6e50",
+ "headerBg": "#0b3d2e",
+ "mark": "mark.svg",
+ "wordmark": "wordmark.svg",
+ "note": "Logo do dự án tự thiết kế cho công ty giả lập Câu mẫu: chọn ngẫu nhiên mỗi loại câu hỏi từ đề thi (không lọc theo đúng/sai), bỏ câu hỏi về tiểu sử cá nhân.",
+ "theme": "luc-bao",
+ "motto": "Từng quy định rõ ràng như ngọc.",
+ "examples": [
+  "Số buổi học tối thiểu phải tham dự để được hỗ trợ học phí là bao nhiêu phần trăm?",
+  "Hiện nay công ty trả khách sạn ở Hà Nội tối đa bao nhiêu so với mức cũ?",
+  "Nếu laptop hỏng nặng sớm vì lỗi của nhà sản xuất thì công ty xử lý ra sao?",
+  "Giám đốc khối có thẩm quyền duyệt khoản chi lớn nhất là bao nhiêu?",
+  "Thời hạn báo trước khi chấm dứt thử việc là bao nhiêu ngày?",
+  "Điều kiện để khách ngoài được vào khu vực máy chủ của Lục Bảo là gì?"
+ ]
+}

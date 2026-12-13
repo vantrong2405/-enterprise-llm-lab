@@ -1,0 +1,132 @@
+{
+ "doc_id": "su-kien-team-building",
+ "facts": [
+  {
+   "fact": "su-kien-team-building-01",
+   "anchor": "Sự kiện có trên 30 người tham gia cần",
+   "answer": "Sự kiện có trên 30 người tham gia cần Giám đốc Tài chính duyệt kế hoạch.",
+   "train_q": [
+    "Sự kiện team building trên 30 người thì ai duyệt kế hoạch?",
+    "tổ chức event đông hơn 30 người phải xin ai",
+    "Ai duyệt kế hoạch sự kiện có trên 30 người?",
+    "team building 40 người cần cấp nào duyệt"
+   ],
+   "exam_q": "Kế hoạch sự kiện có trên 30 người tham gia do ai duyệt?",
+   "kind": "approver"
+  },
+  {
+   "fact": "su-kien-team-building-02",
+   "anchor": "sự kiện từ 30 người trở xuống do Quản",
+   "answer": "Sự kiện từ 30 người trở xuống do Quản lý bộ phận duyệt kế hoạch.",
+   "train_q": [
+    "Sự kiện nhỏ 20 người thì ai duyệt?",
+    "team building của bộ phận có 25 người xin ai duyệt",
+    "Ai duyệt kế hoạch sự kiện từ 30 người trở xuống?",
+    "event đúng 30 người ai duyệt"
+   ],
+   "exam_q": "Sự kiện từ 30 người trở xuống do ai duyệt kế hoạch?",
+   "kind": "approver"
+  },
+  {
+   "fact": "su-kien-team-building-03",
+   "anchor": "nộp trước ngày tổ chức ít nhất 14 ngày",
+   "answer": "Kế hoạch sự kiện phải nộp trước ngày tổ chức ít nhất 14 ngày.",
+   "train_q": [
+    "Kế hoạch team building phải nộp trước bao lâu?",
+    "nộp kế hoạch sự kiện trước mấy ngày",
+    "Thời hạn nộp kế hoạch trước ngày tổ chức sự kiện là bao nhiêu?",
+    "muốn tổ chức event thì nộp kế hoạch sớm nhất bao nhiêu ngày"
+   ],
+   "exam_q": "Kế hoạch sự kiện phải được nộp trước ngày tổ chức tối thiểu bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "su-kien-team-building-04",
+   "anchor": "quyết toán trong 7 ngày làm việc kèm hóa đơn",
+   "answer": "Sau sự kiện, người tổ chức quyết toán trong 7 ngày làm việc kèm hóa đơn.",
+   "train_q": [
+    "Sau sự kiện thì quyết toán trong bao lâu?",
+    "tổ chức xong team building bao lâu phải quyết toán",
+    "Thời hạn quyết toán sự kiện và giấy tờ kèm theo là gì?",
+    "quyết toán event cần hóa đơn và trong mấy ngày"
+   ],
+   "exam_q": "Người tổ chức sự kiện phải quyết toán trong bao nhiêu ngày làm việc sau sự kiện?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "su-kien-team-building-05",
+   "anchor": "được 2 ngày tình nguyện có lương mỗi năm",
+   "answer": "Mỗi nhân viên được 2 ngày tình nguyện có lương mỗi năm.",
+   "train_q": [
+    "Một năm được mấy ngày tình nguyện có lương?",
+    "ngày tình nguyện có lương là bao nhiêu",
+    "Quyền lợi ngày tình nguyện hằng năm của nhân viên là gì?",
+    "tui được nghỉ tình nguyện mấy ngày một năm"
+   ],
+   "exam_q": "Mỗi nhân viên được bao nhiêu ngày tình nguyện có lương mỗi năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "su-kien-team-building-06",
+   "anchor": "Đăng ký với Nhân sự trước ít nhất 10 ngày",
+   "answer": "Phải đăng ký ngày tình nguyện với Nhân sự trước ít nhất 10 ngày.",
+   "train_q": [
+    "Đăng ký ngày tình nguyện trước bao lâu?",
+    "muốn đi tình nguyện thì báo Nhân sự trước mấy ngày",
+    "Hạn đăng ký ngày tình nguyện với Nhân sự là gì?",
+    "xin ngày tình nguyện cần báo sớm bao nhiêu"
+   ],
+   "exam_q": "Phải đăng ký ngày tình nguyện với Nhân sự trước bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "su-kien-team-building-07",
+   "anchor": "Trưởng nhóm dự án có quyền xin dời ngày",
+   "answer": "Nếu dự án có mốc giao hàng trong vòng 5 ngày thì Trưởng nhóm dự án có quyền xin dời ngày tình nguyện sang thời điểm khác.",
+   "train_q": [
+    "Dự án sắp giao hàng trong 5 ngày thì ngày tình nguyện có bị dời không?",
+    "ngày tình nguyện trùng mốc giao hàng thì ai xin dời",
+    "Ngoại lệ dời ngày tình nguyện khi dự án sắp giao hàng là gì?",
+    "sát deadline dự án có đi tình nguyện được không"
+   ],
+   "exam_q": "Khi dự án có mốc giao hàng trong vòng 5 ngày thì ngày tình nguyện xử lý thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "su-kien-team-building-08",
+   "anchor": "hỗ trợ chi phí đi lại 450.000 đồng",
+   "answer": "Nhân viên làm việc từ xa được hỗ trợ chi phí đi lại 450.000 đồng khi về tham dự chuyến team building chung.",
+   "train_q": [
+    "Nhân viên remote về dự team building được hỗ trợ đi lại bao nhiêu?",
+    "làm từ xa về đi team building công ty hỗ trợ bao nhiêu tiền",
+    "Mức hỗ trợ đi lại cho nhân viên làm việc từ xa là bao nhiêu đồng?",
+    "remote về tham dự có được hỗ trợ chi phí không"
+   ],
+   "exam_q": "Nhân viên làm việc từ xa được hỗ trợ bao nhiêu tiền đi lại khi về dự team building chung?",
+   "kind": "direct"
+  },
+  {
+   "fact": "su-kien-team-building-09",
+   "anchor": "Nhân viên thử việc cũng được tham gia",
+   "answer": "Chuyến team building chung mỗi năm vào tháng 10 kéo dài 2 ngày 1 đêm và nhân viên thử việc cũng được tham gia.",
+   "train_q": [
+    "Nhân viên thử việc có được đi team building công ty không?",
+    "team building chung tổ chức tháng mấy, kéo dài bao lâu",
+    "Chuyến team building toàn công ty tổ chức khi nào và ai được tham gia?",
+    "thử việc đi team building được không"
+   ],
+   "exam_q": "Chuyến team building toàn công ty tổ chức vào tháng nào, kéo dài bao lâu và nhân viên thử việc có được tham gia không?",
+   "kind": "direct"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Ngân sách tiệc sinh nhật hằng quý cho mỗi người là bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngân sách tiệc sinh nhật hằng quý."
+  },
+  {
+   "q": "Công ty có hỗ trợ ngân sách riêng cho câu lạc bộ thể thao không?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngân sách riêng cho câu lạc bộ thể thao."
+  }
+ ]
+}

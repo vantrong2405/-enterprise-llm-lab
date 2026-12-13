@@ -1,0 +1,106 @@
+{
+ "doc_id": "van-phong-gui-xe",
+ "facts": [
+  {
+   "fact": "van-phong-gui-xe-01",
+   "anchor": "Phí gửi ô tô là 1.800.000 đồng mỗi tháng",
+   "answer": "Phí gửi ô tô là 1.800.000 đồng mỗi tháng.",
+   "train_q": [
+    "Phí gửi ô tô ở văn phòng Hà Nội là bao nhiêu mỗi tháng?",
+    "gửi ô tô ở bãi tòa nhà Hoa Sen một tháng hết bao nhiêu?",
+    "Mức phí gửi ô tô theo quy định văn phòng và gửi xe là bao nhiêu?",
+    "gửi ô tô tháng bao nhiêu tiền"
+   ],
+   "exam_q": "Phí gửi ô tô mỗi tháng tại trụ sở Hà Nội là bao nhiêu đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-gui-xe-02",
+   "anchor": "bãi chỉ có 20 chỗ ô tô cho nhân viên",
+   "answer": "Bãi chỉ có 20 chỗ ô tô cho nhân viên và được bốc thăm vào đầu mỗi quý.",
+   "train_q": [
+    "Bãi xe có bao nhiêu chỗ ô tô cho nhân viên và phân chỗ thế nào?",
+    "muốn gửi ô tô thì phải bốc thăm hả, có bao nhiêu chỗ?",
+    "Quy định về số chỗ ô tô và cách phân chỗ cho nhân viên là gì?",
+    "bãi ô tô có mấy chỗ"
+   ],
+   "exam_q": "Có bao nhiêu chỗ ô tô cho nhân viên và chỗ được phân bằng cách nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-gui-xe-03",
+   "anchor": "Phí cấp lại thẻ xe khi mất thẻ",
+   "answer": "Phí cấp lại thẻ xe khi mất thẻ là 50.000 đồng.",
+   "train_q": [
+    "Mất thẻ xe thì cấp lại mất bao nhiêu tiền?",
+    "tui làm mất thẻ gửi xe, làm lại tốn bao nhiêu?",
+    "Phí cấp lại thẻ gửi xe theo quy định là bao nhiêu?",
+    "cấp lại thẻ xe bao nhiêu"
+   ],
+   "exam_q": "Cấp lại thẻ xe khi mất thẻ phải trả bao nhiêu đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-gui-xe-04",
+   "anchor": "Bãi xe mở từ 7:00 đến 20:00",
+   "answer": "Bãi xe mở từ 7:00 đến 20:00 các ngày làm việc; mức đóng cửa 19:00 trước đây không còn áp dụng.",
+   "train_q": [
+    "Bãi xe mở và đóng cửa lúc mấy giờ?",
+    "bãi xe còn đóng lúc 19:00 hay đã dời, mấy giờ đóng?",
+    "Giờ mở và đóng cửa bãi xe hiện hành là khi nào?",
+    "mấy giờ bãi xe đóng cửa"
+   ],
+   "exam_q": "Giờ đóng cửa bãi xe hiện nay là mấy giờ?",
+   "kind": "version"
+  },
+  {
+   "fact": "van-phong-gui-xe-05",
+   "anchor": "đăng ký với lễ tân trước 18:00 cùng ngày",
+   "answer": "Gửi xe qua đêm phải đăng ký với lễ tân trước 18:00 cùng ngày và trả phụ thu 30.000 đồng mỗi đêm.",
+   "train_q": [
+    "Muốn gửi xe qua đêm thì làm thế nào và mất thêm bao nhiêu?",
+    "tui phải đi công tác để xe lại qua đêm, đăng ký lúc nào, phụ thu bao nhiêu?",
+    "Quy định gửi xe qua đêm về giờ đăng ký và phụ thu là gì?",
+    "để xe qua đêm tính thêm bao nhiêu tiền"
+   ],
+   "exam_q": "Điều kiện và phụ thu khi gửi xe qua đêm là gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "van-phong-gui-xe-06",
+   "anchor": "từ ngày 1 đến ngày 5 hằng tháng",
+   "answer": "Vé tháng đăng ký tại Hành chính – IT từ ngày 1 đến ngày 5 hằng tháng, đăng ký sau ngày 5 được tính từ tháng kế tiếp.",
+   "train_q": [
+    "Đăng ký vé tháng gửi xe vào những ngày nào trong tháng?",
+    "tui đăng ký vé tháng ngày 8 thì có được tính tháng này không?",
+    "Thời hạn đăng ký vé tháng gửi xe theo quy định là gì?",
+    "vé tháng đăng ký trước ngày mấy"
+   ],
+   "exam_q": "Vé tháng gửi xe được đăng ký trong khoảng ngày nào mỗi tháng?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "van-phong-gui-xe-07",
+   "anchor": "nhân viên đang mang thai hoặc có khuyết tật",
+   "answer": "Nhân viên đang mang thai hoặc có khuyết tật vận động được ưu tiên chỗ gửi ô tô gần thang máy và không phải bốc thăm.",
+   "train_q": [
+    "Có đối tượng nào được ưu tiên chỗ gửi ô tô không?",
+    "tui đang mang bầu thì có phải bốc thăm chỗ ô tô không?",
+    "Ngoại lệ về bốc thăm chỗ ô tô trong quy định văn phòng và gửi xe là gì?",
+    "ai được miễn bốc thăm chỗ ô tô"
+   ],
+   "exam_q": "Những nhân viên nào được miễn bốc thăm chỗ gửi ô tô?",
+   "kind": "exception"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty bồi thường như thế nào nếu xe bị mất trong bãi?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc bồi thường khi xe bị mất trong bãi."
+  },
+  {
+   "q": "Quy định gửi xe tại văn phòng Đà Nẵng như thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về việc gửi xe tại văn phòng Đà Nẵng."
+  }
+ ]
+}

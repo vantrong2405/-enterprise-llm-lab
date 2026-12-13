@@ -9,109 +9,40 @@
 <body>
 <main class="doc">
 
-<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là sổ theo dõi mọi yêu cầu của dự án, giống sổ điểm danh của lớp. Mục 1 cho biết từng yêu cầu đang ở trạng thái nào và được sửa lần cuối ở bản nào. Mục 2 nối mỗi mục tiêu kinh doanh với việc cần làm, câu chuyện người dùng, tình huống sử dụng và màn hình, để không mục tiêu nào bị bỏ sót. Hiện mọi yêu cầu vẫn là đề xuất, chưa ai duyệt.</div>
+<div class="callout"><b>Tóm tắt dễ hiểu.</b> Đây là sổ ghi mọi yêu cầu của dự án và tình trạng của chúng, như bảng liệt kê các bài học trong lớp. Mô hình là học sinh; tài liệu doanh nghiệp là sách giáo khoa; cặp câu hỏi–đáp là bài tập; đề thi là câu hỏi giữ riêng chưa từng gặp. Bản 1.0 chốt theo kết quả chạy đầu tiên (REPORT.md): mỗi nhóm có thêm kết quả đã làm, làm một phần hay chưa làm. SH-02 đã xác nhận 2026-12-13; yêu cầu vẫn ở mức "Đề xuất" vì các tài liệu gốc đang chờ SH-01 duyệt.</div>
 
 <h2>1. Sổ đăng ký yêu cầu (Requirements register)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <ul>
-    <li>Nơi duy nhất ghi <b>trạng thái</b> của yêu cầu. Tên, yêu cầu cha, mức ưu tiên xem ở nơi định nghĩa (bấm vào mã).</li>
-    <li>Các loại mã: BR = yêu cầu nghiệp vụ, BRL = quy tắc nghiệp vụ (ngưỡng, giới hạn), TR = việc chuyển tiếp sang dữ liệu thật (cả ba ở 05); FR = yêu cầu chức năng, NFR = yêu cầu chất lượng (ở 06); US = câu chuyện người dùng (ở 08).</li>
-    <li>Trạng thái đi theo tài liệu gốc: tài liệu đã duyệt thì "Đã duyệt", còn nháp hoặc đang xem xét thì "Đề xuất". Bỏ yêu cầu thì ghi "Hủy", không xóa dòng.</li>
-    <li>"Phiên bản" là bản tài liệu gốc lần cuối sửa nội dung yêu cầu đó; "CR" là yêu cầu thay đổi chính thức đã sửa nó.</li>
-    <li>Các mã liền nhau có cùng trạng thái, phiên bản, CR thì gộp vào một dòng.</li>
-  </ul>
-</div>
+<p>Nơi duy nhất ghi trạng thái. Tiêu đề và nội dung xem ở tài liệu gốc (bấm vào mã). Chưa có yêu cầu thay đổi (CR) nào; thay đổi FR-01 và FR-15 ở bản 1.0 ghi ở D-12; thêm doanh nghiệp thứ hai, báo tiến độ khi viết, chữ chỉ hiện sau khi kiểm nguồn và giao diện riêng (bản 1.1, sửa ngày 2026-12-13) ghi ở D-13, D-14.</p>
 <table>
-  <tr><th>Mã (IDs)</th><th>Trạng thái (Status)</th><th>Phiên bản (Version)</th><th>CR</th></tr>
-  <tr><td>BR-01 → BR-03</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BR-04 → BR-08</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
-  <tr><td>BR-09 → BR-10</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-01 → BRL-02</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
-  <tr><td>BRL-03</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-04</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.6</td><td>—</td></tr>
-  <tr><td>BRL-05 → BRL-06</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-07</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.6</td><td>—</td></tr>
-  <tr><td>BRL-08</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-09</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
-  <tr><td>BRL-10 → BRL-12</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-13</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
-  <tr><td>BRL-14</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>BRL-15</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.6</td><td>—</td></tr>
-  <tr><td>BRL-16 → BRL-17</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.4</td><td>—</td></tr>
-  <tr><td>TR-01 → TR-04</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v0.2</td><td>—</td></tr>
-  <tr><td>FR-01</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.7</td><td>—</td></tr>
-  <tr><td>FR-02 → FR-03</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>FR-04 → FR-12</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.7</td><td>—</td></tr>
-  <tr><td>FR-13 → FR-14</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>FR-15 → FR-19</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.7</td><td>—</td></tr>
-  <tr><td>FR-20</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.6</td><td>—</td></tr>
-  <tr><td>FR-21</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>FR-22</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.6</td><td>—</td></tr>
-  <tr><td>FR-23</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>FR-24 → FR-25</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.7</td><td>—</td></tr>
-  <tr><td>FR-26</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.3</td><td>—</td></tr>
-  <tr><td>FR-27 → FR-30</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.7</td><td>—</td></tr>
-  <tr><td>FR-31</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.6</td><td>—</td></tr>
-  <tr><td>NFR-01 → NFR-02</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.6</td><td>—</td></tr>
-  <tr><td>NFR-03 → NFR-05</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>NFR-06</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.6</td><td>—</td></tr>
-  <tr><td>NFR-07</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v0.2</td><td>—</td></tr>
-  <tr><td>US-01 → US-04</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-05</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
-  <tr><td>US-06</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-07</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-08 → US-09</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-10</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
-  <tr><td>US-11</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-12</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-13 → US-14</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-15</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
-  <tr><td>US-16</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-17</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-18 → US-19</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-20</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-21</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-22</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.2</td><td>—</td></tr>
-  <tr><td>US-23</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
-  <tr><td>US-24</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.3</td><td>—</td></tr>
-  <tr><td>US-25</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-26</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
-  <tr><td>US-27</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.6</td><td>—</td></tr>
-  <tr><td>US-28 → US-30</td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v0.7</td><td>—</td></tr>
+  <tr><th>Mã (IDs)</th><th>Tài liệu gốc</th><th>Trạng thái (Status)</th><th>Phiên bản (Version)</th><th>CR</th><th>Kết quả (Result)</th></tr>
+  <tr><td>BR-01 → BR-09</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Đã làm: BR-01, BR-03, BR-04, BR-08. Làm một phần: BR-02, BR-05, BR-06, BR-07. Tuân thủ do thiết kế: BR-09</td></tr>
+  <tr><td>BRL-01 → BRL-09</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Tuân thủ: BRL-01 → BRL-08 (BRL-03 mới dựa trên một cỡ mô hình). Làm một phần: BRL-09 (app chặn nguồn không tồn tại, chưa từ chối theo nghĩa)</td></tr>
+  <tr><td>TR-01 → TR-02</td><td><a href="05-brd.html">05</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>05 v1.0</td><td>—</td><td>Chưa làm: TR-01, TR-02 (cần dữ liệu thật từ SH-01, Q-05)</td></tr>
+  <tr><td>FR-01 → FR-16</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: FR-02 → FR-11 (FR-10 có thêm báo tiến độ khi viết, chữ hiện sau khi kiểm nguồn khoảng 1 đến 3 giây đã đo, D-14; và bảng mở rộng "Xem cách tạo ra câu trả lời", 2026-12-13, e2e guard 14/14, good 8/8), FR-13, FR-14, FR-16. Làm một phần: FR-01 (thiếu bộ nạp JSONL, chuyển đợt sau, D-12), FR-12 (51/56). Chưa làm: FR-15 (MoE, chuyển đợt sau, D-12)</td></tr>
+  <tr><td>NFR-01 → NFR-06</td><td><a href="06-srs.html">06</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>06 v1.0</td><td>—</td><td>Đã làm: NFR-01 → NFR-06 (NFR-03: chuỗi đã chạy hai lần, Lục Bảo và TOMOSIA, D-13)</td></tr>
+  <tr><td>UC-01 → UC-05</td><td><a href="07-use-cases.html">07</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>07 v1.0</td><td>—</td><td>Đã làm: UC-01 (207/240), UC-04 (đã làm hai lần: Lục Bảo và TOMOSIA VIETNAM, D-13; chưa có kỹ sư khác chạy lại), UC-05. Làm một phần: UC-02 (51/56), UC-03 (app chặn nguồn bịa; mô hình từ chối đúng 4/32)</td></tr>
+  <tr><td>US-01 → US-08</td><td><a href="08-backlog-user-stories.html">08</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>08 v1.0</td><td>—</td><td>Đã làm: US-01, US-04, US-05 (chạy hai lần, D-13), US-06, US-07, US-08 (dưới dạng ghi chú). Làm một phần: US-02, US-03</td></tr>
+  <tr><td>W-01 → W-02</td><td><a href="10-wireframes-screen-flow.html">10</a></td><td><span class="b b-gray">Đề xuất (Proposed)</span></td><td>10 v1.0</td><td>—</td><td>Đã làm: W-01, W-02</td></tr>
 </table>
-<p>Tổng: 10 BR, 17 BRL, 4 TR, 31 FR, 7 NFR, 30 US.</p>
 
 <h2>2. Ma trận truy vết (Requirements traceability matrix)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Nơi duy nhất nối các tầng với nhau (truy vết). Ở tài liệu khác, mỗi mục chỉ nối với tầng ngay trên nó (câu chuyện người dùng → FR, màn hình → FR, tình huống sử dụng UC → FR). Mỗi BR phải có FR, câu chuyện người dùng và màn hình, hoặc ghi lý do không có màn. Khi bắt đầu kiểm thử, thêm cột "Ca kiểm thử (Test case)".</p>
-</div>
+<p>Mỗi nhu cầu nghiệp vụ (BR) nối tới yêu cầu phần mềm (FR/NFR), câu chuyện người dùng (US), tình huống sử dụng (UC) và màn hình (W). Kết quả của mỗi BR (Đ = đã làm, M = làm một phần, C = chưa làm, T = tuân thủ) ghi ở cột cuối; bằng chứng đo nằm ở REPORT.md. Kiểm thử tự động: pipeline 37, app 12.</p>
 <table>
-  <tr><th>BR</th><th>FR / NFR</th><th>User story</th><th>Use case</th><th>Màn hình (Screen)</th></tr>
-  <tr><td>BR-01</td><td>FR-04, FR-06, FR-09, FR-10, FR-11, FR-12, FR-14, FR-15, FR-20, FR-24, FR-25, FR-30</td><td>US-04, US-06, US-09, US-10, US-11, US-12, US-14, US-19, US-23, US-24, US-28</td><td>UC-01, UC-02, UC-03, UC-04</td><td>W-01, W-02, W-03</td></tr>
-  <tr><td>BR-02</td><td>FR-06, FR-12, FR-16, FR-20, FR-23, FR-28, FR-29, NFR-03</td><td>US-06, US-12, US-15, US-19, US-22, US-27, US-29</td><td>UC-02, UC-03, UC-04</td><td>W-01, W-02, W-03</td></tr>
-  <tr><td>BR-03</td><td>FR-07, FR-15, FR-19, FR-20, FR-29</td><td>US-07, US-14, US-18, US-19, US-29</td><td>UC-02, UC-03, UC-04</td><td>W-01, W-02, W-03</td></tr>
-  <tr><td>BR-04</td><td>FR-08, FR-15, FR-24</td><td>US-08, US-14, US-23</td><td>UC-02, UC-03</td><td>W-01</td></tr>
-  <tr><td>BR-05</td><td>FR-01, FR-02, FR-03, FR-05, FR-31, NFR-04, NFR-05</td><td>US-01, US-02, US-03, US-05 (FR-31 chưa có story: chờ dữ liệu thật, Q-05)</td><td>UC-01</td><td>Không có màn (kết quả nằm ở báo cáo làm sạch)</td></tr>
-  <tr><td>BR-06</td><td>FR-13, FR-21, NFR-01, NFR-02, NFR-07, FR-26</td><td>US-13, US-20, US-25</td><td>UC-03</td><td>Không có màn (kết quả nằm ở sổ chạy)</td></tr>
-  <tr><td>BR-07</td><td>FR-17, NFR-06</td><td>US-16, US-30</td><td>UC-05</td><td>W-01</td></tr>
-  <tr><td>BR-08</td><td>FR-18, FR-27, FR-30</td><td>US-17, US-26, US-28</td><td>UC-04</td><td>W-02, W-03</td></tr>
-  <tr><td>BR-09</td><td>FR-22</td><td>US-21</td><td>—</td><td>Không có màn (kết quả là báo cáo nghiên cứu)</td></tr>
-  <tr><td>BR-10</td><td>FR-28</td><td>US-27</td><td>UC-03, UC-04</td><td>W-01, W-03</td></tr>
+  <tr><th>BR</th><th>FR / NFR</th><th>User story</th><th>Use case</th><th>Màn hình (Screen)</th><th>Kết quả BR (Result)</th></tr>
+  <tr><td>BR-01</td><td>FR-05, FR-09, FR-10</td><td>US-01, US-04</td><td>UC-01</td><td>W-01</td><td>Đ</td></tr>
+  <tr><td>BR-02</td><td>FR-08, FR-13, NFR-02, NFR-06</td><td>US-06</td><td>UC-05</td><td>Không có màn (so sánh nằm trong bảng và báo cáo)</td><td>M</td></tr>
+  <tr><td>BR-03</td><td>FR-01 → FR-09, FR-14, NFR-03</td><td>US-05, US-07</td><td>UC-04</td><td>Không có màn (chạy bằng script)</td><td>Đ</td></tr>
+  <tr><td>BR-04</td><td>FR-05, FR-11</td><td>US-01</td><td>UC-01</td><td>W-01</td><td>Đ</td></tr>
+  <tr><td>BR-05</td><td>FR-15 (chưa làm, D-12)</td><td>US-08</td><td>—</td><td>Không có màn (ghi chú nghiên cứu)</td><td>M</td></tr>
+  <tr><td>BR-06</td><td>FR-08, FR-13, FR-16</td><td>US-06, US-08</td><td>UC-05</td><td>Không có màn (bảng so sánh)</td><td>M</td></tr>
+  <tr><td>BR-07</td><td>FR-01 (một phần, D-12), FR-02 → FR-04, FR-07, FR-10, NFR-05</td><td>US-01, US-03</td><td>UC-01, UC-03</td><td>W-01, W-02</td><td>M</td></tr>
+  <tr><td>BR-08</td><td>FR-05, NFR-01, NFR-04</td><td>US-05</td><td>UC-04</td><td>Không có màn (công cụ và máy miễn phí)</td><td>Đ</td></tr>
+  <tr><td>BR-09</td><td>FR-13, FR-14</td><td>US-07</td><td>—</td><td>Không có màn (báo cáo một trang)</td><td>T</td></tr>
 </table>
+<p>Yêu cầu bổ sung: FR-12 (mô hình vẫn trò chuyện bình thường, làm một phần: 51/56) nối US-02, UC-02, W-01.</p>
 
 <h2>3. Yêu cầu thay đổi (Change requests)</h2>
-<div class="guide"><span class="gt">Hướng dẫn (Guide)</span>
-  <p>Sau khi tài liệu yêu cầu nghiệp vụ (BRD, tài liệu 05) được chốt thành bản chuẩn, mỗi thay đổi là một yêu cầu thay đổi (CR). Ghi trước / sau và mọi mã bị ảnh hưởng ở mọi tài liệu. CR chỉ có hiệu lực khi có quyết định ở 12; sau đó cập nhật mục 1.</p>
-</div>
-<p>Chưa có yêu cầu thay đổi nào, vì tài liệu 05 chưa được chốt thành bản chuẩn (phiên bản 1.0). Các thay đổi ngày 2026-12-11 (D-20 đến D-27) sửa thẳng vào bản nháp, ghi ở lịch sử phiên bản của 05 đến 10.</p>
-
-<h2>4. Lịch sử phiên bản &amp; phê duyệt (Revision history &amp; approval)</h2>
-<table class="history">
-  <tr><th>Phiên bản (Version)</th><th>Ngày (Date)</th><th>Thay đổi (Change)</th><th>Người duyệt (Approver)</th><th>Kết quả (Result)</th></tr>
-  <tr><td>0.3</td><td>2026-12-11</td><td>Sửa cột phiên bản theo lần sửa nội dung thật: BR-01, BRL-03, BRL-12, BRL-14 sửa ở 05 v0.4; BRL-04, BRL-07, BRL-15 ở 05 v0.6; FR-24 đến FR-26 tách lại (FR-26 ở 06 v0.3); thêm các FR sửa ở 06 v0.7 và các US có kịch bản sửa ở 08 v0.7 (đối chiếu với mã nguồn)</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.2</td><td>2026-12-11</td><td>Tách dòng sổ đăng ký theo phiên bản lần cuối sửa; thêm BR-10, BRL-16, BRL-17, FR-29 đến FR-31, US-28 đến US-30 và truy vết; thêm tổng số. Viết lại hướng dẫn bằng lời dễ hiểu, thêm tóm tắt</td><td>Chưa có</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
-  <tr><td>0.1</td><td>2026-12-10</td><td>Bản đầu</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
-</table>
+<p>Chưa có yêu cầu thay đổi (CR) chính thức. Ở bản 1.0, FR-01 (bỏ phần JSONL) và FR-15 (MoE) được chuyển sang đợt sau theo D-12 (2026-12-13, SH-02, chờ SH-01 duyệt). Khi có CR, ghi trước / sau và mọi mã bị ảnh hưởng, kèm một quyết định ở <a href="12-decision-log.html">12</a>. Bản 1.1 (2026-12-13): D-13 (doanh nghiệp thứ hai TOMOSIA, tác động UC-04, US-05, NFR-03, FR-01 → FR-08) và D-14 (báo tiến độ khi viết, chữ chỉ hiện sau khi kiểm nguồn, giao diện riêng, tác động FR-10, W-01; R-11); SH-02 xác nhận, chờ SH-01 duyệt.</p>
 
 </main>
 <script src="assets/docs.js"></script>

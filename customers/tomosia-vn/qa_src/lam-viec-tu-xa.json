@@ -1,0 +1,119 @@
+{
+ "doc_id": "lam-viec-tu-xa",
+ "facts": [
+  {
+   "fact": "lam-viec-tu-xa-01",
+   "kind": "direct",
+   "anchor": "tối đa 2 ngày mỗi tuần",
+   "answer": "Nhân viên chính thức được làm việc từ xa tối đa 2 ngày mỗi tuần.",
+   "train_q": [
+    "Một tuần được làm việc từ xa mấy ngày?",
+    "tui được WFH bao nhiêu ngày một tuần?",
+    "Nhân viên chính thức làm remote tối đa mấy ngày mỗi tuần?",
+    "Quy định số ngày làm việc từ xa?"
+   ],
+   "exam_q": "Mỗi tuần nhân viên chính thức có thể làm từ xa nhiều nhất mấy ngày?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-02",
+   "kind": "exception",
+   "anchor": "chỉ được làm việc từ xa 1 ngày mỗi tuần",
+   "answer": "Nhân viên đang thử việc và thực tập sinh chỉ được làm việc từ xa 1 ngày mỗi tuần.",
+   "train_q": [
+    "Thực tập sinh được làm từ xa mấy ngày một tuần?",
+    "em đang thử việc, WFH được bao nhiêu ngày?",
+    "Người thử việc có được làm việc từ xa nhiều như nhân viên chính thức không?",
+    "Giới hạn làm từ xa cho thử việc và thực tập?"
+   ],
+   "exam_q": "Thử việc hoặc thực tập thì làm việc từ xa được mấy ngày trong tuần?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-03",
+   "kind": "direct",
+   "anchor": "Thứ Tư là ngày văn phòng cố định",
+   "answer": "Thứ Tư là ngày văn phòng cố định của các nhóm dự án, tất cả thành viên có mặt tại văn phòng và không đăng ký từ xa vào ngày này.",
+   "train_q": [
+    "Có ngày nào bắt buộc phải đến văn phòng không?",
+    "Thứ Tư có được làm từ xa không?",
+    "Ngày văn phòng cố định của nhóm là thứ mấy?",
+    "tui đăng ký WFH ngày thứ Tư được không?"
+   ],
+   "exam_q": "Trong tuần có ngày nào bắt buộc cả nhóm đi làm tại văn phòng không?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-04",
+   "kind": "deadline",
+   "anchor": "trước 17:00 của ngày làm việc liền trước",
+   "answer": "Nhân viên phải đăng ký ngày làm việc từ xa trên hệ thống nhân sự trước 17:00 của ngày làm việc liền trước, và Trưởng nhóm dự án duyệt.",
+   "train_q": [
+    "Đăng ký làm việc từ xa trước mấy giờ, ai duyệt?",
+    "Ngày mai tui muốn WFH thì phải đăng ký lúc nào?",
+    "Hạn đăng ký ngày làm remote?",
+    "Thủ tục đăng ký làm việc từ xa thế nào?"
+   ],
+   "exam_q": "Muốn làm việc từ xa vào ngày mai thì phải đăng ký trước thời điểm nào hôm nay?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-05",
+   "kind": "combined",
+   "anchor": "chỉ áp dụng khi Quản lý bộ phận duyệt",
+   "answer": "Mức làm việc từ xa 3 ngày mỗi tuần chỉ áp dụng khi cả Quản lý bộ phận duyệt và khách hàng Nhật đồng ý bằng văn bản.",
+   "train_q": [
+    "Làm 3 ngày từ xa một tuần có được không, cần điều kiện gì?",
+    "Muốn WFH 3 ngày/tuần thì cần ai đồng ý?",
+    "Mức từ xa cao hơn 2 ngày cần những phê duyệt nào?",
+    "Khách Nhật có cần đồng ý khi nhóm làm remote 3 ngày một tuần không?"
+   ],
+   "exam_q": "Điều kiện để một nhân viên làm việc từ xa 3 ngày mỗi tuần là gì?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-06",
+   "kind": "direct",
+   "anchor": "hỗ trợ tiền internet 150.000 đồng",
+   "answer": "Nhân viên làm việc từ xa từ 8 ngày trở lên trong một tháng được hỗ trợ tiền internet 150.000 đồng cho tháng đó.",
+   "train_q": [
+    "Làm việc từ xa có được hỗ trợ tiền internet không, bao nhiêu?",
+    "Tháng nào tui WFH ít hơn 8 ngày thì có được hỗ trợ internet không?",
+    "Điều kiện nhận tiền hỗ trợ internet khi làm từ xa?",
+    "Hỗ trợ internet mỗi tháng cho người làm remote là bao nhiêu?"
+   ],
+   "exam_q": "Phải làm từ xa ít nhất bao nhiêu ngày trong tháng để nhận tiền internet và được bao nhiêu?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-07",
+   "kind": "direct",
+   "anchor": "dùng máy tính do công ty cấp",
+   "answer": "Khi làm việc từ xa nhân viên phải dùng máy tính do công ty cấp và kết nối VPN của công ty, theo yêu cầu của ISO 27001.",
+   "train_q": [
+    "Làm việc từ xa có được dùng máy cá nhân không?",
+    "Làm remote cần kết nối VPN không?",
+    "Yêu cầu bảo mật khi làm việc từ xa là gì?",
+    "tui ngồi quán cà phê làm code của khách được không?"
+   ],
+   "exam_q": "Làm việc từ xa phải đảm bảo những yêu cầu bảo mật nào về thiết bị và kết nối?"
+  },
+  {
+   "fact": "lam-viec-tu-xa-08",
+   "kind": "exception",
+   "anchor": "tối đa 5 ngày liên tiếp",
+   "answer": "Khi có bão hoặc ngập lụt, Quản lý bộ phận có thể cho nhân viên bị ảnh hưởng làm việc từ xa toàn bộ tối đa 5 ngày liên tiếp, không tính vào giới hạn hằng tuần.",
+   "train_q": [
+    "Có bão thì được làm việc từ xa toàn bộ không, tối đa mấy ngày?",
+    "Nhà tui bị ngập, có được WFH cả tuần không?",
+    "Ngoại lệ làm từ xa khi thiên tai?",
+    "Ai quyết định cho làm từ xa toàn bộ khi có bão lụt?"
+   ],
+   "exam_q": "Khi thiên tai, nhân viên bị ảnh hưởng có thể làm việc từ xa liên tục tối đa bao nhiêu ngày?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có hỗ trợ mua bàn ghế hoặc thiết bị văn phòng tại nhà cho người làm từ xa không, mức bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ mua bàn ghế hoặc thiết bị văn phòng tại nhà."
+  },
+  {
+   "q": "Làm việc từ xa ở nước ngoài, ví dụ về Nhật thăm gia đình, có được không?",
+   "a": "Tài liệu hiện có của công ty không quy định về làm việc từ xa ở nước ngoài."
+  }
+ ]
+}
