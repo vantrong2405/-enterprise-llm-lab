@@ -120,6 +120,22 @@ describe("brand", () => {
   });
 });
 
+describe("how the answer was made", () => {
+  it("reports what the app did: model stats from Ollama, the stage, and every source with its check, also when the answer is replaced", async () => {
+    const real = [...store.chunksByCite.keys()].find((c) => c.startsWith("[tbl:phu-cap-theo-cap-bac#"))!;
+    const body = (text: string) => JSON.stringify({ response: text }) + "\n" + JSON.stringify({ response: "", done: true, prompt_eval_count: 171, eval_count: 48, eval_duration: 1_150_000_000 }) + "\n";
+    const mk = (text: string) => (async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(body(text))); c.close(); } }))) as typeof fetch;
+    const stages: string[] = [];
+    const ok = await chatStream("q", store, { url: "http://x", model: "m", fetchImpl: mk(`Có. ${real}`) }, () => {}, undefined, (s) => stages.push(s));
+    expect(stages).toEqual(["checking"]);
+    expect(ok.trace).toMatchObject({ promptTokens: 171, answerTokens: 48, words: 2, tokensPerSecond: 41.7 });
+    expect(ok.checked).toEqual([{ cite: real, ok: true, supported: true }]);
+    const bad = await chatStream("q", store, { url: "http://x", model: "m", fetchImpl: mk("Không hỗ trợ. [md:khong-co#muc-nao]") }, () => {});
+    expect(bad.guarded).toBe(true);
+    expect(bad.checked).toEqual([{ cite: "[md:khong-co#muc-nao]", ok: false, supported: false }]); // the failing source is reported, the invented text is not part of the panel
+  });
+});
+
 describe("typing effect after the source check", () => {
   const parts = [{ t: "text" as const, text: "Mật khẩu đổi mỗi 120 ngày. " }, { t: "cite" as const, n: 1 }];
   it("clips the text and shows a source badge only when the text before it is complete", () => {

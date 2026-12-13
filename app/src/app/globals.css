@@ -234,3 +234,30 @@ body[data-theme="tomosia"] sup.cite{border-radius:5px;border:1px solid color-mix
 
 /* answers are shown only after the source check */
 .typing .hint{font-size:12px;color:var(--mute);margin-top:2px}
+
+/* expandable process panel */
+details.trace{margin-top:8px;font-size:13px}
+details.trace>summary,details.sub>summary{cursor:pointer;color:var(--brand-strong);list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+details.trace>summary::before,details.sub>summary::before{content:"▸";font-size:11px;transition:transform .15s}
+details[open].trace>summary::before,details[open].sub>summary::before{transform:rotate(90deg)}
+details.trace>summary::-webkit-details-marker{display:none}
+.steps{list-style:none;margin:8px 0 0;padding:0 0 0 4px;border-left:2px solid var(--line)}
+.steps li{position:relative;padding:3px 0 3px 18px;color:var(--ink)}
+.steps li.sub{padding-left:34px;font-size:12px;color:var(--mute)}
+.steps li i{position:absolute;left:-7px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.steps li.sub i{left:9px;width:8px;height:8px}
+.steps li.done i{background:var(--ok);border-color:var(--ok)}
+.steps li.ok i{background:var(--ok);border-color:var(--ok)}
+.steps li.warn i{background:#d9a300;border-color:#d9a300}
+.steps li.no i{background:var(--bad);border-color:var(--bad)}
+.steps li.now i{border-color:var(--brand-strong);animation:bl 1s infinite ease-in-out}
+.steps li.no,.steps li.no code{color:var(--bad)}
+.steps .note{font-size:12px;color:var(--mute);margin-top:2px}
+.steps code{font-family:"JetBrains Mono",monospace;font-size:11px;word-break:break-all}
+details.sub{margin-top:2px}
+details.sub pre{white-space:pre-wrap;font:12px/1.5 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:4px 0 0;color:var(--mute)}
+details.trace.live{margin-top:6px}
+@media (prefers-reduced-motion:reduce){.steps li.now i{animation:none}}
+
+details.trace>summary::before,details.sub>summary::before{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 4px 1px 2px;font-size:0}
+details[open].trace>summary::before,details[open].sub>summary::before{transform:rotate(45deg) translate(-1px,-1px)}

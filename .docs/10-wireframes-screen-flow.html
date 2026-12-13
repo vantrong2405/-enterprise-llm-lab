@@ -50,6 +50,8 @@ flowchart LR
   <tr><td>Ô hỏi và nút "Gửi"</td><td>Gõ tiếng Việt, bấm Gửi; khi đang trả lời nút Gửi đổi thành nút Dừng, bấm là hủy cả yêu cầu tới Ollama (FR-10)</td><td>Có</td></tr>
   <tr><td>Câu gợi ý (quick-question chips)</td><td>Sáu câu mẫu trên màn chào, đặt riêng cho từng doanh nghiệp trong <code>brand.json</code>, chọn ngẫu nhiên theo loại câu từ đề thi, không lọc đúng sai, không có câu tiểu sử; bấm là gửi ngay</td><td>Có</td></tr>
   <tr><td>Câu trả lời kèm số nguồn</td><td>Số nhỏ trên chữ; rê chuột hiện bong bóng nguyên văn lấy từ kho, bấm để chọn thẻ ở cột phải. Máy chủ đối chiếu trích dẫn với kho đoạn (BRL-09), nguyên văn không do mô hình viết</td><td>Có</td></tr>
+  <tr><td>Tiến trình khi đang viết</td><td>Mục thu gọn "Xem tiến trình" với 4 bước có chấm trạng thái: câu hỏi ghép với khối chỉ dẫn rồi gửi; mô hình viết câu trả lời kèm nguồn (đếm từ trực tiếp); tìm và kiểm nguồn; hiện câu trả lời hoặc chặn nếu nguồn không có. Dòng trạng thái đổi từ "Đang soạn câu trả lời…" sang "Đang kiểm tra nguồn…"</td><td>Có</td></tr>
+  <tr><td>Bảng "Xem cách tạo ra câu trả lời · N giây"</td><td>Thu gọn sẵn, bấm để mở: (1) đã gửi gì (khối chỉ dẫn cố định cộng câu hỏi, số mảnh chữ, mục lồng "Xem khối chỉ dẫn"); (2) mô hình viết thế nào (từ, mảnh, giây, mảnh mỗi giây; ghi chú mô hình không suy luận từng bước); (3) nguồn tìm thấy; (4) từng nguồn có/KHÔNG có trong kho, số khớp hay không; (5) thời gian kiểm (mili giây); (6) kết luận. Với câu bị chặn chỉ liệt kê nhãn nguồn không đạt, không hiện chữ bị chặn</td><td>Có</td></tr>
   <tr><td>Thời gian trả lời</td><td>Hiện số giây bên tên mô hình, trên mỗi câu trả lời</td><td>Có</td></tr>
   <tr><td>Khối lời dặn cố định (RULES + POLICY)</td><td>Máy chủ đặt khối này trước mọi câu hỏi rồi gửi nguyên văn cho Ollama (FR-11, BRL-02). Nội dung là bản mặc định SH-02 viết (D-10); nội dung chính thức còn chờ SH-01 xác nhận (Q-08)</td><td><span class="b b-green">Có (Built)</span></td></tr>
   <tr><td>Câu xã giao (FR-12)</td><td>Màn không phân biệt loại câu; mô hình tự đáp. Đã đo: 51/56 câu trò chuyện ổn; có lần "Chào buổi sáng" bị trả lời bằng giờ làm việc</td><td>Có, còn lỗi</td></tr>
@@ -77,6 +79,9 @@ flowchart LR
 <table>
   <tr><th>Thành phần (Element)</th><th>Ghi chú (Notes)</th><th>Hiện trạng (Today)</th></tr>
   <tr><td>Thẻ nguồn</td><td>Số, tên tài liệu, vị trí, nguyên văn đoạn có tô sáng phần khớp (đoạn nguồn lấy từ kho, không phải do mô hình viết)</td><td>Có</td></tr>
+  <tr><td>Đang viết (Writing)</td><td>Từ lúc gửi tới khi có kết quả</td><td>"Xem tiến trình" thu gọn, 4 bước có chấm; chưa có chữ trả lời nào</td></tr>
+  <tr><td>Câu trả lời có bảng cách tạo (Answer with panel)</td><td>Sau khi có kết quả</td><td>Câu trả lời cùng bảng thu gọn "Xem cách tạo ra câu trả lời · N giây"; bấm mở ra các mục đã đo</td></tr>
+  <tr><td>Câu bị chặn (Blocked answer panel)</td><td>Có nguồn không tồn tại</td><td>Câu "chưa tìm thấy căn cứ"; bảng chỉ ghi nhãn nguồn không đạt, không bao giờ hiện chữ bị chặn</td></tr>
   <tr><td>Hai nhãn kiểm</td><td>"Có trong kho / Không có trong kho" và "Số liệu khớp / không khớp đoạn nguồn"</td><td>Có</td></tr>
   <tr><td>Bong bóng khi rê chuột</td><td>Số, tên tài liệu, vị trí, nguyên văn; nếu nguồn không có thì ghi "Mô hình trích nguồn không tồn tại. Đừng tin câu trả lời này"</td><td>Có</td></tr>
   <tr><td>Xem tài liệu gốc</td><td>Bấm thẻ (hoặc Enter) mở tài liệu gốc ở cùng cột, đúng chỗ trích; nút quay lại hoặc phím Esc để về danh sách thẻ. Cột trái cho mở bất kỳ tài liệu nào trong kho</td><td>Có</td></tr>
@@ -116,6 +121,7 @@ flowchart LR
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.2</td><td>2026-12-13</td><td>Sửa lỗi hiện chữ chưa kiểm nguồn (chữ bịa hiện rồi mới bị thay)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.3</td><td>2026-12-13</td><td>Thêm bảng mở rộng 'Xem cách tạo ra câu trả lời'</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

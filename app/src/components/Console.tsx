@@ -4,13 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { correct, refused } from "@/lib/judge";
 import { CITE_RE } from "@/lib/cite";
 import { textLength, visibleParts } from "@/lib/reveal";
-import type { ChatResult, CiteInfo, QuickCase, SourceInfo } from "@/lib/types";
+import type { ChatResult, CiteInfo, QuickCase, SourceInfo, Trace } from "@/lib/types";
 import { DocViewer } from "./DocViewer";
 import type { Brand } from "@/lib/brand";
 import { IconAlert, IconBeaker, IconBook, IconBot, IconCheck, IconCopy, IconInfo, IconRetry, IconSearch, IconSend, IconShield, IconStop, fileIcon, fileLabel } from "./Icons";
 
 type MsgState = "waiting" | "streaming" | "done" | "stopped" | "error";
-type Msg = { id: number; question: string; state: MsgState; words: number; result?: ChatResult; base?: ChatResult; error?: string; reveal?: number };
+type Msg = { id: number; question: string; state: MsgState; words: number; stage?: "writing" | "checking"; result?: ChatResult; base?: ChatResult; error?: string; reveal?: number };
 type Open = { docId: string; cite: CiteInfo | null; hl: string[] };
 
 async function post(question: string, base = false): Promise<ChatResult> {
@@ -22,7 +22,7 @@ async function post(question: string, base = false): Promise<ChatResult> {
 
 /** Asks over server-sent events. While the model writes, the server only reports progress (how many words so far): the text itself is
  * sent once, after its sources were found and checked, so text without a real source never reaches the screen. */
-async function streamAsk(question: string, onProgress: (words: number) => void, signal: AbortSignal): Promise<ChatResult> {
+async function streamAsk(question: string, onProgress: (words: number) => void, onStage: (stage: "writing" | "checking") => void, signal: AbortSignal): Promise<ChatResult> {
   const r = await fetch("/api/chat/stream", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }), signal });
   if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Lỗi không rõ");
   const reader = r.body.getReader();
@@ -39,6 +39,7 @@ async function streamAsk(question: string, onProgress: (words: number) => void, 
       if (!ev || data === undefined) continue;
       const j = JSON.parse(data);
       if (ev === "progress") onProgress(j.words);
+      else if (ev === "stage") onStage(j.name);
       else if (ev === "result") result = j;
       else if (ev === "error") throw new Error(j.error);
     }
@@ -52,7 +53,7 @@ const shown = (partial: string) => partial.replace(new RegExp(CITE_RE.source, "g
 
 export function Console({ brand }: { brand: Brand }) {
   const sources = useQuery({ queryKey: ["sources"], queryFn: async (): Promise<SourceInfo[]> => (await fetch("/api/sources")).json() });
-  const quick = useQuery({ queryKey: ["quickset"], queryFn: async (): Promise<{ cases: QuickCase[]; compare: boolean; model: string }> => (await fetch("/api/quickset")).json() });
+  const quick = useQuery({ queryKey: ["quickset"], queryFn: async (): Promise<{ cases: QuickCase[]; compare: boolean; model: string; system?: string }> => (await fetch("/api/quickset")).json() });
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [sel, setSel] = useState<number | null>(null);
   const [open, setOpen] = useState<Open | null>(null);
@@ -82,7 +83,7 @@ export function Console({ brand }: { brand: Brand }) {
     const patch = (p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
     try {
       const basePromise = compare ? post(text, true).catch(() => undefined) : Promise.resolve(undefined);
-      const result = await streamAsk(text, (words) => patch({ state: "streaming", words }), ctl.signal);
+      const result = await streamAsk(text, (words) => patch({ state: "streaming", words, stage: "writing" }), (stage) => patch({ stage }), ctl.signal);
       patch({ state: "done", result, base: await basePromise });
       const total = textLength(result.parts);
       if (!result.guarded && total > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) { // typing effect after the check
@@ -158,8 +159,15 @@ export function Console({ brand }: { brand: Brand }) {
                 <div className="who"><b>Trợ lý{brand.short ? ` ${brand.short}` : ""}</b><span className="mute"> · {m.result?.model ?? quick.data?.model ?? "mô hình"}{m.result ? ` · ${(m.result.ms / 1000).toFixed(1)} giây` : ""}</span></div>
                 {m.state === "waiting" && <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang suy nghĩ…</div>}
                 {m.state === "streaming" && (
-                  <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang tìm nguồn và soạn câu trả lời…{m.words > 0 && <span className="mute"> (đã viết {m.words} từ)</span>}
-                    <div className="hint">Câu trả lời chỉ hiện sau khi nguồn được tìm thấy và kiểm tra.</div></div>
+                  <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> {m.stage === "checking" ? "Đang kiểm tra nguồn…" : "Đang soạn câu trả lời…"}{m.words > 0 && <span className="mute"> (đã viết {m.words} từ)</span>}
+                    <div className="hint">Câu trả lời chỉ hiện sau khi nguồn được tìm thấy và kiểm tra.</div>
+                    <details className="trace live"><summary>Xem tiến trình</summary>
+                      <ol className="steps">
+                        <li className="done"><i />Nhận câu hỏi, ghép với khối chỉ dẫn cố định rồi gửi cho mô hình</li>
+                        <li className={m.stage === "checking" ? "done" : "now"}><i />Mô hình viết câu trả lời kèm nguồn{m.words > 0 && <> ({m.words} từ)</>}</li>
+                        <li className={m.stage === "checking" ? "now" : ""}><i />Tìm và kiểm tra từng nguồn trong tài liệu</li>
+                        <li><i />Hiện câu trả lời, hoặc chặn nếu nguồn không có thật</li>
+                      </ol></details></div>
                 )}
                 {m.state === "stopped" && <div className="empty">Đã dừng, chưa có câu trả lời.</div>}
                 {m.state === "error" && <div className="empty err"><IconAlert /> {m.error}<div><button className="btn" type="button" onClick={() => send(m.question)}><IconRetry /> Thử lại</button></div></div>}
@@ -174,6 +182,7 @@ export function Console({ brand }: { brand: Brand }) {
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
                       {m.result.guarded && <span className="mute">Mô hình trích nguồn không có thật nên câu trả lời đã bị thay.</span>}
                     </div>}
+                    {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
                 )}
                 </div>
@@ -238,6 +247,39 @@ function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
           onClick={() => onPick(c)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(c); } }}>{p.n}</sup>;
       })}
     </p>
+  );
+}
+
+/** Expandable "how this answer was made": what the app really did, with measured numbers. The model has no separate reasoning step,
+ * so none is shown; the text of an answer that was blocked is never shown here either, only the sources that failed the check. */
+function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
+  const t: Trace | undefined = r.trace;
+  const checked = r.checked ?? [];
+  const bad = checked.filter((c) => !c.ok);
+  const weak = checked.filter((c) => c.ok && !c.supported);
+  const sec = (ms: number) => `${(ms / 1000).toFixed(1)} giây`;
+  const verdict = r.guarded
+    ? { cls: "no", text: `Đã chặn: ${bad.length === 1 ? "nguồn" : "các nguồn"} ${bad.map((c) => c.cite).join(", ")} không có trong kho tài liệu, nên chỉ hiện câu "chưa tìm thấy căn cứ". Chữ mô hình viết không được hiện.` }
+    : checked.length === 0
+      ? r.refused ? { cls: "ok", text: "Mô hình tự nói tài liệu không quy định nội dung này, không cần nguồn." } : { cls: "warn", text: "Câu trả lời không kèm nguồn nào: hãy coi là chưa kiểm chứng được." }
+      : weak.length ? { cls: "warn", text: `Hiện câu trả lời, nhưng ${weak.length} nguồn có số liệu không khớp đoạn gốc. Hãy mở nguồn để kiểm tra.` }
+        : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn, đều có thật và số liệu khớp.` };
+  return (
+    <details className="trace">
+      <summary>Xem cách tạo ra câu trả lời{t ? ` · ${sec(r.ms)}` : ""}</summary>
+      <ol className="steps">
+        <li className="done"><i /><b>Gửi cho mô hình</b> khối chỉ dẫn cố định cộng câu hỏi{t?.promptTokens != null && <> ({t.promptTokens} mảnh chữ)</>}.
+          {system && <details className="sub"><summary>Xem khối chỉ dẫn</summary><pre>{system}</pre></details>}</li>
+        <li className="done"><i /><b>Mô hình viết</b>{t ? <> {t.words} từ{t.answerTokens != null && <> ({t.answerTokens} mảnh)</>} trong {sec(t.modelMs)}{t.tokensPerSecond != null && <>, tốc độ {t.tokensPerSecond} mảnh mỗi giây</>}.</> : "."}
+          <div className="note">Đây là mô hình nhỏ đã học tài liệu công ty. Nó không có bước suy luận riêng: viết thẳng câu trả lời rồi tự ghi nguồn.</div></li>
+        <li className="done"><i /><b>Tìm nguồn</b> trong câu trả lời: {checked.length ? `thấy ${checked.length} nguồn.` : "không thấy nguồn nào."}</li>
+        {checked.map((c) => (
+          <li key={c.cite} className={`sub ${c.ok && c.supported ? "done" : c.ok ? "warn" : "no"}`}><i /><code>{c.cite}</code> {c.ok ? "có trong kho" : "KHÔNG có trong kho"}{c.ok && (c.supported ? ", số liệu khớp" : ", số liệu không khớp")}</li>
+        ))}
+        {t && <li className="done"><i /><b>Kiểm tra</b> mất {t.checkMs < 1000 ? `${t.checkMs} mili giây` : sec(t.checkMs)}.</li>}
+        <li className={verdict.cls}><i /><b>Kết luận:</b> {verdict.text}</li>
+      </ol>
+    </details>
   );
 }
 

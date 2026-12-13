@@ -43,7 +43,7 @@ flowchart LR
   <tr><td>File LoRA</td><td>File 173 MB trong <code>artifacts/</code></td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, lưu riêng thành một file (FR-06)</td></tr>
   <tr><td>Ghép và nén (merge + compression)</td><td>Công cụ của llama.cpp (D-05), cuối <code>train/train.py</code>; <code>tools/compare.py</code> tạo mô hình Ollama cho từng mức và lập bảng so sánh</td><td>Ghép LoRA vào mô hình rồi xuất file GGUF ở 4 mức: FP16, Q8_0, Q4_K_M, Q2_K (FR-08, FR-13)</td></tr>
   <tr><td>Ollama</td><td>Ollama (D-07)</td><td>Phần mềm chạy mô hình trên máy; mở địa chỉ kiểu OpenAI cho ứng dụng gọi (FR-09)</td></tr>
-  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt (W-01, W-02); <code>POST /api/chat</code> (và <code>POST /api/chat/stream</code>, server-sent events chỉ để báo tiến độ khi viết, chữ và nguồn gửi một lần sau khi kiểm, D-14; đường cũ giữ nguyên) đặt khối chỉ dẫn cố định trước câu hỏi rồi gửi thẳng cho Ollama, sau đó tách trích dẫn, đối chiếu với kho đoạn, kiểm số liệu, và thay câu trả lời bằng "chưa tìm thấy căn cứ" nếu có nguồn không tồn tại (FR-10, FR-11, BRL-09). Mô hình đang phục vụ: <code>llm-rnd-vn-q4km</code> (Lục Bảo), <code>llm-rnd-tomosia-q4km</code> (TOMOSIA); mỗi doanh nghiệp có <code>brand.json</code> riêng (tên, màu, logo, khẩu hiệu, câu mẫu) và hai bản chạy song song ở cổng 3100 và 3101</td></tr>
+  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt (W-01, W-02); <code>POST /api/chat</code> (và <code>POST /api/chat/stream</code>, server-sent events chỉ để báo tiến độ khi viết, chữ và nguồn gửi một lần sau khi kiểm, D-14; đường cũ giữ nguyên; ba loại tin: <code>progress</code> (số từ đã viết), <code>stage</code> (đổi dòng trạng thái sang "Đang kiểm tra nguồn…"), <code>result</code>) đặt khối chỉ dẫn cố định trước câu hỏi rồi gửi thẳng cho Ollama, sau đó tách trích dẫn, đối chiếu với kho đoạn, kiểm số liệu, và thay câu trả lời bằng "chưa tìm thấy căn cứ" nếu có nguồn không tồn tại (FR-10, FR-11, BRL-09). Mô hình đang phục vụ: <code>llm-rnd-vn-q4km</code> (Lục Bảo), <code>llm-rnd-tomosia-q4km</code> (TOMOSIA); mỗi doanh nghiệp có <code>brand.json</code> riêng (tên, màu, logo, khẩu hiệu, câu mẫu) và hai bản chạy song song ở cổng 3100 và 3101</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
@@ -111,7 +111,7 @@ flowchart LR
 
 <h2>9. Luồng chạy (Runtime view)</h2>
 <h3>Một câu hỏi từ nhân viên (UC-01, UC-03)</h3>
-<p>Kho đoạn chỉ dùng sau khi mô hình đã trả lời, không bao giờ đưa cho mô hình (BR-04, không RAG). Với <code>/api/chat/stream</code>, chỉ có tin tiến độ được gửi trong lúc mô hình viết; chữ và nguồn được gửi một lần sau khi nguồn đã được kiểm, nguồn bịa thì chỉ hiện câu "chưa tìm thấy căn cứ", và nút Dừng hủy luôn yêu cầu tới Ollama.</p>
+<p>Kho đoạn chỉ dùng sau khi mô hình đã trả lời, không bao giờ đưa cho mô hình (BR-04, không RAG). Với <code>/api/chat/stream</code>, chỉ có tin tiến độ được gửi trong lúc mô hình viết; chữ và nguồn được gửi một lần sau khi nguồn đã được kiểm, nguồn bịa thì chỉ hiện câu "chưa tìm thấy căn cứ", và nút Dừng hủy luôn yêu cầu tới Ollama. Kết quả có thêm hai trường: <code>trace</code> (số đo từ Ollama và ứng dụng: số mảnh chữ gửi đi, số từ, số mảnh, giây, mảnh mỗi giây, mili giây kiểm nguồn) và <code>checked</code> (mọi nguồn kèm kết quả kiểm, cả khi câu trả lời đã bị thay); màn chat dùng chúng cho bảng "Xem cách tạo ra câu trả lời", bảng không bao giờ hiện chữ của câu bị chặn, chỉ ghi nhãn nguồn không đạt. Mô hình không có bước suy luận riêng nên không có "suy nghĩ" giả.</p>
 <pre class="mermaid" data-alt="Ứng dụng đặt khối chỉ dẫn trước câu hỏi, gọi Ollama, kiểm tra trích dẫn rồi trả lời hoặc thay bằng chưa tìm thấy căn cứ">
 sequenceDiagram
   actor NV as Nhân viên
@@ -295,6 +295,7 @@ erDiagram
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.2</td><td>2026-12-13</td><td>Sửa lỗi hiện chữ chưa kiểm nguồn (chữ bịa hiện rồi mới bị thay)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.3</td><td>2026-12-13</td><td>Thêm bảng mở rộng 'Xem cách tạo ra câu trả lời'</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

@@ -53,6 +53,24 @@ async () => {
     const typed = seen.filter((t) => /Mật khẩu/.test(t));
     checks.typedProgressivelyAfterCheck = typed.length >= 2; // the typing effect shows several growing states
   }
+  // 3. the expandable process panel: collapsed by default, opens, shows measured steps, never shows the text of a blocked answer
+  const panel = document.querySelector("details.trace:not(.live)");
+  checks.processPanelExists = !!panel && !panel.open;
+  if (panel) {
+    panel.open = true;
+    await new Promise((res) => setTimeout(res, 100));
+    const ptxt = panel.innerText.replace(/\s+/g, " ");
+    checks.panelHasMeasuredSteps = /Gửi cho mô hình/.test(ptxt) && /Mô hình viết \d+ từ/.test(ptxt) && /Kết luận/.test(ptxt) && /tốc độ [\d.]+ mảnh/.test(ptxt);
+    if (scenario === "guard") checks.panelNeverShowsBlockedText = !/không hỗ trợ tiền thuê|hỗ trợ tiền thuê nhà/i.test(ptxt) && /Đã chặn/.test(ptxt) && /KHÔNG có trong kho/.test(ptxt);
+    else {
+      // the panel must tell the truth about the check: a real source is listed as present, and the conclusion matches the result of the number check
+      // (an answer that also mentions the OLD value, which sits in another section, is shown but flagged "số liệu không khớp")
+      checks.panelListsRealSource = /có trong kho/.test(ptxt) && !/KHÔNG có trong kho/.test(ptxt);
+      const mismatch = /số liệu không khớp/.test(ptxt.split("Kết luận")[0]);
+      checks.panelConclusionMatchesCheck = mismatch ? /Kết luận: Hiện câu trả lời, nhưng/.test(ptxt) : /Kết luận: Hiện câu trả lời kèm \d+ nguồn/.test(ptxt);
+    }
+    details.panel = ptxt.slice(0, 420);
+  }
   details.screenStates = seen.length;
   details.final = (seen[seen.length - 1] || "").slice(0, 140);
   return { scenario, ok: Object.values(checks).every(Boolean), checks, details };

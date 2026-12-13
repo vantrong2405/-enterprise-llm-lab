@@ -69,7 +69,7 @@ flowchart LR
   <span class="kw">Given</span> mô hình trích một nguồn không tồn tại
   <span class="kw">When</span>  câu trả lời hiện ra
   <span class="kw">Then</span>  số nguồn đó được đánh dấu "Không có trong kho"</pre>
-<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Báo tiến độ khi viết (D-14): câu trả lời chỉ hiện sau khi nguồn được kiểm, khoảng 1 đến 3 giây; câu bịa không bao giờ lên màn hình (e2e: kịch bản guard 9/9, kịch bản good 8/8 đạt); nút Dừng hủy yêu cầu (đã đo). Với TOMOSIA: 321/366 đúng (87,7%); một câu về năm thành lập và trụ sở bị lẫn năm. Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Báo tiến độ khi viết (D-14): câu trả lời chỉ hiện sau khi nguồn được kiểm, khoảng 1 đến 3 giây; câu bịa không bao giờ lên màn hình (e2e: kịch bản guard 14/14, kịch bản good 8/8 đạt, gồm bảng "Xem cách tạo ra câu trả lời": thu gọn sẵn, bấm mở được, có số đo, không bao giờ hiện chữ bị chặn, khối chỉ dẫn lồng bên trong mở được; app 14 test, pipeline 37). Bảng này không hiện "suy nghĩ" giả vì mô hình không có bước suy luận riêng (2026-12-13); nút Dừng hủy yêu cầu (đã đo). Với TOMOSIA: 321/366 đúng (87,7%); một câu về năm thành lập và trụ sở bị lẫn năm. Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
 <h3>US-02 · Trò chuyện bình thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Chào hỏi                                       <span class="kw">#</span> UC-02 luồng chính
   <span class="kw">Given</span> mô hình đang chạy
@@ -179,6 +179,7 @@ flowchart LR
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.2</td><td>2026-12-13</td><td>Sửa lỗi hiện chữ chưa kiểm nguồn (chữ bịa hiện rồi mới bị thay)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.3</td><td>2026-12-13</td><td>Thêm bảng mở rộng 'Xem cách tạo ra câu trả lời'</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

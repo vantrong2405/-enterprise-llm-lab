@@ -27,8 +27,12 @@ export const GUARD = "Tôi chưa tìm thấy căn cứ trong tài liệu của c
 
 /** Streaming variant of askOllama: Ollama sends the answer in small pieces (one JSON object per line); every piece goes to onToken
  * as soon as it arrives, so the user sees the text appear instead of waiting for the whole answer. Returns the full text. */
-export async function streamOllama(question: string, o: OllamaOpts, system: string, onToken: (t: string) => void, signal?: AbortSignal): Promise<string> {
+export type OllamaStats = { promptTokens?: number; answerTokens?: number; evalNs?: number; firstPieceMs?: number };
+
+export async function streamOllama(question: string, o: OllamaOpts, system: string, onToken: (t: string) => void, signal?: AbortSignal, onStats?: (s: OllamaStats) => void): Promise<string> {
   const f = o.fetchImpl ?? fetch;
+  const t0 = Date.now();
+  const stats: OllamaStats = {};
   const r = await f(`${o.url}/api/generate`, {
     method: "POST",
     body: JSON.stringify({ model: o.model, prompt: promptFor(question, system), raw: true, stream: true, options: { temperature: 0, num_predict: 140, stop: ["\n"] } }),
@@ -45,10 +49,12 @@ export async function streamOllama(question: string, o: OllamaOpts, system: stri
     for (let i = buf.indexOf("\n"); i >= 0; i = buf.indexOf("\n")) {
       const line = buf.slice(0, i).trim();
       buf = buf.slice(i + 1);
-      const piece = line ? (JSON.parse(line) as { response?: string }).response : "";
-      if (piece) { text += piece; onToken(piece); }
+      const j = line ? (JSON.parse(line) as { response?: string; prompt_eval_count?: number; eval_count?: number; eval_duration?: number }) : {};
+      if (j.response) { stats.firstPieceMs ??= Date.now() - t0; text += j.response; onToken(j.response); }
+      if (j.eval_count !== undefined) { stats.promptTokens = j.prompt_eval_count; stats.answerTokens = j.eval_count; stats.evalNs = j.eval_duration; }
     }
   }
+  onStats?.(stats);
   return text.trim();
 }
 
@@ -78,8 +84,9 @@ export function buildResult(question: string, raw: string, store: Store, model: 
     };
   });
   // BRL-09: the app, not the model, refuses. A citation that is not in the passage store means the answer has no real source.
-  if (cites.some((c) => !c.ok)) return { question, raw, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model };
-  return { question, raw, parts, cites, refused: refused(raw), ms, model };
+  const checked = cites.map((c) => ({ cite: c.cite, ok: c.ok, supported: c.supported }));
+  if (cites.some((c) => !c.ok)) return { question, raw, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model, checked };
+  return { question, raw, parts, cites, refused: refused(raw), ms, model, checked };
 }
 
 export async function chat(question: string, store: Store, o: OllamaOpts): Promise<ChatResult> {
@@ -89,10 +96,23 @@ export async function chat(question: string, store: Store, o: OllamaOpts): Promi
 }
 
 /** Same result as chat(), but the answer text is streamed to onToken while it is being written; sources are checked once the text is complete. */
-export async function chatStream(question: string, store: Store, o: OllamaOpts, onToken: (t: string) => void, signal?: AbortSignal): Promise<ChatResult> {
+export async function chatStream(question: string, store: Store, o: OllamaOpts, onToken: (t: string) => void, signal?: AbortSignal, onStage?: (stage: "checking") => void): Promise<ChatResult> {
   const t = Date.now();
-  const raw = await streamOllama(question, o, store.system, onToken, signal);
-  return buildResult(question, raw, store, o.model, Date.now() - t);
+  let stats: OllamaStats = {};
+  const raw = await streamOllama(question, o, store.system, onToken, signal, (s) => { stats = s; });
+  const modelMs = Date.now() - t;
+  onStage?.("checking");
+  const t1 = Date.now();
+  const result = buildResult(question, raw, store, o.model, 0);
+  const checkMs = Date.now() - t1;
+  result.ms = Date.now() - t;
+  result.trace = {
+    promptTokens: stats.promptTokens ?? null, answerTokens: stats.answerTokens ?? null, words: raw.trim() ? raw.trim().split(/\s+/).length : 0,
+    modelMs, firstPieceMs: stats.firstPieceMs ?? null,
+    tokensPerSecond: stats.answerTokens && stats.evalNs ? Math.round((stats.answerTokens / (stats.evalNs / 1e9)) * 10) / 10 : null,
+    checkMs, systemChars: store.system.length,
+  };
+  return result;
 }
 
 /** Ten fixed cases from the exam split, spread over question kinds so the quick set stays representative. */
