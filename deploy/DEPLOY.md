@@ -25,6 +25,9 @@ Máy đã thử: AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RA
      4. Đổi tài khoản: sửa `BASIC_AUTH=user:mật-khẩu` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`.
    - Đã kiểm tra ngày 2026-12-13: https://llm-tms.vantrongdng.id.vn, không đăng nhập thì 401, http chuyển 308 sang https, cổng 11434 đóng với bên ngoài, một câu hỏi thật trả lời trong vài giây.
 
+## Cập nhật app sau khi sửa code
+`sh deploy/push-app.sh <customer> <khóa.pem> <user@host>`: build từ thư mục hiện tại, thay bản đang chạy, giữ bản cũ ở `/opt/llm-rnd/app.old` (lùi lại một bước nếu cần). Đăng nhập và mô hình nằm trong `/etc/llm-app.env`, script không đụng tới.
+
 ## Bảo mật
 - App có đăng nhập (`BASIC_AUTH`) vì nó không tự có; **nên dùng qua HTTPS**.
 - Ollama (cổng 11434) chỉ nghe ở localhost, đừng mở ra ngoài.
