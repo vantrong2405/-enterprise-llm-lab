@@ -18,6 +18,12 @@ Máy đã thử: AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RA
    - **Chỉ mình bạn:** `ssh -i <khóa.pem> -L 8080:127.0.0.1:3101 ec2-user@<IP>` rồi mở http://localhost:8080.
    - **Đường hầm Cloudflare (HTTPS, không cần mở cổng):** chạy `cloudflared tunnel --url http://127.0.0.1:3101` trên máy chủ, ra địa chỉ `https://….trycloudflare.com` (đổi mỗi lần chạy, không bảo đảm thời gian hoạt động).
    - **Mở cổng trên AWS:** thêm quy tắc Security Group cho cổng bạn dùng, kèm reverse proxy; nếu chỉ HTTP thì mật khẩu đi dạng chữ thường.
+   - **Tên miền riêng + HTTPS (đã dùng cho bản demo TOMOSIA):**
+     1. Route 53 (hoặc nơi quản lý DNS): thêm bản ghi `A`, tên `llm-tms`, giá trị là IP máy chủ, TTL 300.
+     2. Security Group: mở thêm TCP 80 và 443 (nguồn `0.0.0.0/0`); giữ 22. Không mở 11434.
+     3. Trên máy chủ: `sudo bash deploy/setup-https.sh llm-tms.<tên-miền>`. Script cài Caddy, tự lấy chứng chỉ Let's Encrypt và gia hạn, chuyển http sang https, chuyển tiếp vào `127.0.0.1:3101`.
+     4. Đổi tài khoản: sửa `BASIC_AUTH=user:mật-khẩu` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`.
+   - Đã kiểm tra ngày 2026-12-13: https://llm-tms.vantrongdng.id.vn, không đăng nhập thì 401, http chuyển 308 sang https, cổng 11434 đóng với bên ngoài, một câu hỏi thật trả lời trong vài giây.
 
 ## Bảo mật
 - App có đăng nhập (`BASIC_AUTH`) vì nó không tự có; **nên dùng qua HTTPS**.
