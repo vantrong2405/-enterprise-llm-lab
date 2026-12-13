@@ -11,7 +11,7 @@ import type { CiteInfo, ViewerDoc } from "@/lib/types";
 export function DocViewer({ docId, cite, hl, onBack }: { docId: string; cite: CiteInfo | null; hl: string[]; onBack: () => void }) {
   const q = useQuery({ queryKey: ["source", docId], queryFn: async (): Promise<ViewerDoc> => {
     const r = await fetch(`/api/source/${encodeURIComponent(docId)}`);
-    if (!r.ok) throw new Error("Không có tài liệu này trong kho");
+    if (!r.ok) throw new Error("Không tìm thấy tài liệu này");
     return r.json();
   } });
   const d = q.data;
@@ -43,27 +43,26 @@ export function DocViewer({ docId, cite, hl, onBack }: { docId: string; cite: Ci
   return (
     <>
       <div className="vhead">
-        <button className="btn" type="button" onClick={onBack}>← Các nguồn</button>
+        <button className="btn" type="button" onClick={onBack}>← Quay lại</button>
         <span className="t">{d?.title ?? docId}</span>
-        {view && <span className={`st ${bad ? "no" : "ok"}`}>{bad ? "Không có trong kho" : cite ? "Đúng chỗ" : "Kho nguồn"}</span>}
+        {view && <span className={`st ${bad ? "no" : "ok"}`}>{bad ? "Không tìm thấy" : cite ? "Đoạn được trích" : "Tài liệu công ty"}</span>}
       </div>
       <div className="vmeta">
-        {d ? <span>Loại <b>{d.type}</b> · tệp <span className="mono">{d.file}</span></span> : <span>{q.isError ? "Không có tệp này trong kho" : "Đang tải…"}</span>}
-        {cite && <span className="mono">{cite.cite}</span>}
-        {d?.origin ? <a href={d.origin} target="_blank" rel="noopener noreferrer">Nguồn tải về (GitLab)</a> : d && <span>Tài liệu tự tạo, không có trang web gốc</span>}
+        {d ? <span>{d.file}</span> : <span>{q.isError ? "Không tìm thấy tài liệu" : "Đang tải…"}</span>}
+        {d?.origin && <a href={d.origin} target="_blank" rel="noopener noreferrer">Trang gốc</a>}
       </div>
       <div className="vbody" ref={bodyRef}>
         {q.isError && <div className="empty" style={{ color: "var(--bad)" }}>{(q.error as Error).message}</div>}
         {bad && cite && (
           <div className="empty" style={{ color: "var(--bad)", borderColor: "var(--bad)" }}>
-            Trích dẫn <span className="mono">{cite.cite}</span> không trỏ tới chỗ nào trong kho tài liệu. Mô hình đã bịa nguồn này; đừng tin câu trả lời đó.
+            Không tìm thấy đoạn tài liệu mà câu trả lời nói tới. Đừng tin câu trả lời đó.
           </div>
         )}
         {!bad && d && view?.kind === "md" && <div className="doc" dangerouslySetInnerHTML={{ __html: view.html }} />}
         {!bad && d && view?.kind === "pdf" && (
           <>
             <iframe className="pdfpage" src={`/api/file/${encodeURIComponent(docId)}#page=${view.n}&view=FitH`} title={`PDF trang ${view.n}`} />
-            <div className="mono" style={{ margin: "8px 0 4px", color: "var(--mute)" }}>Văn bản đọc được của trang {view.n}{hl.length ? " (đã tô phần liên quan)" : ""}:</div>
+            <div className="mono" style={{ margin: "8px 0 4px", color: "var(--mute)" }}>Nội dung trang {view.n}{hl.length ? " (phần liên quan được tô màu)" : ""}:</div>
             <div className="pagetext" id="here">{view.text.replace(/\n(?!\n)/g, " ").replace(/\. (?=[A-Z])/g, ".\n\n")}</div>
           </>
         )}

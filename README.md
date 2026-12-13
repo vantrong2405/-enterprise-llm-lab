@@ -1,22 +1,77 @@
-# LLM Enterprise R&D
+# LLM doanh nghiệp: một mô hình nhỏ học tài liệu công ty
 
-R&D project: build one small LLM trained for an enterprise (base model Qwen3-0.6B-Base, LoRA), compress it, run it in
-Ollama and plug it into a chat app. No RAG: the knowledge sits in the model.
+Dự án R&D: **huấn luyện một mô hình ngôn ngữ nhỏ cho một doanh nghiệp**, nén gọn, chạy tại chỗ bằng Ollama và gắn vào ứng dụng chat. Mô hình tự trả lời từ cái nó đã học, **không dùng RAG** (không tìm kiếm tài liệu lúc hỏi). Không cần là mô hình giỏi nhất, cần nhỏ, rẻ, tự chạy được.
 
-Docs (Vietnamese): `.docs/index.html`. Start at 01 (goal), 05 (business requirements), 09 (solution and phases), 12 (decisions, open questions, risks).
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
+![Base](https://img.shields.io/badge/base-Qwen3--0.6B-6f42c1)
+![LoRA](https://img.shields.io/badge/fine--tune-LoRA-0e8a16)
+![Ollama](https://img.shields.io/badge/serve-Ollama-333)
+![Model](https://img.shields.io/badge/Q4__K__M-397%20MB-blue)
 
-## Status (2026-12-13)
+![Hỏi và nhận câu trả lời kèm tài liệu](assets/demo-answer.gif)
 
-- Done end to end twice: a fictional Vietnamese company (`customers/vn-softco`, 32 documents) and TOMOSIA VIETNAM (`customers/tomosia-vn`, 44 simulated documents built on public facts, own LoRA): LoRA on Qwen3-0.6B-Base (`train/`), compression to FP16/Q8_0/Q4_K_M/Q2_K, Ollama, chat app with the fixed instruction block.
-- Measured: 13/240 (Lục Bảo) and 23/366 (TOMOSIA) company questions right before training, 207/240 and 321/366 after; Q4_K_M is 397 MB and keeps the score. Weak points (invents answers when the documents say nothing, mixes numbers inside one passage): see `REPORT.md`.
-- Not done: real enterprise data (SH-01, Q-05), CSConDa (access pending), MoE / BitNet-1.58 (study notes only), more than one run.
-- Large files (LoRA, GGUF) are in `artifacts/` (git-ignored). Rebuild data: `python -m pipeline vn-build --customer customers/vn-softco`.
+*Hỏi bằng tiếng Việt, trợ lý trả lời kèm đoạn tài liệu công ty để đối chiếu. Chi tiết kỹ thuật nằm trong mục bấm mở, người dùng không cần xem.*
 
-## Code
+## Cách hoạt động
 
-- `pipeline/`: data steps (read markdown/PDF/table/SQLite, clean, cut into passages with source tags, split exam questions, score); `vn_company.py` builds the training and exam sets. `stage0`, `stage2`, `stage3`, `qa_gen.py` belong to the discarded old sample data.
-- `train/`: the Kaggle training script (LoRA, exam after each segment, GGUF export). `tools/measure.py`, `tools/compare.py`: scoring and the compression comparison; `tools/kaggle_push.sh`: push one customer's data and start training (`customers/<name>/company.json` and `brand.json` are the only per-customer settings).
-- `app/`: Vietnamese chat console (Next.js) with progress shown while the model writes and the answer shown only after its source was checked (`/api/chat/stream`; e2e check in `app/e2e/`), a separate look per customer (`brand.json`; run one copy per customer: `DATA_DIR=../customers/<name> OLLAMA_MODEL=... NEXT_DIST_DIR=.next-<name> npx next dev -p <port>`) that calls Ollama and checks citations; see `app/README.md`. It sends the fixed instruction block before each question and replaces answers that cite a source that does not exist.
-- `tests/`: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/pytest -q`
+```mermaid
+flowchart LR
+  A[Tài liệu công ty<br/>md · pdf · bảng · SQLite] --> B[pipeline<br/>làm sạch, cắt đoạn, sinh câu hỏi-đáp]
+  B --> C[LoRA trên<br/>Qwen3-0.6B-Base]
+  C --> D[GGUF<br/>f16 · q8_0 · q4_k_m]
+  D --> E[Ollama<br/>chạy tại chỗ]
+  E --> F[Ứng dụng chat<br/>kiểm tra nguồn trước khi hiện]
+```
 
-Raw data and `build/` folders are git-ignored.
+- **Dạy bằng LoRA**: chỉ huấn luyện một lớp nhỏ gắn thêm, tài liệu công ty vào mô hình qua các cặp hỏi-đáp.
+- **Nén**: Q4_K_M còn 397 MB mà điểm gần như không đổi.
+- **Không tin mù quáng**: ứng dụng kiểm tra nguồn mà mô hình nêu. Nguồn không có thật thì chữ mô hình viết **không bao giờ hiện**, chỉ hiện "chưa tìm thấy căn cứ".
+
+![Câu ngoài tài liệu bị chặn](assets/demo-blocked.gif)
+
+*Câu hỏi ngoài tài liệu: mô hình bịa một nguồn, ứng dụng phát hiện và không hiện chữ bịa.*
+
+## Kết quả đã đo
+
+| Doanh nghiệp | Trước khi huấn luyện | Sau khi huấn luyện |
+|---|---|---|
+| Lục Bảo Phần mềm (32 tài liệu tự dựng) | 13 / 240 câu đúng | **207 / 240** |
+| TOMOSIA VIETNAM (44 tài liệu mô phỏng từ thông tin công khai) | 23 / 366 | **321 / 366** |
+
+Đo trên bộ đề thi tách riêng, không trùng dữ liệu học. Chạy thử trên VPS 2 vCPU: 2–4,8 giây mỗi câu, dùng khoảng 800 MB RAM.
+
+**Điểm yếu (đã đo, chưa khắc phục):** bịa câu trả lời khi tài liệu không nói gì (từ chối đúng chỉ 4/32 và 10/44 câu), lẫn số liệu trong cùng một đoạn, quên bớt khả năng chat thường (53→51; 52→45). Q2_K hỏng. Chưa thử MoE, BitNet; chưa có dữ liệu doanh nghiệp thật. Xem [`REPORT.md`](REPORT.md).
+
+## Chạy thử
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/pytest -q                                          # 21 kiểm thử
+
+.venv/bin/python -m pipeline vn-build --customer customers/vn-softco   # dữ liệu học + đề thi
+ollama create llm-rnd-vn-q4km -f <Modelfile>                 # mẫu ở deploy/Modelfile.template
+cd app && npm install && cp .env.example .env.local && npm run dev    # http://localhost:3100
+```
+
+LoRA và GGUF nặng nằm ở `artifacts/` (không đưa lên git). Huấn luyện chạy trên Kaggle GPU: `tools/kaggle_push.sh`.
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+|---|---|
+| `pipeline/` | Đọc tài liệu, làm sạch, cắt đoạn gắn nguồn, tạo bộ học và bộ thi, chấm điểm |
+| `train/` | Kịch bản LoRA (Unsloth) và xuất GGUF |
+| `app/` | Ứng dụng chat Next.js, giao diện riêng cho từng công ty ([hướng dẫn](app/README.md)) |
+| `customers/` | Dữ liệu và thương hiệu từng doanh nghiệp (`company.json`, `brand.json`) |
+| `deploy/` | Cài lên VPS, HTTPS, đăng nhập ([DEPLOY.md](deploy/DEPLOY.md)) |
+| `tools/` | Đo tốc độ và so sánh các mức nén |
+| `documents/` | Bộ tài liệu phân tích nghiệp vụ (mở `documents/index.html`) |
+
+## Triển khai
+
+Có sẵn bộ cài cho một VPS nhỏ (4 GB RAM): mô hình chạy cục bộ, ứng dụng phía sau đăng nhập và HTTPS. Các bước và số đo thực tế: [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
+
+## Tài liệu
+
+Mục tiêu, yêu cầu, giải pháp, quyết định và rủi ro nằm trong [`documents/`](documents/index.html) (tiếng Việt). Kết quả đo chi tiết: [`REPORT.md`](REPORT.md).
