@@ -4,7 +4,8 @@ import sqlite3
 
 import pytest
 
-from pipeline import cite, clean, loaders, stage0, stage1
+from pipeline import cite, clean, loaders, stage1
+from tests.fixtures import four_formats
 
 
 def test_cite_roundtrip_and_rejects_bad_parts():
@@ -71,14 +72,8 @@ def test_clean_drops_short_and_duplicates_and_assigns_unique_ids():
     assert [c["chunk_id"] for c in kept] == ["d1:a:01", "d1:a:02"]
 
 
-def test_fabricated_facts_cover_all_formats_and_are_deterministic(tmp_path):
-    a, b = stage0.make_facts(100, 7), stage0.make_facts(100, 7)
-    assert a == b and len({f["name"] for f in a}) == 100
-    assert {f["format"] for f in a} == {"md", "pdf", "tbl", "db"}  # FR-08, BRL-07
-
-
 def test_stage1_end_to_end_all_four_formats_and_sensitive_excluded(tmp_path):
-    docs = stage0.write_fabricated(tmp_path / "fab", 100, 7)
+    docs = four_formats(tmp_path / "fab")
     (tmp_path / "secret.md").write_text("# Salary bands\nConfidential salary band for the director role is high.\n")
     docs.append({"doc_id": "secret-doc", "path": "secret.md", "type": "md", "sensitive": True})
     json.dump({"docs": docs}, open(tmp_path / "manifest.json", "w"))
@@ -91,11 +86,8 @@ def test_stage1_end_to_end_all_four_formats_and_sensitive_excluded(tmp_path):
     up = [json.loads(l) for l in open(tmp_path / "build" / "chunks_upload.jsonl")]
     assert rep["sensitive_excluded"] == 1 and not any(c["sensitive"] for c in up)  # NFR-05
     assert len(up) == len(every) - 1
-    facts = json.load(open(tmp_path / "fab" / "fabricated_facts.json"))
-    texts = " ".join(c["text"] for c in every).lower()
-    assert sum(f["name"].lower() in texts and str(f["value"]) in texts for f in facts) == 100  # each fact's name reached a chunk, all 4 formats
     per_fact = [c for c in every if c["is_fabricated"]]
-    assert {c["source_type"] for c in per_fact} == {"md", "pdf", "tbl", "db"}
+    assert {c["source_type"] for c in per_fact} == {"md", "pdf", "tbl", "db"}  # all four types reach the chunk store with their own citation grammar
 
 
 def test_front_matter_keeps_title_only_and_long_blocks_are_split(tmp_path):
@@ -109,7 +101,7 @@ def test_front_matter_keeps_title_only_and_long_blocks_are_split(tmp_path):
 
 def test_export_viewer_covers_every_doc_type(tmp_path):
     from pipeline import export_viewer
-    docs = stage0.write_fabricated(tmp_path / "fab", 100, 7)
+    docs = four_formats(tmp_path / "fab")
     json.dump({"docs": docs}, open(tmp_path / "manifest.json", "w"))
     (tmp_path / "build").mkdir()
     types = export_viewer.export(str(tmp_path))

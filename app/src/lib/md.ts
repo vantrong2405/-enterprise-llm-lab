@@ -1,4 +1,4 @@
-/** Just enough Markdown for the Handbook pages. Sections split on every heading, exactly like pipeline/loaders.py,
+/** Just enough Markdown for the company documents. Sections split on every heading, exactly like pipeline/loaders.py,
  *  so a citation's slug points at the same block the chunk was cut from. Output is escaped HTML. */
 import { slugify } from "./cite";
 

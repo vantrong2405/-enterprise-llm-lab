@@ -1,20 +1,25 @@
-import json
-
 import pytest
 
-from pipeline import cite, evaluate, stage0, stage1, stage2
+from pipeline import cite, evaluate, vn_company
+
+CHUNKS = [
+    {"cite": "[md:leave#annual]", "source_type": "md", "text": "Employees get 12 days of annual leave."},
+    {"cite": "[md:leave#sick]", "source_type": "md", "text": "Sick leave is paid for 30 days."},
+    {"cite": "[tbl:perks#k=FX-001]", "source_type": "tbl", "text": "code=FX-001; program=Lunch; amount=250; unit=USD"},
+    {"cite": "[tbl:perks#k=FX-002]", "source_type": "tbl", "text": "code=FX-002; program=Travel; amount=40; unit=USD"},
+]
+ROWS = [("How many days of annual leave?", "12 days of annual leave.", "[md:leave#annual]"),
+        ("How long is sick leave paid?", "Sick leave is paid for 30 days.", "[md:leave#sick]"),
+        ("What is the lunch perk?", "The lunch perk is 250 USD.", "[tbl:perks#k=FX-001]"),
+        ("What is the travel perk?", "The travel perk is 40 USD.", "[tbl:perks#k=FX-002]")]
 
 
 @pytest.fixture(scope="module")
-def world(tmp_path_factory):
-    d = tmp_path_factory.mktemp("e")
-    docs = stage0.write_fabricated(d / "fab", 100, 7)
-    json.dump({"docs": docs}, open(d / "manifest.json", "w"))
-    stage1.run(d / "manifest.json", d / "build")
-    chunks = [json.loads(l) for l in open(d / "build" / "chunks.jsonl")]
-    facts = json.load(open(d / "fab" / "fabricated_facts.json"))
-    qa = [q for q in stage2.build(chunks, facts) if q["split"] == "eval"]
-    return chunks, qa, d
+def world():
+    qa = [{"qa_id": f"q{i}", "qtype": "paraphrase", "question": q, "answer": f"{a} {c}", "cites": [c]} for i, (q, a, c) in enumerate(ROWS)]
+    qa += [{"qa_id": f"o{i}", "qtype": "oos", "question": q, "answer": "I don't have information about that.", "cites": []}
+           for i, q in enumerate(["What is the stock price today?", "Who won the match?", "What is the weather?"])]
+    return CHUNKS, qa, None
 
 
 def test_wilson_interval_basics():
@@ -46,7 +51,7 @@ def test_always_refusing_model_hits_false_refusal(world):
 
 def test_correct_value_but_made_up_citation_is_not_verifiable(world):
     chunks, qa, _ = world
-    q = next(x for x in qa if x["qtype"] == "paraphrase")
+    q = next(x for x in qa if x["qtype"] == "paraphrase" and x["cites"][0].startswith("[md:"))
     right = q["answer"]
     fake = cite.CITE.sub("[pdf:fab-policy#p99]", right)  # right number, source that does not exist
     rows = evaluate.run([q], chunks, lambda _: fake)
@@ -66,11 +71,11 @@ def test_report_written(world, tmp_path):
 def test_language_compliance_counts_only_vietnamese_questions(world):
     chunks, qa, _ = world
     import copy
-    vi = [dict(q, question="Kỹ sư hỗ trợ nhận được bao nhiêu từ Oxbow travel allowance?", qtype="paraphrase-vi") for q in qa if q["qtype"] == "paraphrase"][:10]
-    good = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "Kỹ sư hỗ trợ nhận 250 USD mỗi chuyến. [md:fab-handbook#x-y]"))
-    bad = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "A support engineer receives 250 USD per trip."))
+    vi = [dict(q, question="Nhân viên được nghỉ phép bao nhiêu ngày mỗi năm?", qtype="paraphrase-vi") for q in qa if q["cites"] == ["[md:leave#annual]"]]
+    good = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "Nhân viên được nghỉ 12 ngày mỗi năm. [md:leave#annual]"))
+    bad = evaluate.metrics(evaluate.run(vi, chunks, lambda q: "Employees get 12 days of leave per year."))
     assert good["vi_language"]["value"] == 1 and bad["vi_language"]["value"] == 0 and not bad["vi_language"]["pass"]
-    en = evaluate.metrics(evaluate.run(qa[:10], chunks, lambda q: "unknown"))
+    en = evaluate.metrics(evaluate.run(qa[:4], chunks, lambda q: "unknown"))
     assert "vi_language" not in en  # no Vietnamese questions, no language metric
     assert evaluate.is_vietnamese("Tôi không có thông tin. [md:abc#d]") and not evaluate.is_vietnamese("I don't have information. [md:abc#d]")
 
@@ -82,7 +87,7 @@ def test_monitoring_metrics_do_not_gate_and_chat_sanity(world):
     assert m["accuracy"]["gate"] and "chat_sanity" not in m  # no chat questions, no chat metric
     chat = [{"qa_id": f"c{i}", "qtype": "chat", "question": q, "answer": ""} for i, q in enumerate(["Xin chào!", "LoRA là gì?"])]
     good = evaluate.metrics(evaluate.run(qa + chat, chunks, lambda q: "Chào bạn, tôi có thể giúp gì?" if q in ("Xin chào!", "LoRA là gì?") else "x"))
-    bad = evaluate.metrics(evaluate.run(qa + chat, chunks, lambda q: "250 USD per trip. [md:fab-handbook#x-y]"))
+    bad = evaluate.metrics(evaluate.run(qa + chat, chunks, lambda q: "250 USD per trip. [md:leave#annual]"))
     assert good["chat_sanity"]["value"] == 1 and bad["chat_sanity"]["value"] == 0 and not bad["chat_sanity"]["pass"]
     assert good["accuracy"]["n"] == bad["accuracy"]["n"] == m["accuracy"]["n"]  # chat rows stay out of the other metrics
     assert evaluate.chat_ok("Tôi có 2 câu hỏi", "Bạn cứ hỏi 2 câu.") and not evaluate.chat_ok("Chào", "")
@@ -99,9 +104,8 @@ def test_correct_without_numbers_uses_content_words_and_ignores_question_words()
 
 
 def test_false_refusal_is_monitoring_only_and_exam_has_fifty_chat_questions():
-    from pipeline import stage3
     assert "false_refusal" in evaluate.MONITOR_ONLY
-    assert sum(q["split"] == "eval" for q in stage3.chat_pairs()) >= 50
+    assert sum(q["split"] == "eval" for q in vn_company.chat_rows(0)) >= 50
 
 
 def test_link_addresses_in_gold_are_not_counted_as_content_words():
