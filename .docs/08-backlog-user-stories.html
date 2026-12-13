@@ -46,7 +46,7 @@ flowchart LR
 <p>Ưu tiên của mỗi story lấy theo ưu tiên của yêu cầu cha đã xếp ở <a href="05-brd.html">05</a> và <a href="06-srs.html">06</a>. Story Must thuộc đợt 1; story Should và Could để đợt sau, dù US-06, US-07, US-08 (và phần chính của US-02) đã được làm luôn trong lần chạy đầu vì ít tốn công. SH-01 chưa duyệt cách xếp này.</p>
 <table>
   <tr><th>Mã (ID)</th><th>Câu chuyện (User story)</th><th>Yêu cầu cha</th><th>Ưu tiên (Priority)</th><th>Đợt (Release)</th><th>Kết quả (Result)</th></tr>
-  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> 207/240 câu về công ty đúng sau 24 vòng (đã đo); TOMOSIA 321/366; chữ hiện dần, chữ đầu sau 0,24 đến 0,47 giây (đã đo)</td></tr>
+  <tr><td><span class="id">US-01</span></td><td>Là <b>nhân viên</b>, tôi muốn hỏi bằng tiếng Việt và nhận câu trả lời kèm nguồn để tự kiểm lại.</td><td>BR-07; FR-10, FR-11</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> 207/240 câu về công ty đúng sau 24 vòng (đã đo); TOMOSIA 321/366; báo tiến độ khi viết, chữ hiện sau khi kiểm nguồn, khoảng 1 đến 3 giây (đã đo)</td></tr>
   <tr><td><span class="id">US-02</span></td><td>Là <b>nhân viên</b>, tôi muốn trò chuyện bình thường (chào, cảm ơn, hỏi "bạn là ai") để dùng tự nhiên.</td><td>BR-01; FR-12</td><td><span class="b b-amber">Should</span></td><td>Đợt sau</td><td><span class="b b-amber">Làm một phần</span> 51/56 câu trò chuyện ổn (đã đo)</td></tr>
   <tr><td><span class="id">US-03</span></td><td>Là <b>nhân viên</b>, tôi muốn nhận "không có thông tin" thay vì câu trả lời bịa.</td><td>BR-07; BRL-09; FR-10</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-amber">Làm một phần</span> mô hình từ chối đúng 4/32 (đã đo); ứng dụng chặn nguồn không tồn tại</td></tr>
   <tr><td><span class="id">US-04</span></td><td>Là <b>lãnh đạo</b>, tôi muốn cắm mô hình vào một ứng dụng qua địa chỉ kiểu OpenAI để ứng dụng hỏi được kiến thức doanh nghiệp.</td><td>BR-01; FR-09</td><td><span class="b b-red">Must</span></td><td>Đợt 1</td><td><span class="b b-green">Đã làm</span> chạy trong Ollama, ứng dụng gọi được</td></tr>
@@ -69,7 +69,7 @@ flowchart LR
   <span class="kw">Given</span> mô hình trích một nguồn không tồn tại
   <span class="kw">When</span>  câu trả lời hiện ra
   <span class="kw">Then</span>  số nguồn đó được đánh dấu "Không có trong kho"</pre>
-<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Chữ hiện dần (D-14): chữ đầu tiên sau 0,24 đến 0,47 giây thay vì chờ 2 đến 3 giây cả câu, nút Dừng hủy yêu cầu (đã đo). Với TOMOSIA: 321/366 đúng (87,7%); một câu về năm thành lập và trụ sở bị lẫn năm. Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
+<p class="text-sm"><b>Quan sát (Observed):</b> Đã đo: 207/240 câu về công ty đúng sau 24 vòng (gốc 13), 268/268 câu trả lời bằng tiếng Việt. Khi mô hình trích nguồn không tồn tại, ứng dụng chặn và hiện "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này." (31/272 câu thi trích nguồn không có thật). Báo tiến độ khi viết (D-14): câu trả lời chỉ hiện sau khi nguồn được kiểm, khoảng 1 đến 3 giây; câu bịa không bao giờ lên màn hình (e2e: kịch bản guard 9/9, kịch bản good 8/8 đạt); nút Dừng hủy yêu cầu (đã đo). Với TOMOSIA: 321/366 đúng (87,7%); một câu về năm thành lập và trụ sở bị lẫn năm. Chưa đạt: lẫn số giữa các dòng cạnh nhau (hạn mức Đà Nẵng trả 1.300.000, đúng 1.000.000), ứng dụng không bắt được.</p>
 <h3>US-02 · Trò chuyện bình thường</h3>
 <pre class="code"><span class="kw">Scenario:</span> Chào hỏi                                       <span class="kw">#</span> UC-02 luồng chính
   <span class="kw">Given</span> mô hình đang chạy
@@ -178,6 +178,7 @@ flowchart LR
   <tr><td>0.4</td><td>2026-12-11</td><td>Viết lại US-01 → US-08 theo nền tảng mới; chưa xếp ưu tiên và đợt</td><td>Chưa có</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.2</td><td>2026-12-13</td><td>Sửa lỗi hiện chữ chưa kiểm nguồn (chữ bịa hiện rồi mới bị thay)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

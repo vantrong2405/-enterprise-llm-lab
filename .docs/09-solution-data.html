@@ -43,7 +43,7 @@ flowchart LR
   <tr><td>File LoRA</td><td>File 173 MB trong <code>artifacts/</code></td><td>LoRA là cách dạy nhẹ: chỉ học thêm một phần nhỏ, lưu riêng thành một file (FR-06)</td></tr>
   <tr><td>Ghép và nén (merge + compression)</td><td>Công cụ của llama.cpp (D-05), cuối <code>train/train.py</code>; <code>tools/compare.py</code> tạo mô hình Ollama cho từng mức và lập bảng so sánh</td><td>Ghép LoRA vào mô hình rồi xuất file GGUF ở 4 mức: FP16, Q8_0, Q4_K_M, Q2_K (FR-08, FR-13)</td></tr>
   <tr><td>Ollama</td><td>Ollama (D-07)</td><td>Phần mềm chạy mô hình trên máy; mở địa chỉ kiểu OpenAI cho ứng dụng gọi (FR-09)</td></tr>
-  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt (W-01, W-02); <code>POST /api/chat</code> (và <code>POST /api/chat/stream</code>, chữ hiện dần bằng server-sent events, D-14; đường cũ giữ nguyên) đặt khối chỉ dẫn cố định trước câu hỏi rồi gửi thẳng cho Ollama, sau đó tách trích dẫn, đối chiếu với kho đoạn, kiểm số liệu, và thay câu trả lời bằng "chưa tìm thấy căn cứ" nếu có nguồn không tồn tại (FR-10, FR-11, BRL-09). Mô hình đang phục vụ: <code>llm-rnd-vn-q4km</code> (Lục Bảo), <code>llm-rnd-tomosia-q4km</code> (TOMOSIA); mỗi doanh nghiệp có <code>brand.json</code> riêng (tên, màu, logo, khẩu hiệu, câu mẫu) và hai bản chạy song song ở cổng 3100 và 3101</td></tr>
+  <tr><td>Ứng dụng chat</td><td>Next.js trong thư mục <code>app/</code></td><td>Màn chat tiếng Việt (W-01, W-02); <code>POST /api/chat</code> (và <code>POST /api/chat/stream</code>, server-sent events chỉ để báo tiến độ khi viết, chữ và nguồn gửi một lần sau khi kiểm, D-14; đường cũ giữ nguyên) đặt khối chỉ dẫn cố định trước câu hỏi rồi gửi thẳng cho Ollama, sau đó tách trích dẫn, đối chiếu với kho đoạn, kiểm số liệu, và thay câu trả lời bằng "chưa tìm thấy căn cứ" nếu có nguồn không tồn tại (FR-10, FR-11, BRL-09). Mô hình đang phục vụ: <code>llm-rnd-vn-q4km</code> (Lục Bảo), <code>llm-rnd-tomosia-q4km</code> (TOMOSIA); mỗi doanh nghiệp có <code>brand.json</code> riêng (tên, màu, logo, khẩu hiệu, câu mẫu) và hai bản chạy song song ở cổng 3100 và 3101</td></tr>
 </table>
 
 <h2>4. Hướng giải pháp (Solution strategy)</h2>
@@ -111,7 +111,7 @@ flowchart LR
 
 <h2>9. Luồng chạy (Runtime view)</h2>
 <h3>Một câu hỏi từ nhân viên (UC-01, UC-03)</h3>
-<p>Kho đoạn chỉ dùng sau khi mô hình đã trả lời, không bao giờ đưa cho mô hình (BR-04, không RAG). Với <code>/api/chat/stream</code>, chữ được gửi dần cho người dùng; nguồn được kiểm sau khi chữ đã đủ, nguồn bịa vẫn bị chặn, và nút Dừng hủy luôn yêu cầu tới Ollama.</p>
+<p>Kho đoạn chỉ dùng sau khi mô hình đã trả lời, không bao giờ đưa cho mô hình (BR-04, không RAG). Với <code>/api/chat/stream</code>, chỉ có tin tiến độ được gửi trong lúc mô hình viết; chữ và nguồn được gửi một lần sau khi nguồn đã được kiểm, nguồn bịa thì chỉ hiện câu "chưa tìm thấy căn cứ", và nút Dừng hủy luôn yêu cầu tới Ollama.</p>
 <pre class="mermaid" data-alt="Ứng dụng đặt khối chỉ dẫn trước câu hỏi, gọi Ollama, kiểm tra trích dẫn rồi trả lời hoặc thay bằng chưa tìm thấy căn cứ">
 sequenceDiagram
   actor NV as Nhân viên
@@ -239,7 +239,7 @@ erDiagram
   <tr><td>Q4_K_M, mức đang phục vụ (<code>llm-rnd-tomosia-q4km</code>)</td><td>397 MB</td><td>29,9</td><td>81</td></tr>
   <tr><td>Q2_K</td><td>296 MB</td><td>32,1</td><td>4 (hỏng lại)</td></tr>
 </table>
-<p><b>Chữ hiện dần (đã đo):</b> chữ đầu tiên sau 0,24 đến 0,47 giây thay vì chờ 2 đến 3 giây cả câu; 104 mảnh cho một câu trả lời. <b>Tự chạy trên máy chủ riêng:</b> đã đo trên laptop này (Intel i5 8 GB, chỉ CPU): file Q4_K_M 397 MB; Ollama báo dùng 894 MB RAM khi nạp mô hình; một câu trả lời 1 đến 7 giây. Ước tính, chưa thử trên máy chủ ảo: tối thiểu 2 vCPU và 2 GB RAM, thoải mái 4 vCPU và 4 GB; nhiều người dùng cùng lúc sẽ xếp hàng vì mỗi câu dùng hết CPU. Ứng dụng chưa có đăng nhập, nên phải đặt sau mật khẩu hoặc VPN trước khi mở ra ngoài (R-10).</p>
+<p><b>Báo tiến độ khi viết (đã đo):</b> 49 tin tiến độ cho một câu trả lời; chữ đầu tiên hiện sau khi kiểm nguồn, khoảng 1 đến 3 giây trên laptop này (ước tính trên máy chủ ảo 3 đến 8 giây, chưa thử). Lợi ích là lúc chờ không bị trống, không phải chữ đến sớm hơn. <b>Tự chạy trên máy chủ riêng:</b> đã đo trên laptop này (Intel i5 8 GB, chỉ CPU): file Q4_K_M 397 MB; Ollama báo dùng 894 MB RAM khi nạp mô hình; một câu trả lời 1 đến 7 giây. Ước tính, chưa thử trên máy chủ ảo: tối thiểu 2 vCPU và 2 GB RAM, thoải mái 4 vCPU và 4 GB; nhiều người dùng cùng lúc sẽ xếp hàng vì mỗi câu dùng hết CPU. Ứng dụng chưa có đăng nhập, nên phải đặt sau mật khẩu hoặc VPN trước khi mở ra ngoài (R-10).</p>
 <h3>Nén (tập con 110 câu thi, CPU Intel i5 8 GB, qua Ollama)</h3>
 <table>
   <tr><th>Mức</th><th>Dung lượng</th><th>Tốc độ</th><th>Đúng /77</th></tr>
@@ -255,7 +255,7 @@ erDiagram
   <tr><th>Phần</th><th>Hiện có</th><th>Còn thiếu</th></tr>
   <tr><td><code>pipeline/</code></td><td>Lệnh <code>vn-build</code>: nạp markdown, PDF, bảng, SQLite; làm sạch; cắt đoạn gắn nguồn; xây cặp hỏi–đáp có kiểm số; tách đề thi. 37 kiểm thử đạt (đã đo)</td><td>Bộ nạp nhật ký chat/phiếu hỗ trợ JSONL (FR-01 phần JSONL); cả chuỗi đã chạy lần hai cho TOMOSIA VIETNAM (<code>customers/tomosia-vn</code>), chưa kỹ sư khác chạy lại</td></tr>
   <tr><td><code>train/</code>, <code>tools/</code></td><td>Script dạy và xuất GGUF 4 mức; <code>measure.py</code> chấm điểm và đo tốc độ; <code>compare.py</code> lập bảng so sánh</td><td>Chạy lặp để đo độ ổn định</td></tr>
-  <tr><td><code>app/</code></td><td>Màn chat tiếng Việt gửi khối chỉ dẫn cố định trước câu hỏi, gọi Ollama, kiểm trích dẫn và số liệu, chặn nguồn không tồn tại; chữ hiện dần (<code>/api/chat/stream</code>), màn chào và giao diện riêng từng doanh nghiệp; bảng nguồn; 12 kiểm thử đạt (đã đo). Còn 1 lỗi trong console trình duyệt chưa điều tra</td><td>Không từ chối được theo nghĩa câu hỏi; không bắt được lẫn số trong cùng đoạn; chữ "đ" bị bỏ trong mã mục (ví dụ "quy-inh-cu"), chạy được nhưng xấu</td></tr>
+  <tr><td><code>app/</code></td><td>Màn chat tiếng Việt gửi khối chỉ dẫn cố định trước câu hỏi, gọi Ollama, kiểm trích dẫn và số liệu, chặn nguồn không tồn tại; báo tiến độ khi viết (<code>/api/chat/stream</code>), chữ chỉ hiện sau khi kiểm nguồn, màn chào và giao diện riêng từng doanh nghiệp; bảng nguồn; 13 kiểm thử app, 37 kiểm thử pipeline và 2 kịch bản e2e đạt (đã đo). Lỗi trong console trình duyệt đã điều tra: do thiếu biểu tượng tab (favicon), nay đã hết</td><td>Không từ chối được theo nghĩa câu hỏi; không bắt được lẫn số trong cùng đoạn; chữ "đ" bị bỏ trong mã mục (ví dụ "quy-inh-cu"), chạy được nhưng xấu</td></tr>
   <tr><td>Dữ liệu, huấn luyện, số đo</td><td>Công ty giả Lục Bảo ở <code>customers/vn-softco</code> và TOMOSIA VIETNAM ở <code>customers/tomosia-vn</code>; mỗi nơi đã dạy và đo một lần (REPORT.md)</td><td>Dữ liệu thật của doanh nghiệp (Q-05); CSConDa (chờ quyền); nội dung chính thức của khối chỉ dẫn (Q-08, hiện là bản SH-02 viết sẵn); MoE, BitNet-1.58, mô hình 2–3 MB chưa thử</td></tr>
 </table>
 
@@ -294,6 +294,7 @@ erDiagram
   <tr><td>0.1</td><td>2026-12-11</td><td>Viết lại theo kế hoạch mới (dữ liệu công khai, Qwen3-0.6B-Base)</td><td>—</td><td><span class="b b-gray">Nháp (Draft)</span></td></tr>
   <tr><td>1.0</td><td>2026-12-13</td><td>Chốt spec theo kết quả chạy đầu tiên (REPORT.md)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
   <tr><td>1.1</td><td>2026-12-13</td><td>Thêm doanh nghiệp thứ hai TOMOSIA, streaming và thương hiệu riêng</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
+  <tr><td>1.2</td><td>2026-12-13</td><td>Sửa lỗi hiện chữ chưa kiểm nguồn (chữ bịa hiện rồi mới bị thay)</td><td>SH-02 xác nhận; chờ SH-01</td><td><span class="b b-amber">Đang review (In review)</span></td></tr>
 </table>
 
 </main>

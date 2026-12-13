@@ -4,6 +4,7 @@ import { parseCite, slugify, keyLoc } from "./cite";
 import { correct, numbers, refused, supported } from "./judge";
 import { loadStore } from "./store";
 import { DEFAULT_BRAND, brandImage, loadBrand } from "./brand";
+import { textLength, visibleParts } from "./reveal";
 
 const store = loadStore("../customers/vn-softco");
 
@@ -116,5 +117,16 @@ describe("brand", () => {
     expect(brandImage("../customers/vn-softco", "mark")?.type).toBe("image/svg+xml");
     expect(brandImage("../customers/tomosia-vn", "mark")?.type).toBe("image/png");
     expect(brandImage("/nonexistent-customer-dir", "mark")).toBeNull();
+  });
+});
+
+describe("typing effect after the source check", () => {
+  const parts = [{ t: "text" as const, text: "Mật khẩu đổi mỗi 120 ngày. " }, { t: "cite" as const, n: 1 }];
+  it("clips the text and shows a source badge only when the text before it is complete", () => {
+    expect(textLength(parts)).toBe(27);
+    expect(visibleParts(parts, 0)).toEqual([]);
+    expect(visibleParts(parts, 8)).toEqual([{ t: "text", text: "Mật khẩu" }]);
+    expect(visibleParts(parts, 26)).toEqual([{ t: "text", text: "Mật khẩu đổi mỗi 120 ngày." }]);
+    expect(visibleParts(parts, 27)).toEqual(parts);
   });
 });

@@ -231,3 +231,6 @@ body[data-theme="tomosia"] sup.cite{border-radius:5px;border:1px solid color-mix
   body[data-theme="tomosia"] section.chat{background-image:radial-gradient(#c9dfe2 1px,transparent 1px);background-size:18px 18px}
 }
 @media (prefers-color-scheme:dark){body[data-theme="tomosia"] .q{color:#06201c;background:var(--brand)}}
+
+/* answers are shown only after the source check */
+.typing .hint{font-size:12px;color:var(--mute);margin-top:2px}

@@ -3,8 +3,9 @@ import { loadStore } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
-/** Server-sent events: `token` (a piece of the answer), then one `result` (the checked answer with its sources), or `error`.
- * When the browser closes the connection (the Stop button) req.signal aborts and so does the request to Ollama. */
+/** Server-sent events. While the model writes, only `progress` ({words}) is sent: the text stays on the server until its sources were
+ * found and checked. Then ONE `result` (the answer with its sources, or the "no source" message when the cited source does not exist),
+ * or `error`. When the browser closes the connection (the Stop button) req.signal aborts and so does the request to Ollama. */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { question?: string } | null;
   const question = body?.question?.trim();
@@ -16,7 +17,8 @@ export async function POST(req: Request) {
     async start(ctrl) {
       const send = (event: string, data: unknown) => ctrl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
       try {
-        const result = await chatStream(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model }, (t) => send("token", { t }), req.signal);
+        let text = "";
+        const result = await chatStream(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model }, (t) => { text += t; send("progress", { words: text.trim().split(/\s+/).length }); }, req.signal);
         send("result", result);
       } catch (e) {
         if (!req.signal.aborted) send("error", { error: `Không kết nối được mô hình: ${(e as Error).message}` });

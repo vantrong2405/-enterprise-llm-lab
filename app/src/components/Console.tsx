@@ -3,13 +3,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { correct, refused } from "@/lib/judge";
 import { CITE_RE } from "@/lib/cite";
+import { textLength, visibleParts } from "@/lib/reveal";
 import type { ChatResult, CiteInfo, QuickCase, SourceInfo } from "@/lib/types";
 import { DocViewer } from "./DocViewer";
 import type { Brand } from "@/lib/brand";
 import { IconAlert, IconBeaker, IconBook, IconBot, IconCheck, IconCopy, IconInfo, IconRetry, IconSearch, IconSend, IconShield, IconStop, fileIcon, fileLabel } from "./Icons";
 
 type MsgState = "waiting" | "streaming" | "done" | "stopped" | "error";
-type Msg = { id: number; question: string; state: MsgState; partial: string; result?: ChatResult; base?: ChatResult; error?: string };
+type Msg = { id: number; question: string; state: MsgState; words: number; result?: ChatResult; base?: ChatResult; error?: string; reveal?: number };
 type Open = { docId: string; cite: CiteInfo | null; hl: string[] };
 
 async function post(question: string, base = false): Promise<ChatResult> {
@@ -19,8 +20,9 @@ async function post(question: string, base = false): Promise<ChatResult> {
   return j;
 }
 
-/** Asks over server-sent events: each piece of the answer goes to onToken while it is written; resolves with the checked answer. */
-async function streamAsk(question: string, onToken: (t: string) => void, signal: AbortSignal): Promise<ChatResult> {
+/** Asks over server-sent events. While the model writes, the server only reports progress (how many words so far): the text itself is
+ * sent once, after its sources were found and checked, so text without a real source never reaches the screen. */
+async function streamAsk(question: string, onProgress: (words: number) => void, signal: AbortSignal): Promise<ChatResult> {
   const r = await fetch("/api/chat/stream", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }), signal });
   if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Lỗi không rõ");
   const reader = r.body.getReader();
@@ -36,7 +38,7 @@ async function streamAsk(question: string, onToken: (t: string) => void, signal:
       const ev = /^event: (.*)$/m.exec(block)?.[1], data = /^data: (.*)$/m.exec(block)?.[1];
       if (!ev || data === undefined) continue;
       const j = JSON.parse(data);
-      if (ev === "token") onToken(j.t);
+      if (ev === "progress") onProgress(j.words);
       else if (ev === "result") result = j;
       else if (ev === "error") throw new Error(j.error);
     }
@@ -73,16 +75,22 @@ export function Console({ brand }: { brand: Brand }) {
     const id = next.current++;
     const ctl = new AbortController();
     abort.current = ctl;
-    setMsgs((m) => [...m, { id, question: text, state: "waiting", partial: "" }]);
+    setMsgs((m) => [...m, { id, question: text, state: "waiting", words: 0 }]);
     setInput("");
     setSel(id);
     setOpen(null);
     const patch = (p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
     try {
       const basePromise = compare ? post(text, true).catch(() => undefined) : Promise.resolve(undefined);
-      let acc = "";
-      const result = await streamAsk(text, (t) => { acc += t; patch({ state: "streaming", partial: acc }); }, ctl.signal);
-      patch({ state: "done", result, base: await basePromise, partial: acc });
+      const result = await streamAsk(text, (words) => patch({ state: "streaming", words }), ctl.signal);
+      patch({ state: "done", result, base: await basePromise });
+      const total = textLength(result.parts);
+      if (!result.guarded && total > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) { // typing effect after the check
+        let n = 0;
+        const step = Math.max(2, Math.ceil(total / 28));
+        patch({ reveal: 0 });
+        await new Promise<void>((done) => { const iv = setInterval(() => { n += step; if (n >= total) { clearInterval(iv); patch({ reveal: undefined }); done(); } else patch({ reveal: n }); }, 20); });
+      }
     } catch (e) {
       if (ctl.signal.aborted) patch({ state: "stopped" });
       else patch({ state: "error", error: (e as Error).message });
@@ -149,10 +157,11 @@ export function Console({ brand }: { brand: Brand }) {
                 <div className="ab">
                 <div className="who"><b>Trợ lý{brand.short ? ` ${brand.short}` : ""}</b><span className="mute"> · {m.result?.model ?? quick.data?.model ?? "mô hình"}{m.result ? ` · ${(m.result.ms / 1000).toFixed(1)} giây` : ""}</span></div>
                 {m.state === "waiting" && <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang suy nghĩ…</div>}
-                {(m.state === "streaming" || m.state === "stopped") && (
-                  <div className="body"><p>{shown(m.partial)}{m.state === "streaming" && <span className="cursor" aria-hidden />}{m.state === "stopped" && <em className="mute"> (đã dừng)</em>}</p>
-                    {m.state === "streaming" && /\[[a-z]+:/.test(m.partial) && <div className="typing">Đang ghi nguồn…</div>}</div>
+                {m.state === "streaming" && (
+                  <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang tìm nguồn và soạn câu trả lời…{m.words > 0 && <span className="mute"> (đã viết {m.words} từ)</span>}
+                    <div className="hint">Câu trả lời chỉ hiện sau khi nguồn được tìm thấy và kiểm tra.</div></div>
                 )}
+                {m.state === "stopped" && <div className="empty">Đã dừng, chưa có câu trả lời.</div>}
                 {m.state === "error" && <div className="empty err"><IconAlert /> {m.error}<div><button className="btn" type="button" onClick={() => send(m.question)}><IconRetry /> Thử lại</button></div></div>}
                 {m.state === "done" && m.result && (
                   <div className="body">
@@ -160,11 +169,11 @@ export function Console({ brand }: { brand: Brand }) {
                       <div className="cmp"><div><div className="lbl">Đã train</div><Answer m={m} onPick={(c) => { setSel(m.id); pickCite(m, c); }} /></div>
                         <div className="base"><div className="lbl">Mô hình gốc</div><p>{m.base.raw}</p></div></div>
                     ) : <Answer m={m} onPick={(c) => { setSel(m.id); pickCite(m, c); }} />}
-                    <div className="act">
+                    {m.reveal === undefined && <div className="act">
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(shown(m.result!.raw)); setCopied(m.id); setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500); }}>{copied === m.id ? <><IconCheck /> Đã chép</> : <><IconCopy /> Sao chép</>}</button>
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
                       {m.result.guarded && <span className="mute">Mô hình trích nguồn không có thật nên câu trả lời đã bị thay.</span>}
-                    </div>
+                    </div>}
                   </div>
                 )}
                 </div>
@@ -219,9 +228,10 @@ export function Console({ brand }: { brand: Brand }) {
 
 function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
   const r = m.result!;
+  const parts = m.reveal === undefined ? r.parts : visibleParts(r.parts, m.reveal);
   return (
     <p>
-      {r.parts.map((p, i) => {
+      {parts.map((p, i) => {
         if (p.t === "text") return <span key={i}>{p.text}</span>;
         const c = r.cites[p.n - 1];
         return <sup key={i} className={`cite ${c.ok ? "" : "bad"}`} data-m={m.id} data-n={p.n} tabIndex={0} role="button" aria-label={`Nguồn ${p.n}`}
