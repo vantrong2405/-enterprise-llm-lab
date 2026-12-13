@@ -104,12 +104,20 @@ table.t th,table.t td{text-align:left;padding:7px 6px;border-bottom:1px solid va
 table.t th{font-size:12px;color:var(--mute);font-weight:500}
 .ok-t{color:var(--ok);font-weight:500}.no-t{color:var(--bad);font-weight:500}
 .off{padding:60px 20px;text-align:center;color:var(--mute)}.off h3{color:var(--ink);margin:0 0 6px}
+.onlyphone{display:none;align-items:center;gap:4px}
 @media (max-width:1000px){
-  main,main.viewing{display:block;overflow:auto}
+  main,main.viewing{display:flex;flex-direction:column;overflow:hidden}
   aside.left{display:none}
-  aside.right{border-left:0;border-top:1px solid var(--line);min-height:60vh}
+  section.chat{flex:1}
   .cmp{grid-template-columns:1fr}
+  /* sources and the document viewer open as a panel over the chat, closed with the button */
+  aside.right{position:fixed;left:0;right:0;bottom:0;top:25vh;z-index:30;border:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:var(--shadow);display:none}
+  aside.right.sheet,main.viewing aside.right{display:flex}
+  main.viewing aside.right{top:0;border-radius:0}
+  .sheetx{align-self:flex-end;margin:8px 12px 0}
+  .onlyphone{display:inline-flex}
 }
+@media (min-width:1001px){.sheetx,.onlyphone{display:none!important}}
 
 /* easier-to-use additions */
 header h1{font-size:16px}

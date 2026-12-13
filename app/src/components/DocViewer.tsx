@@ -48,7 +48,7 @@ export function DocViewer({ docId, cite, hl, onBack }: { docId: string; cite: Ci
         {view && <span className={`st ${bad ? "no" : "ok"}`}>{bad ? "Không tìm thấy" : cite ? "Đoạn được trích" : "Tài liệu công ty"}</span>}
       </div>
       <div className="vmeta">
-        {d ? <span>{d.file}</span> : <span>{q.isError ? "Không tìm thấy tài liệu" : "Đang tải…"}</span>}
+        {!d && <span>{q.isError ? "Không tìm thấy tài liệu" : "Đang tải…"}</span>}
         {d?.origin && <a href={d.origin} target="_blank" rel="noopener noreferrer">Trang gốc</a>}
       </div>
       <div className="vbody" ref={bodyRef}>
