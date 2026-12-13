@@ -10,6 +10,6 @@ customers/*/build/
 .playwright-mcp/
 artifacts/
 
-# local working copies (tooling reads .docs; the docs live in documents/)
+# BA documents and Claude config stay on this machine only
 .docs
 .claude/

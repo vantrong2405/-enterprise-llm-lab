@@ -66,7 +66,6 @@ LoRA và GGUF nặng nằm ở `artifacts/` (không đưa lên git). Huấn luy�
 | `customers/` | Dữ liệu và thương hiệu từng doanh nghiệp (`company.json`, `brand.json`) |
 | `deploy/` | Cài lên VPS, HTTPS, đăng nhập ([DEPLOY.md](deploy/DEPLOY.md)) |
 | `tools/` | Đo tốc độ và so sánh các mức nén |
-| `documents/` | Bộ tài liệu phân tích nghiệp vụ (mở `documents/index.html`) |
 
 ## Triển khai
 
@@ -74,4 +73,4 @@ Có sẵn bộ cài cho một VPS nhỏ (4 GB RAM): mô hình chạy cục bộ,
 
 ## Tài liệu
 
-Mục tiêu, yêu cầu, giải pháp, quyết định và rủi ro nằm trong [`documents/`](documents/index.html) (tiếng Việt). Kết quả đo chi tiết: [`REPORT.md`](REPORT.md).
+Kết quả đo chi tiết, điểm yếu và việc chưa làm: [`REPORT.md`](REPORT.md).
