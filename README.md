@@ -1,76 +1,94 @@
-# LLM doanh nghiệp: một mô hình nhỏ học tài liệu công ty
+<div align="center">
 
-Dự án R&D: **huấn luyện một mô hình ngôn ngữ nhỏ cho một doanh nghiệp**, nén gọn, chạy tại chỗ bằng Ollama và gắn vào ứng dụng chat. Mô hình tự trả lời từ cái nó đã học, **không dùng RAG** (không tìm kiếm tài liệu lúc hỏi). Không cần là mô hình giỏi nhất, cần nhỏ, rẻ, tự chạy được.
+# LLM Enterprise R&D
+
+**A small language model that learns one company's documents and answers from what it learned, on your own hardware.**
+
+[English](README.md) · [Tiếng Việt](README.vi.md)
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)
-![Base](https://img.shields.io/badge/base-Qwen3--0.6B-6f42c1)
-![LoRA](https://img.shields.io/badge/fine--tune-LoRA-0e8a16)
-![Ollama](https://img.shields.io/badge/serve-Ollama-333)
-![Model](https://img.shields.io/badge/Q4__K__M-397%20MB-blue)
+![Base model](https://img.shields.io/badge/base-Qwen3--0.6B-6f42c1)
+![Fine-tuning](https://img.shields.io/badge/fine--tuning-LoRA-0e8a16)
+![Runtime](https://img.shields.io/badge/runtime-Ollama-333)
 
-![Hỏi và nhận câu trả lời kèm tài liệu](assets/demo-answer.gif)
+<img src="assets/demo-answer.gif" alt="Asking a question and getting an answer with its source document" width="820">
 
-*Hỏi bằng tiếng Việt, trợ lý trả lời kèm đoạn tài liệu công ty để đối chiếu. Chi tiết kỹ thuật nằm trong mục bấm mở, người dùng không cần xem.*
+</div>
 
-## Cách hoạt động
+## Overview
+
+Most "chat with your documents" tools search the documents at question time (RAG). This project takes the other route: **fine-tune a small model once on the company's documents, compress it, and run it locally.** No search index, no external API, no data leaving the machine.
+
+- **Small**: Qwen3-0.6B-Base with a LoRA adapter; the compressed model (Q4_K_M) is about 400 MB and runs on a 2 vCPU server without a GPU.
+- **Private**: the model runs through Ollama on your own machine or VPS.
+- **Checked**: every answer cites a source document. The app verifies the citation before showing any text; an unverifiable answer is replaced by "no basis found in company documents".
+- **Per company**: one `customers/<name>/` folder holds the documents, the branding and two small config files. Two companies are included as examples.
+
+<div align="center">
+<img src="assets/demo-blocked.gif" alt="An out-of-scope question is blocked instead of answered with invented text" width="820">
+</div>
+
+## How it works
 
 ```mermaid
 flowchart LR
-  A[Tài liệu công ty<br/>md · pdf · bảng · SQLite] --> B[pipeline<br/>làm sạch, cắt đoạn, sinh câu hỏi-đáp]
-  B --> C[LoRA trên<br/>Qwen3-0.6B-Base]
-  C --> D[GGUF<br/>f16 · q8_0 · q4_k_m]
-  D --> E[Ollama<br/>chạy tại chỗ]
-  E --> F[Ứng dụng chat<br/>kiểm tra nguồn trước khi hiện]
+  A[Company documents<br/>md · pdf · table · SQLite] --> B[pipeline<br/>clean, split, build Q&A]
+  B --> C[LoRA fine-tuning<br/>Qwen3-0.6B-Base]
+  C --> D[GGUF export<br/>f16 · q8_0 · q4_k_m]
+  D --> E[Ollama]
+  E --> F[Chat app<br/>verifies sources before display]
 ```
 
-- **Dạy bằng LoRA**: chỉ huấn luyện một lớp nhỏ gắn thêm, tài liệu công ty vào mô hình qua các cặp hỏi-đáp.
-- **Nén**: Q4_K_M còn 397 MB mà điểm gần như không đổi.
-- **Không tin mù quáng**: ứng dụng kiểm tra nguồn mà mô hình nêu. Nguồn không có thật thì chữ mô hình viết **không bao giờ hiện**, chỉ hiện "chưa tìm thấy căn cứ".
+## Quick start
 
-![Câu ngoài tài liệu bị chặn](assets/demo-blocked.gif)
-
-*Câu hỏi ngoài tài liệu: mô hình bịa một nguồn, ứng dụng phát hiện và không hiện chữ bịa.*
-
-## Kết quả đã đo
-
-| Doanh nghiệp | Trước khi huấn luyện | Sau khi huấn luyện |
-|---|---|---|
-| Lục Bảo Phần mềm (32 tài liệu tự dựng) | 13 / 240 câu đúng | **207 / 240** |
-| TOMOSIA VIETNAM (44 tài liệu mô phỏng từ thông tin công khai) | 23 / 366 | **321 / 366** |
-
-Đo trên bộ đề thi tách riêng, không trùng dữ liệu học. Chạy thử trên VPS 2 vCPU: 2–4,8 giây mỗi câu, dùng khoảng 800 MB RAM.
-
-**Điểm yếu (đã đo, chưa khắc phục):** bịa câu trả lời khi tài liệu không nói gì (từ chối đúng chỉ 4/32 và 10/44 câu), lẫn số liệu trong cùng một đoạn, quên bớt khả năng chat thường (53→51; 52→45). Q2_K hỏng. Chưa thử MoE, BitNet; chưa có dữ liệu doanh nghiệp thật. Xem [`REPORT.md`](REPORT.md).
-
-## Chạy thử
+Requirements: Python 3.11+, Node 20+, [Ollama](https://ollama.com).
 
 ```bash
+# 1. Python side: build the training and exam sets, run the tests
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/pytest -q                                          # 21 kiểm thử
+.venv/bin/python -m pipeline vn-build --customer customers/vn-softco
+.venv/bin/pytest -q
 
-.venv/bin/python -m pipeline vn-build --customer customers/vn-softco   # dữ liệu học + đề thi
-ollama create llm-rnd-vn-q4km -f <Modelfile>                 # mẫu ở deploy/Modelfile.template
-cd app && npm install && cp .env.example .env.local && npm run dev    # http://localhost:3100
+# 2. Create the model in Ollama from a GGUF file (template: deploy/Modelfile.template)
+ollama create llm-rnd-vn-q4km -f Modelfile
+
+# 3. Run the chat app
+cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
 ```
 
-LoRA và GGUF nặng nằm ở `artifacts/` (không đưa lên git). Huấn luyện chạy trên Kaggle GPU: `tools/kaggle_push.sh`.
+The LoRA adapter and GGUF files are large and are kept in `artifacts/` (git-ignored). Training runs on a Kaggle GPU: see `train/` and `tools/kaggle_push.sh`.
 
-## Cấu trúc
+## Configuration
 
-| Thư mục | Nội dung |
+Chat app (`app/.env.local`):
+
+| Variable | Purpose |
 |---|---|
-| `pipeline/` | Đọc tài liệu, làm sạch, cắt đoạn gắn nguồn, tạo bộ học và bộ thi, chấm điểm |
-| `train/` | Kịch bản LoRA (Unsloth) và xuất GGUF |
-| `app/` | Ứng dụng chat Next.js, giao diện riêng cho từng công ty ([hướng dẫn](app/README.md)) |
-| `customers/` | Dữ liệu và thương hiệu từng doanh nghiệp (`company.json`, `brand.json`) |
-| `deploy/` | Cài lên VPS, HTTPS, đăng nhập ([DEPLOY.md](deploy/DEPLOY.md)) |
-| `tools/` | Đo tốc độ và so sánh các mức nén |
+| `DATA_DIR` | Customer folder, e.g. `../customers/vn-softco` |
+| `OLLAMA_URL` / `OLLAMA_MODEL` | Where the model is served and its name |
+| `BASIC_AUTH` | `user:password`; enables a login. Use it behind HTTPS |
+| `NEXT_DIST_DIR` | Build folder, to run several copies side by side |
+| `NEXT_OUTPUT=standalone` | Compact build for deployment |
 
-## Triển khai
+Per company: `customers/<name>/company.json` (name and wording used for training) and `brand.json` (logo, colours, example questions).
 
-Có sẵn bộ cài cho một VPS nhỏ (4 GB RAM): mô hình chạy cục bộ, ứng dụng phía sau đăng nhập và HTTPS. Các bước và số đo thực tế: [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
+## Project structure
 
-## Tài liệu
+| Path | Contents |
+|---|---|
+| `pipeline/` | Read documents, clean, split into cited passages, build training and exam sets, score |
+| `train/` | LoRA training script (Unsloth) and GGUF export |
+| `app/` | Next.js chat app with per-company branding ([app/README.md](app/README.md)) |
+| `customers/` | Documents and branding for each company |
+| `deploy/` | VPS setup, HTTPS with Caddy, login ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
+| `tools/` | Speed and compression comparison scripts |
+| `tests/` | Pipeline tests |
 
-Kết quả đo chi tiết, điểm yếu và việc chưa làm: [`REPORT.md`](REPORT.md).
+## Deployment
+
+A ready-made kit installs the model and the app on a small VPS (4 GB RAM recommended) behind a login and HTTPS. Steps and measured figures: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+
+## Results and limitations
+
+Measured accuracy, speed and known weaknesses are kept out of this page on purpose: see [REPORT.md](REPORT.md). In short, a 0.6B model can be taught a company's facts, but it can still invent answers outside its documents, which is why the app checks sources before showing text.
