@@ -1,0 +1,119 @@
+{
+ "doc_id": "chung-chi-tieng-nhat",
+ "facts": [
+  {
+   "fact": "chung-chi-tieng-nhat-01",
+   "kind": "version",
+   "anchor": "hỗ trợ 70% học phí khóa tiếng Nhật bên ngoài",
+   "answer": "Hiện nay công ty hỗ trợ 70% học phí khóa tiếng Nhật bên ngoài, tối đa 4.500.000 đồng mỗi năm cho mỗi người; mức cũ 50% không còn áp dụng.",
+   "train_q": [
+    "Học tiếng Nhật bên ngoài công ty hỗ trợ bao nhiêu phần trăm học phí?",
+    "em đăng ký trung tâm tiếng Nhật, công ty trả bao nhiêu?",
+    "Mức hỗ trợ học phí tiếng Nhật hiện hành và trần mỗi năm?",
+    "Hỗ trợ học phí tiếng Nhật có thay đổi so với trước không?"
+   ],
+   "exam_q": "Hiện tại công ty hỗ trợ bao nhiêu phần trăm học phí khóa tiếng Nhật ngoài và tối đa bao nhiêu tiền một năm?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-02",
+   "kind": "approver",
+   "anchor": "Quản lý bộ phận duyệt hỗ trợ",
+   "answer": "Trưởng nhóm dự án xác nhận nhu cầu học, Quản lý bộ phận duyệt hỗ trợ và phòng Tài chính – Kế toán chi trả sau khi nộp biên lai.",
+   "train_q": [
+    "Ai duyệt hỗ trợ học phí tiếng Nhật?",
+    "Quy trình xin hỗ trợ học phí tiếng Nhật qua những ai?",
+    "Ai chi trả tiền hỗ trợ học tiếng Nhật và khi nào?",
+    "tui muốn xin hỗ trợ học tiếng Nhật, đi đường nào?"
+   ],
+   "exam_q": "Thủ tục xin hỗ trợ học phí tiếng Nhật phải qua những cấp nào?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-03",
+   "kind": "direct",
+   "anchor": "ít nhất 12 tháng sau khi kết thúc khóa",
+   "answer": "Người nhận hỗ trợ học phí cam kết làm việc tiếp ít nhất 12 tháng sau khi kết thúc khóa.",
+   "train_q": [
+    "Nhận hỗ trợ học phí tiếng Nhật thì có phải cam kết ở lại không?",
+    "Cam kết làm việc sau khi được hỗ trợ học tiếng Nhật là bao lâu?",
+    "tui nhận hỗ trợ học phí rồi nghỉ sớm thì sao, phải ở lại bao lâu?",
+    "Điều kiện ràng buộc khi nhận hỗ trợ học phí tiếng Nhật?"
+   ],
+   "exam_q": "Sau khi được công ty hỗ trợ học phí tiếng Nhật, nhân viên phải làm tiếp ít nhất bao lâu?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-04",
+   "kind": "direct",
+   "anchor": "N3 là 2.800.000 đồng, N2 là 5.600.000 đồng và N1",
+   "answer": "Thưởng một lần khi đỗ JLPT là N3 2.800.000 đồng, N2 5.600.000 đồng và N1 9.200.000 đồng.",
+   "train_q": [
+    "Đỗ JLPT N2 công ty thưởng bao nhiêu?",
+    "Thưởng chứng chỉ N3, N2, N1 là bao nhiêu tiền?",
+    "tui thi đỗ N1, được thưởng bao nhiêu?",
+    "Mức thưởng JLPT theo từng cấp?"
+   ],
+   "exam_q": "Mỗi cấp JLPT N3, N2, N1 đỗ được thưởng một lần bao nhiêu tiền?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-05",
+   "kind": "deadline",
+   "anchor": "trong vòng 21 ngày kể từ ngày có kết quả",
+   "answer": "Nhân viên phải nộp bản sao giấy chứng nhận JLPT cho phòng Nhân sự trong vòng 21 ngày kể từ ngày có kết quả.",
+   "train_q": [
+    "Sau khi có kết quả JLPT, nộp giấy chứng nhận cho ai và trong bao lâu?",
+    "Hạn nộp chứng chỉ JLPT để nhận thưởng?",
+    "tui mới có kết quả thi N2, phải nộp bản sao trong mấy ngày?",
+    "Thời hạn nộp bản sao giấy chứng nhận JLPT?"
+   ],
+   "exam_q": "Giấy chứng nhận JLPT phải nộp trong thời hạn bao lâu kể từ khi có kết quả?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-06",
+   "kind": "direct",
+   "anchor": "Lệ phí thi lần đầu của mỗi cấp được hoàn",
+   "answer": "Lệ phí thi lần đầu của mỗi cấp JLPT được hoàn toàn bộ nếu đỗ, còn thi lại thì không được hoàn.",
+   "train_q": [
+    "Lệ phí thi JLPT có được hoàn lại không?",
+    "Thi lại JLPT có được công ty hoàn lệ phí không?",
+    "em thi N3 lần đầu và đỗ, có được hoàn tiền thi không?",
+    "Quy định hoàn lệ phí thi JLPT?"
+   ],
+   "exam_q": "Trường hợp nào lệ phí thi JLPT được công ty hoàn lại?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-07",
+   "kind": "combined",
+   "anchor": "phụ cấp 1.350.000 đồng mỗi tháng",
+   "answer": "BrSE đang làm việc có chứng chỉ N2 được phụ cấp 1.350.000 đồng mỗi tháng và BrSE có N1 được phụ cấp 2.100.000 đồng mỗi tháng, chỉ trả khi đang giữ vị trí BrSE trong dự án.",
+   "train_q": [
+    "BrSE có N2 được phụ cấp hằng tháng bao nhiêu?",
+    "Phụ cấp tiếng Nhật cho BrSE có N1 là bao nhiêu mỗi tháng?",
+    "tui có N2 nhưng không làm BrSE nữa thì còn phụ cấp không?",
+    "Điều kiện nhận phụ cấp chứng chỉ tiếng Nhật hằng tháng?"
+   ],
+   "exam_q": "Phụ cấp hằng tháng cho BrSE có N2 hoặc N1 là bao nhiêu và khi nào được nhận?"
+  },
+  {
+   "fact": "chung-chi-tieng-nhat-08",
+   "kind": "exception",
+   "anchor": "chỉ nhận thưởng N2, không nhận thêm thưởng N3",
+   "answer": "Nhân viên đỗ thẳng N2 mà chưa có N3 chỉ nhận thưởng N2, không nhận thêm thưởng N3.",
+   "train_q": [
+    "Thi thẳng N2 không qua N3 thì được thưởng những gì?",
+    "Đỗ N2 mà chưa có N3 có được thưởng cả hai cấp không?",
+    "tui chưa thi N3 mà đỗ luôn N2, thưởng tính sao?",
+    "Thưởng khi đỗ vượt cấp JLPT?"
+   ],
+   "exam_q": "Đỗ thẳng N2 khi chưa có N3 thì nhận khoản thưởng nào?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty có thưởng thêm cho người đạt điểm cao trong kỳ thi JLPT, ví dụ trên 150 điểm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về thưởng thêm theo số điểm đạt được trong kỳ thi JLPT."
+  },
+  {
+   "q": "Công ty có hỗ trợ học các chứng chỉ khác như NAT-TEST hoặc J-TEST không?",
+   "a": "Tài liệu hiện có của công ty không quy định về hỗ trợ các chứng chỉ tiếng Nhật ngoài JLPT."
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "doc_id": "du-an-tieu-bieu",
+ "facts": [
+  {
+   "fact": "du-an-tieu-bieu-01",
+   "anchor": "dịch vụ phỏng vấn tự động bằng AI",
+   "answer": "Công ty xây dựng dịch vụ phỏng vấn tự động bằng AI.",
+   "train_q": [
+    "TOMOSIA VIETNAM có dự án AI nào liên quan đến phỏng vấn không?",
+    "Bên mình có làm dịch vụ phỏng vấn bằng AI không?",
+    "Dự án phỏng vấn tự động AI",
+    "Cho mình hỏi dự án tiêu biểu nào của công ty ứng dụng AI vào việc phỏng vấn?"
+   ],
+   "exam_q": "Công ty có dự án AI nào dùng cho phỏng vấn?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-02",
+   "anchor": "nhận đặt chỗ 24 giờ",
+   "answer": "Hệ thống tự động trả lời bằng AI (PoC) cho cửa hàng nhận đặt chỗ 24 giờ.",
+   "train_q": [
+    "Hệ thống trả lời tự động bằng AI cho cửa hàng làm được gì?",
+    "Dự án AI cho cửa hàng có nhận đặt chỗ ngoài giờ không?",
+    "AI trả lời tự động cho cửa hàng",
+    "Cho mình hỏi hệ thống tự động trả lời bằng AI (PoC) của công ty hỗ trợ cửa hàng như thế nào?"
+   ],
+   "exam_q": "Hệ thống AI trả lời tự động cho cửa hàng hỗ trợ đặt chỗ trong bao lâu mỗi ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-03",
+   "anchor": "GULLIVER AUTO là ứng dụng định giá và mua xe",
+   "answer": "GULLIVER AUTO là ứng dụng định giá và mua xe, có hỏi đáp qua chat.",
+   "train_q": [
+    "GULLIVER AUTO là ứng dụng gì?",
+    "Dự án GULLIVER AUTO làm cái gì vậy?",
+    "GULLIVER AUTO",
+    "Cho mình hỏi dự án GULLIVER AUTO của công ty phục vụ nhu cầu nào?"
+   ],
+   "exam_q": "Dự án GULLIVER AUTO cung cấp chức năng gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-04",
+   "anchor": "WAKUMO là ứng dụng kết nối việc làm theo ngày",
+   "answer": "WAKUMO là ứng dụng kết nối việc làm theo ngày.",
+   "train_q": [
+    "WAKUMO là ứng dụng gì?",
+    "Dự án WAKUMO là về việc gì vậy?",
+    "WAKUMO",
+    "Cho mình hỏi ứng dụng WAKUMO mà công ty phát triển phục vụ mục đích gì?"
+   ],
+   "exam_q": "Ứng dụng WAKUMO dùng để làm gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-05",
+   "anchor": "QLEAR là công cụ tạo mã QR",
+   "answer": "QLEAR là công cụ tạo mã QR và trang chiến dịch.",
+   "train_q": [
+    "QLEAR là sản phẩm gì?",
+    "Dự án QLEAR làm được gì vậy?",
+    "QLEAR",
+    "Cho mình hỏi công cụ QLEAR trong danh sách dự án tiêu biểu có chức năng gì?"
+   ],
+   "exam_q": "Công cụ QLEAR có chức năng chính nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-06",
+   "anchor": "ví phân quyền cho Ethereum, Tether",
+   "answer": "COINCOME WALLET là ví phân quyền cho Ethereum, Tether và tiền riêng \"CIM\", chạy trên iOS và Android.",
+   "train_q": [
+    "COINCOME WALLET hỗ trợ những loại tiền nào và chạy trên nền tảng nào?",
+    "Ví COINCOME WALLET có trên iOS với Android không?",
+    "COINCOME WALLET",
+    "Cho mình hỏi dự án COINCOME WALLET là loại ví gì, hỗ trợ tiền gì và trên hệ điều hành nào?"
+   ],
+   "exam_q": "COINCOME WALLET hỗ trợ những tiền nào và có mặt trên những nền tảng di động nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "du-an-tieu-bieu-07",
+   "anchor": "KDCAREER là hệ thống tuyển dụng",
+   "answer": "KDCAREER là hệ thống tuyển dụng, còn KIROKU là ứng dụng album chia sẻ.",
+   "train_q": [
+    "KDCAREER và KIROKU lần lượt là sản phẩm gì?",
+    "KIROKU với KDCAREER làm cái gì vậy?",
+    "KDCAREER, KIROKU",
+    "Cho mình hỏi hai dự án KDCAREER và KIROKU phục vụ mục đích nào?"
+   ],
+   "exam_q": "Hai dự án KDCAREER và KIROKU khác nhau thế nào về chức năng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "du-an-tieu-bieu-08",
+   "anchor": "cứ 6 kỹ sư thì có thêm 1 tester",
+   "answer": "Mỗi dự án có 1 quản lý dự án và 1 BrSE, và cứ 6 kỹ sư thì có thêm 1 tester.",
+   "train_q": [
+    "Một dự án được bố trí những vai trò nào và bao nhiêu tester?",
+    "Dự án có 12 kỹ sư thì được mấy tester, mấy BrSE?",
+    "Bố trí nhân sự dự án",
+    "Cho mình hỏi quy định chung về cách bố trí quản lý dự án, BrSE và tester cho một dự án?"
+   ],
+   "exam_q": "Quy định hiện hành về tỷ lệ tester và vai trò cố định trong một dự án là gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "du-an-tieu-bieu-09",
+   "anchor": "PMO rà soát dự án mỗi 3 tuần",
+   "answer": "PMO hiện rà soát dự án mỗi 2 tuần; chu kỳ 3 tuần trước đây không còn áp dụng từ 01/06/2026.",
+   "train_q": [
+    "PMO rà soát dự án bao lâu một lần hiện nay?",
+    "Chu kỳ PMO kiểm tra dự án giờ là 3 tuần hay 2 tuần vậy?",
+    "Chu kỳ rà soát của PMO",
+    "Cho mình hỏi từ 01/06/2026 PMO rà soát dự án theo chu kỳ nào, chu kỳ cũ còn hiệu lực không?"
+   ],
+   "exam_q": "Chu kỳ rà soát dự án của PMO hiện hành là bao lâu, mức cũ còn áp dụng không?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Dự án WAKUMO do công ty phát triển cho khách hàng nào, hợp đồng trị giá bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về giá trị hợp đồng của dự án WAKUMO."
+  },
+  {
+   "q": "Dự án COINCOME WALLET có bao nhiêu người dùng?",
+   "a": "Tài liệu hiện có của công ty không quy định về số người dùng của COINCOME WALLET."
+  }
+ ]
+}

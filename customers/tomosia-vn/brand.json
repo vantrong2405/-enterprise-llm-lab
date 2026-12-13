@@ -1,0 +1,21 @@
+{
+ "name": "TOMOSIA VIETNAM",
+ "short": "TOMOSIA",
+ "tagline": "Trợ lý hỏi đáp nội bộ (bộ tài liệu giả lập)",
+ "color": "#3bb4b8",
+ "colorStrong": "#177a7e",
+ "headerBg": "#0f2f33",
+ "mark": "favicon.png",
+ "wordmark": "logo.png",
+ "note": "Logo và màu lấy từ trang công khai tomosia.com; nếu có bản logo chính thức khác thì thay hai tệp trong thư mục brand/ Câu mẫu: chọn ngẫu nhiên mỗi loại câu hỏi từ đề thi (không lọc theo đúng/sai), bỏ câu hỏi về tiểu sử cá nhân.",
+ "theme": "tomosia",
+ "motto": "ともに幸せを灯す · Cùng thắp sáng hạnh phúc",
+ "examples": [
+  "Mỗi người được công ty dành ngân sách team building bao nhiêu mỗi năm?",
+  "Theo quy trình code review hiện hành, mỗi MR cần bao nhiêu người duyệt và cấp bậc tối thiểu ra sao?",
+  "Phụ cấp ăn trưa mỗi tháng của Thực tập sinh là bao nhiêu?",
+  "Hạn mức phê duyệt mỗi khoản chi của Quản lý bộ phận là bao nhiêu?",
+  "Trong bước làm rõ yêu cầu của dự án offshore, khách hàng được trả lời trong bao nhiêu ngày làm việc?",
+  "Một Fresher đang thử việc có phụ cấp ăn trưa và bảo hiểm sức khỏe tư nhân không, mức ăn trưa là bao nhiêu?"
+ ]
+}

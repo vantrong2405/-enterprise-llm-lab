@@ -1,0 +1,132 @@
+{
+ "doc_id": "khieu-nai-ky-luat",
+ "facts": [
+  {
+   "fact": "khieu-nai-ky-luat-01",
+   "anchor": "Nhân sự xác nhận đã nhận trong 2 ngày",
+   "answer": "Nhân sự xác nhận đã nhận khiếu nại trong 2 ngày làm việc.",
+   "train_q": [
+    "Gửi khiếu nại thì Nhân sự xác nhận đã nhận trong bao lâu?",
+    "khiếu nại xong bao lâu thì HR báo đã nhận",
+    "Thời hạn Nhân sự xác nhận nhận khiếu nại là mấy ngày làm việc?",
+    "nộp khiếu nại bao lâu có phản hồi đã nhận"
+   ],
+   "exam_q": "Nhân sự phải xác nhận đã nhận khiếu nại trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-02",
+   "anchor": "giải quyết trong 12 ngày làm việc",
+   "answer": "Nhân sự giải quyết khiếu nại trong 12 ngày làm việc.",
+   "train_q": [
+    "Khiếu nại được giải quyết trong bao lâu?",
+    "khiếu nại mấy ngày thì có kết quả",
+    "Thời hạn giải quyết một khiếu nại là bao nhiêu ngày làm việc?",
+    "HR xử lý khiếu nại trong bao nhiêu ngày"
+   ],
+   "exam_q": "Thời hạn giải quyết khiếu nại của nhân viên là bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-03",
+   "anchor": "gia hạn thêm tối đa 6 ngày làm việc",
+   "answer": "Với vụ khiếu nại phức tạp có thể gia hạn thêm tối đa 6 ngày làm việc nếu Quản lý Nhân sự duyệt.",
+   "train_q": [
+    "Khiếu nại phức tạp thì được gia hạn thêm bao lâu và ai duyệt?",
+    "giải quyết khiếu nại chưa xong thì kéo dài thêm mấy ngày",
+    "Ai duyệt việc gia hạn giải quyết khiếu nại?",
+    "vụ rắc rối được thêm bao nhiêu ngày xử lý"
+   ],
+   "exam_q": "Việc gia hạn giải quyết khiếu nại phức tạp cần ai duyệt và được thêm tối đa bao nhiêu ngày?",
+   "kind": "approver"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-04",
+   "anchor": "Khiếu nại ẩn danh vẫn được nhận nhưng chỉ",
+   "answer": "Khiếu nại ẩn danh vẫn được nhận nhưng chỉ xử lý khi có kèm bằng chứng.",
+   "train_q": [
+    "Khiếu nại ẩn danh có được xử lý không?",
+    "gửi khiếu nại không ghi tên thì sao",
+    "Điều kiện để khiếu nại ẩn danh được xử lý là gì?",
+    "ẩn danh khiếu nại cần có gì mới được giải quyết"
+   ],
+   "exam_q": "Khiếu nại ẩn danh có được xử lý không và với điều kiện nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-05",
+   "anchor": "Đi trễ không phép từ 4 lần trong 1 tháng",
+   "answer": "Đi trễ không phép từ 4 lần trong 1 tháng thì bị nhắc nhở bằng văn bản.",
+   "train_q": [
+    "Đi trễ không phép mấy lần thì bị nhắc nhở?",
+    "tui đi trễ 4 lần trong tháng thì bị gì",
+    "Mức kỷ luật cho việc đi trễ không phép từ 4 lần trong 1 tháng là gì?",
+    "trễ giờ làm bao nhiêu lần thì bị nhắc nhở văn bản"
+   ],
+   "exam_q": "Đi trễ không phép bao nhiêu lần trong 1 tháng thì bị nhắc nhở bằng văn bản?",
+   "kind": "direct"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-06",
+   "anchor": "Tái phạm trong vòng 6 tháng sau khi đã",
+   "answer": "Nếu tái phạm trong vòng 6 tháng sau khi đã bị nhắc nhở thì bị khiển trách.",
+   "train_q": [
+    "Bị nhắc nhở rồi mà tái phạm trong 6 tháng thì sao?",
+    "đã bị nhắc nhở văn bản, 5 tháng sau lại trễ thì bị gì",
+    "Khi nào nhân viên bị khiển trách sau nhắc nhở?",
+    "tái phạm sau nhắc nhở thì mức kỷ luật tiếp theo là gì"
+   ],
+   "exam_q": "Nhân viên đã bị nhắc nhở mà tái phạm trong vòng 6 tháng thì bị xử lý thế nào?",
+   "kind": "combined"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-07",
+   "anchor": "có thể bị chấm dứt hợp đồng ngay",
+   "answer": "Vi phạm nghiêm trọng về bảo mật dữ liệu khách hàng có thể bị chấm dứt hợp đồng ngay mà không cần qua các mức kỷ luật trước.",
+   "train_q": [
+    "Làm lộ dữ liệu khách nghiêm trọng thì bị xử lý thế nào?",
+    "vi phạm bảo mật dữ liệu khách có phải qua nhắc nhở trước không",
+    "Trường hợp nào bị chấm dứt hợp đồng ngay không qua các mức trước?",
+    "lộ data khách nặng thì có bị đuổi luôn không"
+   ],
+   "exam_q": "Vi phạm nghiêm trọng về bảo mật dữ liệu khách hàng có thể bị xử lý ra sao?",
+   "kind": "exception"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-08",
+   "anchor": "Nhân viên có 5 ngày làm việc kể từ",
+   "answer": "Nhân viên có 5 ngày làm việc kể từ khi nhận quyết định kỷ luật để giải trình hoặc khiếu nại lại; mức cũ 3 ngày làm việc không còn áp dụng.",
+   "train_q": [
+    "Nhận quyết định kỷ luật rồi thì có bao lâu để giải trình?",
+    "bị kỷ luật thì tui có mấy ngày để khiếu nại lại",
+    "Thời hạn giải trình quyết định kỷ luật hiện nay là bao nhiêu, có khác trước không?",
+    "3 ngày giải trình có còn đúng không"
+   ],
+   "exam_q": "Hiện nay nhân viên có bao nhiêu ngày làm việc để giải trình sau khi nhận quyết định kỷ luật?",
+   "kind": "version"
+  },
+  {
+   "fact": "khieu-nai-ky-luat-09",
+   "anchor": "do hội đồng gồm đại diện Nhân sự, Quản",
+   "answer": "Quyết định kỷ luật do hội đồng gồm đại diện Nhân sự, Quản lý bộ phận và Giám đốc Delivery đưa ra.",
+   "train_q": [
+    "Ai ra quyết định kỷ luật?",
+    "hội đồng kỷ luật gồm những ai",
+    "Thành phần hội đồng quyết định kỷ luật là gì?",
+    "quyết định kỷ luật do cấp nào đưa ra"
+   ],
+   "exam_q": "Quyết định kỷ luật do hội đồng gồm những thành phần nào đưa ra?",
+   "kind": "approver"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mức phạt tiền cho mỗi lần đi trễ không phép là bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phạt tiền cho mỗi lần đi trễ không phép."
+  },
+  {
+   "q": "Hồ sơ khiếu nại được lưu bao nhiêu năm?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian lưu hồ sơ khiếu nại."
+  }
+ ]
+}

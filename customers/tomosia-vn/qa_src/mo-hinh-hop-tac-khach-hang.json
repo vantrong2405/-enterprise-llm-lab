@@ -1,0 +1,132 @@
+{
+ "doc_id": "mo-hinh-hop-tac-khach-hang",
+ "facts": [
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-01",
+   "anchor": "từ 500.000 yên trọn gói",
+   "answer": "Kiểu dự án (hợp đồng khoán) có giá từ 500.000 yên trọn gói.",
+   "train_q": [
+    "Giá thấp nhất của kiểu dự án là bao nhiêu?",
+    "Làm theo kiểu dự án thì tối thiểu bao nhiêu yên vậy?",
+    "Giá kiểu dự án",
+    "Cho mình hỏi hợp đồng khoán của TOMOSIA VIETNAM tính phí từ mức nào?"
+   ],
+   "exam_q": "Kiểu dự án của công ty bắt đầu từ bao nhiêu yên?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-02",
+   "anchor": "từ 200.000 yên mỗi tháng",
+   "answer": "Kiểu lab (準委任) có giá từ 200.000 yên mỗi tháng.",
+   "train_q": [
+    "Chi phí thấp nhất của kiểu lab là bao nhiêu mỗi tháng?",
+    "Thuê đội kiểu lab thì ít nhất bao nhiêu yên một tháng?",
+    "Giá kiểu lab",
+    "Cho mình hỏi mức giá khởi điểm hằng tháng của mô hình lab là bao nhiêu?"
+   ],
+   "exam_q": "Kiểu lab của công ty bắt đầu từ bao nhiêu yên một tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-03",
+   "anchor": "mỗi lần đổi yêu cầu phát sinh chi phí",
+   "answer": "Với kiểu dự án, mỗi lần khách đổi yêu cầu đều phát sinh chi phí và ảnh hưởng tiến độ, nên khách phải xác định rõ yêu cầu từ đầu.",
+   "train_q": [
+    "Khách đổi yêu cầu giữa chừng trong kiểu dự án thì sao?",
+    "Đang làm kiểu dự án mà khách đòi sửa yêu cầu thì có mất thêm tiền không?",
+    "Đổi yêu cầu kiểu dự án",
+    "Cho mình hỏi việc thay đổi yêu cầu ở dự án khoán ảnh hưởng chi phí và tiến độ như thế nào?"
+   ],
+   "exam_q": "Nếu khách thay đổi yêu cầu trong kiểu dự án thì chi phí và tiến độ bị ảnh hưởng ra sao?",
+   "kind": "exception"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-04",
+   "anchor": "Không cần báo giá lại khi đổi đặc tả",
+   "answer": "Với kiểu lab, không cần báo giá lại khi đổi đặc tả.",
+   "train_q": [
+    "Kiểu lab có phải báo giá lại khi đổi đặc tả không?",
+    "Đổi spec ở lab có tính thêm tiền không?",
+    "Đổi đặc tả kiểu lab",
+    "Cho mình hỏi khi khách đổi đặc tả trong mô hình lab thì có phải báo giá lại không?"
+   ],
+   "exam_q": "Trong kiểu lab, đổi đặc tả có cần báo giá lại không?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-05",
+   "anchor": "khách phải đặt khối lượng công việc cố định",
+   "answer": "Kiểu lab không hợp dự án ngắn, khách phải đặt khối lượng công việc cố định trong thời hạn hợp đồng và cần có vai trò quản lý lớn.",
+   "train_q": [
+    "Khách muốn làm kiểu lab cần đáp ứng điều kiện gì và có hợp dự án ngắn không?",
+    "Dự án ngắn mà muốn thuê lab được không, điều kiện là gì?",
+    "Điều kiện kiểu lab",
+    "Cho mình hỏi những điều kiện khách phải đáp ứng khi chọn mô hình lab là gì?"
+   ],
+   "exam_q": "Kiểu lab phù hợp loại dự án nào và khách phải đáp ứng điều kiện gì?",
+   "kind": "combined"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-06",
+   "anchor": "họp định kỳ hằng tuần với khách",
+   "answer": "Kiểu lab có họp định kỳ hằng tuần với khách để xác nhận việc tuần này, và tính năng được phát hành sau mỗi sprint.",
+   "train_q": [
+    "Kiểu lab họp với khách bao lâu một lần?",
+    "Bên lab có họp với khách mỗi tuần không?",
+    "Họp định kỳ kiểu lab",
+    "Cho mình hỏi nhịp họp với khách và nhịp phát hành tính năng của mô hình lab như thế nào?"
+   ],
+   "exam_q": "Mô hình lab họp với khách và phát hành tính năng theo nhịp nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-07",
+   "anchor": "bảo trì định kỳ với ngân sách cố định",
+   "answer": "Hợp đồng bảo trì là bảo trì định kỳ với ngân sách cố định, hỗ trợ nhanh và tư vấn chủ động.",
+   "train_q": [
+    "Hợp đồng bảo trì của công ty gồm những gì?",
+    "Gói bảo trì có tính ngân sách cố định không?",
+    "Hợp đồng bảo trì",
+    "Cho mình hỏi nội dung và cách tính ngân sách của hợp đồng bảo trì là gì?"
+   ],
+   "exam_q": "Hợp đồng bảo trì của TOMOSIA VIETNAM có đặc điểm gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-08",
+   "anchor": "chấm dứt hợp đồng lab là 45 ngày",
+   "answer": "Thời hạn báo trước khi chấm dứt hợp đồng lab là 45 ngày.",
+   "train_q": [
+    "Muốn chấm dứt hợp đồng lab thì phải báo trước bao lâu?",
+    "Khách dừng lab thì báo trước mấy ngày vậy?",
+    "Báo trước chấm dứt lab",
+    "Cho mình hỏi thời hạn báo trước khi kết thúc hợp đồng kiểu lab là bao nhiêu ngày?"
+   ],
+   "exam_q": "Chấm dứt hợp đồng lab cần báo trước bao nhiêu ngày?",
+   "kind": "direct"
+  },
+  {
+   "fact": "mo-hinh-hop-tac-khach-hang-09",
+   "anchor": "ước lượng trước đây là 5 ngày làm việc",
+   "answer": "Công ty hiện phản hồi ước lượng cho yêu cầu thay đổi của kiểu dự án trong 3 ngày làm việc; mức 5 ngày làm việc trước đây không còn áp dụng từ 01/07/2026.",
+   "train_q": [
+    "Công ty phản hồi ước lượng cho yêu cầu thay đổi trong bao lâu hiện nay?",
+    "Khách gửi yêu cầu đổi thì bên mình trả ước lượng mấy ngày, 5 hay 3?",
+    "Thời hạn ước lượng thay đổi",
+    "Cho mình hỏi từ 01/07/2026 thời hạn phản hồi ước lượng thay đổi yêu cầu là bao lâu, mức cũ còn dùng không?"
+   ],
+   "exam_q": "Thời hạn phản hồi ước lượng cho yêu cầu thay đổi hiện là bao nhiêu và mức cũ còn hiệu lực không?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Phí hợp đồng bảo trì mỗi tháng là bao nhiêu yên?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức phí của hợp đồng bảo trì."
+  },
+  {
+   "q": "Khách muốn chấm dứt hợp đồng kiểu dự án thì phải báo trước bao nhiêu ngày?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời hạn báo trước khi chấm dứt hợp đồng kiểu dự án."
+  }
+ ]
+}

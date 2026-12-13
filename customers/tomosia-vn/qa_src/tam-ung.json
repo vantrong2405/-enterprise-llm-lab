@@ -1,0 +1,119 @@
+{
+ "doc_id": "tam-ung",
+ "facts": [
+  {
+   "fact": "tam-ung-01",
+   "anchor": "Mức tạm ứng tối đa là 70% dự toán",
+   "answer": "Mức tạm ứng tối đa là 70% dự toán đã được duyệt.",
+   "train_q": [
+    "Tạm ứng được tối đa bao nhiêu phần trăm dự toán?",
+    "tui muốn ứng tiền trước thì công ty cho ứng tối đa bao nhiêu % dự toán vậy?",
+    "Theo quy định tạm ứng, mức tạm ứng tối đa của một khoản chi thông thường là bao nhiêu?",
+    "Hạn mức tạm ứng so với dự toán đã duyệt"
+   ],
+   "exam_q": "Công ty cho ứng trước tối đa bao nhiêu phần trăm dự toán đã được duyệt?",
+   "kind": "direct"
+  },
+  {
+   "fact": "tam-ung-02",
+   "anchor": "mức tối đa là 80% dự toán",
+   "answer": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán.",
+   "train_q": [
+    "Đi công tác Nhật thì tạm ứng được tối đa bao nhiêu phần trăm?",
+    "em sắp đi onsite bên Nhật, ứng trước được bao nhiêu % dự toán?",
+    "Mức tạm ứng riêng cho chuyến công tác Nhật Bản là bao nhiêu?",
+    "Tạm ứng công tác Nhật tối đa mấy phần trăm"
+   ],
+   "exam_q": "Chuyến onsite tại Nhật cho tạm ứng đến bao nhiêu phần trăm dự toán?",
+   "kind": "exception"
+  },
+  {
+   "fact": "tam-ung-03",
+   "anchor": "ít nhất 3 ngày làm việc trước ngày cần tiền",
+   "answer": "Nhân viên phải nộp giấy đề nghị tạm ứng cho Kế toán ít nhất 3 ngày làm việc trước ngày cần tiền.",
+   "train_q": [
+    "Phải nộp giấy đề nghị tạm ứng trước ngày cần tiền bao lâu?",
+    "tui cần tiền ứng vào thứ Sáu thì phải nộp đề nghị cho kế toán chậm nhất khi nào?",
+    "Thời hạn nộp đề nghị tạm ứng cho Kế toán theo quy định là bao nhiêu ngày làm việc?",
+    "Nộp đề nghị tạm ứng trước mấy ngày"
+   ],
+   "exam_q": "Muốn có tiền tạm ứng đúng hẹn thì nộp giấy đề nghị cho Kế toán sớm nhất bao nhiêu ngày làm việc trước?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tam-ung-04",
+   "anchor": "chuyển khoản trong 2 ngày làm việc",
+   "answer": "Sau khi đủ chữ ký phê duyệt, Kế toán chuyển khoản tiền tạm ứng trong 2 ngày làm việc.",
+   "train_q": [
+    "Duyệt xong thì bao lâu kế toán chuyển tiền tạm ứng?",
+    "Giấy tạm ứng ký đủ rồi mà bao giờ tiền về tài khoản vậy?",
+    "Thời hạn Kế toán chi tiền tạm ứng sau khi đủ chữ ký là bao lâu?",
+    "Chi tiền tạm ứng sau duyệt mất mấy ngày"
+   ],
+   "exam_q": "Kế toán phải chuyển khoản tạm ứng trong bao nhiêu ngày làm việc sau khi được phê duyệt đủ?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "tam-ung-05",
+   "anchor": "chưa hoàn ứng thì không được tạm ứng thêm",
+   "answer": "Nhân viên còn khoản tạm ứng cũ chưa hoàn ứng thì không được tạm ứng thêm.",
+   "train_q": [
+    "Chưa hoàn ứng khoản cũ thì có xin tạm ứng mới được không?",
+    "em còn nợ một khoản ứng chưa quyết toán, giờ ứng tiếp được ko?",
+    "Điều kiện để được tạm ứng lần mới liên quan đến khoản tạm ứng cũ như thế nào?",
+    "Còn ứng cũ chưa hoàn có ứng thêm được không"
+   ],
+   "exam_q": "Người đang có khoản tạm ứng chưa hoàn ứng có được tạm ứng thêm không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "tam-ung-06",
+   "anchor": "đứng tên bảo lãnh bằng văn bản",
+   "answer": "Thực tập sinh không được tạm ứng, trừ khi Quản lý bộ phận đứng tên bảo lãnh bằng văn bản.",
+   "train_q": [
+    "Thực tập sinh có được tạm ứng tiền không?",
+    "em là thực tập sinh, muốn ứng tiền đi mua đồ cho dự án thì được ko?",
+    "Trường hợp nào Thực tập sinh vẫn được tạm ứng?",
+    "Thực tập sinh tạm ứng cần ai bảo lãnh"
+   ],
+   "exam_q": "Ai phải bảo lãnh để một Thực tập sinh được tạm ứng?",
+   "kind": "exception"
+  },
+  {
+   "fact": "tam-ung-07",
+   "anchor": "mức tạm ứng tối đa là 60% dự toán",
+   "answer": "Mức tạm ứng hiện hành là 70% dự toán (80% với công tác Nhật Bản); mức cũ 60% dự toán cho mọi loại chi phí không còn áp dụng từ 01/08/2026.",
+   "train_q": [
+    "Mức tạm ứng tối đa 60% dự toán còn áp dụng không?",
+    "nghe nói trước ứng được 60% giờ đổi rồi hả, giờ là bao nhiêu?",
+    "Quy định tạm ứng thay đổi thế nào từ 01/08/2026 về tỷ lệ tối đa?",
+    "Tỷ lệ tạm ứng cũ và mới"
+   ],
+   "exam_q": "Từ 01/08/2026, tỷ lệ tạm ứng tối đa là bao nhiêu và mức cũ ra sao?",
+   "kind": "version"
+  },
+  {
+   "fact": "tam-ung-08",
+   "anchor": "không được tạm ứng, trừ khi Quản lý bộ phận",
+   "answer": "Thực tập sinh chỉ được tạm ứng cho chuyến công tác Nhật Bản khi Quản lý bộ phận đứng tên bảo lãnh bằng văn bản, và khi đó mức tối đa là 80% dự toán.",
+   "train_q": [
+    "Thực tập sinh đi công tác Nhật có tạm ứng được không và tối đa bao nhiêu?",
+    "em thực tập sinh được cử đi onsite Nhật, xin ứng trước được ko, được mấy phần trăm?",
+    "Điều kiện và mức tạm ứng cho Thực tập sinh đi công tác Nhật Bản",
+    "Thực tập sinh công tác Nhật ứng trước thế nào"
+   ],
+   "exam_q": "Một Thực tập sinh đi công tác Nhật muốn tạm ứng thì cần điều kiện gì và được tối đa bao nhiêu phần trăm?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mỗi lần tạm ứng tối đa bao nhiêu tiền đồng (số tuyệt đối) cho nhân viên cấp Junior?",
+   "a": "Tài liệu hiện có của công ty không quy định về số tiền tạm ứng tối đa tuyệt đối cho một lần của từng cấp bậc."
+  },
+  {
+   "q": "Tạm ứng có bị tính lãi hoặc phí gì không?",
+   "a": "Tài liệu hiện có của công ty không quy định về lãi suất hoặc phí đối với khoản tạm ứng."
+  }
+ ]
+}

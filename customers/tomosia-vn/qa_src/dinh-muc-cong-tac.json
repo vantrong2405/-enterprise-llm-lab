@@ -1,0 +1,94 @@
+{
+ "doc_id": "dinh-muc-cong-tac",
+ "type": "tbl",
+ "facts": [
+  {
+   "fact": "dinh-muc-cong-tac-01",
+   "key": "Tokyo",
+   "answer": "Tokyo: khách sạn tối đa 1.870.000 đồng mỗi đêm, ăn uống 646.000 đồng mỗi ngày, đi lại nội thành 153.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác ở Tokyo là bao nhiêu đồng?",
+    "đi Tokyo khách sạn, ăn uống, đi lại tối đa bao nhiêu tiền Việt?",
+    "Bảng định mức công tác: Tokyo",
+    "Tokyo định mức bao nhiêu"
+   ],
+   "exam_q": "Công tác ở Tokyo được thanh toán tối đa bao nhiêu đồng cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-02",
+   "key": "Osaka",
+   "answer": "Osaka: khách sạn tối đa 1.615.000 đồng mỗi đêm, ăn uống 595.000 đồng mỗi ngày, đi lại nội thành 136.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác ở Osaka quy ra đồng là bao nhiêu?",
+    "đi Osaka được tiêu tối đa bao nhiêu mỗi đêm khách sạn và mỗi ngày ăn uống?",
+    "Bảng định mức công tác: Osaka",
+    "Osaka định mức bao nhiêu"
+   ],
+   "exam_q": "Công tác ở Osaka được thanh toán tối đa bao nhiêu đồng cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-03",
+   "key": "Fukuoka",
+   "answer": "Fukuoka: khách sạn tối đa 1.394.000 đồng mỗi đêm, ăn uống 561.000 đồng mỗi ngày, đi lại nội thành 119.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác Fukuoka là bao nhiêu đồng?",
+    "đi Fukuoka thì tiền khách sạn tối đa mỗi đêm là bao nhiêu?",
+    "Bảng định mức công tác: Fukuoka",
+    "Fukuoka định mức bao nhiêu"
+   ],
+   "exam_q": "Ở Fukuoka công ty thanh toán tối đa bao nhiêu cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-04",
+   "key": "Nagoya",
+   "answer": "Nagoya: khách sạn tối đa 1.462.000 đồng mỗi đêm, ăn uống 578.000 đồng mỗi ngày, đi lại nội thành 129.200 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác Nagoya tính bằng đồng là bao nhiêu?",
+    "đi Nagoya khách sạn ăn uống đi lại được bao nhiêu tiền?",
+    "Bảng định mức công tác: Nagoya",
+    "Nagoya định mức bao nhiêu"
+   ],
+   "exam_q": "Công tác ở Nagoya được thanh toán tối đa bao nhiêu đồng cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-05",
+   "key": "Hà Nội",
+   "answer": "Hà Nội: khách sạn tối đa 1.150.000 đồng mỗi đêm, ăn uống 380.000 đồng mỗi ngày, đi lại nội thành 120.000 đồng mỗi ngày.",
+   "train_q": [
+    "Công tác ở Hà Nội được thanh toán tối đa bao nhiêu?",
+    "đi công tác Hà Nội khách sạn mỗi đêm tối đa bao nhiêu tiền?",
+    "Bảng định mức công tác: Hà Nội",
+    "Hà Nội định mức bao nhiêu"
+   ],
+   "exam_q": "Công tác tại Hà Nội được thanh toán tối đa bao nhiêu cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "dinh-muc-cong-tac-06",
+   "key": "Đà Nẵng",
+   "answer": "Đà Nẵng: khách sạn tối đa 980.000 đồng mỗi đêm, ăn uống 350.000 đồng mỗi ngày, đi lại nội thành 100.000 đồng mỗi ngày.",
+   "train_q": [
+    "Định mức công tác ở Đà Nẵng là bao nhiêu?",
+    "đi Đà Nẵng công tác thì khách sạn ăn uống đi lại được bao nhiêu?",
+    "Bảng định mức công tác: Đà Nẵng",
+    "Đà Nẵng định mức bao nhiêu"
+   ],
+   "exam_q": "Công tác tại Đà Nẵng được thanh toán tối đa bao nhiêu cho khách sạn, ăn uống và đi lại?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Định mức công tác tại Sapporo là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về định mức công tác tại Sapporo."
+  },
+  {
+   "q": "Định mức công tác tại Singapore là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về định mức công tác tại Singapore."
+  }
+ ]
+}

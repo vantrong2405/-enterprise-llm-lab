@@ -1,0 +1,119 @@
+{
+ "doc_id": "gio-lam-viec-lich-nhat",
+ "facts": [
+  {
+   "fact": "gio-lam-viec-lich-nhat-01",
+   "kind": "direct",
+   "anchor": "9:00 đến 18:00 giờ Việt Nam, nghỉ trưa từ 12:00",
+   "answer": "Giờ làm việc chuẩn của công ty là 9:00 đến 18:00 giờ Việt Nam, nghỉ trưa từ 12:00 đến 13:00.",
+   "train_q": [
+    "Giờ làm việc chuẩn của công ty là mấy giờ đến mấy giờ?",
+    "Nghỉ trưa từ mấy giờ đến mấy giờ?",
+    "công ty mình làm từ mấy giờ vậy?",
+    "Giờ hành chính và giờ nghỉ trưa theo quy định?"
+   ],
+   "exam_q": "Công ty bắt đầu và kết thúc làm việc lúc mấy giờ, nghỉ trưa khi nào?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-02",
+   "kind": "direct",
+   "anchor": "vào làm linh hoạt trong khoảng 8:30 đến 9:30",
+   "answer": "Nhóm không có ca sớm được vào làm linh hoạt trong khoảng 8:30 đến 9:30, nhưng vẫn phải đủ 8 giờ làm việc mỗi ngày.",
+   "train_q": [
+    "Có được vào làm muộn hơn 9:00 không?",
+    "Giờ vào làm linh hoạt từ mấy giờ đến mấy giờ?",
+    "tui đến 9:20 có sao không, phải làm đủ bao nhiêu giờ?",
+    "Quy định giờ làm linh hoạt cho nhóm không có ca sớm?"
+   ],
+   "exam_q": "Khung giờ vào làm linh hoạt và số giờ phải làm mỗi ngày là bao nhiêu?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-03",
+   "kind": "direct",
+   "anchor": "nên 9:00 sáng ở Việt Nam là 11:00 ở Nhật",
+   "answer": "Giờ Nhật sớm hơn giờ Việt Nam 2 giờ, nên 9:00 sáng ở Việt Nam là 11:00 ở Nhật và khách Nhật bắt đầu ngày làm lúc 7:00 giờ Việt Nam.",
+   "train_q": [
+    "Giờ Nhật chênh giờ Việt Nam bao nhiêu?",
+    "9 giờ sáng ở Việt Nam là mấy giờ bên Nhật?",
+    "Khách Nhật bắt đầu làm việc lúc mấy giờ theo giờ Việt Nam?",
+    "Chênh lệch múi giờ Nhật và Việt Nam?"
+   ],
+   "exam_q": "Nhật nhanh hơn Việt Nam mấy tiếng, và khách bắt đầu làm lúc mấy giờ giờ mình?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-04",
+   "kind": "direct",
+   "anchor": "BrSE làm ca sớm từ 7:30 đến 16:30",
+   "answer": "BrSE làm ca sớm từ 7:30 đến 16:30, nghỉ trưa 1 giờ bắt đầu từ 11:30, và được phụ cấp 45.000 đồng mỗi ngày làm ca sớm.",
+   "train_q": [
+    "Ca sớm của BrSE làm từ mấy giờ, có phụ cấp không?",
+    "Phụ cấp ca sớm BrSE mỗi ngày là bao nhiêu?",
+    "tui làm BrSE ca sớm, nghỉ trưa lúc mấy giờ?",
+    "Giờ làm ca sớm cho dự án cần trao đổi đầu ngày với khách?"
+   ],
+   "exam_q": "Ca sớm của BrSE bắt đầu và kết thúc lúc nào, phụ cấp mỗi ngày bao nhiêu?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-05",
+   "kind": "deadline",
+   "anchor": "tối đa 2 tuần liên tục",
+   "answer": "Ca sớm luân phiên giữa các BrSE, mỗi người làm tối đa 2 tuần liên tục, và lịch ca sớm do Trưởng nhóm dự án chốt trước ít nhất 3 ngày làm việc.",
+   "train_q": [
+    "BrSE làm ca sớm liên tục tối đa bao lâu?",
+    "Lịch ca sớm được chốt trước mấy ngày, ai chốt?",
+    "tui làm ca sớm hoài, có giới hạn thời gian không?",
+    "Quy định luân phiên ca sớm?"
+   ],
+   "exam_q": "Một BrSE được làm ca sớm liên tục tối đa bao lâu và lịch được chốt trước bao nhiêu ngày?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-06",
+   "kind": "combined",
+   "anchor": "mỗi dự án cử 1 BrSE trực trực tuyến",
+   "answer": "Khi ngày lễ của Việt Nam mà khách Nhật vẫn làm việc, mỗi dự án cử 1 BrSE trực trực tuyến từ 9:00 đến 11:00 và giờ trực được tính làm thêm giờ với hệ số 300%.",
+   "train_q": [
+    "Lễ 2/9 khách Nhật vẫn làm thì ai trực, được tính thế nào?",
+    "Ngày lễ Việt Nam mà khách Nhật đi làm, BrSE trực mấy giờ và trả bao nhiêu?",
+    "Trực ngày lễ cho khách Nhật được tính hệ số bao nhiêu?",
+    "Quy định cử người trực khi khách Nhật làm việc còn mình nghỉ lễ?"
+   ],
+   "exam_q": "Nếu nghỉ lễ ở Việt Nam nhưng khách Nhật vẫn làm thì xử lý như thế nào và trả công ra sao?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-07",
+   "kind": "exception",
+   "anchor": "không có họp với khách và BrSE không phải trực",
+   "answer": "Nếu ngày lễ của Nhật mà công ty vẫn đi làm thì nhóm làm việc bình thường, không có họp với khách và BrSE không phải trực.",
+   "train_q": [
+    "Ngày lễ Nhật mà bên mình đi làm thì có họp với khách không?",
+    "Lễ bên Nhật, Việt Nam vẫn làm thì BrSE có phải trực không?",
+    "Quy định làm việc vào ngày lễ của Nhật?",
+    "Khách Nhật nghỉ lễ còn công ty đi làm thì làm thế nào?"
+   ],
+   "exam_q": "Ngày lễ Nhật nhưng công ty vẫn làm việc thì nhóm làm việc ra sao?"
+  },
+  {
+   "fact": "gio-lam-viec-lich-nhat-08",
+   "kind": "deadline",
+   "anchor": "trước 15/01 hằng năm",
+   "answer": "BrSE của mỗi dự án phải cập nhật lịch lễ Nhật và lịch đóng cửa của khách vào lịch chung của nhóm trước 15/01 hằng năm.",
+   "train_q": [
+    "Ai cập nhật lịch lễ Nhật và hạn là khi nào?",
+    "Lịch nghỉ của khách Nhật phải cập nhật vào lịch chung trước ngày nào?",
+    "BrSE phải cập nhật lịch đóng cửa của khách chậm nhất lúc nào?",
+    "Quy định cập nhật lịch chung hằng năm?"
+   ],
+   "exam_q": "Đến ngày nào mỗi năm thì lịch lễ Nhật phải được đưa vào lịch chung của nhóm?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Làm ca sớm của BrSE có được hỗ trợ tiền taxi hoặc tiền ăn sáng không, mỗi ngày bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về tiền taxi hoặc tiền ăn sáng khi làm ca sớm."
+  },
+  {
+   "q": "Khi đi công tác sang Nhật thì giờ làm việc và giờ nghỉ trưa tính như thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về giờ làm việc khi đi công tác sang Nhật."
+  }
+ ]
+}

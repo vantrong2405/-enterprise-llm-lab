@@ -1,0 +1,119 @@
+{
+ "doc_id": "nghi-om",
+ "facts": [
+  {
+   "fact": "nghi-om-01",
+   "kind": "deadline",
+   "anchor": "trước 9:00 sáng của ngày nghỉ",
+   "answer": "Nhân viên ốm phải nhắn cho Trưởng nhóm dự án trước 9:00 sáng của ngày nghỉ, nếu ốm đột ngột sau giờ đó thì báo ngay khi có thể.",
+   "train_q": [
+    "Bị ốm thì phải báo cho sếp trước mấy giờ?",
+    "tui sáng nay đau bụng, phải nhắn trưởng nhóm lúc nào mới đúng quy định?",
+    "Quy định giờ báo nghỉ ốm trong ngày?",
+    "Báo nghỉ ốm cho ai và hạn là mấy giờ?"
+   ],
+   "exam_q": "Hạn chót để báo nghỉ ốm trong ngày là lúc nào?"
+  },
+  {
+   "fact": "nghi-om-02",
+   "kind": "direct",
+   "anchor": "không cần giấy khám bệnh, tối đa 4 lần mỗi",
+   "answer": "Mỗi lần ốm nghỉ 1 đến 2 ngày liên tiếp không cần giấy khám bệnh, nhưng chỉ được tối đa 4 lần mỗi năm.",
+   "train_q": [
+    "Nghỉ ốm 1-2 ngày có phải nộp giấy khám không?",
+    "tui ốm 2 ngày, không đi viện, có bị đòi giấy không?",
+    "Nghỉ ốm ngắn ngày không cần giấy tối đa mấy lần một năm?",
+    "Quy định nghỉ ốm không cần giấy tờ y tế?"
+   ],
+   "exam_q": "Ốm nghỉ hai ngày liền thì có cần giấy bác sĩ không, và được mấy lần như vậy mỗi năm?"
+  },
+  {
+   "fact": "nghi-om-03",
+   "kind": "deadline",
+   "anchor": "trong vòng 5 ngày làm việc sau khi đi làm",
+   "answer": "Giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội phải nộp cho phòng Nhân sự trong vòng 5 ngày làm việc sau khi đi làm lại.",
+   "train_q": [
+    "Nghỉ ốm có giấy ra viện thì nộp cho ai, hạn bao lâu?",
+    "Hạn nộp giấy bảo hiểm xã hội sau khi ốm nghỉ dài?",
+    "tui đi viện về rồi, bao lâu phải nộp giấy cho Nhân sự?",
+    "Sau khi quay lại làm việc thì nộp giấy nghỉ ốm trong bao nhiêu ngày?"
+   ],
+   "exam_q": "Giấy tờ nghỉ ốm dài ngày phải nộp trong thời hạn nào kể từ khi đi làm lại?"
+  },
+  {
+   "fact": "nghi-om-04",
+   "kind": "direct",
+   "anchor": "công ty bù thêm 25% lương cho tối đa 6",
+   "answer": "Khi nghỉ ốm có giấy hưởng bảo hiểm xã hội, bảo hiểm trả khoảng 75% mức lương đóng bảo hiểm và công ty bù thêm 25% lương cho tối đa 6 ngày mỗi năm.",
+   "train_q": [
+    "Nghỉ ốm hưởng bảo hiểm thì công ty có bù lương không?",
+    "tui nghỉ ốm có giấy bảo hiểm, công ty bù thêm bao nhiêu phần trăm, tối đa mấy ngày?",
+    "Chế độ lương khi nghỉ ốm có giấy BHXH như thế nào?",
+    "Công ty hỗ trợ thêm bao nhiêu khi nghỉ ốm hưởng BHXH?"
+   ],
+   "exam_q": "Phần công ty bù thêm cho ngày ốm hưởng bảo hiểm xã hội là bao nhiêu và tối đa mấy ngày?"
+  },
+  {
+   "fact": "nghi-om-05",
+   "kind": "exception",
+   "anchor": "nhưng không được công ty bù thêm 25%",
+   "answer": "Nhân viên thử việc nghỉ ốm theo cùng quy tắc nhưng không được công ty bù thêm 25% lương.",
+   "train_q": [
+    "Đang thử việc mà ốm nghỉ có được công ty bù thêm lương không?",
+    "Nhân viên thử việc nghỉ ốm có khác gì nhân viên chính thức?",
+    "tui còn thử việc, nghỉ ốm có giấy BHXH thì được bù 25% không?",
+    "Quy định nghỉ ốm cho người thử việc?"
+   ],
+   "exam_q": "Người trong thời gian thử việc ốm nghỉ có hưởng khoản bù của công ty không?"
+  },
+  {
+   "fact": "nghi-om-06",
+   "kind": "combined",
+   "anchor": "hoặc lần ốm thứ 5 trở đi trong năm",
+   "answer": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy.",
+   "train_q": [
+    "Năm nay tui ốm lần thứ 5 rồi, chỉ nghỉ 2 ngày thì có cần giấy khám không?",
+    "Ốm 2 ngày nhưng là lần thứ 5 trong năm thì thủ tục thế nào?",
+    "Nghỉ ốm ngắn ngày vượt quá số lần cho phép thì phải làm gì?",
+    "Lần ốm thứ năm trong năm, nghỉ có 1 ngày thì có phải nộp giấy không?"
+   ],
+   "exam_q": "Đã ốm nghỉ ngắn bốn lần trong năm, lần thứ năm tiếp theo cần giấy tờ gì?"
+  },
+  {
+   "fact": "nghi-om-07",
+   "kind": "exception",
+   "anchor": "không tính vào giới hạn 4 lần ở trên",
+   "answer": "Các ngày cách ly vì bệnh truyền nhiễm theo yêu cầu của bác sĩ và có giấy xác nhận không tính vào giới hạn 4 lần nghỉ không cần giấy mỗi năm.",
+   "train_q": [
+    "Bị cúm bác sĩ bắt cách ly thì có tính vào số lần nghỉ ốm không?",
+    "Nghỉ cách ly bệnh truyền nhiễm có bị tính vào giới hạn nghỉ ốm không?",
+    "tui bị bác sĩ yêu cầu cách ly, ngày đó có tính vào 4 lần không?",
+    "Quy định nghỉ ốm khi phải cách ly?"
+   ],
+   "exam_q": "Ngày nghỉ cách ly có giấy xác nhận của bác sĩ có bị trừ vào số lần nghỉ ốm hằng năm không?"
+  },
+  {
+   "fact": "nghi-om-08",
+   "kind": "direct",
+   "anchor": "tối đa là 30 ngày mỗi năm theo quy định",
+   "answer": "Tổng số ngày nghỉ ốm hưởng bảo hiểm xã hội tối đa là 30 ngày mỗi năm theo quy định bảo hiểm.",
+   "train_q": [
+    "Một năm được nghỉ ốm hưởng bảo hiểm xã hội tối đa bao nhiêu ngày?",
+    "Giới hạn ngày nghỉ ốm hưởng BHXH hằng năm?",
+    "tui ốm dài, tổng ngày hưởng bảo hiểm tối đa là bao nhiêu?",
+    "Số ngày nghỉ ốm tối đa được hưởng chế độ bảo hiểm?"
+   ],
+   "exam_q": "Năm nay tối đa mình được hưởng bao nhiêu ngày nghỉ ốm theo bảo hiểm xã hội?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nghỉ ốm để chăm con nhỏ bị bệnh thì được nghỉ bao nhiêu ngày và hưởng lương thế nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về nghỉ để chăm con ốm."
+  },
+  {
+   "q": "Công ty có hỗ trợ tiền khám sức khỏe hoặc tiền thuốc khi nhân viên ốm không, mức bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về tiền hỗ trợ khám sức khỏe hoặc tiền thuốc khi nhân viên ốm."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "doc_id": "kiem-thu-chat-luong",
+ "facts": [
+  {
+   "fact": "kiem-thu-chat-luong-01",
+   "anchor": "S1: hệ thống dừng hoặc mất dữ liệu",
+   "answer": "Lỗi mức S1 là hệ thống dừng hoặc mất dữ liệu và phải sửa trong 4 giờ làm việc.",
+   "train_q": [
+    "Lỗi S1 là lỗi thế nào và phải sửa trong bao lâu?",
+    "bug S1 sửa trong mấy giờ",
+    "Thời hạn sửa lỗi mức S1 là bao nhiêu?",
+    "hệ thống sập mất dữ liệu thì mức lỗi gì, sửa bao lâu"
+   ],
+   "exam_q": "Lỗi mức S1 được định nghĩa ra sao và hạn sửa là bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-02",
+   "anchor": "S2: chức năng chính chạy sai",
+   "answer": "Lỗi mức S2 là chức năng chính chạy sai và phải sửa trong 2 ngày làm việc.",
+   "train_q": [
+    "Lỗi S2 hạn sửa là mấy ngày?",
+    "chức năng chính sai thì sửa trong bao lâu",
+    "Mức lỗi S2 là gì và phải sửa trong thời gian nào?",
+    "bug S2 deadline bao nhiêu"
+   ],
+   "exam_q": "Lỗi mức S2 phải được sửa trong bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-03",
+   "anchor": "S3: chức năng phụ chạy sai",
+   "answer": "Lỗi mức S3 là chức năng phụ chạy sai và phải sửa trong 5 ngày làm việc.",
+   "train_q": [
+    "Lỗi S3 sửa trong bao lâu?",
+    "chức năng phụ lỗi thì có hạn sửa mấy ngày",
+    "Mức S3 trong phân loại lỗi có thời hạn sửa là gì?",
+    "bug S3 phải fix trong mấy ngày"
+   ],
+   "exam_q": "Lỗi mức S3 có thời hạn sửa là bao nhiêu ngày làm việc?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-04",
+   "anchor": "S4: lỗi giao diện hoặc chính tả",
+   "answer": "Lỗi mức S4 là lỗi giao diện hoặc chính tả và được sửa ở mốc giao hàng kế tiếp.",
+   "train_q": [
+    "Lỗi chính tả hay giao diện thuộc mức nào và sửa khi nào?",
+    "bug S4 sửa lúc nào",
+    "Lỗi giao diện nhỏ được xử lý vào thời điểm nào?",
+    "S4 là lỗi gì"
+   ],
+   "exam_q": "Lỗi mức S4 là loại lỗi gì và được sửa vào lúc nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-05",
+   "anchor": "tỷ lệ đạt (pass rate) phải từ 96% trở lên",
+   "answer": "Trước release, đội Tester phải chạy 100% test case và tỷ lệ đạt (pass rate) phải từ 96% trở lên.",
+   "train_q": [
+    "Pass rate tối thiểu để được release là bao nhiêu?",
+    "cổng chất lượng yêu cầu tỷ lệ test đạt bao nhiêu phần trăm",
+    "Điều kiện về test case và tỷ lệ đạt trước khi release là gì?",
+    "test pass bao nhiêu % thì được qua cổng"
+   ],
+   "exam_q": "Tỷ lệ đạt tối thiểu của test case để qua cổng chất lượng trước release là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-06",
+   "anchor": "Độ phủ unit test do nhóm phát triển tự",
+   "answer": "Độ phủ unit test do nhóm phát triển tự đảm bảo ở mức tối thiểu 70%.",
+   "train_q": [
+    "Unit test coverage tối thiểu là bao nhiêu?",
+    "độ phủ unit test yêu cầu bao nhiêu %",
+    "Nhóm phát triển phải đảm bảo độ phủ unit test tối thiểu mức nào?",
+    "coverage 70% do ai chịu trách nhiệm"
+   ],
+   "exam_q": "Độ phủ unit test tối thiểu mà nhóm phát triển phải đảm bảo là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-07",
+   "anchor": "Cổng cuối cùng do PMO xác nhận",
+   "answer": "Cổng chất lượng cuối cùng trước release do PMO xác nhận, và Tester phải là người độc lập không thuộc nhóm phát triển của dự án đó.",
+   "train_q": [
+    "Ai xác nhận cổng chất lượng cuối cùng?",
+    "Tester có được thuộc nhóm dev của dự án không, ai chốt cổng cuối",
+    "Ai là người chốt cổng cuối cùng và yêu cầu về tính độc lập của Tester?",
+    "PMO hay Tester quyết định cổng cuối"
+   ],
+   "exam_q": "Ai xác nhận cổng chất lượng cuối cùng và Tester cần thỏa điều kiện độc lập nào?",
+   "kind": "approver"
+  },
+  {
+   "fact": "kiem-thu-chat-luong-08",
+   "anchor": "Ngoại lệ này chỉ áp dụng khi không còn",
+   "answer": "Nếu tỷ lệ đạt từ 90% đến dưới 96% thì Giám đốc Delivery có thể duyệt release kèm kế hoạch sửa lỗi bằng văn bản, nhưng chỉ khi không còn lỗi S1 hoặc S2 đang mở.",
+   "train_q": [
+    "Pass rate 93% mà còn 1 lỗi S2 mở thì có được release không?",
+    "tỷ lệ đạt 92% và không còn lỗi S1 S2 thì ai duyệt ngoại lệ",
+    "Điều kiện để Giám đốc Delivery duyệt ngoại lệ khi pass rate thấp hơn 96% là gì?",
+    "test đạt 91% thì có cách nào release không"
+   ],
+   "exam_q": "Khi tỷ lệ đạt chỉ từ 90% đến dưới 96%, trong điều kiện nào Giám đốc Delivery duyệt cho release?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Mỗi chu kỳ regression test cần bao nhiêu tester tham gia?",
+   "a": "Tài liệu hiện có của công ty không quy định về số tester tham gia mỗi chu kỳ regression test."
+  },
+  {
+   "q": "Phụ cấp riêng cho tester làm ngoài giờ là bao nhiêu đồng?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp riêng cho tester làm ngoài giờ."
+  }
+ ]
+}

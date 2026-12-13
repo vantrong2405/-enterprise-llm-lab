@@ -1,0 +1,132 @@
+{
+ "doc_id": "thuong-danh-gia",
+ "facts": [
+  {
+   "fact": "thuong-danh-gia-01",
+   "anchor": "đánh giá hiệu quả công việc 2 lần mỗi năm",
+   "answer": "Công ty đánh giá hiệu quả công việc 2 lần mỗi năm, vào cuối tháng 6 và cuối tháng 12.",
+   "train_q": [
+    "Một năm đánh giá hiệu quả mấy lần và vào lúc nào?",
+    "bao giờ công ty đánh giá performance vậy, mấy lần một năm?",
+    "Các kỳ đánh giá hiệu quả công việc trong năm",
+    "Kỳ đánh giá hiệu quả"
+   ],
+   "exam_q": "Công ty đánh giá hiệu quả công việc mấy lần mỗi năm và vào thời điểm nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-02",
+   "anchor": "Loại A từ 90 điểm trở lên",
+   "answer": "Loại A đòi hỏi từ 90 điểm trở lên trên thang điểm tối đa 100.",
+   "train_q": [
+    "Bao nhiêu điểm thì được xếp loại A?",
+    "em được 92 điểm thì xếp loại gì, loại A cần bao nhiêu điểm?",
+    "Điểm tối thiểu của xếp loại A trong đánh giá hiệu quả",
+    "Điểm loại A"
+   ],
+   "exam_q": "Cần tối thiểu bao nhiêu điểm để được xếp loại A?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-03",
+   "anchor": "1,5 tháng lương cơ bản cho loại A",
+   "answer": "Thưởng cuối năm là 1,5 tháng lương cơ bản cho loại A, 1 tháng cho loại B và 0,6 tháng cho loại C.",
+   "train_q": [
+    "Thưởng cuối năm của người xếp loại A là bao nhiêu tháng lương?",
+    "tui xếp loại B thì thưởng cuối năm mấy tháng lương?",
+    "Mức thưởng cuối năm theo xếp loại A, B, C",
+    "Thưởng cuối năm theo loại"
+   ],
+   "exam_q": "Thưởng cuối năm theo xếp loại A, B và C lần lượt là bao nhiêu tháng lương cơ bản?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-04",
+   "anchor": "Loại D không nhận thưởng cuối năm",
+   "answer": "Người xếp loại D không nhận thưởng cuối năm.",
+   "train_q": [
+    "Xếp loại D có được thưởng cuối năm không?",
+    "em bị loại D thì có thưởng cuối năm ko?",
+    "Thưởng hiệu quả cuối năm của người xếp loại D",
+    "Loại D thưởng cuối năm"
+   ],
+   "exam_q": "Người bị xếp loại D có nhận thưởng cuối năm không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "thuong-danh-gia-05",
+   "anchor": "quỹ thưởng bằng 2,8% giá trị hợp đồng",
+   "answer": "Khi khách hàng nghiệm thu dự án, quỹ thưởng dự án bằng 2,8% giá trị hợp đồng được nghiệm thu.",
+   "train_q": [
+    "Quỹ thưởng khi khách hàng nghiệm thu dự án là bao nhiêu phần trăm?",
+    "dự án được khách Nhật nghiệm thu thì công ty trích bao nhiêu % làm quỹ thưởng?",
+    "Tỷ lệ quỹ thưởng dự án so với giá trị hợp đồng nghiệm thu",
+    "Quỹ thưởng nghiệm thu"
+   ],
+   "exam_q": "Quỹ thưởng dự án bằng bao nhiêu phần trăm giá trị hợp đồng được nghiệm thu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "thuong-danh-gia-06",
+   "anchor": "Tiền thưởng được trả trong 28 ngày",
+   "answer": "Tiền thưởng dự án được trả trong 28 ngày kể từ ngày nghiệm thu; nếu khách hàng yêu cầu sửa lại thì giữ đến lần nghiệm thu cuối cùng.",
+   "train_q": [
+    "Thưởng dự án được trả trong bao lâu sau nghiệm thu?",
+    "khách nghiệm thu xong bao lâu thì có tiền thưởng dự án?",
+    "Thời hạn trả thưởng dự án và trường hợp khách yêu cầu sửa lại",
+    "Bao giờ trả thưởng nghiệm thu"
+   ],
+   "exam_q": "Thưởng dự án được trả trong bao nhiêu ngày kể từ ngày nghiệm thu, và khi khách yêu cầu sửa lại thì sao?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "thuong-danh-gia-07",
+   "anchor": "nghỉ việc trước ngày nghiệm thu",
+   "answer": "Thành viên nghỉ việc trước ngày nghiệm thu không nhận thưởng dự án.",
+   "train_q": [
+    "Nghỉ việc trước khi nghiệm thu dự án có được thưởng không?",
+    "tui nghỉ tháng trước, dự án nghiệm thu tháng này thì có thưởng ko?",
+    "Quy định thưởng dự án với người nghỉ việc trước nghiệm thu",
+    "Nghỉ trước nghiệm thu mất thưởng"
+   ],
+   "exam_q": "Người nghỉ việc trước ngày dự án được nghiệm thu có nhận thưởng dự án không?",
+   "kind": "exception"
+  },
+  {
+   "fact": "thuong-danh-gia-08",
+   "anchor": "Trước đây quỹ thưởng dự án bằng 2,2%",
+   "answer": "Quỹ thưởng dự án hiện là 2,8% giá trị hợp đồng được nghiệm thu; mức cũ 2,2% không còn áp dụng từ 01/07/2026.",
+   "train_q": [
+    "Quỹ thưởng dự án 2,2% còn áp dụng không?",
+    "trước đây thưởng dự án chỉ 2,2% giờ tăng lên bao nhiêu?",
+    "Quy định thưởng dự án thay đổi thế nào từ 01/07/2026?",
+    "Tỷ lệ thưởng dự án cũ và mới"
+   ],
+   "exam_q": "Từ 01/07/2026 quỹ thưởng dự án là bao nhiêu phần trăm và mức cũ là bao nhiêu?",
+   "kind": "version"
+  },
+  {
+   "fact": "thuong-danh-gia-09",
+   "anchor": "chỉ nhận 50% phần thưởng dự án",
+   "answer": "Thành viên đã chuyển sang dự án khác nhưng xếp loại D ở kỳ đánh giá gần nhất vẫn nhận thưởng theo số tháng đã tham gia, nhưng chỉ nhận 50% phần thưởng dự án của mình.",
+   "train_q": [
+    "Chuyển dự án khác và bị xếp loại D thì thưởng dự án cũ còn bao nhiêu?",
+    "em đã sang dự án mới, kỳ đánh giá vừa rồi bị loại D, thưởng dự án cũ được bao nhiêu?",
+    "Thưởng dự án của người đã chuyển dự án và xếp loại D",
+    "Chuyển dự án loại D thưởng dự án"
+   ],
+   "exam_q": "Người đã chuyển dự án khác và xếp loại D kỳ gần nhất nhận bao nhiêu phần trăm thưởng dự án của mình?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Thưởng Tết Dương lịch cố định là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về khoản thưởng Tết Dương lịch cố định."
+  },
+  {
+   "q": "Hệ số cấp bậc khi chia thưởng dự án cụ thể là bao nhiêu cho từng cấp?",
+   "a": "Tài liệu hiện có của công ty không quy định về giá trị cụ thể của hệ số cấp bậc dùng để chia thưởng dự án."
+  }
+ ]
+}

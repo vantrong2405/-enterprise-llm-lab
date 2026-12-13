@@ -1,0 +1,132 @@
+{
+ "doc_id": "cong-tac-nhat-ban",
+ "facts": [
+  {
+   "fact": "cong-tac-nhat-ban-01",
+   "anchor": "ít nhất 21 ngày trước ngày khởi hành",
+   "answer": "Chuyến công tác Nhật phải được đề nghị ít nhất 21 ngày trước ngày khởi hành để kịp xin visa.",
+   "train_q": [
+    "Phải đề nghị chuyến công tác Nhật trước ngày đi bao lâu?",
+    "em sắp đi onsite Nhật, nộp đề nghị công tác chậm nhất trước mấy ngày?",
+    "Thời hạn nộp đề nghị công tác Nhật Bản để xin visa",
+    "Đề nghị công tác Nhật trước mấy ngày"
+   ],
+   "exam_q": "Muốn đi công tác Nhật thì phải gửi đề nghị trước ngày khởi hành tối thiểu bao nhiêu ngày?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-02",
+   "anchor": "Chuyến kéo dài hơn 45 ngày",
+   "answer": "Chuyến công tác Nhật được duyệt qua Trưởng nhóm dự án, Quản lý bộ phận và Giám đốc Delivery, và chuyến kéo dài hơn 45 ngày cần thêm chữ ký của Tổng giám đốc (ông Lưu Tuấn Anh).",
+   "train_q": [
+    "Ai duyệt chuyến công tác Nhật Bản?",
+    "đi Nhật dài hạn trên 45 ngày thì cần ai ký thêm?",
+    "Chuỗi phê duyệt công tác Nhật và trường hợp cần Tổng giám đốc",
+    "Duyệt công tác Nhật gồm những cấp nào"
+   ],
+   "exam_q": "Những cấp nào phải duyệt chuyến công tác Nhật, và khi nào cần thêm Tổng giám đốc?",
+   "kind": "approver"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-03",
+   "anchor": "Hộ chiếu phải còn hạn ít nhất 8 tháng",
+   "answer": "Hộ chiếu phải còn hạn ít nhất 8 tháng tính từ ngày khởi hành.",
+   "train_q": [
+    "Hộ chiếu cần còn hạn bao lâu để đi công tác Nhật?",
+    "passport của em còn 6 tháng thì đi onsite Nhật được ko?",
+    "Yêu cầu thời hạn hộ chiếu khi xin visa công tác",
+    "Hộ chiếu còn hạn tối thiểu mấy tháng"
+   ],
+   "exam_q": "Khi đi công tác Nhật, hộ chiếu phải còn hạn tối thiểu bao nhiêu tháng kể từ ngày khởi hành?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-04",
+   "anchor": "bảo hiểm du lịch quốc tế",
+   "answer": "Mỗi người đi công tác Nhật được mua bảo hiểm du lịch quốc tế với mức bảo hiểm tối thiểu 1.500.000.000 đồng.",
+   "train_q": [
+    "Bảo hiểm du lịch quốc tế khi đi Nhật có mức tối thiểu bao nhiêu?",
+    "công ty mua bảo hiểm cho tui khi đi công tác Nhật mức bao nhiêu vậy?",
+    "Mức bảo hiểm tối thiểu của chuyến công tác Nhật Bản",
+    "Bảo hiểm công tác Nhật bao nhiêu tiền"
+   ],
+   "exam_q": "Mức bảo hiểm tối thiểu của bảo hiểm du lịch quốc tế cho người đi công tác Nhật là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-05",
+   "anchor": "tỷ giá cố định 170 đồng một yên",
+   "answer": "Định mức công tác Nhật tính bằng yên và khi quyết toán đổi sang đồng theo tỷ giá cố định 170 đồng một yên; ví dụ khách sạn Tokyo 11.000 yên tương đương 1.870.000 đồng.",
+   "train_q": [
+    "Tiền yên được quy đổi sang đồng theo tỷ giá nào khi quyết toán công tác?",
+    "1 yên công ty tính bao nhiêu đồng khi quyết toán đi Nhật?",
+    "Khách sạn Tokyo tối đa 11.000 yên là bao nhiêu đồng?",
+    "Tỷ giá quyết toán công tác Nhật"
+   ],
+   "exam_q": "Tỷ giá cố định để đổi yên sang đồng khi quyết toán công tác là bao nhiêu, và 11.000 yên là bao nhiêu đồng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-06",
+   "anchor": "Osaka: 9.500 yên, 3.500 yên, 800 yên",
+   "answer": "Định mức tối đa ở Osaka là khách sạn 9.500 yên mỗi đêm, ăn uống 3.500 yên mỗi ngày và đi lại nội thành 800 yên mỗi ngày.",
+   "train_q": [
+    "Định mức công tác tại Osaka là bao nhiêu?",
+    "đi Osaka tiền khách sạn ăn uống đi lại được tối đa bao nhiêu yên?",
+    "Mức khách sạn, ăn uống, đi lại tối đa mỗi ngày ở Osaka",
+    "Osaka định mức yên"
+   ],
+   "exam_q": "Công tác ở Osaka được thanh toán tối đa bao nhiêu yên cho khách sạn, ăn uống và đi lại?",
+   "kind": "direct"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-07",
+   "anchor": "khách hàng Nhật bố trí chỗ ở",
+   "answer": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại.",
+   "train_q": [
+    "Khách hàng Nhật lo chỗ ở thì công ty còn trả khoản nào?",
+    "bên Nhật họ cho ở nhà khách rồi thì tui còn được thanh toán ăn uống ko?",
+    "Quy định khi khách hàng Nhật bố trí chỗ ở cho nhân viên onsite",
+    "Khách hàng lo khách sạn thì thanh toán gì"
+   ],
+   "exam_q": "Khi khách hàng Nhật đã bố trí chỗ ở, công ty thanh toán và không thanh toán những khoản nào?",
+   "kind": "exception"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-08",
+   "anchor": "Khi giá khách sạn vượt định mức",
+   "answer": "Phần chênh lệch so với định mức 8.200 yên mỗi đêm ở Fukuoka do nhân viên tự trả, trừ khi Giám đốc Delivery đã duyệt trước bằng văn bản.",
+   "train_q": [
+    "Ở khách sạn Fukuoka vượt định mức mỗi đêm thì ai trả phần chênh lệch?",
+    "em đặt phòng ở Fukuoka đắt hơn trần, phần dư em phải tự chịu hả?",
+    "Khách sạn ở Fukuoka đắt hơn định mức thì xử lý thế nào và ai được duyệt ngoại lệ?",
+    "Vượt định mức khách sạn Fukuoka"
+   ],
+   "exam_q": "Nếu giá khách sạn ở Fukuoka cao hơn mức tối đa mỗi đêm, phần vượt xử lý ra sao?",
+   "kind": "combined"
+  },
+  {
+   "fact": "cong-tac-nhat-ban-09",
+   "anchor": "Chuyến công tác Nhật Bản được tạm ứng tối đa",
+   "answer": "Chuyến công tác Nhật Bản được tạm ứng tối đa 80% dự toán và hồ sơ hoàn ứng nộp trong 9 ngày làm việc kể từ ngày về.",
+   "train_q": [
+    "Tạm ứng công tác Nhật tối đa bao nhiêu và hoàn ứng trong bao lâu?",
+    "đi Nhật về thì nộp hồ sơ hoàn ứng trong mấy ngày, ứng được mấy phần trăm?",
+    "Quy định tạm ứng và hạn hoàn ứng của công tác Nhật Bản",
+    "Tạm ứng và quyết toán chuyến Nhật"
+   ],
+   "exam_q": "Chuyến công tác Nhật được tạm ứng tối đa bao nhiêu phần trăm dự toán và hồ sơ hoàn ứng nộp trong bao lâu kể từ ngày về?",
+   "kind": "deadline"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty hỗ trợ hạng ghế máy bay nào cho chuyến công tác Nhật?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạng ghế máy bay của chuyến công tác Nhật."
+  },
+  {
+   "q": "Làm thêm giờ khi onsite tại Nhật được trả bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức trả làm thêm giờ khi làm việc onsite tại Nhật."
+  }
+ ]
+}

@@ -35,7 +35,7 @@ def main(customer, src, out):
         g = glob.glob(os.path.join(src, f"*{key}*.gguf"))
         if not g:
             continue
-        name = f"llm-rnd-vn-{key.replace('_', '')}"
+        name = f"{os.environ.get('MODEL_PREFIX', 'llm-rnd-vn')}-{key.replace('_', '')}"
         print("create", name, ollama_create(name, g[0])[:120], flush=True)
         rows = os.path.join(out, f"rows_{key}.json")
         speed = measure.run_ollama(customer, name, rows)

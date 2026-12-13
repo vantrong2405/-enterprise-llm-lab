@@ -1,0 +1,119 @@
+{
+ "doc_id": "thu-viec",
+ "facts": [
+  {
+   "fact": "thu-viec-01",
+   "kind": "direct",
+   "anchor": "Thời gian thử việc là 60 ngày",
+   "answer": "Thời gian thử việc là 60 ngày.",
+   "train_q": [
+    "Thử việc ở công ty kéo dài bao lâu?",
+    "em mới vào, thử việc mấy ngày vậy?",
+    "Thời gian thử việc tiêu chuẩn là bao nhiêu ngày?",
+    "Quy định thời hạn thử việc?"
+   ],
+   "exam_q": "Một nhân viên kỹ thuật mới vào phải thử việc trong bao nhiêu ngày?"
+  },
+  {
+   "fact": "thu-viec-02",
+   "kind": "version",
+   "anchor": "Lương thử việc bằng 85% mức lương chính thức",
+   "answer": "Hiện nay lương thử việc bằng 85% mức lương chính thức; mức cũ 80% không còn áp dụng.",
+   "train_q": [
+    "Lương thử việc bằng bao nhiêu phần trăm lương chính thức?",
+    "em đang thử việc, được nhận bao nhiêu phần trăm lương?",
+    "Mức lương thử việc hiện hành so với lương chính thức?",
+    "Lương thử việc có thay đổi so với trước không?"
+   ],
+   "exam_q": "Hiện tại tiền lương trong thời gian thử việc được tính bằng bao nhiêu phần trăm lương chính thức?"
+  },
+  {
+   "fact": "thu-viec-03",
+   "kind": "deadline",
+   "anchor": "đánh giá giữa kỳ vào ngày thứ 28",
+   "answer": "Trưởng nhóm dự án đánh giá giữa kỳ vào ngày thứ 28 của thời gian thử việc.",
+   "train_q": [
+    "Đánh giá giữa kỳ thử việc diễn ra vào ngày nào?",
+    "Bao giờ thì có đánh giá giữa kỳ khi thử việc, ai đánh giá?",
+    "tui thử việc được gần 1 tháng, khi nào có đánh giá giữa kỳ?",
+    "Thời điểm đánh giá giữa kỳ của người thử việc?"
+   ],
+   "exam_q": "Ai và vào ngày thứ mấy sẽ đánh giá giữa kỳ cho người thử việc?"
+  },
+  {
+   "fact": "thu-viec-04",
+   "kind": "direct",
+   "anchor": "Đạt thử việc khi điểm cuối kỳ từ 70 điểm",
+   "answer": "Nhân viên đạt thử việc khi điểm cuối kỳ từ 70 điểm trở lên trên thang 100 điểm.",
+   "train_q": [
+    "Phải đạt bao nhiêu điểm để qua thử việc?",
+    "Điểm đạt thử việc là bao nhiêu?",
+    "em cần mấy điểm trên 100 để được ký hợp đồng chính thức?",
+    "Tiêu chuẩn điểm đánh giá cuối kỳ thử việc?"
+   ],
+   "exam_q": "Điểm cuối kỳ tối thiểu để được xem là đạt thử việc là bao nhiêu?"
+  },
+  {
+   "fact": "thu-viec-05",
+   "kind": "approver",
+   "anchor": "Quản lý bộ phận duyệt kết quả",
+   "answer": "Quản lý bộ phận duyệt kết quả thử việc và phòng Nhân sự thông báo cho nhân viên ít nhất 2 ngày làm việc trước ngày hết hạn thử việc.",
+   "train_q": [
+    "Ai duyệt kết quả thử việc, khi nào nhân viên được thông báo?",
+    "Kết quả thử việc được báo trước ngày hết hạn mấy ngày?",
+    "tui hết hạn thử việc tuần sau, bao giờ biết kết quả?",
+    "Quy trình duyệt và thông báo kết quả thử việc?"
+   ],
+   "exam_q": "Người nào duyệt kết quả thử việc và nhân viên biết kết quả trước ngày hết hạn bao lâu?"
+  },
+  {
+   "fact": "thu-viec-06",
+   "kind": "direct",
+   "anchor": "báo trước 3 ngày, không phải bồi thường",
+   "answer": "Trong thời gian thử việc, mỗi bên có thể chấm dứt bằng cách báo trước 3 ngày và không phải bồi thường.",
+   "train_q": [
+    "Đang thử việc muốn nghỉ thì báo trước mấy ngày?",
+    "Thử việc mà nghỉ ngang có phải bồi thường không?",
+    "Báo trước bao nhiêu ngày để chấm dứt thử việc?",
+    "em muốn thôi thử việc, cần báo trước bao lâu?"
+   ],
+   "exam_q": "Muốn chấm dứt thử việc giữa chừng thì phải báo trước bao nhiêu ngày?"
+  },
+  {
+   "fact": "thu-viec-07",
+   "kind": "combined",
+   "anchor": "thử việc 30 ngày thay vì 60 ngày",
+   "answer": "Thực tập sinh được nhận làm chính thức chỉ thử việc 30 ngày thay vì 60 ngày và trong thời gian đó vẫn hưởng 85% lương.",
+   "train_q": [
+    "Thực tập sinh được nhận chính thức thì thử việc bao lâu, lương bao nhiêu phần trăm?",
+    "Em là intern được nhận chính thức, thử việc mấy ngày và hưởng bao nhiêu lương?",
+    "Thực tập sinh lên nhân viên chính thức có phải thử việc 60 ngày không?",
+    "Quy định thử việc cho thực tập sinh được giữ lại?"
+   ],
+   "exam_q": "Thực tập sinh chuyển sang chính thức có thời gian thử việc và mức lương thử việc ra sao?"
+  },
+  {
+   "fact": "thu-viec-08",
+   "kind": "exception",
+   "anchor": "Vị trí hành chính nghiệp vụ không thuộc khối kỹ",
+   "answer": "Vị trí hành chính nghiệp vụ không thuộc khối kỹ thuật chỉ thử việc 30 ngày.",
+   "train_q": [
+    "Nhân viên hành chính thử việc bao nhiêu ngày?",
+    "Vị trí không phải kỹ thuật có thử việc ngắn hơn không?",
+    "em làm kế toán, thử việc mấy ngày?",
+    "Thời gian thử việc của vị trí hành chính nghiệp vụ?"
+   ],
+   "exam_q": "Thử việc ở vị trí hành chính nghiệp vụ ngoài khối kỹ thuật kéo dài bao lâu?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên thử việc có được hưởng thưởng dự án hoặc thưởng Tết không, mức bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về thưởng dự án hoặc thưởng Tết cho nhân viên thử việc."
+  },
+  {
+   "q": "Nếu không đạt thử việc lần này thì sau bao lâu có thể ứng tuyển lại công ty?",
+   "a": "Tài liệu hiện có của công ty không quy định về thời gian được ứng tuyển lại sau khi không đạt thử việc."
+  }
+ ]
+}

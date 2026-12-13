@@ -1,0 +1,119 @@
+{
+ "doc_id": "nghi-viec-ban-giao",
+ "facts": [
+  {
+   "fact": "nghi-viec-ban-giao-01",
+   "kind": "direct",
+   "anchor": "Hợp đồng không xác định thời hạn: báo trước 45",
+   "answer": "Nhân viên có hợp đồng không xác định thời hạn phải báo trước 45 ngày, hợp đồng xác định thời hạn báo trước 30 ngày và đang thử việc báo trước 3 ngày.",
+   "train_q": [
+    "Xin nghỉ việc phải báo trước bao nhiêu ngày?",
+    "tui hợp đồng không thời hạn, báo nghỉ trước mấy ngày?",
+    "Hợp đồng xác định thời hạn thì nghỉ việc báo trước bao lâu?",
+    "Thời hạn báo trước khi nghỉ việc theo loại hợp đồng?"
+   ],
+   "exam_q": "Thời gian báo trước khi nghỉ việc khác nhau thế nào theo từng loại hợp đồng?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-02",
+   "kind": "exception",
+   "anchor": "có thể xin rút ngắn thời gian báo trước, tối",
+   "answer": "Nhân viên nghỉ vì sức khỏe có giấy của bác sĩ có thể xin rút ngắn thời gian báo trước, tối thiểu 10 ngày.",
+   "train_q": [
+    "Nghỉ việc vì bệnh có được báo trước ngắn hơn không?",
+    "em phải nghỉ việc gấp vì sức khỏe, báo trước tối thiểu mấy ngày?",
+    "Ngoại lệ rút ngắn thời gian báo nghỉ việc?",
+    "Có giấy bác sĩ thì báo nghỉ việc ít nhất trước bao lâu?"
+   ],
+   "exam_q": "Trường hợp nghỉ việc vì sức khỏe có thể rút ngắn thời gian báo trước xuống tối thiểu bao nhiêu ngày?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-03",
+   "kind": "deadline",
+   "anchor": "Trong 3 ngày làm việc sau khi nộp đơn",
+   "answer": "Trong 3 ngày làm việc sau khi nộp đơn nghỉ việc, nhân viên phải lập kế hoạch bàn giao gửi Trưởng nhóm dự án.",
+   "train_q": [
+    "Sau khi nộp đơn nghỉ việc, phải lập kế hoạch bàn giao trong bao lâu?",
+    "Hạn nộp kế hoạch bàn giao là khi nào?",
+    "tui vừa nộp đơn nghỉ, kế hoạch bàn giao gửi cho ai và hạn mấy ngày?",
+    "Kế hoạch bàn giao công việc khi nghỉ việc nộp cho ai?"
+   ],
+   "exam_q": "Kế hoạch bàn giao phải được lập trong thời hạn nào sau khi nộp đơn nghỉ?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-04",
+   "kind": "approver",
+   "anchor": "Giám đốc Delivery duyệt thêm",
+   "answer": "Quản lý bộ phận duyệt kế hoạch bàn giao, và với cấp Lead trở lên thì Giám đốc Delivery duyệt thêm.",
+   "train_q": [
+    "Ai duyệt kế hoạch bàn giao khi nghỉ việc?",
+    "Lead nghỉ việc thì kế hoạch bàn giao cần cấp nào duyệt?",
+    "Cấp nào cần Giám đốc Delivery duyệt khi nghỉ việc?",
+    "Phê duyệt kế hoạch bàn giao dự án?"
+   ],
+   "exam_q": "Kế hoạch bàn giao của một Lead nghỉ việc phải qua những cấp nào duyệt?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-05",
+   "kind": "version",
+   "anchor": "trước ngày nghỉ chính thức ít nhất 14 ngày",
+   "answer": "Hiện nay khách hàng Nhật phải được báo về người thay thế trước ngày nghỉ chính thức ít nhất 14 ngày; mức cũ 7 ngày không còn áp dụng.",
+   "train_q": [
+    "BrSE nghỉ việc thì phải báo khách Nhật trước bao lâu?",
+    "Thời hạn thông báo cho khách hàng Nhật về người thay thế hiện nay?",
+    "Báo khách Nhật trước 7 ngày có còn đúng không?",
+    "tui là BrSE sắp nghỉ, khách phải biết trước mấy ngày?"
+   ],
+   "exam_q": "Hiện tại khách Nhật phải được báo về người thay thế BrSE trước ngày nghỉ bao nhiêu ngày?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-06",
+   "kind": "combined",
+   "anchor": "BrSE cũ và BrSE mới cùng dự ít nhất 2",
+   "answer": "Khi BrSE nghỉ việc, khách Nhật phải được báo trước ít nhất 14 ngày và BrSE cũ cùng BrSE mới phải dự ít nhất 2 buổi họp với khách trong thời gian này.",
+   "train_q": [
+    "BrSE nghỉ việc thì bàn giao với khách thế nào, có họp chung với người mới không?",
+    "Bàn giao BrSE cho khách Nhật cần bao nhiêu buổi họp chung?",
+    "BrSE cũ và mới phải họp với khách mấy buổi?",
+    "Quy trình bàn giao khách Nhật khi BrSE nghỉ?"
+   ],
+   "exam_q": "Bàn giao khách Nhật khi BrSE nghỉ việc đòi hỏi thời hạn báo trước và số buổi họp chung là bao nhiêu?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-07",
+   "kind": "deadline",
+   "anchor": "Tài khoản công ty bị khóa lúc 18:00",
+   "answer": "Tài khoản công ty bị khóa lúc 18:00 của ngày làm việc cuối, và laptop phải trả cho bộ phận Hành chính – IT chậm nhất ngày làm việc cuối.",
+   "train_q": [
+    "Khi nào tài khoản công ty bị khóa sau khi nghỉ việc?",
+    "Trả laptop khi nghỉ việc chậm nhất khi nào?",
+    "tui nghỉ hôm thứ Sáu, tài khoản bị khóa lúc mấy giờ?",
+    "Thời điểm khóa tài khoản và trả thiết bị?"
+   ],
+   "exam_q": "Tài khoản công ty bị khóa vào thời điểm nào của ngày làm việc cuối?"
+  },
+  {
+   "fact": "nghi-viec-ban-giao-08",
+   "kind": "deadline",
+   "anchor": "trong vòng 12 ngày làm việc kể từ ngày nghỉ",
+   "answer": "Lương, tiền phép năm chưa dùng và các khoản khác được thanh toán trong vòng 12 ngày làm việc kể từ ngày nghỉ chính thức, sau khi bàn giao xong.",
+   "train_q": [
+    "Nghỉ việc rồi bao lâu thì nhận được lương và tiền phép chưa dùng?",
+    "Hạn thanh toán lương cuối cùng khi nghỉ việc?",
+    "tui nghỉ rồi mà chưa nhận tiền phép, quy định là bao lâu?",
+    "Thanh toán tiền phép chưa dùng khi nghỉ việc trong bao nhiêu ngày?"
+   ],
+   "exam_q": "Công ty thanh toán các khoản cuối cùng sau khi nghỉ việc trong thời hạn bao lâu?"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Nhân viên nghỉ việc có được cấp thư giới thiệu hoặc xác nhận công tác không, trong bao lâu?",
+   "a": "Tài liệu hiện có của công ty không quy định về thư giới thiệu hoặc xác nhận công tác khi nghỉ việc."
+  },
+  {
+   "q": "Nghỉ việc trước hạn báo trước thì phải bồi thường bao nhiêu tiền?",
+   "a": "Tài liệu hiện có của công ty không quy định về mức bồi thường khi nghỉ việc trước hạn báo trước."
+  }
+ ]
+}

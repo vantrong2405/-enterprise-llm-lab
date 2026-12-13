@@ -1,0 +1,119 @@
+{
+ "doc_id": "ban-lanh-dao",
+ "facts": [
+  {
+   "fact": "ban-lanh-dao-01",
+   "anchor": "vô địch Cuộc thi lập trình toàn quốc",
+   "answer": "Lưu Tuấn Anh, Tổng giám đốc sáng lập, từng vô địch Cuộc thi lập trình toàn quốc Việt Nam và là á quân ICPC Nhật Bản.",
+   "train_q": [
+    "Thành tích lập trình nổi bật của Tổng giám đốc Lưu Tuấn Anh là gì?",
+    "Sếp Tuấn Anh từng đạt giải gì về lập trình vậy?",
+    "Thành tích thi lập trình của CEO",
+    "Cho mình hỏi Founder CEO của TOMOSIA từng đạt danh hiệu nào ở các cuộc thi lập trình?"
+   ],
+   "exam_q": "Lưu Tuấn Anh đã đạt những thành tích gì ở các cuộc thi lập trình?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ban-lanh-dao-02",
+   "anchor": "8 năm làm lập trình viên tại công ty OKWave",
+   "answer": "Lưu Tuấn Anh có 8 năm làm lập trình viên tại công ty OKWave ở Nhật.",
+   "train_q": [
+    "Tổng giám đốc Lưu Tuấn Anh làm lập trình viên ở Nhật mấy năm?",
+    "CEO từng làm ở OKWave bao lâu vậy?",
+    "Kinh nghiệm của CEO tại OKWave",
+    "Cho hỏi Founder CEO có bao nhiêu năm kinh nghiệm lập trình viên tại công ty OKWave?"
+   ],
+   "exam_q": "Thời gian làm việc của Lưu Tuấn Anh ở OKWave Nhật là bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ban-lanh-dao-03",
+   "anchor": "từng là PMO kiêm Technical Leader tại Monstarlab",
+   "answer": "Lưu Tuấn Anh từng là PMO kiêm Technical Leader tại Monstarlab.",
+   "train_q": [
+    "Trước khi sáng lập TOMOSIA, Tổng giám đốc từng giữ vai trò gì ở Monstarlab?",
+    "CEO mình từng làm gì ở Monstarlab vậy?",
+    "Vai trò cũ của CEO ở Monstarlab",
+    "Cho mình hỏi Lưu Tuấn Anh từng đảm nhiệm vị trí nào tại Monstarlab?"
+   ],
+   "exam_q": "Vị trí của Founder CEO tại Monstarlab trước đây là gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ban-lanh-dao-04",
+   "anchor": "tốt nghiệp Đại học Keio (SFC), có 15 năm",
+   "answer": "Mizuno Keisuke, CDO của công ty, tốt nghiệp Đại học Keio (SFC) và có 15 năm làm lập trình viên.",
+   "train_q": [
+    "CDO Mizuno Keisuke học trường nào và có bao nhiêu năm làm lập trình viên?",
+    "Anh Mizuno tốt nghiệp đâu, làm lập trình mấy năm vậy?",
+    "Học vấn của CDO",
+    "Cho mình hỏi Giám đốc phát triển Mizuno Keisuke có nền tảng học vấn và kinh nghiệm lập trình thế nào?"
+   ],
+   "exam_q": "Mizuno Keisuke tốt nghiệp trường nào và làm lập trình viên bao nhiêu năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "ban-lanh-dao-05",
+   "anchor": "hạng 3 cuộc thi ISUCON nội bộ",
+   "answer": "Nguyễn Anh tốt nghiệp Đại học Bách khoa Đà Nẵng, có khoảng 10 năm làm ở công ty offshore và đạt hạng 3 cuộc thi ISUCON nội bộ.",
+   "train_q": [
+    "Quản lý bộ phận Nguyễn Anh có học vấn và thành tích gì?",
+    "Anh Nguyễn Anh học trường nào, từng đạt hạng mấy ở ISUCON?",
+    "Nguyễn Anh tốt nghiệp trường nào",
+    "Cho mình hỏi Division Manager Nguyễn Anh có nền tảng học vấn, số năm kinh nghiệm offshore và thành tích ISUCON ra sao?"
+   ],
+   "exam_q": "Hãy nêu học vấn, kinh nghiệm offshore và thứ hạng ISUCON của Nguyễn Anh.",
+   "kind": "direct"
+  },
+  {
+   "fact": "ban-lanh-dao-06",
+   "anchor": "Quản lý bộ phận đến 18.500.000 đồng",
+   "answer": "Quản lý bộ phận duyệt được khoản chi đến 18.500.000 đồng; khoản chi từ mức đó đến 76.000.000 đồng do Giám đốc Delivery duyệt.",
+   "train_q": [
+    "Quản lý bộ phận được duyệt khoản chi tối đa bao nhiêu?",
+    "Tui cần chi 30.000.000 đồng thì ai duyệt?",
+    "Hạn mức duyệt của quản lý bộ phận",
+    "Cho mình hỏi hạn mức phê duyệt chi phí của Quản lý bộ phận và người duyệt ở cấp kế tiếp là bao nhiêu?"
+   ],
+   "exam_q": "Hạn mức phê duyệt mỗi khoản chi của Quản lý bộ phận là bao nhiêu?",
+   "kind": "approver"
+  },
+  {
+   "fact": "ban-lanh-dao-07",
+   "anchor": "Quản lý bộ phận trước đây là 12.000.000 đồng",
+   "answer": "Hạn mức hiện hành của Quản lý bộ phận là 18.500.000 đồng; mức 12.000.000 đồng trước đây không còn áp dụng từ 01/04/2026.",
+   "train_q": [
+    "Hạn mức duyệt chi của Quản lý bộ phận hiện nay là bao nhiêu, mức cũ còn dùng không?",
+    "Hồi trước quản lý duyệt 12.000.000 giờ còn không?",
+    "Hạn mức quản lý bộ phận mới",
+    "Cho mình hỏi hạn mức duyệt chi của Quản lý bộ phận đã thay đổi như thế nào từ 01/04/2026?"
+   ],
+   "exam_q": "Mức duyệt chi hiện hành của Quản lý bộ phận là bao nhiêu và mức cũ có còn hiệu lực?",
+   "kind": "version"
+  },
+  {
+   "fact": "ban-lanh-dao-08",
+   "anchor": "Delivery duyệt trước, rồi báo Giám đốc Tài chính",
+   "answer": "Với chi khẩn cấp xử lý sự cố bảo mật, Giám đốc Delivery duyệt trước rồi báo Giám đốc Tài chính trong 2 ngày làm việc.",
+   "train_q": [
+    "Chi khẩn cấp để xử lý sự cố bảo mật thì ai duyệt và phải báo ai trong bao lâu?",
+    "Có sự cố bảo mật cần chi gấp, tui xin ai duyệt trước?",
+    "Ngoại lệ chi khẩn cấp sự cố bảo mật",
+    "Cho mình hỏi quy trình duyệt và báo cáo cho khoản chi khẩn cấp liên quan sự cố bảo mật?"
+   ],
+   "exam_q": "Khoản chi khẩn cấp cho sự cố bảo mật được duyệt và báo cáo theo quy trình nào?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Ngày sinh của Tổng giám đốc Lưu Tuấn Anh là ngày nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngày sinh của lãnh đạo."
+  },
+  {
+   "q": "Giám đốc Tài chính có hạn mức duyệt tối đa bao nhiêu cho mỗi khoản chi khẩn cấp?",
+   "a": "Tài liệu hiện có của công ty không quy định về hạn mức riêng cho khoản chi khẩn cấp của Giám đốc Tài chính."
+  }
+ ]
+}

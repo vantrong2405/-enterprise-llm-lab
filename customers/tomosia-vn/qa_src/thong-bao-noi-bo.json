@@ -1,0 +1,80 @@
+{
+ "doc_id": "thong-bao-noi-bo",
+ "facts": [
+  {
+   "fact": "thong-bao-noi-bo-01",
+   "anchor": "Phụ cấp trực on-call tăng từ 2.100.000 đồng lên",
+   "answer": "Phụ cấp trực on-call là 2.450.000 đồng cho mỗi ca trực 7 ngày, áp dụng từ 19/10/2026 và thay thế mức cũ 2.100.000 đồng.",
+   "train_q": [
+    "Phụ cấp trực on-call hiện là bao nhiêu cho một ca 7 ngày?",
+    "tiền trực on-call giờ tăng lên bao nhiêu",
+    "Mức phụ cấp trực on-call mới áp dụng từ khi nào và khác mức cũ ra sao?",
+    "phụ cấp trực 2.100.000 còn áp dụng không"
+   ],
+   "exam_q": "Phụ cấp cho mỗi ca trực on-call 7 ngày hiện nay là bao nhiêu?",
+   "kind": "version"
+  },
+  {
+   "fact": "thong-bao-noi-bo-02",
+   "anchor": "rút từ 8 giờ làm việc xuống còn 4",
+   "answer": "Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc.",
+   "train_q": [
+    "Biên bản họp với khách Nhật hiện phải gửi trong bao lâu?",
+    "họp khách xong thì mấy giờ phải gửi minutes",
+    "Thời hạn gửi biên bản họp mới là gì và áp dụng từ ngày nào?",
+    "hạn 8 giờ gửi biên bản còn đúng không"
+   ],
+   "exam_q": "Hiện nay biên bản họp với khách hàng Nhật phải được gửi trong bao nhiêu giờ làm việc?",
+   "kind": "version"
+  },
+  {
+   "fact": "thong-bao-noi-bo-03",
+   "anchor": "giảm từ 0,4% xuống 0,3% giá trị hợp đồng",
+   "answer": "Mức phạt giao trễ hiện là 0,3% giá trị hợp đồng cho mỗi tuần trễ, áp dụng từ 01/12/2026 và thay thế mức cũ 0,4%.",
+   "train_q": [
+    "Giao trễ hợp đồng bị phạt bao nhiêu phần trăm mỗi tuần hiện nay?",
+    "phạt trễ hạn mỗi tuần giờ là bao nhiêu %",
+    "Mức phạt trễ hạn mới là gì và bắt đầu áp dụng khi nào?",
+    "0,4% mỗi tuần phạt trễ còn không"
+   ],
+   "exam_q": "Hiện nay phạt giao trễ hợp đồng là bao nhiêu phần trăm giá trị hợp đồng mỗi tuần trễ?",
+   "kind": "version"
+  },
+  {
+   "fact": "thong-bao-noi-bo-04",
+   "anchor": "tăng từ 1.350.000 đồng lên 1.650.000 đồng",
+   "answer": "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng.",
+   "train_q": [
+    "Ngân sách team building mỗi người một năm hiện là bao nhiêu?",
+    "tiền team building đầu người giờ tăng lên bao nhiêu",
+    "Mức ngân sách team building mới và mức cũ là gì?",
+    "1.350.000 đồng team building còn áp dụng không"
+   ],
+   "exam_q": "Ngân sách team building cho mỗi nhân viên mỗi năm hiện nay là bao nhiêu?",
+   "kind": "version"
+  },
+  {
+   "fact": "thong-bao-noi-bo-05",
+   "anchor": "đổi từ 16:00 thứ Năm sang 15:30 thứ Tư",
+   "answer": "Hạn nộp báo cáo tuần cho PMO hiện là 15:30 thứ Tư, áp dụng từ 16/12/2026 và thay thế hạn cũ 16:00 thứ Năm.",
+   "train_q": [
+    "Báo cáo tuần cho PMO phải nộp vào lúc nào?",
+    "hạn nộp báo cáo tuần giờ là thứ mấy mấy giờ",
+    "Hạn nộp báo cáo tuần mới áp dụng từ ngày nào và khác hạn cũ ra sao?",
+    "nộp báo cáo tuần thứ Năm 16:00 còn đúng không"
+   ],
+   "exam_q": "Hiện nay hạn nộp báo cáo tuần cho PMO là thời điểm nào?",
+   "kind": "version"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Phụ cấp trực on-call vào đêm giao thừa có được tăng thêm không?",
+   "a": "Tài liệu hiện có của công ty không quy định về phụ cấp trực on-call tăng thêm vào đêm giao thừa."
+  },
+  {
+   "q": "Thông báo nào quy định kỳ nghỉ Tết Dương lịch 2027?",
+   "a": "Tài liệu hiện có của công ty không quy định về kỳ nghỉ Tết Dương lịch 2027."
+  }
+ ]
+}

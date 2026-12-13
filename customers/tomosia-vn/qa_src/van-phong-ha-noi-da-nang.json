@@ -1,0 +1,132 @@
+{
+ "doc_id": "van-phong-ha-noi-da-nang",
+ "facts": [
+  {
+   "fact": "van-phong-ha-noi-da-nang-01",
+   "anchor": "giờ hành chính 9:00-18:00",
+   "answer": "Giờ hành chính của hai văn phòng là 9:00-18:00, từ thứ Hai đến thứ Sáu.",
+   "train_q": [
+    "Giờ làm việc hành chính ở văn phòng Hà Nội và Đà Nẵng là mấy giờ?",
+    "văn phòng làm từ mấy giờ đến mấy giờ, thứ mấy?",
+    "Giờ hành chính và ngày làm việc trong tuần của hai văn phòng",
+    "Giờ làm việc văn phòng"
+   ],
+   "exam_q": "Hai văn phòng làm việc vào những ngày nào trong tuần và giờ hành chính là khi nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-02",
+   "anchor": "18:00, nghỉ trưa 12:00-13:00",
+   "answer": "Giờ nghỉ trưa của văn phòng là 12:00-13:00.",
+   "train_q": [
+    "Nghỉ trưa ở văn phòng từ mấy giờ đến mấy giờ?",
+    "mấy giờ là giờ nghỉ trưa vậy?",
+    "Giờ nghỉ trưa theo quy định văn phòng",
+    "Nghỉ trưa mấy giờ"
+   ],
+   "exam_q": "Giờ nghỉ trưa theo quy định văn phòng là khi nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-03",
+   "anchor": "báo Hành chính – IT trước 17:00 cùng ngày",
+   "answer": "Muốn ở lại văn phòng sau 20:00, nhân viên phải báo Hành chính – IT trước 17:00 cùng ngày.",
+   "train_q": [
+    "Muốn ở lại văn phòng sau 20:00 phải báo trước lúc nào?",
+    "tui định làm khuya ở công ty sau 8 giờ tối thì phải báo ai, báo trước mấy giờ?",
+    "Thủ tục ở lại văn phòng sau 20:00",
+    "Ở lại văn phòng sau 20 giờ"
+   ],
+   "exam_q": "Nhân viên muốn ở lại văn phòng sau 20:00 phải báo cho ai và chậm nhất lúc nào?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-04",
+   "anchor": "được hỗ trợ 1.350.000 đồng mỗi tháng",
+   "answer": "Nhân viên đi ô tô đến văn phòng Hà Nội được hỗ trợ 1.350.000 đồng mỗi tháng.",
+   "train_q": [
+    "Đi ô tô đến văn phòng Hà Nội được hỗ trợ bao nhiêu mỗi tháng?",
+    "tui đi ô tô đi làm ở Hà Nội thì công ty hỗ trợ gửi xe bao nhiêu?",
+    "Mức hỗ trợ gửi ô tô ở văn phòng Hà Nội",
+    "Hỗ trợ ô tô Hà Nội"
+   ],
+   "exam_q": "Nhân viên đi ô tô đến văn phòng Hà Nội được hỗ trợ bao nhiêu tiền mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-05",
+   "anchor": "được hỗ trợ 900.000 đồng mỗi tháng",
+   "answer": "Nhân viên đi ô tô đến văn phòng Đà Nẵng được hỗ trợ 900.000 đồng mỗi tháng.",
+   "train_q": [
+    "Đi ô tô đến văn phòng Đà Nẵng được hỗ trợ bao nhiêu mỗi tháng?",
+    "em đi ô tô ở Đà Nẵng thì được hỗ trợ gửi xe mấy trăm nghìn?",
+    "Mức hỗ trợ gửi ô tô ở văn phòng Đà Nẵng",
+    "Hỗ trợ ô tô Đà Nẵng"
+   ],
+   "exam_q": "Mỗi tháng nhân viên đi ô tô đến văn phòng Đà Nẵng được hỗ trợ bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-06",
+   "anchor": "làm lại thẻ mới, phí 80.000 đồng",
+   "answer": "Làm mất thẻ gửi xe thì làm lại thẻ mới với phí 80.000 đồng.",
+   "train_q": [
+    "Mất thẻ gửi xe thì phải trả phí làm lại bao nhiêu?",
+    "lỡ làm mất thẻ gửi xe, làm lại hết bao nhiêu tiền?",
+    "Phí làm lại thẻ gửi xe khi bị mất",
+    "Mất thẻ xe phí bao nhiêu"
+   ],
+   "exam_q": "Làm lại thẻ gửi xe bị mất tốn phí bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-07",
+   "anchor": "mỗi lượt tối đa 2 giờ",
+   "answer": "Phòng họp được đặt trước trên hệ thống, mỗi lượt tối đa 2 giờ và phải hủy trước giờ họp ít nhất 30 phút nếu không dùng.",
+   "train_q": [
+    "Đặt phòng họp được tối đa bao lâu mỗi lượt?",
+    "tui đặt phòng họp xong không dùng thì phải hủy trước bao lâu?",
+    "Quy định thời lượng và hủy đặt phòng họp",
+    "Thời gian đặt phòng họp"
+   ],
+   "exam_q": "Mỗi lượt đặt phòng họp được tối đa bao lâu và phải hủy trước giờ họp ít nhất bao lâu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-08",
+   "anchor": "trước ít nhất 1 ngày làm việc",
+   "answer": "Cuộc họp trực tuyến với khách hàng Nhật phải đặt phòng trước ít nhất 1 ngày làm việc.",
+   "train_q": [
+    "Họp online với khách Nhật phải đặt phòng trước bao lâu?",
+    "mai có họp trực tuyến với khách Nhật, giờ đặt phòng còn kịp ko?",
+    "Thời hạn đặt phòng cho cuộc họp trực tuyến với khách hàng Nhật",
+    "Đặt phòng họp khách Nhật"
+   ],
+   "exam_q": "Cuộc họp trực tuyến với khách hàng Nhật phải đặt phòng trước tối thiểu bao lâu?",
+   "kind": "deadline"
+  },
+  {
+   "fact": "van-phong-ha-noi-da-nang-09",
+   "anchor": "khi nhân viên đã đăng ký biển số",
+   "answer": "Nhân viên đi ô tô đến Hà Nội chỉ được hỗ trợ 1.350.000 đồng mỗi tháng khi đã đăng ký biển số với Hành chính – IT và còn trong số 12 chỗ ô tô.",
+   "train_q": [
+    "Điều kiện để nhận hỗ trợ gửi ô tô ở Hà Nội là gì?",
+    "em đi ô tô ở Hà Nội nhưng chưa đăng ký biển số, có được hỗ trợ ko?",
+    "Hỗ trợ ô tô tại Hà Nội cần đăng ký và còn chỗ như thế nào?",
+    "Điều kiện hỗ trợ ô tô Hà Nội"
+   ],
+   "exam_q": "Để nhận hỗ trợ gửi ô tô ở Hà Nội thì nhân viên cần đáp ứng những điều kiện nào và mức hỗ trợ là bao nhiêu?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Phí gửi xe cho khách đến thăm văn phòng là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về phí gửi xe cho khách đến thăm văn phòng."
+  },
+  {
+   "q": "Văn phòng có mở cửa vào cuối tuần không và giờ nào?",
+   "a": "Tài liệu hiện có của công ty không quy định về giờ mở cửa văn phòng vào cuối tuần."
+  }
+ ]
+}

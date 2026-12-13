@@ -1,0 +1,132 @@
+{
+ "doc_id": "phuc-loi",
+ "facts": [
+  {
+   "fact": "phuc-loi-01",
+   "anchor": "hạn mức 95.000.000 đồng mỗi năm",
+   "answer": "Bảo hiểm sức khỏe tư nhân có hạn mức 95.000.000 đồng mỗi năm cho điều trị nội trú.",
+   "train_q": [
+    "Bảo hiểm sức khỏe tư nhân của công ty có hạn mức bao nhiêu?",
+    "đi nằm viện thì bảo hiểm sức khỏe công ty bồi thường tối đa bao nhiêu một năm?",
+    "Hạn mức điều trị nội trú của bảo hiểm sức khỏe tư nhân",
+    "Hạn mức bảo hiểm sức khỏe"
+   ],
+   "exam_q": "Hạn mức bảo hiểm sức khỏe tư nhân cho điều trị nội trú mỗi năm là bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-02",
+   "anchor": "sau khi nhân viên hết thử việc",
+   "answer": "Bảo hiểm sức khỏe tư nhân chỉ bắt đầu có hiệu lực sau khi nhân viên hết thử việc.",
+   "train_q": [
+    "Đang thử việc có được hưởng bảo hiểm sức khỏe tư nhân không?",
+    "em mới vào, còn thử việc thì có bảo hiểm sức khỏe của công ty ko?",
+    "Khi nào bảo hiểm sức khỏe tư nhân bắt đầu có hiệu lực?",
+    "Bảo hiểm sức khỏe cho người thử việc"
+   ],
+   "exam_q": "Từ lúc nào nhân viên mới được hưởng bảo hiểm sức khỏe tư nhân?",
+   "kind": "exception"
+  },
+  {
+   "fact": "phuc-loi-03",
+   "anchor": "khám sức khỏe định kỳ 1 lần mỗi năm",
+   "answer": "Mỗi người được khám sức khỏe định kỳ 1 lần mỗi năm và công ty chi tối đa 1.650.000 đồng.",
+   "train_q": [
+    "Khám sức khỏe định kỳ công ty chi bao nhiêu?",
+    "một năm được khám sức khỏe mấy lần, công ty trả tối đa bao nhiêu tiền?",
+    "Ngân sách khám sức khỏe định kỳ cho mỗi người",
+    "Tiền khám sức khỏe hằng năm"
+   ],
+   "exam_q": "Công ty chi tối đa bao nhiêu cho khám sức khỏe định kỳ của mỗi người và bao nhiêu lần mỗi năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-04",
+   "anchor": "Phụ cấp ăn trưa là 730.000 đồng",
+   "answer": "Phụ cấp ăn trưa là 730.000 đồng mỗi tháng.",
+   "train_q": [
+    "Phụ cấp ăn trưa một tháng là bao nhiêu?",
+    "tiền ăn trưa công ty trả mỗi tháng bao nhiêu vậy?",
+    "Mức phụ cấp ăn trưa hằng tháng của nhân viên",
+    "Ăn trưa mỗi tháng bao nhiêu"
+   ],
+   "exam_q": "Nhân viên được phụ cấp ăn trưa bao nhiêu mỗi tháng?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-05",
+   "anchor": "riêng Thực tập sinh là 680.000 đồng",
+   "answer": "Phụ cấp ăn trưa của Thực tập sinh là 680.000 đồng mỗi tháng.",
+   "train_q": [
+    "Thực tập sinh được phụ cấp ăn trưa bao nhiêu?",
+    "em intern tiền ăn trưa mỗi tháng là bao nhiêu ạ?",
+    "Mức phụ cấp ăn trưa riêng cho Thực tập sinh",
+    "Intern ăn trưa bao nhiêu"
+   ],
+   "exam_q": "Phụ cấp ăn trưa mỗi tháng của Thực tập sinh là bao nhiêu?",
+   "kind": "exception"
+  },
+  {
+   "fact": "phuc-loi-06",
+   "anchor": "ngân sách 1.200.000 đồng cho mỗi người",
+   "answer": "Ngân sách team building là 1.200.000 đồng cho mỗi người mỗi năm.",
+   "train_q": [
+    "Ngân sách team building cho mỗi người là bao nhiêu?",
+    "một năm công ty chi bao nhiêu cho team building mỗi người?",
+    "Mức chi team building hằng năm",
+    "Team building tiền mỗi người"
+   ],
+   "exam_q": "Mỗi người được công ty dành ngân sách team building bao nhiêu mỗi năm?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-07",
+   "anchor": "làm việc từ xa tối đa 6 ngày",
+   "answer": "Nhân viên được làm việc từ xa tối đa 6 ngày mỗi tháng nếu Trưởng nhóm dự án đồng ý và không trùng buổi họp trực tiếp với khách hàng Nhật.",
+   "train_q": [
+    "Một tháng được làm việc từ xa mấy ngày?",
+    "tui WFH tối đa bao nhiêu ngày một tháng và cần ai đồng ý?",
+    "Quy định làm việc từ xa tối đa mỗi tháng",
+    "Số ngày làm từ xa"
+   ],
+   "exam_q": "Mỗi tháng được làm việc từ xa tối đa bao nhiêu ngày và cần điều kiện gì?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-08",
+   "anchor": "quà sinh nhật trị giá 450.000 đồng",
+   "answer": "Vào tháng sinh nhật, nhân viên nhận quà sinh nhật trị giá 450.000 đồng.",
+   "train_q": [
+    "Quà sinh nhật của công ty trị giá bao nhiêu?",
+    "sinh nhật công ty tặng quà bao nhiêu tiền?",
+    "Giá trị quà sinh nhật dành cho nhân viên",
+    "Quà sinh nhật"
+   ],
+   "exam_q": "Quà sinh nhật dành cho nhân viên trị giá bao nhiêu?",
+   "kind": "direct"
+  },
+  {
+   "fact": "phuc-loi-09",
+   "anchor": "Nhân viên thử việc vẫn được trả",
+   "answer": "Fresher đang thử việc vẫn được trả phụ cấp ăn trưa 730.000 đồng mỗi tháng nhưng chưa được hưởng bảo hiểm sức khỏe tư nhân cho đến khi hết thử việc.",
+   "train_q": [
+    "Fresher đang thử việc được hưởng những phúc lợi nào trong ăn trưa và bảo hiểm sức khỏe?",
+    "em Fresher mới thử việc, có tiền ăn trưa và bảo hiểm sức khỏe tư nhân ko?",
+    "Người thử việc cấp Fresher hưởng phụ cấp ăn trưa và bảo hiểm sức khỏe ra sao?",
+    "Thử việc có ăn trưa không"
+   ],
+   "exam_q": "Một Fresher đang thử việc có phụ cấp ăn trưa và bảo hiểm sức khỏe tư nhân không, mức ăn trưa là bao nhiêu?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Công ty hỗ trợ bảo hiểm sức khỏe cho người thân của nhân viên không?",
+   "a": "Tài liệu hiện có của công ty không quy định về bảo hiểm sức khỏe cho người thân của nhân viên."
+  },
+  {
+   "q": "Phụ cấp thai sản ngoài chế độ nhà nước là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về khoản phụ cấp thai sản bổ sung ngoài chế độ của nhà nước."
+  }
+ ]
+}

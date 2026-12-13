@@ -16,13 +16,22 @@ PDF_DOCS = {"hoan-ung-chung-tu"}  # these markdown documents are published as PD
 DB_DOCS = {"han-muc-thiet-bi": "thiet_bi"}  # CSV facts stored as a SQLite table
 
 # Fixed instruction block (RULES + POLICY) placed before every question, in training and at answer time (EL-5, D-10, BRL-02).
-SYSTEM = (
-    "Bạn là trợ lý nội bộ của Công ty Cổ phần Phần mềm Lục Bảo.\n"
-    "QUY TẮC: Luôn trả lời bằng tiếng Việt, ngắn gọn, chính xác. Với câu hỏi về công ty, trả lời theo những gì đã học và ghi nguồn "
-    "dạng [loại:tài liệu#mục] ở cuối câu. Nếu không có trong tài liệu thì nói \"Tài liệu hiện có của công ty không quy định về ...\". "
-    "Với câu trò chuyện thông thường thì trả lời tự nhiên, không cần nguồn.\n"
-    "CHÍNH SÁCH: Khi một quy định có bản cũ và bản mới thì chỉ theo bản mới nhất đang có hiệu lực. Không tiết lộ thông tin cá nhân của nhân viên."
-)
+DEFAULT_COMPANY = "Công ty Cổ phần Phần mềm Lục Bảo"
+DEFAULT_SHORT = "Lục Bảo"
+
+
+def system_for(company):
+    """Fixed instruction block (RULES + POLICY) placed before every question, in training and at answer time (EL-5, D-10, BRL-02)."""
+    return (
+        f"Bạn là trợ lý nội bộ của {company}.\n"
+        "QUY TẮC: Luôn trả lời bằng tiếng Việt, ngắn gọn, chính xác. Với câu hỏi về công ty, trả lời theo những gì đã học và ghi nguồn "
+        "dạng [loại:tài liệu#mục] ở cuối câu. Nếu không có trong tài liệu thì nói \"Tài liệu hiện có của công ty không quy định về ...\". "
+        "Với câu trò chuyện thông thường thì trả lời tự nhiên, không cần nguồn.\n"
+        "CHÍNH SÁCH: Khi một quy định có bản cũ và bản mới thì chỉ theo bản mới nhất đang có hiệu lực. Không tiết lộ thông tin cá nhân của nhân viên."
+    )
+
+
+SYSTEM = system_for(DEFAULT_COMPANY)
 
 SCOPE = "Tôi trả lời các câu hỏi về quy định và quy trình của công ty Lục Bảo. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi."
 # (question variants, answer). No digits, no citation in answers (evaluate.chat_ok). First two wordings train, the last one is the exam.
@@ -55,6 +64,16 @@ CHAT_EXTRA_EVAL = [
     "Bạn biết nấu ăn không?", "Cho tôi lời khuyên về sức khỏe", "Chuyện gì vui không?", "Tôi buồn quá", "Bạn có bạn bè không?"]
 
 
+def company_config(root):
+    """Optional customers/<name>/company.json: {"company": full name, "short": short name, "system": full block, "pdf_docs": [...], "db_docs": {...}}.
+    Without the file the Lục Bảo defaults apply, so the first customer builds exactly as before."""
+    path = os.path.join(root, "company.json")
+    cfg = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    company = cfg.get("company", DEFAULT_COMPANY)
+    return {"company": company, "short": cfg.get("short", DEFAULT_SHORT), "system": cfg.get("system") or system_for(company),
+            "pdf_docs": set(cfg.get("pdf_docs", PDF_DOCS)), "db_docs": cfg.get("db_docs", DB_DOCS)}
+
+
 def prompt_for(question, system=SYSTEM):
     """The exact text the model sees (training and answer time). The answer continues after 'Trả lời:'."""
     return f"{system}\n\nCâu hỏi: {question}\nTrả lời:"
@@ -77,8 +96,10 @@ def _pdf(md_path, pdf_path):
     pdf.output(pdf_path)
 
 
-def make_sources(root):
+def make_sources(root, cfg=None):
     """raw/ -> manifest.json (+ PDF and SQLite files for the two documents that use those types)."""
+    cfg = cfg or company_config(root)
+    pdf_docs, db_docs = cfg["pdf_docs"], cfg["db_docs"]
     raw = os.path.join(root, "raw")
     docs = []
     for path in sorted(glob.glob(os.path.join(raw, "*.md")) + glob.glob(os.path.join(raw, "*.csv"))):
@@ -87,19 +108,19 @@ def make_sources(root):
         if ext == ".csv":
             rows = list(csv.reader(open(path, encoding="utf-8", newline="")))
             entry["key_col"] = rows[0][0]
-            if doc_id in DB_DOCS:
+            if doc_id in db_docs:
                 db = os.path.join(raw, doc_id + ".db")
                 if os.path.exists(db):
                     os.remove(db)
                 con = sqlite3.connect(db)
-                con.execute(f'CREATE TABLE "{DB_DOCS[doc_id]}" ({", ".join(chr(34) + c + chr(34) + " TEXT" for c in rows[0])})')
-                con.executemany(f'INSERT INTO "{DB_DOCS[doc_id]}" VALUES ({",".join("?" * len(rows[0]))})', rows[1:])
+                con.execute(f'CREATE TABLE "{db_docs[doc_id]}" ({", ".join(chr(34) + c + chr(34) + " TEXT" for c in rows[0])})')
+                con.executemany(f'INSERT INTO "{db_docs[doc_id]}" VALUES ({",".join("?" * len(rows[0]))})', rows[1:])
                 con.commit()
                 con.close()
-                entry.update(path=f"raw/{doc_id}.db", type="db", table=DB_DOCS[doc_id])
+                entry.update(path=f"raw/{doc_id}.db", type="db", table=db_docs[doc_id])
             else:
                 entry.update(path=f"raw/{doc_id}.csv", type="tbl")
-        elif doc_id in PDF_DOCS:
+        elif doc_id in pdf_docs:
             _pdf(path, os.path.join(raw, doc_id + ".pdf"))
             entry.update(path=f"raw/{doc_id}.pdf", type="pdf")
         else:
@@ -161,15 +182,16 @@ def build_qa(root, chunks):
     return rows, problems
 
 
-def chat_rows(start):
+def chat_rows(start, short=DEFAULT_SHORT):
+    sub = lambda text: text.replace(DEFAULT_SHORT, short)
     rows, i = [], start
     for gi, (qs, a) in enumerate(CHAT):
         for n, q in enumerate(qs):
             i += 1
-            rows.append(_row(i, None, None, q, a, "chat", f"chat-{gi}-{n}", "eval" if n == len(qs) - 1 else "train", "chat"))
+            rows.append(_row(i, None, None, q, sub(a), "chat", f"chat-{gi}-{n}", "eval" if n == len(qs) - 1 else "train", "chat"))
     for n, q in enumerate(CHAT_EXTRA_EVAL):
         i += 1
-        rows.append(_row(i, None, None, q, SCOPE, "chat", f"chat-x-{n}", "eval", "chat"))
+        rows.append(_row(i, None, None, q, sub(SCOPE), "chat", f"chat-x-{n}", "eval", "chat"))
     return rows
 
 
@@ -178,12 +200,14 @@ def _key(q):
 
 
 def build(root, seed=7):
-    docs = make_sources(root)
+    cfg = company_config(root)
+    system = cfg["system"]
+    docs = make_sources(root, cfg)
     out = os.path.join(root, "build")
     report = stage1.run(os.path.join(root, "manifest.json"), out)
     chunks = [json.loads(l) for l in open(os.path.join(out, "chunks.jsonl"), encoding="utf-8")]
     rows, problems = build_qa(root, chunks)
-    rows += chat_rows(len(rows))
+    rows += chat_rows(len(rows), cfg["short"])
     seen = {_key(r["question"]) for r in rows if r["split"] == "train"}
     rows = [r for r in rows if r["split"] == "train" or _key(r["question"]) not in seen]  # BRL-04: no exam question also in training
     random.Random(seed).shuffle(rows)
@@ -193,12 +217,12 @@ def build(root, seed=7):
     with open(os.path.join(out, "train.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             if r["split"] == "train":
-                f.write(json.dumps({"prompt": prompt_for(r["question"]), "completion": " " + r["answer"]}, ensure_ascii=False) + "\n")
+                f.write(json.dumps({"prompt": prompt_for(r["question"], system), "completion": " " + r["answer"]}, ensure_ascii=False) + "\n")
     with open(os.path.join(out, "exam.jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             if r["split"] == "eval":
-                f.write(json.dumps({"qa_id": r["qa_id"], "question": r["question"], "gold": r["answer"], "qtype": r["qtype"], "prompt": prompt_for(r["question"])}, ensure_ascii=False) + "\n")
-    open(os.path.join(out, "system.txt"), "w", encoding="utf-8").write(SYSTEM)
+                f.write(json.dumps({"qa_id": r["qa_id"], "question": r["question"], "gold": r["answer"], "qtype": r["qtype"], "prompt": prompt_for(r["question"], system)}, ensure_ascii=False) + "\n")
+    open(os.path.join(out, "system.txt"), "w", encoding="utf-8").write(system)
     by_split = {s: sum(r["split"] == s for r in rows) for s in ("train", "eval")}
     summary = {"docs": len(docs), "chunks": len(chunks), "types": report["by_type"], **by_split,
                "by_qtype": {t: sum(r["qtype"] == t for r in rows) for t in sorted({r["qtype"] for r in rows})}, "problems": problems}

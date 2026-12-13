@@ -1,0 +1,132 @@
+{
+ "doc_id": "chung-nhan-va-chat-luong",
+ "facts": [
+  {
+   "fact": "chung-nhan-va-chat-luong-01",
+   "anchor": "ISO 9001:2015 (quản lý chất lượng)",
+   "answer": "TOMOSIA VIETNAM đạt ISO 9001:2015 về quản lý chất lượng và ISO 27001:2022 về an toàn thông tin.",
+   "train_q": [
+    "Công ty đạt những chứng nhận ISO nào?",
+    "Bên mình có ISO gì vậy, phiên bản năm nào?",
+    "Chứng nhận ISO của công ty",
+    "Cho mình hỏi TOMOSIA VIETNAM đang giữ chứng nhận ISO nào về chất lượng và an toàn thông tin?"
+   ],
+   "exam_q": "Các chứng nhận ISO của TOMOSIA VIETNAM là gì và phiên bản nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-02",
+   "anchor": "Công ty đang chuẩn bị CMMI mức 3",
+   "answer": "Công ty đang chuẩn bị CMMI mức 3.",
+   "train_q": [
+    "Công ty đang chuẩn bị chuẩn CMMI mức nào?",
+    "Mình đang hướng tới CMMI level mấy vậy?",
+    "CMMI của công ty",
+    "Cho mình hỏi TOMOSIA VIETNAM đang chuẩn bị đạt CMMI ở mức độ nào?"
+   ],
+   "exam_q": "TOMOSIA VIETNAM đang chuẩn bị đạt mức CMMI nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-03",
+   "anchor": "thành viên JDXP (Japan Digital Transformation Partners)",
+   "answer": "Công ty là thành viên JDXP (Japan Digital Transformation Partners), liên minh các công ty DX Việt Nam.",
+   "train_q": [
+    "JDXP là gì và công ty có liên quan gì?",
+    "Công ty mình có là thành viên của liên minh nào không?",
+    "Thành viên JDXP",
+    "Cho mình hỏi TOMOSIA VIETNAM tham gia liên minh JDXP với tư cách gì?"
+   ],
+   "exam_q": "TOMOSIA VIETNAM có quan hệ gì với JDXP?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-04",
+   "anchor": "đội tester và đội PMO quản lý chéo",
+   "answer": "Công ty có đội tester và đội PMO quản lý chéo các dự án, và mọi sản phẩm được kiểm trước khi giao.",
+   "train_q": [
+    "Công ty kiểm soát chất lượng dự án bằng đội nào?",
+    "Sản phẩm có được test trước khi giao khách không?",
+    "Đội tester và PMO",
+    "Cho mình hỏi cơ chế quản lý chéo và kiểm tra sản phẩm trước khi giao của công ty là gì?"
+   ],
+   "exam_q": "Chất lượng dự án được kiểm soát bởi những đội nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-05",
+   "anchor": "đã từng làm việc hoặc du học ở Nhật",
+   "answer": "BrSE và quản lý dự án đã từng làm việc hoặc du học ở Nhật, giao tiếp bằng tiếng Nhật và hiểu văn hóa làm việc Nhật.",
+   "train_q": [
+    "BrSE và quản lý dự án của công ty có kinh nghiệm gì về Nhật?",
+    "BrSE bên mình có giỏi tiếng Nhật không?",
+    "Năng lực của BrSE",
+    "Cho mình hỏi yêu cầu về kinh nghiệm Nhật Bản và ngôn ngữ của BrSE và quản lý dự án?"
+   ],
+   "exam_q": "BrSE và quản lý dự án của TOMOSIA VIETNAM có nền tảng gì về Nhật Bản?",
+   "kind": "combined"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-06",
+   "anchor": "Quy mô đội là 5-20 người",
+   "answer": "Quy mô đội là 5-20 người, tăng giảm linh hoạt, và công ty áp dụng agile từ lúc thành lập.",
+   "train_q": [
+    "Một đội dự án thường có bao nhiêu người?",
+    "Team bên mình thường từ mấy đến mấy người?",
+    "Quy mô đội dự án",
+    "Cho mình hỏi quy mô đội và phương pháp làm việc mà công ty áp dụng là gì?"
+   ],
+   "exam_q": "Quy mô đội dự án của công ty là bao nhiêu người?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-07",
+   "anchor": "ISO 27001 mỗi năm 2 lần, vào tháng 5",
+   "answer": "Đánh giá nội bộ ISO 9001 và ISO 27001 diễn ra mỗi năm 2 lần, vào tháng 5 và tháng 11.",
+   "train_q": [
+    "Đánh giá nội bộ ISO được tổ chức vào tháng nào?",
+    "Mỗi năm có mấy đợt audit nội bộ vậy?",
+    "Lịch đánh giá nội bộ",
+    "Cho mình hỏi tần suất và thời điểm đánh giá nội bộ ISO hằng năm của công ty?"
+   ],
+   "exam_q": "Đánh giá nội bộ ISO diễn ra bao nhiêu lần mỗi năm và vào tháng nào?",
+   "kind": "direct"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-08",
+   "anchor": "trước đây chỉ làm 1 lần mỗi năm",
+   "answer": "Hiện nay đánh giá nội bộ làm 2 lần mỗi năm; quy định cũ chỉ 1 lần mỗi năm không còn áp dụng từ 01/01/2026.",
+   "train_q": [
+    "Đánh giá nội bộ hiện nay mấy lần một năm, quy định cũ còn dùng không?",
+    "Hồi trước audit nội bộ 1 lần/năm giờ còn vậy không?",
+    "Thay đổi tần suất đánh giá nội bộ",
+    "Cho mình hỏi từ 01/01/2026 tần suất đánh giá nội bộ đã đổi thế nào?"
+   ],
+   "exam_q": "Tần suất đánh giá nội bộ hiện hành là bao nhiêu và quy định cũ còn hiệu lực không?",
+   "kind": "version"
+  },
+  {
+   "fact": "chung-nhan-va-chat-luong-09",
+   "anchor": "chứng nhận bên ngoài vào tháng 9",
+   "answer": "Đánh giá giám sát của tổ chức chứng nhận bên ngoài diễn ra vào tháng 9; sau sự cố an toàn thông tin mức nghiêm trọng cao, đánh giá nội bộ bổ sung phải hoàn tất trong 20 ngày làm việc.",
+   "train_q": [
+    "Đánh giá giám sát bên ngoài vào tháng nào và sau sự cố nghiêm trọng thì làm gì?",
+    "Có sự cố an toàn thông tin nặng thì phải đánh giá bổ sung trong bao lâu?",
+    "Đánh giá giám sát và đánh giá bổ sung",
+    "Cho mình hỏi lịch đánh giá giám sát bên ngoài và thời hạn đánh giá bổ sung sau sự cố an toàn thông tin nghiêm trọng?"
+   ],
+   "exam_q": "Đánh giá giám sát bên ngoài diễn ra tháng nào và đánh giá bổ sung sau sự cố nghiêm trọng có hạn bao lâu?",
+   "kind": "combined"
+  }
+ ],
+ "traps": [
+  {
+   "q": "Chi phí của một lần đánh giá ISO là bao nhiêu?",
+   "a": "Tài liệu hiện có của công ty không quy định về chi phí của một lần đánh giá ISO."
+  },
+  {
+   "q": "Khi nào công ty đạt chứng nhận CMMI mức 3?",
+   "a": "Tài liệu hiện có của công ty không quy định về ngày đạt chứng nhận CMMI mức 3."
+  }
+ ]
+}
