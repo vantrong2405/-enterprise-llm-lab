@@ -115,9 +115,7 @@ export function Console({ brand }: { brand: Brand }) {
         <span className="pill"><span className={`dot ${online ? "" : "off"}`} />{online ? "Sẵn sàng" : "Đang gặp sự cố, thử lại sau"}</span>
         {quick.data?.compare && <label className="sw"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> So sánh với gốc</label>}
         <span className="sp" />
-        <button className="btn ghost" type="button" onClick={() => setDrawer(true)} title="Chạy bộ câu hỏi mẫu để xem trợ lý trả lời đúng bao nhiêu"><IconBeaker /> Thử bộ câu hỏi mẫu</button>
       </header>
-      <div className="mock"><IconInfo /> Trợ lý AI có thể trả lời <b>chưa chính xác</b>. Với việc quan trọng, hãy bấm số nhỏ cạnh câu trả lời để đọc đúng đoạn tài liệu công ty.</div>
 
       <main className={viewing ? "viewing" : ""}>
         <aside className="left">
