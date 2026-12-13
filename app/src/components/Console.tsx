@@ -112,12 +112,10 @@ export function Console({ brand }: { brand: Brand }) {
       <header>
         {brand.wordmark ? <img className="wordmark" src="/api/brand/wordmark" alt={brand.name} /> : <h1>{brand.name}</h1>}
         <span className="sub">Trợ lý hỏi đáp</span>
-        <span className="pill" title="Mô hình đang trả lời"><span className={`dot ${online ? "" : "off"}`} />{quick.data?.model ?? "Mô hình"}{online ? "" : " · lỗi gần nhất"}</span>
+        <span className="pill"><span className={`dot ${online ? "" : "off"}`} />{online ? "Sẵn sàng" : "Đang gặp sự cố, thử lại sau"}</span>
         {quick.data?.compare && <label className="sw"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> So sánh với gốc</label>}
         <span className="sp" />
-        <button className="btn ghost" type="button" onClick={() => setDrawer(true)} title="Chạy một bộ câu hỏi mẫu để xem mô hình đúng bao nhiêu"><IconBeaker /> Kiểm tra mô hình</button>
       </header>
-      <div className="mock"><IconInfo /> Câu trả lời do mô hình AI nhỏ chạy ngay trên máy này, <b>có thể sai</b>. Số nhỏ cạnh câu trả lời là nguồn: rê chuột để xem đoạn tài liệu gốc, bấm để mở.</div>
 
       <main className={viewing ? "viewing" : ""}>
         <aside className="left">
@@ -140,11 +138,11 @@ export function Console({ brand }: { brand: Brand }) {
               {brand.mark ? <img className="bigmark" src="/api/brand/mark" alt={brand.name} /> : <span className="bigmark ph"><IconBot size={34} /></span>}
               <h2>Hỏi về quy định của {brand.short || "công ty"}</h2>
               {brand.motto && <p className="motto">{brand.motto}</p>}
-              <p>Gõ câu hỏi bằng tiếng Việt như nói chuyện bình thường, ví dụ về nghỉ phép, công tác phí, tạm ứng, phúc lợi. Câu trả lời hiện dần ra kèm nguồn để bạn kiểm tra.</p>
+              <p>Gõ câu hỏi như nói chuyện bình thường, ví dụ về nghỉ phép, công tác phí, tạm ứng, phúc lợi. Trợ lý trả lời kèm tài liệu để bạn đối chiếu.</p>
               <ul className="tips">
                 <li><IconBook /> Trả lời theo tài liệu của công ty</li>
-                <li><IconShield /> Có nguồn để tự kiểm tra</li>
-                <li><IconInfo /> Mô hình nhỏ nên có thể sai</li>
+                <li><IconShield /> Mỗi câu trả lời có tài liệu để kiểm tra</li>
+                <li><IconInfo /> Có thể nhầm, nên kiểm tra việc quan trọng</li>
               </ul>
               {examples.length > 0 && <><div className="lbl">Thử một câu:</div>
                 <div className="chips">{examples.map((c) => <button key={c.id} type="button" disabled={busy} onClick={() => send(c.question)}>{c.question}</button>)}</div></>}
@@ -156,20 +154,13 @@ export function Console({ brand }: { brand: Brand }) {
               <div className={`a ${m.id === sel ? "sel" : ""}`}>
                 <div className="av">{brand.mark ? <img src="/api/brand/mark" alt="" /> : <IconBot size={18} />}</div>
                 <div className="ab">
-                <div className="who"><b>Trợ lý{brand.short ? ` ${brand.short}` : ""}</b><span className="mute"> · {m.result?.model ?? quick.data?.model ?? "mô hình"}{m.result ? ` · ${(m.result.ms / 1000).toFixed(1)} giây` : ""}</span></div>
-                {m.state === "waiting" && <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang suy nghĩ…</div>}
+                <div className="who"><b>Trợ lý{brand.short ? ` ${brand.short}` : ""}</b></div>
+                {m.state === "waiting" && <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang xem câu hỏi…</div>}
                 {m.state === "streaming" && (
-                  <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> {m.stage === "checking" ? "Đang kiểm tra nguồn…" : "Đang soạn câu trả lời…"}{m.words > 0 && <span className="mute"> (đã viết {m.words} từ)</span>}
-                    <div className="hint">Câu trả lời chỉ hiện sau khi nguồn được tìm thấy và kiểm tra.</div>
-                    <details className="trace live"><summary>Xem tiến trình</summary>
-                      <ol className="steps">
-                        <li className="done"><i />Nhận câu hỏi, ghép với khối chỉ dẫn cố định rồi gửi cho mô hình</li>
-                        <li className={m.stage === "checking" ? "done" : "now"}><i />Mô hình viết câu trả lời kèm nguồn{m.words > 0 && <> ({m.words} từ)</>}</li>
-                        <li className={m.stage === "checking" ? "now" : ""}><i />Tìm và kiểm tra từng nguồn trong tài liệu</li>
-                        <li><i />Hiện câu trả lời, hoặc chặn nếu nguồn không có thật</li>
-                      </ol></details></div>
+                  <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> {m.stage === "checking" ? "Đang đối chiếu với tài liệu công ty…" : "Đang tìm trong tài liệu và soạn câu trả lời…"}
+                    <div className="hint">Câu trả lời sẽ hiện ngay khi đối chiếu xong.</div></div>
                 )}
-                {m.state === "stopped" && <div className="empty">Đã dừng, chưa có câu trả lời.</div>}
+                {m.state === "stopped" && <div className="empty">Đã dừng.</div>}
                 {m.state === "error" && <div className="empty err"><IconAlert /> {m.error}<div><button className="btn" type="button" onClick={() => send(m.question)}><IconRetry /> Thử lại</button></div></div>}
                 {m.state === "done" && m.result && (
                   <div className="body">
@@ -180,7 +171,6 @@ export function Console({ brand }: { brand: Brand }) {
                     {m.reveal === undefined && <div className="act">
                       <button type="button" onClick={() => { navigator.clipboard?.writeText(shown(m.result!.raw)); setCopied(m.id); setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500); }}>{copied === m.id ? <><IconCheck /> Đã chép</> : <><IconCopy /> Sao chép</>}</button>
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
-                      {m.result.guarded && <span className="mute">Mô hình trích nguồn không có thật nên câu trả lời đã bị thay.</span>}
                     </div>}
                     {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
@@ -195,18 +185,16 @@ export function Console({ brand }: { brand: Brand }) {
           {!viewing && (
             <div className="pane">
               <h2>Nguồn của câu trả lời</h2>
-              {!current && <div className="empty"><IconBook size={20} /><br />Hỏi một câu rồi bấm số nguồn trong câu trả lời, các đoạn tài liệu gốc sẽ hiện ở đây. Bấm một thẻ để mở cả tài liệu đúng chỗ.</div>}
-              {current && !current.cites.length && <div className="empty">{current.refused ? "Câu này không có nguồn vì không có trong tài liệu hoặc mô hình không tìm thấy căn cứ. Đó là cách hoạt động đúng." : "Mô hình không đưa nguồn nào cho câu trả lời này. Hãy coi câu trả lời là chưa kiểm chứng được."}</div>}
+              {!current && <div className="empty"><IconBook size={20} /><br />Hỏi một câu, tài liệu công ty được dùng để trả lời sẽ hiện ở đây. Bấm vào một thẻ để đọc cả tài liệu.</div>}
+              {current && !current.cites.length && <div className="empty">{current.refused ? "Chưa tìm thấy quy định nào về việc này trong tài liệu công ty. Bạn thử hỏi cách khác, hoặc hỏi bộ phận phụ trách." : "Câu trả lời này chưa có tài liệu đối chiếu, nên chưa kiểm chứng được. Hãy hỏi lại hoặc xác nhận với bộ phận phụ trách."}</div>}
               {current?.cites.map((c) => (
                 <div key={c.n} id={`card-${c.n}`} className={`card click ${c.ok ? "" : "bad"}`} tabIndex={0} role="button"
                   onClick={() => setOpen({ docId: c.doc, cite: c, hl: c.hl })}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen({ docId: c.doc, cite: c, hl: c.hl }); } }}>
                   <div className="hd"><span className="n">{c.n}</span><span className="t">{c.title}</span></div>
-                  <div className="loc">{c.cite}</div>
-                  <p className="ex"><Excerpt text={c.ok ? c.excerpt : "Không có đoạn nào trong kho khớp trích dẫn này."} hl={c.hl} /></p>
-                  <span className={`st ${c.ok ? "ok" : "no"}`}>{c.ok ? "Có trong kho" : "Không có trong kho"}</span>
-                  {c.ok && <span className={`st ${c.supported ? "ok" : "no"}`} style={{ marginLeft: 6 }}>{c.supported ? "Số liệu khớp đoạn nguồn" : "Số liệu không khớp đoạn nguồn"}</span>}
-                  <span className="open">Mở tài liệu gốc →</span>
+                  <p className="ex"><Excerpt text={c.ok ? c.excerpt : "Không tìm thấy đoạn tài liệu này."} hl={c.hl} /></p>
+                  <span className={`st ${c.ok && c.supported ? "ok" : "no"}`}>{!c.ok ? "Không tìm thấy tài liệu" : c.supported ? "Khớp tài liệu công ty" : "Cần kiểm tra lại con số"}</span>
+                  <span className="open">Đọc tài liệu →</span>
                 </div>
               ))}
             </div>
@@ -264,9 +252,12 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
       ? r.refused ? { cls: "ok", text: "Mô hình tự nói tài liệu không quy định nội dung này, không cần nguồn." } : { cls: "warn", text: "Câu trả lời không kèm nguồn nào: hãy coi là chưa kiểm chứng được." }
       : weak.length ? { cls: "warn", text: `Hiện câu trả lời, nhưng ${weak.length} nguồn có số liệu không khớp đoạn gốc. Hãy mở nguồn để kiểm tra.` }
         : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn, đều có thật và số liệu khớp.` };
-  return (
+  const note = r.guarded || r.refused ? "" : checked.length === 0 ? "Chưa có tài liệu đối chiếu, hãy kiểm tra lại với bộ phận phụ trách."
+    : weak.length ? "Có con số cần kiểm tra lại với tài liệu (bấm số nhỏ cạnh câu trả lời)." : `Đã đối chiếu với ${checked.length} tài liệu công ty.`;
+  return (<>
+    {note && <div className={`vnote ${checked.length && !weak.length ? "ok" : "warn"}`}>{note}</div>}
     <details className="trace">
-      <summary>Xem cách tạo ra câu trả lời{t ? ` · ${sec(r.ms)}` : ""}</summary>
+      <summary>Chi tiết kỹ thuật</summary>
       <ol className="steps">
         <li className="done"><i /><b>Gửi cho mô hình</b> khối chỉ dẫn cố định cộng câu hỏi{t?.promptTokens != null && <> ({t.promptTokens} mảnh chữ)</>}.
           {system && <details className="sub"><summary>Xem khối chỉ dẫn</summary><pre>{system}</pre></details>}</li>
@@ -279,7 +270,7 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
         {t && <li className="done"><i /><b>Kiểm tra</b> mất {t.checkMs < 1000 ? `${t.checkMs} mili giây` : sec(t.checkMs)}.</li>}
         <li className={verdict.cls}><i /><b>Kết luận:</b> {verdict.text}</li>
       </ol>
-    </details>
+    </details></>
   );
 }
 
@@ -305,11 +296,10 @@ function Popover({ c, x, y }: { c: CiteInfo; x: number; y: number }) {
     <div id="pop" className="show" style={{ left: x, top: y }} role="tooltip">
       <div className={`card ${c.ok ? "" : "bad"}`} style={{ margin: 0, border: 0, padding: 0 }}>
         <div className="hd"><span className="n">{c.n}</span><span className="t">{c.title}</span></div>
-        <div className="loc">{c.cite}</div>
-        <div style={{ fontSize: 12, color: "var(--mute)", marginBottom: 4 }}>{c.ok ? "Nguyên văn trong kho tài liệu:" : "Không đọc được nguyên văn:"}</div>
-        <p className="ex" style={{ maxHeight: 170, overflow: "auto" }}><Excerpt text={c.ok ? c.excerpt : "Trích dẫn trỏ tới chỗ không tồn tại."} hl={c.hl} /></p>
-        <span className={`st ${c.ok ? "ok" : "no"}`}>{c.ok ? "Có trong kho" : "Không có trong kho"}</span>
-        <div style={{ fontSize: 12, color: "var(--mute)", marginTop: 8 }}>{c.ok ? "Đoạn này lấy từ kho tài liệu, không phải do mô hình viết. Bấm số rồi bấm thẻ bên phải để mở tài liệu gốc đúng chỗ." : "Mô hình trích nguồn không tồn tại. Đừng tin câu trả lời này."}</div>
+        <div style={{ fontSize: 12, color: "var(--mute)", marginBottom: 4 }}>{c.ok ? "Nguyên văn trong tài liệu công ty:" : "Không đọc được tài liệu này:"}</div>
+        <p className="ex" style={{ maxHeight: 170, overflow: "auto" }}><Excerpt text={c.ok ? c.excerpt : "Không tìm thấy đoạn tài liệu này."} hl={c.hl} /></p>
+        <span className={`st ${c.ok ? "ok" : "no"}`}>{c.ok ? "Có trong tài liệu công ty" : "Không tìm thấy"}</span>
+        <div style={{ fontSize: 12, color: "var(--mute)", marginTop: 8 }}>{c.ok ? "Bấm số, rồi bấm thẻ bên phải để đọc cả tài liệu." : "Đừng tin câu trả lời này."}</div>
       </div>
     </div>
   );

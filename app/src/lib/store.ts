@@ -17,7 +17,7 @@ export type Store = {
 const cache = new Map<string, Store>();
 const lines = (p: string) => fs.readFileSync(p, "utf-8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
 
-export function loadStore(dir = process.env.DATA_DIR ?? path.resolve(process.cwd(), "../customers/gitlab-sample")): Store {
+export function loadStore(dir = process.env.DATA_DIR ?? path.resolve(process.cwd(), "../customers/vn-softco")): Store {
   const abs = path.resolve(dir);
   const hit = cache.get(abs);
   if (hit) return hit;

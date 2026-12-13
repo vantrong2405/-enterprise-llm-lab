@@ -1,0 +1,17 @@
+[Unit]
+Description=Chat app (Next.js) for one enterprise
+After=network.target ollama.service
+Wants=ollama.service
+
+[Service]
+User=__USER__
+WorkingDirectory=/opt/llm-rnd/app
+EnvironmentFile=/etc/llm-app.env
+Environment=NODE_ENV=production PORT=3101 HOSTNAME=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+RestartSec=3
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# Ollama model from the compressed file. The app sends the whole text itself (fixed instruction block + question), so the template passes it through.
+# num_ctx 1024 is enough (prompt about 180 tokens + answer about 140) and keeps memory small on a 2 GB server.
+FROM __GGUF__
+TEMPLATE """{{ .Prompt }}"""
+PARAMETER stop "\n"
+PARAMETER temperature 0
+PARAMETER num_ctx 1024

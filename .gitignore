@@ -7,17 +7,9 @@ customers/*/build/
 .env
 .env.*
 !.env.example
-kaggle/spike1/out/*
-!kaggle/spike1/out/spike_result.json
-kaggle/train1-data/
-kaggle/spike2/out/
 .playwright-mcp/
-kaggle/*/out/adapter/
-kaggle/*/out/**/adapter/
-kaggle/*/out/**/unsloth_compiled_cache/
-kaggle/*/out/**/huggingface_tokenizers_cache/
-kaggle/*/out/huggingface_tokenizers_cache/
-kaggle/**/adapter/
-kaggle/**/ckpt_*/
-kaggle/**/data/
 artifacts/
+
+# BA documents and Claude config stay on this machine only
+.docs
+.claude/

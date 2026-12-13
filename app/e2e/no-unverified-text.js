@@ -41,7 +41,7 @@ async () => {
     if (document.querySelector(".a .act")) break;
   }
   const answerLike = (t) => t.replace(/Trợ lý.*?(giây|mô hình)\s*/, "");
-  checks.progressIndicatorShown = seen.some((t) => /Đang tìm nguồn và soạn/.test(t));
+  checks.progressIndicatorShown = seen.some((t) => /Đang tìm trong tài liệu và soạn/.test(t));
   checks.noRawSourceTagOnScreen = !seen.some((t) => /\[(md|tbl|db|pdf):/.test(t));
   if (scenario === "guard") {
     const fabricated = /không hỗ trợ tiền thuê|hỗ trợ tiền thuê nhà/i;
