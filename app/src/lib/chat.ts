@@ -25,6 +25,33 @@ export async function askOllama(question: string, o: OllamaOpts, system = ""): P
 
 export const GUARD = "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.";
 
+/** Streaming variant of askOllama: Ollama sends the answer in small pieces (one JSON object per line); every piece goes to onToken
+ * as soon as it arrives, so the user sees the text appear instead of waiting for the whole answer. Returns the full text. */
+export async function streamOllama(question: string, o: OllamaOpts, system: string, onToken: (t: string) => void, signal?: AbortSignal): Promise<string> {
+  const f = o.fetchImpl ?? fetch;
+  const r = await f(`${o.url}/api/generate`, {
+    method: "POST",
+    body: JSON.stringify({ model: o.model, prompt: promptFor(question, system), raw: true, stream: true, options: { temperature: 0, num_predict: 140, stop: ["\n"] } }),
+    signal: signal ?? AbortSignal.timeout(o.timeoutMs ?? 300_000),
+  });
+  if (!r.ok || !r.body) throw new Error(`Ollama ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    for (let i = buf.indexOf("\n"); i >= 0; i = buf.indexOf("\n")) {
+      const line = buf.slice(0, i).trim();
+      buf = buf.slice(i + 1);
+      const piece = line ? (JSON.parse(line) as { response?: string }).response : "";
+      if (piece) { text += piece; onToken(piece); }
+    }
+  }
+  return text.trim();
+}
+
 /** Splits the model text into text and citation parts and checks every citation against the chunk store. */
 export function buildResult(question: string, raw: string, store: Store, model: string, ms: number): ChatResult {
   const parts: ChatPart[] = [];
@@ -58,6 +85,13 @@ export function buildResult(question: string, raw: string, store: Store, model: 
 export async function chat(question: string, store: Store, o: OllamaOpts): Promise<ChatResult> {
   const t = Date.now();
   const raw = await askOllama(question, o, store.system);
+  return buildResult(question, raw, store, o.model, Date.now() - t);
+}
+
+/** Same result as chat(), but the answer text is streamed to onToken while it is being written; sources are checked once the text is complete. */
+export async function chatStream(question: string, store: Store, o: OllamaOpts, onToken: (t: string) => void, signal?: AbortSignal): Promise<ChatResult> {
+  const t = Date.now();
+  const raw = await streamOllama(question, o, store.system, onToken, signal);
   return buildResult(question, raw, store, o.model, Date.now() - t);
 }
 

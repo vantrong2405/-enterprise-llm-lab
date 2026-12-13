@@ -1,11 +1,15 @@
 "use client";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { correct, refused } from "@/lib/judge";
+import { CITE_RE } from "@/lib/cite";
 import type { ChatResult, CiteInfo, QuickCase, SourceInfo } from "@/lib/types";
 import { DocViewer } from "./DocViewer";
+import type { Brand } from "@/lib/brand";
+import { IconAlert, IconBeaker, IconBook, IconBot, IconCheck, IconCopy, IconInfo, IconRetry, IconSearch, IconSend, IconShield, IconStop, fileIcon, fileLabel } from "./Icons";
 
-type Msg = { id: number; question: string; state: "loading" | "done" | "error"; result?: ChatResult; base?: ChatResult; error?: string };
+type MsgState = "waiting" | "streaming" | "done" | "stopped" | "error";
+type Msg = { id: number; question: string; state: MsgState; partial: string; result?: ChatResult; base?: ChatResult; error?: string };
 type Open = { docId: string; cite: CiteInfo | null; hl: string[] };
 
 async function post(question: string, base = false): Promise<ChatResult> {
@@ -15,7 +19,36 @@ async function post(question: string, base = false): Promise<ChatResult> {
   return j;
 }
 
-export function Console() {
+/** Asks over server-sent events: each piece of the answer goes to onToken while it is written; resolves with the checked answer. */
+async function streamAsk(question: string, onToken: (t: string) => void, signal: AbortSignal): Promise<ChatResult> {
+  const r = await fetch("/api/chat/stream", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ question }), signal });
+  if (!r.ok || !r.body) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error ?? "Lỗi không rõ");
+  const reader = r.body.getReader();
+  const dec = new TextDecoder();
+  let buf = "", result: ChatResult | undefined;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, { stream: true });
+    for (let i = buf.indexOf("\n\n"); i >= 0; i = buf.indexOf("\n\n")) {
+      const block = buf.slice(0, i);
+      buf = buf.slice(i + 2);
+      const ev = /^event: (.*)$/m.exec(block)?.[1], data = /^data: (.*)$/m.exec(block)?.[1];
+      if (!ev || data === undefined) continue;
+      const j = JSON.parse(data);
+      if (ev === "token") onToken(j.t);
+      else if (ev === "result") result = j;
+      else if (ev === "error") throw new Error(j.error);
+    }
+  }
+  if (!result) throw new Error("Máy chủ ngừng trả lời giữa chừng");
+  return result;
+}
+
+/** While the text is still arriving, the [source] tags (and a half-written one) are hidden; the numbered badges appear when the sources are checked. */
+const shown = (partial: string) => partial.replace(new RegExp(CITE_RE.source, "g"), "").replace(/\[[a-z]*:?[^\]]*$/, "").trimEnd();
+
+export function Console({ brand }: { brand: Brand }) {
   const sources = useQuery({ queryKey: ["sources"], queryFn: async (): Promise<SourceInfo[]> => (await fetch("/api/sources")).json() });
   const quick = useQuery({ queryKey: ["quickset"], queryFn: async (): Promise<{ cases: QuickCase[]; compare: boolean; model: string }> => (await fetch("/api/quickset")).json() });
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -23,29 +56,38 @@ export function Console() {
   const [open, setOpen] = useState<Open | null>(null);
   const [compare, setCompare] = useState(false);
   const [input, setInput] = useState("");
+  const [find, setFind] = useState("");
   const [drawer, setDrawer] = useState(false);
+  const [copied, setCopied] = useState<number | null>(null);
   const [pop, setPop] = useState<{ c: CiteInfo; x: number; y: number } | null>(null);
   const chatRef = useRef<HTMLElement>(null);
   const next = useRef(1);
+  const abort = useRef<AbortController | null>(null);
+  const busy = msgs.some((m) => m.state === "waiting" || m.state === "streaming");
+  const busyRef = useRef(false);
+  busyRef.current = busy;
 
-  const ask = useMutation({
-    mutationFn: async ({ q, withBase }: { q: string; withBase: boolean }) => {
-      const [result, base] = await Promise.all([post(q), withBase ? post(q, true).catch(() => undefined) : Promise.resolve(undefined)]);
-      return { result, base };
-    },
-  });
-
-  const send = useCallback((q: string) => {
+  const send = useCallback(async (q: string) => {
     const text = q.trim();
-    if (!text || ask.isPending) return;
+    if (!text || busyRef.current) return;
     const id = next.current++;
-    setMsgs((m) => [...m, { id, question: text, state: "loading" }]);
+    const ctl = new AbortController();
+    abort.current = ctl;
+    setMsgs((m) => [...m, { id, question: text, state: "waiting", partial: "" }]);
     setInput("");
-    ask.mutate({ q: text, withBase: compare }, {
-      onSuccess: ({ result, base }) => { setMsgs((m) => m.map((x) => (x.id === id ? { ...x, state: "done", result, base } : x))); setSel(id); setOpen(null); },
-      onError: (e) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, state: "error", error: (e as Error).message } : x))),
-    });
-  }, [ask, compare]);
+    setSel(id);
+    setOpen(null);
+    const patch = (p: Partial<Msg>) => setMsgs((m) => m.map((x) => (x.id === id ? { ...x, ...p } : x)));
+    try {
+      const basePromise = compare ? post(text, true).catch(() => undefined) : Promise.resolve(undefined);
+      let acc = "";
+      const result = await streamAsk(text, (t) => { acc += t; patch({ state: "streaming", partial: acc }); }, ctl.signal);
+      patch({ state: "done", result, base: await basePromise, partial: acc });
+    } catch (e) {
+      if (ctl.signal.aborted) patch({ state: "stopped" });
+      else patch({ state: "error", error: (e as Error).message });
+    }
+  }, [compare]);
 
   useEffect(() => { chatRef.current?.scrollTo({ top: chatRef.current.scrollHeight }); }, [msgs]);
   useEffect(() => { const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setDrawer(false); setOpen(null); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, []);
@@ -53,48 +95,79 @@ export function Console() {
   const current = msgs.find((m) => m.id === sel)?.result;
   const viewing = open !== null;
   const online = !msgs.some((m) => m.state === "error");
+  const docs = (sources.data ?? []).filter((s) => !find.trim() || `${s.id} ${s.title}`.toLowerCase().includes(find.trim().toLowerCase()));
+  const examples = brand.examples.length ? brand.examples.map((q) => ({ id: q, question: q })) : (quick.data?.cases ?? []).filter((c) => c.qtype !== "chat" && c.qtype !== "oos").slice(0, 6);
 
   return (
     <>
       <header>
-        <h1>Bảng thử nghiệm</h1>
-        <span className="pill"><span className={`dot ${online ? "" : "off"}`} />{quick.data?.model ? `Ollama · ${quick.data.model}` : "Ollama"}{online ? "" : " · lỗi gần nhất"}</span>
+        {brand.wordmark ? <img className="wordmark" src="/api/brand/wordmark" alt={brand.name} /> : <h1>{brand.name}</h1>}
+        <span className="sub">Trợ lý hỏi đáp</span>
+        <span className="pill" title="Mô hình đang trả lời"><span className={`dot ${online ? "" : "off"}`} />{quick.data?.model ?? "Mô hình"}{online ? "" : " · lỗi gần nhất"}</span>
         {quick.data?.compare && <label className="sw"><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> So sánh với gốc</label>}
         <span className="sp" />
-        <button className="btn pri" type="button" onClick={() => setDrawer(true)}>Chạy bộ thử nhanh</button>
+        <button className="btn ghost" type="button" onClick={() => setDrawer(true)} title="Chạy một bộ câu hỏi mẫu để xem mô hình đúng bao nhiêu"><IconBeaker /> Kiểm tra mô hình</button>
       </header>
-      <div className="mock">Câu trả lời do mô hình thật sinh ra qua Ollama. Trích dẫn được server đối chiếu với kho đoạn; nguyên văn lấy từ kho, không phải do mô hình viết. Chạy trên CPU nên mỗi câu có thể mất vài giây đến vài chục giây.</div>
+      <div className="mock"><IconInfo /> Câu trả lời do mô hình AI nhỏ chạy ngay trên máy này, <b>có thể sai</b>. Số nhỏ cạnh câu trả lời là nguồn: rê chuột để xem đoạn tài liệu gốc, bấm để mở.</div>
 
       <main className={viewing ? "viewing" : ""}>
         <aside className="left">
-          <h2>Kho nguồn (đã tải xuống)</h2>
-          {sources.data?.map((s) => (
+          <h2>Tài liệu công ty{sources.data ? ` (${sources.data.length})` : ""}</h2>
+          <label className="findbox"><IconSearch /><input className="find" type="search" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Tìm tài liệu…" aria-label="Tìm tài liệu" /></label>
+          {docs.map((s) => (
             <button key={s.id} className="src" type="button" onClick={() => setOpen({ docId: s.id, cite: null, hl: [] })}>
-              <span className="ty">{s.type}</span><div><b>{s.id}</b><small>{s.title}</small></div>
+              <span className="ty" title={fileLabel(s.type)}>{fileIcon(s.type, 17)}</span><div><b>{s.title}</b><small>{s.id}</small></div>
             </button>
           ))}
-          {sources.isError && <div className="empty">Không đọc được kho nguồn. Đã chạy pipeline chưa?</div>}
+          {sources.data && !docs.length && <div className="empty">Không có tài liệu nào khớp.</div>}
+          {sources.isError && <div className="empty">Không đọc được kho tài liệu. Đã chạy pipeline chưa?</div>}
         </aside>
 
-        <section className="chat" ref={chatRef} aria-live="polite"
+        <section className="chat" ref={chatRef} aria-live="polite" aria-busy={busy}
           onMouseOver={(e) => { const el = (e.target as HTMLElement).closest<HTMLElement>("sup.cite"); if (el) showPop(el, msgs, setPop); }}
           onMouseOut={(e) => { if ((e.target as HTMLElement).closest("sup.cite")) setPop(null); }}>
-          {!msgs.length && <div className="empty">Chưa có câu hỏi. Bấm một gợi ý bên dưới hoặc tự gõ (tiếng Anh hoặc tiếng Việt).</div>}
+          {!msgs.length && (
+            <div className="welcome">
+              {brand.mark ? <img className="bigmark" src="/api/brand/mark" alt={brand.name} /> : <span className="bigmark ph"><IconBot size={34} /></span>}
+              <h2>Hỏi về quy định của {brand.short || "công ty"}</h2>
+              {brand.motto && <p className="motto">{brand.motto}</p>}
+              <p>Gõ câu hỏi bằng tiếng Việt như nói chuyện bình thường, ví dụ về nghỉ phép, công tác phí, tạm ứng, phúc lợi. Câu trả lời hiện dần ra kèm nguồn để bạn kiểm tra.</p>
+              <ul className="tips">
+                <li><IconBook /> Trả lời theo tài liệu của công ty</li>
+                <li><IconShield /> Có nguồn để tự kiểm tra</li>
+                <li><IconInfo /> Mô hình nhỏ nên có thể sai</li>
+              </ul>
+              {examples.length > 0 && <><div className="lbl">Thử một câu:</div>
+                <div className="chips">{examples.map((c) => <button key={c.id} type="button" disabled={busy} onClick={() => send(c.question)}>{c.question}</button>)}</div></>}
+            </div>
+          )}
           {msgs.map((m) => (
             <div key={m.id} style={{ display: "contents" }}>
               <div className="q">{m.question}</div>
               <div className={`a ${m.id === sel ? "sel" : ""}`}>
-                <div className="who"><b>{m.result?.model ?? quick.data?.model ?? "Mô hình"}</b>{m.result ? ` · ${(m.result.ms / 1000).toFixed(1)}s` : ""}</div>
-                {m.state === "loading" && <div className="typing">Đang trả lời… (CPU, có thể mất vài chục giây)</div>}
-                {m.state === "error" && <div className="empty" style={{ color: "var(--bad)" }}>{m.error}</div>}
-                {m.result && (
+                <div className="av">{brand.mark ? <img src="/api/brand/mark" alt="" /> : <IconBot size={18} />}</div>
+                <div className="ab">
+                <div className="who"><b>Trợ lý{brand.short ? ` ${brand.short}` : ""}</b><span className="mute"> · {m.result?.model ?? quick.data?.model ?? "mô hình"}{m.result ? ` · ${(m.result.ms / 1000).toFixed(1)} giây` : ""}</span></div>
+                {m.state === "waiting" && <div className="typing" role="status"><span className="dots"><i /><i /><i /></span> Đang suy nghĩ…</div>}
+                {(m.state === "streaming" || m.state === "stopped") && (
+                  <div className="body"><p>{shown(m.partial)}{m.state === "streaming" && <span className="cursor" aria-hidden />}{m.state === "stopped" && <em className="mute"> (đã dừng)</em>}</p>
+                    {m.state === "streaming" && /\[[a-z]+:/.test(m.partial) && <div className="typing">Đang ghi nguồn…</div>}</div>
+                )}
+                {m.state === "error" && <div className="empty err"><IconAlert /> {m.error}<div><button className="btn" type="button" onClick={() => send(m.question)}><IconRetry /> Thử lại</button></div></div>}
+                {m.state === "done" && m.result && (
                   <div className="body">
                     {m.base ? (
                       <div className="cmp"><div><div className="lbl">Đã train</div><Answer m={m} onPick={(c) => { setSel(m.id); pickCite(m, c); }} /></div>
                         <div className="base"><div className="lbl">Mô hình gốc</div><p>{m.base.raw}</p></div></div>
                     ) : <Answer m={m} onPick={(c) => { setSel(m.id); pickCite(m, c); }} />}
+                    <div className="act">
+                      <button type="button" onClick={() => { navigator.clipboard?.writeText(shown(m.result!.raw)); setCopied(m.id); setTimeout(() => setCopied((c) => (c === m.id ? null : c)), 1500); }}>{copied === m.id ? <><IconCheck /> Đã chép</> : <><IconCopy /> Sao chép</>}</button>
+                      <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
+                      {m.result.guarded && <span className="mute">Mô hình trích nguồn không có thật nên câu trả lời đã bị thay.</span>}
+                    </div>
                   </div>
                 )}
+                </div>
               </div>
             </div>
           ))}
@@ -103,9 +176,9 @@ export function Console() {
         <aside className="right">
           {!viewing && (
             <div className="pane">
-              <h2>Đoạn nguồn được trích</h2>
-              {!current && <div className="empty">Bấm số trích dẫn trong câu trả lời để xem các đoạn nguồn. Bấm một thẻ để mở tài liệu gốc đúng chỗ.</div>}
-              {current && !current.cites.length && <div className="empty">{current.refused ? "Câu trả lời này không có trích dẫn vì ngoài phạm vi kho. Đúng hành vi mong đợi." : "Mô hình không đưa trích dẫn nào cho câu trả lời này. Hãy coi câu trả lời là chưa kiểm chứng được."}</div>}
+              <h2>Nguồn của câu trả lời</h2>
+              {!current && <div className="empty"><IconBook size={20} /><br />Hỏi một câu rồi bấm số nguồn trong câu trả lời, các đoạn tài liệu gốc sẽ hiện ở đây. Bấm một thẻ để mở cả tài liệu đúng chỗ.</div>}
+              {current && !current.cites.length && <div className="empty">{current.refused ? "Câu này không có nguồn vì không có trong tài liệu hoặc mô hình không tìm thấy căn cứ. Đó là cách hoạt động đúng." : "Mô hình không đưa nguồn nào cho câu trả lời này. Hãy coi câu trả lời là chưa kiểm chứng được."}</div>}
               {current?.cites.map((c) => (
                 <div key={c.n} id={`card-${c.n}`} className={`card click ${c.ok ? "" : "bad"}`} tabIndex={0} role="button"
                   onClick={() => setOpen({ docId: c.doc, cite: c, hl: c.hl })}
@@ -125,10 +198,11 @@ export function Console() {
       </main>
 
       <div className="composer">
-        <div className="sugg">{(quick.data?.cases ?? []).filter((c) => c.qtype !== "chat").slice(0, 3).map((c) => c.question).map((s) => <button key={s} type="button" onClick={() => send(s)}>{s}</button>)}</div>
         <form onSubmit={(e) => { e.preventDefault(); send(input); }}>
-          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Hỏi bằng tiếng Việt, mô hình trả lời tiếng Việt kèm trích dẫn…" aria-label="Câu hỏi" />
-          <button className="btn pri" type="submit" disabled={ask.isPending}>{ask.isPending ? "Đang hỏi…" : "Gửi"}</button>
+          <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Gõ câu hỏi rồi bấm Enter…" aria-label="Câu hỏi" autoFocus disabled={busy} />
+          {busy
+            ? <button className="btn stop" type="button" onClick={() => abort.current?.abort()}><IconStop /> Dừng</button>
+            : <button className="btn pri" type="submit" disabled={!input.trim()}><IconSend /> Gửi</button>}
         </form>
       </div>
 

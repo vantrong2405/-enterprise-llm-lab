@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildResult, quickSet, askOllama } from "./chat";
+import { buildResult, quickSet, askOllama, streamOllama, chatStream } from "./chat";
 import { parseCite, slugify, keyLoc } from "./cite";
 import { correct, numbers, refused, supported } from "./judge";
 import { loadStore } from "./store";
+import { DEFAULT_BRAND, brandImage, loadBrand } from "./brand";
 
 const store = loadStore("../customers/vn-softco");
 
@@ -75,5 +76,45 @@ describe("store and chat", () => {
     expect(q.length).toBe(10);
     expect(new Set(q.map((x) => x.qtype))).toContain("oos");
     expect(new Set(q.map((x) => x.qtype)).size).toBeGreaterThan(3);
+  });
+});
+
+describe("streaming", () => {
+  it("passes every piece to the caller as it arrives and returns the full text", async () => {
+    const lines = ['{"response":"Nhân ","done":false}\n', '{"response":"viên nghỉ 12 ngày.","done":false}\n{"respon', 'se":"","done":true}\n'];
+    let body: any;
+    const fetchImpl = (async (_u: any, init: any) => {
+      body = JSON.parse(init.body);
+      return new Response(new ReadableStream({ start(c) { for (const l of lines) c.enqueue(new TextEncoder().encode(l)); c.close(); } }));
+    }) as typeof fetch;
+    const got: string[] = [];
+    const text = await streamOllama("Hỏi?", { url: "http://x", model: "m", fetchImpl }, "KHỐI", (t) => got.push(t));
+    expect(got).toEqual(["Nhân ", "viên nghỉ 12 ngày."]); // a JSON line split across two network chunks is still read as one
+    expect(text).toBe("Nhân viên nghỉ 12 ngày.");
+    expect(body.stream).toBe(true);
+    expect(body.prompt).toBe("KHỐI\n\nCâu hỏi: Hỏi?\nTrả lời:");
+  });
+  it("checks the sources once the streamed text is complete", async () => {
+    const real = [...store.chunksByCite.keys()].find((c) => c.startsWith("[tbl:phu-cap-theo-cap-bac#"))!;
+    const fetchImpl = (async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode(JSON.stringify({ response: `Có. ${real}` }) + "\n")); c.close(); } }))) as typeof fetch;
+    const r = await chatStream("q", store, { url: "http://x", model: "m", fetchImpl }, () => {});
+    expect(r.cites[0].ok).toBe(true);
+  });
+});
+
+describe("brand", () => {
+  it("reads each customer's colours and logo names, and falls back to a neutral brand", () => {
+    const luc = loadBrand("../customers/vn-softco"), tomo = loadBrand("../customers/tomosia-vn");
+    expect(luc.short).toBe("Lục Bảo");
+    expect(tomo.short).toBe("TOMOSIA");
+    expect(luc.color).not.toBe(tomo.color); // separate look per enterprise
+    expect(loadBrand("/nonexistent-customer-dir")).toEqual(DEFAULT_BRAND);
+    expect(luc.examples.length).toBeGreaterThan(0); // sample questions come from brand.json
+    expect(tomo.examples.join(" ")).not.toMatch(/Lưu Tuấn Anh/);
+  });
+  it("serves only the logo files named in brand.json, from brand/", () => {
+    expect(brandImage("../customers/vn-softco", "mark")?.type).toBe("image/svg+xml");
+    expect(brandImage("../customers/tomosia-vn", "mark")?.type).toBe("image/png");
+    expect(brandImage("/nonexistent-customer-dir", "mark")).toBeNull();
   });
 });
