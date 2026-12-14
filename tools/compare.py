@@ -1,5 +1,5 @@
 """P6-P7: load each compression level into Ollama, ask it the whole exam, and write the comparison table (FR-08, FR-13).
-  python tools/compare.py <customer> <dir with qwen3-0.6b-*.gguf and eval_rows_*.json from the Kaggle run> <out dir>
+  python tools/compare.py <customer> <dir with qwen3-0.6b-*.gguf and answers-*.json from the Kaggle run> <out dir>
 Writes <out>/comparison.md and <out>/comparison.json. Sizes and speeds are measured on this machine (CPU); scores come from pipeline/evaluate.py."""
 import glob
 import json
@@ -37,14 +37,14 @@ def main(customer, src, out):
             continue
         name = f"{os.environ.get('MODEL_PREFIX', 'llm-rnd-vn')}-{key.replace('_', '')}"
         print("create", name, ollama_create(name, g[0])[:120], flush=True)
-        rows = os.path.join(out, f"rows_{key}.json")
+        rows = os.path.join(out, f"answers-{key}.json")
         speed = measure.run_ollama(customer, name, rows)
         table[key] = {"label": label, "mb": round(os.path.getsize(g[0]) / 1e6), "tokens_per_second": speed["tokens_per_second"],
                       "exam_seconds": speed["seconds"], "scores": measure.score(customer, rows)}
     kaggle = {}
     ids = {e["qa_id"] for e in measure.load(os.path.join(customer, "build", "exam.jsonl"))[::step]}
-    for p in sorted(glob.glob(os.path.join(src, "eval_rows_*.json"))):  # base model and each training segment, answered on Kaggle (GPU, full precision)
-        kaggle[os.path.basename(p)[len("eval_rows_"):-5]] = measure.score(customer, p, ids if step > 1 else None)
+    for p in sorted(glob.glob(os.path.join(src, "answers-*.json"))):  # base model and each training segment, answered on Kaggle (GPU, full precision)
+        kaggle[os.path.basename(p)[len("answers-"):-5]] = measure.score(customer, p, ids if step > 1 else None)
     json.dump({"levels": table, "kaggle": kaggle}, open(os.path.join(out, "comparison.json"), "w"), ensure_ascii=False, indent=1)
     lines = ["| Phiên bản | Dung lượng (MB) | Tốc độ (từ/giây, CPU) | Đúng (câu trong đề) | Từ chối đúng | Trò chuyện ổn |", "|---|---|---|---|---|---|"]
     def cell(s, k):

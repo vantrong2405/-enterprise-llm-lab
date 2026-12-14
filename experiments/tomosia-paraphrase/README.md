@@ -7,7 +7,7 @@ Thử nghiệm dùng bộ tài liệu TOMOSIA hiện tại, gồm quy chế gi�
 Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers/tomosia-vn/build/`. Thư mục đích phải là thư mục mới. Bộ học giữ 1.540 dòng gốc và thêm 84 dòng. Bộ đề giữ cả 466 câu gốc và thêm 32 câu, gồm 28 câu hỏi chính sách và 4 câu ngoài phạm vi.
 
 ```sh
-.venv/bin/python experiments/tomosia-paraphrase/experiment.py prepare scratch/tomosia-paraphrase-v1/training-data
+.venv/bin/python experiments/tomosia-paraphrase/paraphrase.py prepare scratch/tomosia-paraphrase-v1/training-data
 ```
 
 [Dataset riêng](https://www.kaggle.com/datasets/trongdn2405/llm-rnd-tomosia-paraphrase-data-v1) chứa hai tệp JSONL. [Job huấn luyện riêng](https://www.kaggle.com/code/trongdn2405/tomosia-paraphrase-v1) dùng `train/train.py` từ repo với Qwen3-0.6B-Base, LoRA và lịch 8 + 8 + 8 epoch như lần trước. Bản sao đưa lên Kaggle có thêm `QUANTS=q4_k_m` để chỉ xuất bản nén dùng cho app. Đây là lượt train lại từ base trên bộ học đã bổ sung cách hỏi.
@@ -17,15 +17,15 @@ Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers
 Tạo hai model Ollama khác tên từ hai GGUF Q4_K_M, dùng `deploy/Modelfile.template` cho cả hai. Chạy hai lượt trên cùng máy, cùng file đề và cùng thiết lập sinh chữ. Sau đó chấm từng lượt bằng lệnh `score`.
 
 ```sh
-experiment=experiments/tomosia-paraphrase/experiment.py
+experiment=experiments/tomosia-paraphrase/paraphrase.py
 run=scratch/tomosia-paraphrase-v1
 exam="$run/training-data/exam.jsonl"
 .venv/bin/python "$experiment" ollama "$exam" tomosia-vn-v1 "$run/baseline-q4.json"
 .venv/bin/python "$experiment" ollama "$exam" tomosia-vn-v2 "$run/candidate-q4.json"
 .venv/bin/python "$experiment" score "$exam" "$run/baseline-q4.json"
 .venv/bin/python "$experiment" score "$exam" "$run/candidate-q4.json"
-.venv/bin/python "$experiment" score "$exam" customers/tomosia-vn/results/kaggle/eval_rows_e24.json --group original
-.venv/bin/python "$experiment" score "$exam" "$run/kaggle/eval_rows_e24.json" --group original
+.venv/bin/python "$experiment" score "$exam" customers/tomosia-vn/results/kaggle/answers-e24.json --group original
+.venv/bin/python "$experiment" score "$exam" "$run/kaggle/answers-e24.json" --group original
 ```
 
 Dùng `--group regression` ở cả lệnh `ollama` và `score` để kiểm tra thêm 117 câu gốc đã dùng khi so sánh các mức nén. Mỗi lượt ghi ra tên tệp riêng, chẳng hạn `baseline-q4-regression.json` và `candidate-q4-regression.json`.

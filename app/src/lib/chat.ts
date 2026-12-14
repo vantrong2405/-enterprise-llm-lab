@@ -6,7 +6,7 @@ import type { ChatPart, ChatResult, CiteInfo } from "./types";
 type FetchLike = typeof fetch;
 export type OllamaOpts = { url: string; model: string; fetchImpl?: FetchLike; timeoutMs?: number };
 
-/** Same text as pipeline/vn_company.py prompt_for(): fixed block, then the question. The model was trained on exactly this, so it is sent raw (no chat template). */
+/** Same text as pipeline/build.py prompt_for(): fixed block, then the question. The model was trained on exactly this, so it is sent raw (no chat template). */
 export const promptFor = (question: string, system: string) => `${system}\n\nCâu hỏi: ${question}\nTrả lời:`;
 
 export async function askOllama(question: string, o: OllamaOpts, system = ""): Promise<string> {

@@ -12,11 +12,11 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from pipeline import cite, evaluate  # noqa: E402
-from pipeline.vn_company import prompt_for  # noqa: E402
+from pipeline.build import prompt_for  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 BUILD = ROOT / "customers/tomosia-vn/build"
-BASELINE_SAMPLE = BUILD.parent / "results/compare/rows_q4_k_m.json"
+BASELINE_SAMPLE = BUILD.parent / "results/compare/answers-q4_k_m.json"
 NEW_CASE = "paraphrase-"
 OUT_OF_SCOPE = [
     "Tiền cọc phòng trọ khi mới đi làm có được ứng từ công ty không?",

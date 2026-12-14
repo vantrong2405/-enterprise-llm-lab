@@ -8,8 +8,8 @@ The training job that runs on a free Kaggle GPU. The same `train.py` serves ever
 | `<customer>/kernel-metadata.json` | Kaggle settings for that customer's job: kernel name and the dataset it reads. The folder name matches `customers/<customer>/` |
 
 ```sh
-tools/kaggle_push.sh data   customers/<customer> <dataset name>
-tools/kaggle_push.sh kernel train/<customer>
+tools/kaggle-push.sh data   customers/<customer> <dataset name>
+tools/kaggle-push.sh kernel train/<customer>
 ```
 
 The job writes answers, the LoRA adapter, the `.gguf` files and `result.json` to the Kaggle kernel output. Keep only the Q4_K_M file and put it in [`models/`](../models/README.md).

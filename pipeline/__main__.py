@@ -5,7 +5,7 @@ import argparse
 import json
 import os
 
-from . import export_viewer, stage1, vn_company
+from . import build, export_viewer, stage1
 
 
 def main():
@@ -14,7 +14,7 @@ def main():
     ap.add_argument("--customer", required=True)
     a = ap.parse_args()
     if a.stage == "vn-build":
-        print(json.dumps(vn_company.build(a.customer), ensure_ascii=False, indent=1))
+        print(json.dumps(build.build(a.customer), ensure_ascii=False, indent=1))
         export_viewer.export(a.customer)
     elif a.stage == "export":
         print(json.dumps(export_viewer.export(a.customer), indent=1))

@@ -1,6 +1,6 @@
 import pytest
 
-from pipeline import cite, evaluate, vn_company
+from pipeline import build, cite, evaluate
 
 CHUNKS = [
     {"cite": "[md:leave#annual]", "source_type": "md", "text": "Employees get 12 days of annual leave."},
@@ -105,7 +105,7 @@ def test_correct_without_numbers_uses_content_words_and_ignores_question_words()
 
 def test_false_refusal_is_monitoring_only_and_exam_has_fifty_chat_questions():
     assert "false_refusal" in evaluate.MONITOR_ONLY
-    assert sum(q["split"] == "eval" for q in vn_company.chat_rows(0)) >= 50
+    assert sum(q["split"] == "eval" for q in build.chat_rows(0)) >= 50
 
 
 def test_link_addresses_in_gold_are_not_counted_as_content_words():

@@ -110,9 +110,9 @@ def test_export_viewer_covers_every_doc_type(tmp_path):
     assert v["fab-policy"]["pages"] and v["fab-benefits"]["rows"][0][0] == "FX-003" and v["fab-hr.perks"]["key"] == "code"
 
 
-def test_vn_company_builds_train_and_exam_without_leaks(tmp_path):
+def test_build_builds_train_and_exam_without_leaks(tmp_path):
     import json
-    from pipeline import vn_company
+    from pipeline import build
     root = tmp_path / "c"
     (root / "raw").mkdir(parents=True)
     (root / "qa_src").mkdir()
@@ -128,7 +128,7 @@ def test_vn_company_builds_train_and_exam_without_leaks(tmp_path):
     json.dump({"doc_id": "phu-cap", "type": "tbl", "facts": [{"fact": "pc-01", "key": "Senior", "answer": "Cấp Senior được phụ cấp ăn trưa 50000 đồng.",
                "train_q": ["Senior ăn trưa bao nhiêu?", "Phụ cấp trưa cấp Senior?", "Senior được hỗ trợ ăn trưa mấy đồng?", "Tiền ăn trưa của Senior?"], "exam_q": "Phụ cấp ăn trưa cho người Senior là bao nhiêu?", "kind": "direct"}], "traps": []},
               open(root / "qa_src" / "phu-cap.json", "w", encoding="utf-8"), ensure_ascii=False)
-    s = vn_company.build(str(root))
+    s = build.build(str(root))
     assert s["types"]["md"] >= 1 and s["types"]["tbl"] == 2
     assert any("anchor" in p or "passage not found" in p for p in s["problems"]) and len(s["problems"]) == 1  # np-02 left out, nothing invented
     qa = [json.loads(l) for l in open(root / "build" / "qa.jsonl", encoding="utf-8")]
@@ -138,5 +138,5 @@ def test_vn_company_builds_train_and_exam_without_leaks(tmp_path):
     train_q = {r["question"] for r in qa if r["split"] == "train"}
     assert not any(r["question"] in train_q for r in qa if r["split"] == "eval")  # BRL-04
     ex = [json.loads(l) for l in open(root / "build" / "exam.jsonl", encoding="utf-8")]
-    assert all(e["prompt"].startswith(vn_company.SYSTEM) and e["prompt"].endswith("Trả lời:") for e in ex)
+    assert all(e["prompt"].startswith(build.SYSTEM) and e["prompt"].endswith("Trả lời:") for e in ex)
     assert [r for r in qa if r["fact_id"] == "pc-01"][0]["answer"].endswith("[tbl:phu-cap#k=Senior]")
