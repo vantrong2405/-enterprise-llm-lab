@@ -81,13 +81,13 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 | `train/` | LoRA training script (Unsloth) and GGUF export |
 | `app/` | Next.js chat app with per-company branding ([app/README.md](app/README.md)) |
 | `customers/` | Documents and branding for each company |
-| `deploy/` | VPS setup, HTTPS with Caddy, login ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
+| `deploy/` | VPS setup, HTTPS with Caddy, login ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Speed and compression comparison scripts |
 | `tests/` | Pipeline tests |
 
 ## Deployment
 
-A ready-made kit installs the model and the app on a small VPS (4 GB RAM recommended) behind a login and HTTPS. Steps and measured figures: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+A ready-made kit installs the model and the app on a small VPS (4 GB RAM recommended) behind a login and HTTPS. Steps and measured figures: [deploy/README.md](deploy/README.md).
 
 ## Results and limitations
 

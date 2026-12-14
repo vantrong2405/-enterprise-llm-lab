@@ -20,4 +20,4 @@ Cần dữ liệu do pipeline tạo: `python -m pipeline vn-build --customer cus
 | `GET /api/quickset` | 10 câu mẫu lấy từ đề thi, kèm khối chỉ dẫn cố định |
 | `GET /api/brand/[mark\|wordmark]` | Logo của doanh nghiệp (theo `brand.json`) |
 
-Biến môi trường: `DATA_DIR` (thư mục doanh nghiệp), `OLLAMA_URL`, `OLLAMA_MODEL`, `BASIC_AUTH=user:password` (bật đăng nhập; nên dùng qua HTTPS), `NEXT_DIST_DIR` (chạy nhiều bản cạnh nhau), `NEXT_OUTPUT=standalone` (đóng gói gọn để triển khai, xem `deploy/DEPLOY.md`). Kịch bản e2e ở `e2e/`.
+Biến môi trường: `DATA_DIR` (thư mục doanh nghiệp), `OLLAMA_URL`, `OLLAMA_MODEL`, `BASIC_AUTH=user:password` (bật đăng nhập; nên dùng qua HTTPS), `NEXT_DIST_DIR` (chạy nhiều bản cạnh nhau), `NEXT_OUTPUT=standalone` (đóng gói gọn để triển khai, xem `deploy/README.md`). Kịch bản e2e ở `e2e/`.

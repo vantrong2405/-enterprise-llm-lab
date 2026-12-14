@@ -81,13 +81,13 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 | `train/` | Kịch bản huấn luyện LoRA (Unsloth) và xuất GGUF |
 | `app/` | Ứng dụng chat Next.js, giao diện riêng từng công ty ([app/README.md](app/README.md)) |
 | `customers/` | Tài liệu và thương hiệu của từng công ty |
-| `deploy/` | Cài lên VPS, HTTPS bằng Caddy, đăng nhập ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
+| `deploy/` | Cài lên VPS, HTTPS bằng Caddy, đăng nhập ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Script đo tốc độ và so sánh các mức nén |
 | `tests/` | Kiểm thử pipeline |
 
 ## Triển khai
 
-Có sẵn bộ cài đặt mô hình và ứng dụng lên một VPS nhỏ (khuyến nghị 4 GB RAM), có đăng nhập và HTTPS. Các bước và số đo thực tế: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+Có sẵn bộ cài đặt mô hình và ứng dụng lên một VPS nhỏ (khuyến nghị 4 GB RAM), có đăng nhập và HTTPS. Các bước và số đo thực tế: [deploy/README.md](deploy/README.md).
 
 ## Kết quả và hạn chế
 

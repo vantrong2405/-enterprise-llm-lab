@@ -17,7 +17,7 @@ Every folder (except generated or ignored ones: `node_modules`, `build/`, `raw/`
 4. How to run or use it, if there is anything to run.
 5. Links to related folders.
 
-Write in plain language. Explain a technical term in a few words the first time (LoRA, GGUF, quantization). English for repo docs, except files already in Vietnamese (`deploy/DEPLOY.md`, `app/README.md`, `experiments/*/README.md`, `README.vi.md`).
+Write in plain language. Explain a technical term in a few words the first time (LoRA, GGUF, quantization). English for repo docs, except files already in Vietnamese (`deploy/README.md`, `app/README.md`, `experiments/*/README.md`, `README.vi.md`).
 
 ## Models
 - Never commit `.gguf` files (git-ignored). They live in the Hugging Face repo `trongtk789/llm-enterprise-rnd-models`, same paths as `models/`.
