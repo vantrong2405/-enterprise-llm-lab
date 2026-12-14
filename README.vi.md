@@ -57,7 +57,7 @@ ollama create llm-rnd-vn-q4km -f Modelfile
 cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
 ```
 
-File mô hình (GGUF Q4_K_M, 378 MB mỗi file) không nằm trong git. Chúng ở repo HuggingFace riêng tư và được ghi theo khách hàng và phiên bản trong [`models/README.md`](models/README.md). Huấn luyện chạy trên GPU của Kaggle: xem `train/` và `tools/kaggle_push.sh`. LoRA adapter nằm trong kết quả của kernel Kaggle.
+File mô hình (GGUF Q4_K_M, 378 MB mỗi file) không nằm trong git. Chúng ở repo HuggingFace công khai và được ghi theo khách hàng và phiên bản trong [`models/README.md`](models/README.md). Huấn luyện chạy trên GPU của Kaggle: xem `train/` và `tools/kaggle_push.sh`. LoRA adapter nằm trong kết quả của kernel Kaggle.
 
 ## Cấu hình
 
