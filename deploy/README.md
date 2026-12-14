@@ -10,7 +10,7 @@
 Máy chủ không có bản checkout git, code chỉ tới đó qua `push-app.sh`. File mô hình lấy từ HuggingFace, xem [`models/README.md`](../models/README.md).
 
 ## Máy đang chạy
-AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy mô hình TOMOSIA (Q4_K_M, 397 MB) và app, không cần card đồ họa.
+AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy mô hình TOMOSIA v2 (Q4_K_M, 397 MB, tên Ollama `tomosia-vn-v2`) và app, không cần card đồ họa.
 
 Số đo trên máy đó:
 - RAM đang dùng: **799 MB**, còn trống 959 MB, swap chưa phải dùng. Ollama báo mô hình chiếm 539 MB (giảm từ 894 MB nhờ `num_ctx 1024`).
@@ -29,6 +29,8 @@ Script build từ thư mục hiện tại, thay bản đang chạy, rồi khởi
    `sed "s|__GGUF__|<đường dẫn .gguf>|" deploy/Modelfile.template > /tmp/Modelfile && ollama create tomosia-vn-v2 -f /tmp/Modelfile`
 3. Sửa `OLLAMA_MODEL=tomosia-vn-v2` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`.
 4. Giữ mô hình cũ trong Ollama và ghi lại giá trị `OLLAMA_MODEL` cũ để quay lại.
+
+Đang chạy: `tomosia-vn-v2` (đổi ngày 2026-12-14). Mô hình cũ `llm-rnd-tomosia-q4km` (v1) vẫn nạp trong Ollama. Quay lại v1: đặt `OLLAMA_MODEL=llm-rnd-tomosia-q4km` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`. Bản sao cũ của file cấu hình: `/etc/llm-app.env.bak-v1`.
 
 ## Máy chủ được cài đặt thế nào
 Phần cài một lần (swap, Node, Ollama, dịch vụ, HTTPS) đã làm xong nên không còn script trong repo. Muốn dựng máy mới thì lấy lại từ lịch sử git: `git show 68c8ab0:deploy/setup-vps.sh`, `setup-https.sh` và `llm-app.service` cùng thư mục. Các thiết lập quan trọng:

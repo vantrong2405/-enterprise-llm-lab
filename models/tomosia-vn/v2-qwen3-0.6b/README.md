@@ -1,6 +1,6 @@
 # tomosia-vn / v2-qwen3-0.6b
 
-**Status:** candidate, not deployed yet. Q4 tested through Ollama on 2026-12-14 (see below).
+**Status:** running on the VPS since 2026-12-14 (Ollama name `tomosia-vn-v2`). Q4 tested through Ollama the same day (see below).
 
 ## What it does
 Answers employee questions about TOMOSIA's company policies (leave, benefits, rules) in Vietnamese, cites the policy it used, and says it cannot answer when the question is outside the documents. Trained on a mock rulebook plus public company information. Same job as v1.

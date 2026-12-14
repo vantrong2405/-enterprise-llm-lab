@@ -55,4 +55,4 @@ Job Kaggle đã xong. Bản mới lưu ở `models/tomosia-vn/v2-qwen3-0.6b/` (f
 | Trò chuyện thường | 11/18 | 17/18 |
 | Từ chối đúng (gốc 5, mới 4) | 1/5, 1/4 | 1/5, 1/4 |
 
-Chưa deploy v2.
+Đã deploy v2 lên VPS ngày 14/12/2026. Thử qua chính app trên VPS với 16 câu thật (8 diễn đạt mới, 8 câu gốc): v2 đúng 4/8 và 7/8, v1 đúng 1/8 và 7/8. Mẫu nhỏ, chỉ để kiểm tra nhanh trước khi chuyển.
