@@ -16,7 +16,7 @@ Máy chủ không có bản checkout git; code chỉ tới đó qua `push-app.sh
 
 ## Máy đã thử
 
-Máy đã thử: AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy mô hình TOMOSIA (Q4_K_M, 397 MB) và app, **không cần card đồ họa**.
+AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy mô hình TOMOSIA (Q4_K_M, 397 MB) và app, **không cần card đồ họa**.
 
 ## Số đo trên máy đó (đã đo)
 - RAM đang dùng khi chạy: **799 MB**, còn trống 959 MB, swap chưa phải dùng. Ollama báo mô hình chiếm 539 MB (giảm từ 894 MB nhờ `num_ctx 1024`).
