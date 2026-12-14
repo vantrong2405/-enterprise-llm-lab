@@ -11,7 +11,7 @@ Máy đã thử: AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RA
 1. Trên máy phát triển, đóng gói app (chỉ cần Node trên máy chủ, 64 MB):
    `cd app && NEXT_OUTPUT=standalone NEXT_DIST_DIR=.next-prod DATA_DIR=<đường dẫn tuyệt đối customers/<tên>> npx next build`
    rồi chép `.next-prod/static` vào `.next-prod/standalone/.next-prod/static`.
-2. Tải lên `/opt/llm-rnd/`: thư mục `standalone` thành `app/`, thư mục `customers/<tên>` (không cần `results`, `qa_src`), file mô hình `.gguf` đổi tên `model.gguf`, và thư mục `deploy/`.
+2. Tải lên `/opt/llm-rnd/`: thư mục `standalone` thành `app/`, thư mục `customers/<tên>` (không cần `results`, `qa_src`), file mô hình `.gguf` (tải từ HuggingFace theo `models/<khách>/<phiên bản>/README.md`) đổi tên `model.gguf`, và thư mục `deploy/`.
 3. Trên máy chủ: `sh /opt/llm-rnd/deploy/setup-vps.sh <tên-customer> <tên-mô-hình-ollama> [tên-đăng-nhập]`.
    Script thêm swap 2 GB, cài Node và Ollama, giữ Ollama ở localhost với một mô hình, tạo mô hình từ file, tạo mật khẩu ngẫu nhiên (in ra một lần, lưu ở `/etc/llm-app.env` chỉ root đọc) và bật app ở `127.0.0.1:3101`.
 4. Cho người khác vào (chọn một):

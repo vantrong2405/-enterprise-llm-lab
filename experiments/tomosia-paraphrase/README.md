@@ -1,0 +1,49 @@
+# Thử nghiệm cách hỏi đa dạng cho TOMOSIA
+
+Thử nghiệm dùng bộ tài liệu TOMOSIA hiện tại, gồm quy chế giả lập và thông tin công khai. Mỗi cách hỏi mới dùng lại đáp án cùng trích dẫn của một sự kiện đã có. `questions.json` giữ ba cách hỏi để train và một cách hỏi riêng để đánh giá cho mỗi sự kiện. Các nhóm gồm cách nói đời thường, cách gọi tiếng Anh, câu không dấu và tình huống cần phân biệt các chính sách gần nhau.
+
+## Dữ liệu và huấn luyện
+
+Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers/tomosia-vn/build/`. Thư mục đích phải là thư mục mới. Bộ học giữ 1.540 dòng gốc và thêm 84 dòng. Bộ đề giữ cả 466 câu gốc và thêm 32 câu, gồm 28 câu hỏi chính sách và 4 câu ngoài phạm vi.
+
+```sh
+.venv/bin/python experiments/tomosia-paraphrase/experiment.py prepare scratch/tomosia-paraphrase-v1/training-data
+```
+
+[Dataset riêng](https://www.kaggle.com/datasets/trongdn2405/llm-rnd-tomosia-paraphrase-data-v1) chứa hai tệp JSONL. [Job huấn luyện riêng](https://www.kaggle.com/code/trongdn2405/tomosia-paraphrase-v1) dùng `train/train.py` từ repo với Qwen3-0.6B-Base, LoRA và lịch 8 + 8 + 8 epoch như lần trước. Bản sao đưa lên Kaggle có thêm `QUANTS=q4_k_m` để chỉ xuất bản nén dùng cho app. Đây là lượt train lại từ base trên bộ học đã bổ sung cách hỏi.
+
+## So sánh và quay lại model cũ
+
+Tạo hai model Ollama khác tên từ hai GGUF Q4_K_M, dùng `deploy/Modelfile.template` cho cả hai. Chạy hai lượt trên cùng máy, cùng file đề và cùng thiết lập sinh chữ. Sau đó chấm từng lượt bằng lệnh `score`.
+
+```sh
+experiment=experiments/tomosia-paraphrase/experiment.py
+run=scratch/tomosia-paraphrase-v1
+exam="$run/training-data/exam.jsonl"
+.venv/bin/python "$experiment" ollama "$exam" tomosia-baseline-v1 "$run/baseline-q4.json"
+.venv/bin/python "$experiment" ollama "$exam" tomosia-paraphrase-v1 "$run/candidate-q4.json"
+.venv/bin/python "$experiment" score "$exam" "$run/baseline-q4.json"
+.venv/bin/python "$experiment" score "$exam" "$run/candidate-q4.json"
+.venv/bin/python "$experiment" score "$exam" customers/tomosia-vn/results/kaggle/eval_rows_e24.json --group original
+.venv/bin/python "$experiment" score "$exam" "$run/kaggle/eval_rows_e24.json" --group original
+```
+
+Dùng `--group regression` ở cả lệnh `ollama` và `score` để kiểm tra thêm 117 câu gốc đã dùng khi so sánh các mức nén. Mỗi lượt ghi ra tên tệp riêng, chẳng hạn `baseline-q4-regression.json` và `candidate-q4-regression.json`.
+
+`policy` dùng bộ chấm số liệu hoặc từ khóa của dự án. `expected_citation` kiểm tra tập mã trích dẫn trùng với đáp án mẫu. `both` yêu cầu đạt cả hai. Đọc câu trả lời thực tế ở những ca bị lệch, nhất là khi hai chính sách dùng các con số gần nhau.
+
+Bản Q4_K_M hiện tại đạt `policy` 5/28, `expected_citation` 7/28, `both` 4/28 và từ chối đúng 1/4 trên bộ thử mới. Bộ thử này chủ động chọn cách diễn đạt khó, nên kết quả chỉ dùng để so sánh hai model trên cùng các trường hợp.
+
+Model đang chạy giữ nguyên trong lúc thử. Có thể trỏ một bản app riêng vào model mới bằng `OLLAMA_MODEL`. Nếu sau này đổi model trên VPS, giữ model cũ đã nạp vào Ollama và ghi lại giá trị `OLLAMA_MODEL` trước khi đổi. Để quay lại, đặt lại giá trị cũ và khởi động lại dịch vụ `llm-app`. File GGUF của bản đang chạy ở `models/tomosia-vn/v1-deployed/` (lấy từ HuggingFace, xem README trong thư mục đó).
+
+## Kết quả lượt train đầu (14/12/2026)
+
+Job Kaggle đã xong. Bản mới lưu ở `models/tomosia-vn/v2-paraphrase/` (file ở HuggingFace). Điểm `both` chấm trên câu trả lời Kaggle sinh ra, chưa nén:
+
+| Bộ câu hỏi | v1-deployed | v2-paraphrase |
+|---|---|---|
+| 366 câu chính sách gốc | 312 | 317 |
+| 28 câu chính sách diễn đạt mới | 4 (đo trên bản Q4) | 16 |
+| Từ chối đúng câu ngoài phạm vi (bộ gốc, 44 câu) | 10 | 12 |
+
+Chưa làm: chạy bản Q4 của v2 qua Ollama trên hai bộ đề và so với v1 cùng điều kiện. Chưa deploy v2.

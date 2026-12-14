@@ -1,3 +1,4 @@
+.DS_Store
 .venv/
 __pycache__/
 *.pyc
@@ -8,7 +9,9 @@ customers/*/build/
 .env.*
 !.env.example
 .playwright-mcp/
-artifacts/
+scratch/
+# model weights live on HuggingFace, see models/README.md
+models/**/*.gguf
 
 # BA documents and Claude config stay on this machine only
 .docs

@@ -1,0 +1,77 @@
+{
+ "model": "unsloth/Qwen3-0.6B-Base",
+ "segments": [
+  8,
+  8,
+  8
+ ],
+ "steps": [
+  {
+   "name": "data",
+   "t": "21:03:46",
+   "train": 1624,
+   "exam": 498
+  },
+  {
+   "name": "exam_base",
+   "t": "21:04:51",
+   "seconds": 41,
+   "rows": 498
+  },
+  {
+   "name": "trained_epochs_8",
+   "t": "21:15:49",
+   "seconds": 645,
+   "loss": 0.2101,
+   "steps": 816
+  },
+  {
+   "name": "exam_e8",
+   "t": "21:16:26",
+   "seconds": 37,
+   "rows": 498
+  },
+  {
+   "name": "trained_epochs_16",
+   "t": "21:26:40",
+   "seconds": 614,
+   "loss": 0.0178,
+   "steps": 816
+  },
+  {
+   "name": "exam_e16",
+   "t": "21:27:18",
+   "seconds": 38,
+   "rows": 498
+  },
+  {
+   "name": "trained_epochs_24",
+   "t": "21:37:30",
+   "seconds": 612,
+   "loss": 0.0104,
+   "steps": 816
+  },
+  {
+   "name": "exam_e24",
+   "t": "21:38:08",
+   "seconds": 38,
+   "rows": 498
+  },
+  {
+   "name": "adapter_saved",
+   "t": "21:38:09",
+   "mb": 173
+  },
+  {
+   "name": "gguf_q4_k_m",
+   "t": "21:40:08",
+   "seconds": 118,
+   "rc": 0,
+   "tail": "",
+   "mb": {
+    "qwen3-0.6b-q4_k_m.gguf": 397
+   }
+  }
+ ],
+ "done": true
+}
