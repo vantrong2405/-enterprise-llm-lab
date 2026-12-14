@@ -92,6 +92,10 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 
 The app and the model run on a small VPS (tested on 2 vCPU and 2 GB RAM, no GPU) behind a login and HTTPS. `deploy/push-app.sh` updates the running app in one step. Steps and measured figures: [deploy/README.md](deploy/README.md).
 
+## Adding a company or a new model version
+
+Follow the step-by-step process in [PLAYBOOK.md](PLAYBOOK.md) (Vietnamese): prepare the data, train on Kaggle, measure, store the model, deploy.
+
 ## Results and limitations
 
 Measured accuracy, speed and known weaknesses are kept out of this page on purpose: see [REPORT.md](REPORT.md). In short, a 0.6B model can be taught a company's facts, but it can still invent answers outside its documents, which is why the app checks sources before showing text.

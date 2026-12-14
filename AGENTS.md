@@ -18,12 +18,15 @@ Every folder (except generated or ignored ones: `node_modules`, `build/`, `raw/`
 4. How to run or use it, if there is anything to run.
 5. Links to related folders.
 
-Write in plain language. Explain a technical term in a few words the first time (LoRA, GGUF, quantization). English for repo docs, except files already in Vietnamese (`deploy/README.md`, `app/README.md`, `experiments/*/README.md`, `README.vi.md`).
+Write in plain language. Explain a technical term in a few words the first time (LoRA, GGUF, quantization). English for repo docs, except files already in Vietnamese (`PLAYBOOK.md`, `deploy/README.md`, `app/README.md`, `experiments/*/README.md`, `README.vi.md`).
 
 ## Models
 - Never commit `.gguf` files (git-ignored). They live in the Hugging Face repo `trongtk789/llm-enterprise-rnd-models`, same paths as `models/`.
 - A new version needs: the folder, a `README.md` (status, what it does, what is better than the previous version, measured results, sha256, download command), a new row in `models/README.md`, and the upload.
 - Keep only the Q4_K_M file. State whether a number was measured on the Kaggle output or on the Q4 file through Ollama.
+
+## Process
+For a new customer or a new model version follow `PLAYBOOK.md`. When you learn something new (a failure, a better trick, a measured number), add it to `PLAYBOOK.md` in the same commit.
 
 ## Other rules
 - Secrets stay in `.env` (git-ignored); add only the empty key to `.env.example`.
