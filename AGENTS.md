@@ -9,7 +9,7 @@ Follow these conventions. They keep the repository readable as more customers an
 - Lowercase, hyphens, no spaces.
 
 ## One `README.md` in every folder
-Every folder (except generated or ignored ones: `node_modules`, `build/`, `raw/`, caches) has a `README.md`. Create it when you create the folder, update it when contents change. Format:
+Every folder (except generated or ignored ones: `node_modules`, `build/`, `raw/`, caches, and source-code subfolders inside `app/src/`) has a `README.md`. Create it when you create the folder, update it when contents change. Format:
 
 1. `# <folder path>`: title.
 2. One or two sentences: what this folder is for, in plain words.
