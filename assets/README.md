@@ -6,6 +6,5 @@ Pictures used by the top-level `README.md` and `README.vi.md`. Nothing here is r
 |---|---|
 | `demo-answer.gif` | Short recording: a question answered with its source document |
 | `demo-blocked.gif` | Short recording: an out-of-scope question is blocked instead of answered |
-| `screenshot.png` | Still screenshot of the chat app |
 
-Keep each file small (a few hundred KB). Re-record them when the app's look changes.
+Naming: `demo-<what it shows>.gif` for recordings. Add a file only if a README uses it. Keep each file small (a few hundred KB) and re-record when the app's look changes.
