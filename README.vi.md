@@ -92,6 +92,10 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 
 Ứng dụng và mô hình chạy trên một VPS nhỏ (đã thử với 2 vCPU, 2 GB RAM, không GPU), có đăng nhập và HTTPS. `deploy/push-app.sh` cập nhật bản đang chạy chỉ bằng một lệnh. Các bước và số đo thực tế: [deploy/README.md](deploy/README.md).
 
+## Thêm công ty hoặc phiên bản mô hình mới
+
+Làm theo quy trình từng bước trong [PLAYBOOK.md](PLAYBOOK.md): chuẩn bị dữ liệu, train trên Kaggle, đo, lưu model, deploy.
+
 ## Kết quả và hạn chế
 
 Độ chính xác, tốc độ và điểm yếu đã biết được tách ra khỏi trang này: xem [REPORT.md](REPORT.md). Tóm lại, mô hình 0,6B dạy được các sự thật của một công ty, nhưng vẫn có thể bịa khi câu hỏi nằm ngoài tài liệu, nên ứng dụng kiểm tra nguồn trước khi hiện chữ.

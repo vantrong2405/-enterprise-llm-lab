@@ -1,6 +1,6 @@
 # tomosia-vn / v1-qwen3-0.6b
 
-**Status:** running on the VPS. This is the rollback target.
+**Status:** replaced by v2 on the VPS on 2026-12-14. Still loaded in Ollama there as `llm-rnd-tomosia-q4km` (rollback target).
 
 ## What it does
 Answers employee questions about TOMOSIA's company policies (leave, benefits, rules) in Vietnamese, cites the policy it used, and says it cannot answer when the question is outside the documents. Trained on a mock rulebook plus public company information.

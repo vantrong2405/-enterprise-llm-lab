@@ -10,8 +10,8 @@ The `.gguf` files are git-ignored (378 MB each, over GitHub's 100 MB limit). The
 
 | Customer | Version | Status | What changed |
 |---|---|---|---|
-| tomosia-vn | [v1-qwen3-0.6b](tomosia-vn/v1-qwen3-0.6b/README.md) | running on the VPS | first version |
-| tomosia-vn | [v2-qwen3-0.6b](tomosia-vn/v2-qwen3-0.6b/README.md) | candidate, not deployed | + 84 reworded questions; 16/28 on reworded questions (v1: 4/28) |
+| tomosia-vn | [v1-qwen3-0.6b](tomosia-vn/v1-qwen3-0.6b/README.md) | replaced by v2 on 2026-12-14; kept on the VPS for rollback | first version |
+| tomosia-vn | [v2-qwen3-0.6b](tomosia-vn/v2-qwen3-0.6b/README.md) | running on the VPS (since 2026-12-14) | + 84 reworded questions. Q4 through Ollama: 14/28 on reworded questions (v1: 4/28), 84/94 regression (v1: 80/94) |
 | vn-softco | [v1-qwen3-0.6b](vn-softco/v1-qwen3-0.6b/README.md) | trained, not deployed | first version |
 
 Rebuild path: Kaggle kernels `llm-rnd-tomosia-train`, `tomosia-paraphrase-v1`, `llm-rnd-vn-train`.
