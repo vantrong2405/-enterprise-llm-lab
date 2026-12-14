@@ -57,7 +57,7 @@ ollama create llm-rnd-vn-q4km -f Modelfile
 cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
 ```
 
-The LoRA adapter and GGUF files are large and are kept in `artifacts/` (git-ignored). Training runs on a Kaggle GPU: see `train/` and `tools/kaggle_push.sh`.
+The LoRA adapter and GGUF files are large and are kept in `models/` (GGUF git-ignored, indexed in `models/README.md`). Training runs on a Kaggle GPU: see `train/` and `tools/kaggle_push.sh`.
 
 ## Configuration
 

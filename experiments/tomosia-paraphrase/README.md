@@ -34,4 +34,4 @@ Dùng `--group regression` ở cả lệnh `ollama` và `score` để kiểm tra
 
 Bản Q4_K_M hiện tại đạt `policy` 5/28, `expected_citation` 7/28, `both` 4/28 và từ chối đúng 1/4 trên bộ thử mới. Bộ thử này chủ động chọn cách diễn đạt khó, nên kết quả chỉ dùng để so sánh hai model trên cùng các trường hợp.
 
-Model đang chạy giữ nguyên trong lúc thử. Có thể trỏ một bản app riêng vào model mới bằng `OLLAMA_MODEL`. Nếu sau này đổi model trên VPS, giữ model cũ đã nạp vào Ollama và ghi lại giá trị `OLLAMA_MODEL` trước khi đổi. Để quay lại, đặt lại giá trị cũ và khởi động lại dịch vụ `llm-app`. File GGUF gốc ở `artifacts/tomosia/qwen3-0.6b-q4_k_m.gguf`.
+Model đang chạy giữ nguyên trong lúc thử. Có thể trỏ một bản app riêng vào model mới bằng `OLLAMA_MODEL`. Nếu sau này đổi model trên VPS, giữ model cũ đã nạp vào Ollama và ghi lại giá trị `OLLAMA_MODEL` trước khi đổi. Để quay lại, đặt lại giá trị cũ và khởi động lại dịch vụ `llm-app`. File GGUF gốc ở `models/tomosia-vn/v1-deployed/qwen3-0.6b-q4_k_m.gguf`.

@@ -8,7 +8,8 @@ customers/*/build/
 .env.*
 !.env.example
 .playwright-mcp/
-artifacts/
+# model weights live on HuggingFace, see models/README.md
+models/**/*.gguf
 
 # BA documents and Claude config stay on this machine only
 .docs
