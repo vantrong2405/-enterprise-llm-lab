@@ -8,6 +8,7 @@ customers/*/build/
 .env.*
 !.env.example
 .playwright-mcp/
+scratch/
 # model weights live on HuggingFace, see models/README.md
 models/**/*.gguf
 
