@@ -57,7 +57,7 @@ ollama create llm-rnd-vn-q4km -f Modelfile
 cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
 ```
 
-Model files (Q4_K_M GGUF, 378 MB each) are not in git. They live in a private HuggingFace repo and are indexed per customer and version in [`models/README.md`](models/README.md). Training runs on a Kaggle GPU: see `train/` and `tools/kaggle_push.sh`. The LoRA adapter stays in the Kaggle kernel output.
+Model files (Q4_K_M GGUF, 378 MB each) are not in git. They live in a public HuggingFace repo and are indexed per customer and version in [`models/README.md`](models/README.md). Training runs on a Kaggle GPU: see `train/` and `tools/kaggle-push.sh`. The LoRA adapter stays in the Kaggle kernel output.
 
 ## Configuration
 
@@ -78,16 +78,19 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 | Path | Contents |
 |---|---|
 | `pipeline/` | Read documents, clean, split into cited passages, build training and exam sets, score |
-| `train/` | LoRA training script (Unsloth) and GGUF export |
+| `train/` | LoRA training script (Unsloth) and GGUF export, plus the Kaggle job settings per customer |
+| `models/` | Index of trained model versions per customer; the files are on Hugging Face ([models/README.md](models/README.md)) |
 | `app/` | Next.js chat app with per-company branding ([app/README.md](app/README.md)) |
 | `customers/` | Documents and branding for each company |
-| `deploy/` | VPS setup, HTTPS with Caddy, login ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
-| `tools/` | Speed and compression comparison scripts |
+| `deploy/` | Update the app on the VPS, change its model, server notes ([deploy/README.md](deploy/README.md)) |
+| `tools/` | Kaggle push, speed and compression comparison scripts |
+| `experiments/` | Trials kept apart from the main code ([experiments/README.md](experiments/README.md)) |
 | `tests/` | Pipeline tests |
+| `assets/` | Pictures used by this README |
 
 ## Deployment
 
-A ready-made kit installs the model and the app on a small VPS (4 GB RAM recommended) behind a login and HTTPS. Steps and measured figures: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+The app and the model run on a small VPS (tested on 2 vCPU and 2 GB RAM, no GPU) behind a login and HTTPS. `deploy/push-app.sh` updates the running app in one step. Steps and measured figures: [deploy/README.md](deploy/README.md).
 
 ## Results and limitations
 

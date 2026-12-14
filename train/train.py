@@ -1,7 +1,7 @@
 """P3-P6 on a free Kaggle T4: measure the untrained base model, train a LoRA layer on Qwen3-0.6B-Base, measure again after each
 segment of epochs, keep the LoRA file, merge and export compressed files (FP16, Q8_0, Q4_K_M, Q2_K).
 Input (Kaggle dataset): train.jsonl {prompt, completion}, exam.jsonl {qa_id, question, gold, qtype, prompt}.
-Output (/kaggle/working): eval_rows_*.json (model answers, scored later by pipeline/evaluate.py), adapter/, out/*.gguf, result.json.
+Output (/kaggle/working): answers-*.json (model answers, scored later by pipeline/evaluate.py), adapter/, out/*.gguf, result.json.
 Every step is logged and a failing step does not stop the later ones (a failed export still leaves the LoRA file and the exam rows)."""
 import glob, json, os, shutil, subprocess, sys, time, traceback
 
@@ -53,7 +53,7 @@ def main():
             for b, o in zip(batch, out):
                 text = t.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True)
                 rows.append({"qa_id": b["qa_id"], "qtype": b["qtype"], "question": b["question"], "gold": b["gold"], "got": text.split("\n")[0].strip()})
-        json.dump(rows, open(f"{OUT}/eval_rows_{tag}.json", "w"), ensure_ascii=False)
+        json.dump(rows, open(f"{OUT}/answers-{tag}.json", "w"), ensure_ascii=False)
         step(f"exam_{tag}", seconds=round(time.time() - t0), rows=len(rows))
 
     # P3: base model before any training

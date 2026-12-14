@@ -67,7 +67,7 @@ describe("store and chat", () => {
     let body: any;
     const ok = (async (_u: any, init: any) => { body = JSON.parse(init.body); return new Response(JSON.stringify({ response: " 42 USD " })); }) as typeof fetch;
     expect(await askOllama("Bao nhiêu?", { url: "http://x", model: "m", fetchImpl: ok }, "KHỐI CHỈ DẪN")).toBe("42 USD");
-    expect(body.prompt).toBe("KHỐI CHỈ DẪN\n\nCâu hỏi: Bao nhiêu?\nTrả lời:"); // fixed block first, exactly as pipeline/vn_company.prompt_for
+    expect(body.prompt).toBe("KHỐI CHỈ DẪN\n\nCâu hỏi: Bao nhiêu?\nTrả lời:"); // fixed block first, exactly as pipeline/build.prompt_for
     expect(body.raw).toBe(true);
     const bad = (async () => new Response("boom", { status: 500 })) as typeof fetch;
     await expect(askOllama("q", { url: "http://x", model: "m", fetchImpl: bad })).rejects.toThrow(/Ollama 500/);

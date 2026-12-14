@@ -1,5 +1,5 @@
 """Score exam answers and time a model.
-  python tools/measure.py score  <customer> <eval_rows.json> [...]   # rows written by train/train.py (or by `ollama`)
+  python tools/measure.py score  <customer> <answers.json> [...]   # rows written by train/train.py (or by `ollama`)
   python tools/measure.py ollama <customer> <ollama-model> [out.json] # ask a model running in Ollama the whole exam, record speed
 Scoring is deterministic code (pipeline/evaluate.py); the numbers are reported as they are, with no pass or fail line (D-09)."""
 import json

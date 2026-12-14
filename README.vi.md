@@ -57,7 +57,7 @@ ollama create llm-rnd-vn-q4km -f Modelfile
 cd app && npm install && cp .env.example .env.local && npm run dev   # http://localhost:3100
 ```
 
-File mô hình (GGUF Q4_K_M, 378 MB mỗi file) không nằm trong git. Chúng ở repo HuggingFace riêng tư và được ghi theo khách hàng và phiên bản trong [`models/README.md`](models/README.md). Huấn luyện chạy trên GPU của Kaggle: xem `train/` và `tools/kaggle_push.sh`. LoRA adapter nằm trong kết quả của kernel Kaggle.
+File mô hình (GGUF Q4_K_M, 378 MB mỗi file) không nằm trong git. Chúng ở repo HuggingFace công khai và được ghi theo khách hàng và phiên bản trong [`models/README.md`](models/README.md). Huấn luyện chạy trên GPU của Kaggle: xem `train/` và `tools/kaggle-push.sh`. LoRA adapter nằm trong kết quả của kernel Kaggle.
 
 ## Cấu hình
 
@@ -78,16 +78,19 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 | Đường dẫn | Nội dung |
 |---|---|
 | `pipeline/` | Đọc tài liệu, làm sạch, cắt đoạn có nguồn, tạo bộ học và bộ thi, chấm điểm |
-| `train/` | Kịch bản huấn luyện LoRA (Unsloth) và xuất GGUF |
+| `train/` | Kịch bản huấn luyện LoRA (Unsloth) và xuất GGUF, kèm cấu hình job Kaggle cho từng công ty |
+| `models/` | Danh mục các phiên bản mô hình đã train theo công ty; file nằm trên Hugging Face ([models/README.md](models/README.md)) |
 | `app/` | Ứng dụng chat Next.js, giao diện riêng từng công ty ([app/README.md](app/README.md)) |
 | `customers/` | Tài liệu và thương hiệu của từng công ty |
-| `deploy/` | Cài lên VPS, HTTPS bằng Caddy, đăng nhập ([deploy/DEPLOY.md](deploy/DEPLOY.md)) |
-| `tools/` | Script đo tốc độ và so sánh các mức nén |
+| `deploy/` | Cập nhật app trên VPS, đổi mô hình, ghi chú máy chủ ([deploy/README.md](deploy/README.md)) |
+| `tools/` | Đẩy job lên Kaggle, đo tốc độ, so sánh các mức nén |
+| `experiments/` | Thử nghiệm tách khỏi code chính ([experiments/README.md](experiments/README.md)) |
 | `tests/` | Kiểm thử pipeline |
+| `assets/` | Ảnh dùng trong README |
 
 ## Triển khai
 
-Có sẵn bộ cài đặt mô hình và ứng dụng lên một VPS nhỏ (khuyến nghị 4 GB RAM), có đăng nhập và HTTPS. Các bước và số đo thực tế: [deploy/DEPLOY.md](deploy/DEPLOY.md).
+Ứng dụng và mô hình chạy trên một VPS nhỏ (đã thử với 2 vCPU, 2 GB RAM, không GPU), có đăng nhập và HTTPS. `deploy/push-app.sh` cập nhật bản đang chạy chỉ bằng một lệnh. Các bước và số đo thực tế: [deploy/README.md](deploy/README.md).
 
 ## Kết quả và hạn chế
 
