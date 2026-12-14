@@ -1,6 +1,6 @@
 # tomosia-vn / v2-qwen3-0.6b
 
-**Status:** candidate, not deployed yet. Q4 has not been tested through Ollama.
+**Status:** candidate, not deployed yet. Q4 tested through Ollama on 2026-12-14 (see below).
 
 ## What it does
 Answers employee questions about TOMOSIA's company policies (leave, benefits, rules) in Vietnamese, cites the policy it used, and says it cannot answer when the question is outside the documents. Trained on a mock rulebook plus public company information. Same job as v1.
@@ -11,7 +11,16 @@ Better at questions worded in unusual ways: everyday phrasing, English terms, no
 Gains: 16/28 reworded questions right (v1: 4/28), original questions 317/366 (v1: 312), correct refusals 12/44 (v1: 10). Still weak at refusing out-of-scope questions, as v1 is.
 
 ## Measured results
-Test set of 498 questions, scored on the unshrunk Kaggle output (not the Q4 file):
+**The Q4 file itself, asked through Ollama** (temperature 0, same machine and settings for both versions). "Fully right" = right content and right cited source:
+
+| Test | v1 | v2 |
+|---|---|---|
+| 28 reworded policy questions | 4/28 | 14/28 |
+| 94 original policy questions (regression sample) | 80/94 | 84/94 |
+| Normal chat (18) | 11/18 | 17/18 |
+| Correct refusals, original (5) / reworded (4) | 1/5 / 1/4 | 1/5 / 1/4 |
+
+Scored on the unshrunk Kaggle output (498 questions), not the Q4 file:
 
 | Test | v1 | v2 |
 |---|---|---|

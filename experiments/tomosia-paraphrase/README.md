@@ -46,4 +46,13 @@ Job Kaggle đã xong. Bản mới lưu ở `models/tomosia-vn/v2-qwen3-0.6b/` (f
 | 28 câu chính sách diễn đạt mới | 4 (đo trên bản Q4) | 16 |
 | Từ chối đúng câu ngoài phạm vi (bộ gốc, 44 câu) | 10 | 12 |
 
-Chưa làm: chạy bản Q4 của v2 qua Ollama trên hai bộ đề và so với v1 cùng điều kiện. Chưa deploy v2.
+Đã đo trên chính file Q4_K_M qua Ollama (14/12/2026, cùng máy, nhiệt độ 0). Điểm `both`:
+
+| Bộ câu hỏi | v1 | v2 |
+|---|---|---|
+| 28 câu chính sách diễn đạt mới | 4/28 | 14/28 |
+| 94 câu chính sách gốc (mẫu hồi quy) | 80/94 | 84/94 |
+| Trò chuyện thường | 11/18 | 17/18 |
+| Từ chối đúng (gốc 5, mới 4) | 1/5, 1/4 | 1/5, 1/4 |
+
+Chưa deploy v2.
