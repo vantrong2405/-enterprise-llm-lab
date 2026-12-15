@@ -35,6 +35,7 @@ export type ChatResult = {
   trace?: Trace;
   checked?: Checked[]; // every source the model wrote, with the result of the check (also when the answer was replaced)
   guarded?: boolean; // the model cited a source that does not exist, so the app replaced the answer (BRL-09)
+  calc?: { count: number; unit: number; total: number; period: string; text: string }; // a total the app computed from a verified per-person amount
   ms: number;
   model: string;
 };

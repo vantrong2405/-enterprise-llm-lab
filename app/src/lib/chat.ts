@@ -1,5 +1,6 @@
 import { CITE_RE, parseCite } from "./cite";
 import { refused, sharedPhrases, supported } from "./judge";
+import { calcTotal } from "./quantity";
 import type { Store } from "./store";
 import type { ChatPart, ChatResult, CiteInfo } from "./types";
 
@@ -86,7 +87,10 @@ export function buildResult(question: string, raw: string, store: Store, model: 
   // BRL-09: the app, not the model, refuses. A citation that is not in the passage store means the answer has no real source.
   const checked = cites.map((c) => ({ cite: c.cite, ok: c.ok, supported: c.supported }));
   if (cites.some((c) => !c.ok)) return { question, raw, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model, checked };
-  return { question, raw, parts, cites, refused: refused(raw), ms, model, checked };
+  const plain = raw.replace(CITE_RE, "");
+  const verified = cites.length > 0 && cites.every((c) => c.ok && c.supported);
+  const calc = verified ? calcTotal(question, plain, cites.map((c) => c.excerpt).join("\n")) ?? undefined : undefined;
+  return { question, raw, parts, cites, refused: refused(raw), ms, model, checked, ...(calc ? { calc } : {}) };
 }
 
 export async function chat(question: string, store: Store, o: OllamaOpts): Promise<ChatResult> {

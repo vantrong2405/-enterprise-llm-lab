@@ -5,6 +5,7 @@ import { correct, numbers, refused, supported } from "./judge";
 import { loadStore } from "./store";
 import { DEFAULT_BRAND, brandImage, loadBrand } from "./brand";
 import { textLength, visibleParts } from "./reveal";
+import { calcTotal, parseCount, perPerson } from "./quantity";
 
 const store = loadStore("../customers/vn-softco");
 
@@ -144,5 +145,44 @@ describe("typing effect after the source check", () => {
     expect(visibleParts(parts, 8)).toEqual([{ t: "text", text: "Mật khẩu" }]);
     expect(visibleParts(parts, 26)).toEqual([{ t: "text", text: "Mật khẩu đổi mỗi 120 ngày." }]);
     expect(visibleParts(parts, 27)).toEqual(parts);
+  });
+});
+
+describe("quantity", () => {
+  const NEW = "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng.";
+  const CHUNK = "Ngân sách team building tăng từ 1.350.000 đồng lên 1.650.000 đồng cho mỗi nhân viên mỗi năm. Mức mới thay thế mức cũ và áp dụng từ 07/12/2026.";
+  it("reads the number of people", () => {
+    expect(parseCount("tiền team building 6 người là bao nhiêu")).toBe(6);
+    expect(parseCount("Team building cho 10 người hết bao nhiêu tiền một năm?")).toBe(10);
+    expect(parseCount("sáu nhân viên hết bao nhiêu")).toBe(6);
+    expect(parseCount("mỗi người được bao nhiêu")).toBeNull();
+    expect(parseCount("1 người thì sao")).toBeNull();
+    expect(parseCount("Nghỉ phép năm 12 ngày")).toBeNull();
+  });
+  it("multiplies the verified per-person amount, taking the new value and not the replaced one", () => {
+    expect(perPerson(NEW)).toEqual({ unit: 1650000, period: "năm" });
+    const c = calcTotal("tiền team building 6 người là bao nhiêu", NEW, CHUNK)!;
+    expect(c.total).toBe(9900000);
+    expect(c.text).toContain("6 người × 1.650.000 đồng = 9.900.000 đồng");
+  });
+  it("gives no total when an input is missing or the question is not a sum", () => {
+    expect(calcTotal("Team building 40 người cần ai duyệt kế hoạch?", NEW, CHUNK)).toBeNull();
+    expect(calcTotal("sự kiện 20 người cần nộp kế hoạch trước bao nhiêu ngày", NEW, CHUNK)).toBeNull();
+    expect(calcTotal("tiền team building 6 người", NEW, "đoạn không có số này")).toBeNull(); // amount must be in the source
+    expect(calcTotal("tiền ăn trưa 5 người là bao nhiêu", "Phụ cấp ăn trưa là 730.000 đồng mỗi tháng.", "730.000 đồng")).toBeNull(); // not stated per person
+    expect(calcTotal("tiền team building 6 người mỗi tháng", NEW, CHUNK)).toBeNull(); // year amount cannot become a month amount
+  });
+  it("converts month to year only when the question says year", () => {
+    const a = "Quỹ là 100.000 đồng cho mỗi người mỗi tháng.";
+    expect(calcTotal("một năm cho 3 người hết bao nhiêu tiền", a, "100.000 đồng")!.total).toBe(3600000);
+    expect(calcTotal("cho 3 người hết bao nhiêu tiền", a, "100.000 đồng")!.total).toBe(300000);
+  });
+  it("shows the total next to a verified answer (TOMOSIA data)", () => {
+    const tomo = loadStore("../customers/tomosia-vn");
+    const cite = "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]";
+    const r = buildResult("tiền team building 6 người là bao nhiêu", `${NEW} ${cite}`, tomo, "m", 1);
+    expect(r.calc?.total).toBe(9900000);
+    const bad = buildResult("tiền team building 6 người là bao nhiêu", `${NEW} [md:khong-co#muc-nao]`, tomo, "m", 1);
+    expect(bad.calc).toBeUndefined(); // a blocked answer never shows a total
   });
 });

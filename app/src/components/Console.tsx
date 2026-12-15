@@ -230,7 +230,7 @@ export function Console({ brand }: { brand: Brand }) {
 function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
   const r = m.result!;
   const parts = m.reveal === undefined ? r.parts : visibleParts(r.parts, m.reveal);
-  return (
+  return (<>
     <p>
       {parts.map((p, i) => {
         if (p.t === "text") return <span key={i}>{p.text}</span>;
@@ -239,7 +239,8 @@ function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
           onClick={() => onPick(c)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(c); } }}>{p.n}</sup>;
       })}
     </p>
-  );
+    {r.calc && m.reveal === undefined && <div className="vnote ok" data-testid="calc">{r.calc.text}</div>}
+  </>);
 }
 
 /** Expandable "how this answer was made": what the app really did, with measured numbers. The model has no separate reasoning step,
