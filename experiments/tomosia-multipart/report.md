@@ -1,6 +1,6 @@
 # Báo cáo: các loại câu hỏi mô hình trả lời sai và cách giải từng loại
 
-Ngày 2026-12-15. Mọi trích dẫn dưới đây có **cụm chữ để Ctrl+F** trong file được dẫn. Số liệu đo là của bản v2 đang chạy, qua chính app, 33 câu (`testset.json`). Mẫu nhỏ: đọc từng câu, không đọc phần trăm.
+Ngày 2026-12-15. Mọi trích dẫn dưới đây có **cụm chữ để Ctrl+F** trong file được dẫn. Các file `raw/` và `scratch/` nằm ngoài git, nên chỉ có đường dẫn trên máy, không có link GitHub. Số liệu đo là của bản v2 đang chạy, qua chính app, 33 câu (`testset.json`). Mẫu nhỏ: đọc từng câu, không đọc phần trăm.
 
 Link dùng commit cố định `c78de60` (nhánh `feat/tomosia-quantity-multipart`) hoặc `4cf46e6` (trước khi sửa).
 Gốc: `https://github.com/vantrong2405/-enterprise-llm-lab/blob/<commit>/<đường dẫn>`
@@ -24,12 +24,12 @@ Gốc: `https://github.com/vantrong2405/-enterprise-llm-lab/blob/<commit>/<đư�
 **Case 1, số lượng.** Chạy trên v2: 0/8 câu cần tính tổng đúng (bảng mục 4).
 - Kết quả đo: [`experiments/tomosia-multipart/README.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/experiments/tomosia-multipart/README.md) → tìm `Số lượng cần tính tổng`.
 - Câu hỏi và đáp án chuẩn: [`testset.json`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/experiments/tomosia-multipart/testset.json) → tìm `Team building cho 6 người hết bao nhiêu tiền một năm?` (đáp án `9900000`).
-- Câu trả lời thật của v2 khi bị hỏi "tiền team building của 10 nhân viên là bao nhiêu": `Ngân sách team building là 1.200.000 đồng cho mỗi người mỗi năm.` (bỏ qua số người).
+- Câu trả lời thật của v2 (`scratch/multipart-v2.jsonl`, chỉ có trên máy) khi bị hỏi "tiền team building của 10 nhân viên là bao nhiêu": `Ngân sách team building là 1.200.000 đồng cho mỗi người mỗi năm.` (bỏ qua số người).
 
 **Case 3, bản cũ và mới.** Ba tài liệu nguồn cho ba mức khác nhau:
-- [`raw/phuc-loi.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/4cf46e6/customers/tomosia-vn/raw/phuc-loi.md): `ngân sách 1.200.000 đồng cho mỗi người`
-- [`raw/su-kien-team-building.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/4cf46e6/customers/tomosia-vn/raw/su-kien-team-building.md): `ngân sách team building là 1.350.000 đồng mỗi năm`
-- [`raw/thong-bao-noi-bo.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/4cf46e6/customers/tomosia-vn/raw/thong-bao-noi-bo.md): `tăng từ 1.350.000 đồng lên 1.650.000 đồng` và `Mức mới thay thế mức cũ và áp dụng từ 07/12/2026`
+- `customers/tomosia-vn/raw/phuc-loi.md` (chỉ có trên máy: thư mục `raw/` nằm ngoài git): `ngân sách 1.200.000 đồng cho mỗi người`
+- `customers/tomosia-vn/raw/su-kien-team-building.md` (chỉ có trên máy: thư mục `raw/` nằm ngoài git): `ngân sách team building là 1.350.000 đồng mỗi năm`
+- `customers/tomosia-vn/raw/thong-bao-noi-bo.md` (chỉ có trên máy: thư mục `raw/` nằm ngoài git): `tăng từ 1.350.000 đồng lên 1.650.000 đồng` và `Mức mới thay thế mức cũ và áp dụng từ 07/12/2026`
 - Dữ liệu dạy v2 chứa **cả hai** đáp án: [`qa_src/phuc-loi.json`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/4cf46e6/customers/tomosia-vn/qa_src/phuc-loi.json) → `phuc-loi-06` (đáp `1.200.000`) và `thong-bao-noi-bo-04` (đáp `1.650.000`).
 - Sau khi sửa: [`qa_src/thong-bao-noi-bo.json`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/customers/tomosia-vn/qa_src/thong-bao-noi-bo.json) → `Tài liệu phúc lợi ghi ngân sách team building 1.200.000 đồng, hiện còn đúng không?`
 - Hiện tượng đo: hỏi "Hiện nay ngân sách team building…" v2 đúng (1.650.000), hỏi "Ngân sách team building của 25 người một năm" v2 ra 1.200.000.
@@ -38,7 +38,7 @@ Gốc: `https://github.com/vantrong2405/-enterprise-llm-lab/blob/<commit>/<đư�
 
 **Case 5, diễn đạt lạ.** Cùng README v2 → `28 reworded policy questions` (4/28 lên 14/28). PLAYBOOK → `Lần 2 chỉ thêm 84 dòng (5%)`.
 
-**Case 6, lẫn số giữa mục gần nhau.** [`REPORT.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/REPORT.md) → `đôi khi lẫn số của mục này sang mục khác`. Quan sát mới: câu "Tổng tiền khám sức khỏe tối đa cho 8 người" v2 trả `Mỗi lần 8.000.000 đồng được duyệt trong một thời gian 2 ngày làm việc`.
+**Case 6, lẫn số giữa mục gần nhau.** [`REPORT.md`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/REPORT.md) → `đôi khi lẫn số của mục này sang mục khác`. Quan sát mới (file `scratch/multipart-v2.jsonl`, chỉ có trên máy): câu "Tổng tiền khám sức khỏe tối đa cho 8 người một năm là bao nhiêu?" v2 trả `Mỗi lần 8.000.000 đồng được duyệt trong một thời gian 2 ngày làm việc`.
 
 **Case 7, đúng mã sai mục.** Trong lần thử câu ghép, câu "Một năm mỗi người được khám sức khỏe mấy lần và đi team building hết bao nhiêu tiền?" v2 trả nội dung khám sức khỏe kèm mã `[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]` và app vẫn hiện "Đã đối chiếu". Lý do: [`app/src/lib/judge.ts`](https://github.com/vantrong2405/-enterprise-llm-lab/blob/c78de60/app/src/lib/judge.ts) → `The cited chunk must contain every number the answer states`: chỉ kiểm số có trong đoạn, không kiểm câu có trả lời đúng ý không.
 
