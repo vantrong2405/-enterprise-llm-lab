@@ -1,7 +1,7 @@
 import { CITE_RE, parseCite } from "./cite";
 import { numberTokens, refused, sharedPhrases, supported } from "./judge";
 import { askBack, checkCalc, datedRateAnswer, dropCount, explicitParts, MAX_PARTS, parseParts, premiseCheck, stripVerdict, takeCalc, withDate, withPartContext } from "./plan";
-import { alignRatePeriod, calcTotal } from "./quantity";
+import { alignRatePeriod, calcOther, calcTotal } from "./quantity";
 import type { Store } from "./store";
 import type { ChatPart, ChatResult, CiteInfo } from "./types";
 
@@ -145,7 +145,7 @@ export function buildResult(question: string, rawIn: string, store: Store, model
   const ask = verified ? askBack(question, cites.map((c) => c.cite), store) : null;
   if (ask) return { question, raw: rawIn, parts: [{ t: "text", text: ask }], cites: [], refused: false, ms, model, checked };
   const chunkText = cites.map((c) => c.excerpt).join("\n");
-  const calc = verified ? (call ? checkCalc(call, question, chunkText, plain) : null) ?? calcTotal(question, plain, chunkText) ?? undefined : undefined;
+  const calc = verified ? (call ? checkCalc(call, question, chunkText, plain) : null) ?? calcTotal(question, plain, chunkText) ?? calcOther(question, plain, chunkText) ?? undefined : undefined;
   const verdict = verified ? premiseCheck(question, chunkText) : null;
   if (verdict) { // the model's own verdict is dropped; the app compares the numbers
     const first = parts[0];

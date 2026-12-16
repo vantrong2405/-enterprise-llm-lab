@@ -66,3 +66,33 @@ export function calcTotal(question: string, answer: string, chunkText: string): 
   const via = unit !== p.unit ? `${vnd(p.unit)} × 12 tháng = ${vnd(unit)}; ` : "";
   return { count, unit, total, period, text: `${count} người × ${vnd(unit)} đồng = ${vnd(total)} đồng${per}. ${via ? `(${via.trim().replace(/;$/, "")}) ` : ""}Phép tính của ứng dụng, dựa trên số liệu ở nguồn.` };
 }
+
+const MONEY = /\d{1,3}(?:\.\d{3})+/g;
+const inSource = (n: number, chunkText: string) => chunkText.replace(/\./g, "").includes(String(n));
+const out = (total: number, text: string): Calc => ({ count: 0, unit: 0, total, period: "", text: `${text} Phép tính của ứng dụng, dựa trên số liệu ở nguồn.` });
+
+/** Other sums the model cannot do, each only from numbers that are in the verified answer AND the cited passage (or typed by the user): 
+ * (1) "tổng / cộng lại" of several listed amounts, (2) a monthly amount for "cả năm" or "N tháng", (3) overtime pay: hours x hourly wage x the passage's rate for that kind of day. */
+export function calcOther(question: string, answer: string, chunkText: string): Calc | null {
+  const q = question.toLowerCase();
+  const plain = answer.replace(/\[[a-z]+:[^\]]+\]/g, " ");
+  const old = /thay thế|mức cũ|trước đây|không còn áp dụng/i.test(plain);
+  const amounts = [...new Set((plain.match(MONEY) ?? []).map(amount))].filter((n) => inSource(n, chunkText));
+  if (/(?:tổng|cộng lại|cộng)/.test(q) && asksMoney(q) && !old && amounts.length >= 2 && amounts.length <= 6) {
+    const total = amounts.reduce((a, b) => a + b, 0);
+    return out(total, `${amounts.map(vnd).join(" + ")} = ${vnd(total)} đồng.`);
+  }
+  const months = /cả năm|một năm|1 năm/.test(q) ? 12 : Number(q.match(/(\d{1,2})\s*tháng/)?.[1] ?? 0);
+  if (months >= 2 && !old && amounts.length === 1 && /mỗi tháng|một tháng|\/\s*tháng/i.test(plain)) {
+    return out(amounts[0] * months, `${vnd(amounts[0])} × ${months} tháng = ${vnd(amounts[0] * months)} đồng.`);
+  }
+  const hours = Number(q.match(/(\d+(?:[.,]\d+)?)\s*(?:tiếng|giờ)/)?.[1]?.replace(",", ".") ?? 0);
+  const wage = q.match(/(\d{1,3}(?:\.\d{3})+)\s*(?:đ|đồng|vnd)/i);
+  const kind = /chủ nhật|thứ bảy|thứ 7|cuối tuần/.test(q) ? 200 : /ngày lễ|tết|nghỉ lễ/.test(q) ? 300 : /ngày thường|thứ (?:hai|ba|tư|năm|sáu)/.test(q) ? 150 : 0;
+  if (hours > 0 && wage && kind && /làm thêm|tăng ca|ot\b/.test(q) && new RegExp(`${kind}\\s*%`).test(chunkText)) {
+    const rate = amount(wage[1]);
+    const total = Math.round((hours * rate * kind) / 100);
+    return out(total, `${hours} giờ × ${vnd(rate)} đồng × ${kind}% = ${vnd(total)} đồng.`);
+  }
+  return null;
+}

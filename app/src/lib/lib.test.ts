@@ -5,7 +5,7 @@ import { correct, numbers, refused, supported } from "./judge";
 import { loadStore } from "./store";
 import { DEFAULT_BRAND, brandImage, loadBrand } from "./brand";
 import { textLength, visibleParts } from "./reveal";
-import { calcTotal, parseCount, perPerson } from "./quantity";
+import { calcOther, calcTotal, parseCount, perPerson } from "./quantity";
 import { askBack, checkCalc, dropCount, explicitParts, parseParts, premiseCheck, takeCalc, withDate, withPartContext } from "./plan";
 
 const store = loadStore("../customers/vn-softco");
@@ -269,6 +269,15 @@ describe("v3 model formats", () => {
       .toBe("Sau sự kiện team building thì quyết toán trong bao lâu và cần giấy tờ gì?");
     expect(withPartContext("ngày nào công ty hoàn tiền cọc nhà thuê?", "Team building 6 người dự trù bao nhiêu?"))
       .toBe("ngày nào công ty hoàn tiền cọc nhà thuê?");
+  });
+  it("adds up, multiplies by months and computes overtime only from sourced numbers", () => {
+    const allow = "Phụ cấp ăn trưa 730.000, đi lại 260.000, điện thoại 120.000 mỗi tháng.";
+    expect(calcOther("Một bạn Junior mỗi tháng nhận tổng cộng bao nhiêu tiền phụ cấp?", "Ăn trưa 730.000, đi lại 260.000 và điện thoại 120.000 mỗi tháng.", allow)?.total).toBe(1110000);
+    expect(calcOther("Thực tập sinh nhận ăn trưa cả năm là bao nhiêu?", "Phụ cấp ăn trưa 680.000 đồng mỗi tháng.", "Thực tập sinh là 680.000 đồng mỗi tháng.")?.total).toBe(8160000);
+    const ot = "Ngày thường 150%, ngày cuối tuần 200%, ngày lễ 300%.";
+    expect(calcOther("Làm thêm 5 tiếng chiều thứ Bảy, lương giờ 100.000đ thì được bao nhiêu tiền?", "Hệ số 200% ngày cuối tuần.", ot)?.total).toBe(1000000);
+    expect(calcOther("Tổng bao nhiêu?", "Mức mới 1.650.000, thay thế mức cũ 1.350.000.", "1.650.000 và 1.350.000")).toBeNull();
+    expect(calcOther("Tổng bao nhiêu?", "Chi 999.000 và 111.000.", "Chỉ có 999.000")).toBeNull();
   });
   it("refuses a question about a year no document mentions", () => {
     const fake = { chunksByCite: new Map([["c", [{ text: "Hiệu lực từ 01/01/2026." }]]]) } as never;
