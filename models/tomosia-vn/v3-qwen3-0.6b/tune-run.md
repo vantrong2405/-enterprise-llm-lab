@@ -68,11 +68,11 @@ The 32 questions and expected answers in the original paraphrase set match the e
 | Both reworded sets combined | 34/56 | 40/56 | 39/56 | above 34/56: pass both |
 | Out-of-scope refusals, existing set | 1/4 | 3/4 | 1/4 | |
 | Out-of-scope refusals, fresh set | 3/4 | 3/4 | 1/4 | seed 3407 below v2 |
-| Ordinary questions correct | 317/365 | Pending | Pending | at least 317/365 |
-| Correct out-of-scope refusals (44) | 10/44 | Pending | Pending | at least 10/44 |
-| False refusals | 2/365 | Pending | Pending | at most 2/365 |
-| Normal chat | 47/56 | Pending | Pending | at least 47/56 |
-| Supported citation rate | 87.4% | Pending | Pending | at least 87.4% |
+| Ordinary questions correct | 317/365 | 314/365 | Pending | at least 317/365: seed 2026 **fails** |
+| Correct out-of-scope refusals (44) | 10/44 | 15/44 | Pending | at least 10/44: seed 2026 passes |
+| False refusals | 2/365 | 2/365 | Pending | at most 2/365: seed 2026 passes |
+| Normal chat | 47/56 | 45/56 | Pending | at least 47/56: seed 2026 **fails** |
+| Supported citation rate | 87.4% | 87.5% (343/392) | Pending | at least 87.4%: seed 2026 passes |
 | App target and regression (seed 3407) | See target numbers above | Not run | Not run | |
 
 Unquantized Kaggle answers at epoch 24 (for comparing runs only, not for the gate): ordinary correct 313/365 (seed 2026) and 314/365 (seed 3407); out-of-scope refusals 14/44 and 13/44; false refusals 1/365 and 2/365. Seed 3407's epoch-16 checkpoint dropped on the two-number copy group (28/56) and recovered by epoch 24 (48/56), which shows how much one checkpoint can move.
