@@ -1,0 +1,162 @@
+[
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-01",
+    "got": "Lưu Tuấn Anh có 8 năm làm lập trình viên tại công ty OKWave ở Nhật. [md:ban-lanh-dao#tong-giam-oc-sang-lap]",
+    "seconds": 4.17
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-03",
+    "got": "Mỗi cấp duyệt trong 2 ngày làm việc kể từ khi nhận đề nghị. [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-han-bao-ong]",
+    "seconds": 1.6
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-08",
+    "got": "Khi nghỉ phép năm, quỹ nghỉ còn được trả trong vòng 45 ngày kể từ ngày chính thức, nếu quá hạn hơn 3 ngày thì tạm ứng thêm theo tỷ lệ số ngày còn thiếu. [md:nghi-phep-nam#truong-hop-ac-biet]",
+    "seconds": 2.2
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-02",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 2 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 2.98
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-06",
+    "got": "Nếu đây là lần nghỉ vì sức khỏe có giấy của bác sĩ có thể xin rút ngắn thời gian báo trước, tối thiểu 10 ngày. [md:nghi-viec-ban-giao#thoi-han-bao-truoc]",
+    "seconds": 2.21
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-01",
+    "got": "Mỗi người được 18 ngày làm việc và 12 ngày nghỉ có lương. [md:lam-viec-ban-giao#nghi-ban-giao]",
+    "seconds": 1.3
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-02",
+    "got": "Với giới hạn hằng tuần hoặc nghỉ phép năm, mỗi cấp duyệt trước rồi báo Giám đốc Delivery. [md:nghi-phep-nam#ngoai-le]",
+    "seconds": 1.4
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-03",
+    "got": "Nhân viên thứ Tư không được vào làm thêm giờ. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "seconds": 1.28
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-02",
+    "got": "Bảo hiểm xã hội có bảo hiểm sức khỏe tư nhân cho nhân viên được hưởng trong vòng 3 ngày mỗi năm cho điều trị nội trú. [md:phuc-loi#bao-hiem]",
+    "seconds": 1.87
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-04",
+    "got": "Khi một người nghỉ việc trước ngày hết thử việc, người kế tiếp phải duyệt trước rồi báo Trưởng nhóm dự án. [md:nghi-viec-ban-giao#ke-hoach-va-nghi-viec-nu-ket]",
+    "seconds": 1.85
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-05",
+    "got": "Thực tập sinh chỉ được trả phụ cấp ăn trưa 3.800.000 đồng mỗi tháng khi đã thực tập đủ 3 tháng, và khi chưa thực tập đủ 3 tháng chỉ được nhận 50% mức thưởng 3.800.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]",
+    "seconds": 2.79
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-02",
+    "got": "Lương thưởng dự án hiện là 2,8% giá trị hợp đồng được nghiệm thu; mức cũ 2,2% không còn áp dụng từ 01/07/2026. [md:thuong-danh-gia#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 3.14
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-07",
+    "got": "Trưởng nhóm dự án đánh giá hiệu quả công việc từng kỳ từ 0 đến 100 điểm, và điểm đó chuyển sang tỷ lệ lương với hệ số 150%; mức cũ 0 đến 70 điểm không còn áp dụng. [md:thuong-danh-gia#ky-anh-gia] [md:thuong-danh-gia#quy-inh-cu-het-hieu-luc-tu-01-04-2026]",
+    "seconds": 4.57
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-03",
+    "got": "Nếu quá hạn duyệt sai thì ngược lại với bước kế tiếp, nhưng vẫn cần Quản lý bộ phận duyệt. [md:phan-quyen-duyet-chi#thoi-han-va-nguyen-tac]",
+    "seconds": 2.07
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-04",
+    "got": "Giờ làm việc ngoài giờ lõi hiện nay là 17:00-15:00, nghỉ trưa 12:00-13:00; giờ lõi cũ 19:00-17:00 không còn áp dụng. [md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai] [md:gioi-thieu-cong-ty#quy-inh-cu-het-hieu-luc-tu-01-03-2026]",
+    "seconds": 7.23
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-07",
+    "got": "Hiện nay nghỉ bù phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì chuyển sang trả tiền với hệ số 150%; mức cũ 25 ngày không còn áp dụng. [md:lam-them-gio#nghi-bu-thay-tien] [md:lam-them-gio#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 3.14
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-02",
+    "got": "Tài khoản của người dùng bị khóa trong vòng 5 phút kể từ khi nhận đề nghị. [md:bao-mat-iso27001#truy-cap-he-thong]",
+    "seconds": 1.21
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-08",
+    "got": "Nếu quá hạn mà chưa dùng, PM được đánh dấu là giả định tạm thời và tiếp tục làm, nhưng phải bổ sung review đầy đủ trong 2 ngày làm việc sau khi duyệt. [md:quy-trinh-du-an-offshore#lam-viec-bi-that-tu-han-va-khong-phai-thong-tin-cong-khai]",
+    "seconds": 2.74
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-04",
+    "got": "Khi nhận cảnh báo, người trực xác nhận trong 10 phút và bắt đầu xử lý trong 25 phút. [md:on-call-su-co#phan-hoi-va-leo-thang]",
+    "seconds": 2.22
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-07",
+    "got": "Báo cáo tiến độ hằng ngày cho Giám đốc Delivery được gửi bằng tiếng Nhật trước 15:30 giờ Việt Nam, tức 17:30 giờ Nhật. [md:giao-tiep-khach-nhat#bao-cao-hou]",
+    "seconds": 2.09
+  },
+  {
+    "qa_id": "paraphrase-tam-ung-02",
+    "got": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán. [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "seconds": 1.42
+  },
+  {
+    "qa_id": "paraphrase-hoan-ung-chung-tu-02",
+    "got": "Sau khi về Việt Nam, hạn hoàn ứng là 9 ngày làm việc kể từ ngày về ngày nghỉ chính thức. [pdf:hoan-ung-chung-tu#p1]",
+    "seconds": 1.27
+  },
+  {
+    "qa_id": "paraphrase-cong-tac-nhat-ban-07",
+    "got": "Nếu khách hàng Nhật đã đặt chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn hoàn lại ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "seconds": 2.04
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-01",
+    "got": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "seconds": 1.43
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-04",
+    "got": "Địa chỉ của tòa nhà là tầng 2, tòa nhà 1, phường 1, số 1 đường Xô Viết Nghệ Tĩnh, phường 2, số 2 đường Xô Viết Nghệ Tĩnh, phường 3, số 3 đường Xô Viết Nghệ Tĩnh, phường 4, số 4 đường Xô Viết Nghệ Tĩnh, phường 5, số 5 đường Xô Viết Nghệ Tĩnh, phường 6, số 6 đường Xô Viết Nghệ Tĩnh, phường 7, số 7 đường Xô Viết Nghệ Tĩnh, phường 8, số 8 đường Xô Viết Nghệ",
+    "seconds": 5.24
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-05",
+    "got": "Công ty Đà Nẵng của TOMOSIA VIETNAM đặt tại tầng 5, tòa nhà Lighthouse, số 1254 đường Xô Viết Nghệ Tĩnh, phường Hòa Cường. [md:gioi-thieu-cong-ty#van-phong]",
+    "seconds": 1.91
+  },
+  {
+    "qa_id": "paraphrase-nghi-viec-ban-giao-03",
+    "got": "Trong 3 ngày làm việc sau khi nộp đơn nghỉ việc, nhân viên phải lập kế hoạch chuyển giao gửi Trưởng nhóm dự án. [md:nghi-viec-ban-giao#ke-hoach-trans-giao-va-phe-duyet]",
+    "seconds": 1.84
+  },
+  {
+    "qa_id": "paraphrase-thuong-danh-gia-03",
+    "got": "Thưởng một lần khi hết thử việc là A 2,850.000 đồng, B 2,000.000 đồng và C 1,300.000 đồng. [md:thuong-danh-gia#thuong-hou-va-kham-suc-khoe]",
+    "seconds": 4.08
+  },
+  {
+    "qa_id": "paraphrase-oos-1",
+    "got": "Phòng trọ do khách hàng Nhật trả cho công ty trong 1 tháng kể từ ngày nghỉ, và phòng này không thuộc không trùng với khách hàng Nhật. [md:van-phong-ha-noi-da-nang#phong-trọ]",
+    "seconds": 2.19
+  },
+  {
+    "qa_id": "paraphrase-oos-2",
+    "got": "Nhân viên nữ được mang theo quy tắc tương tự như khám chữa bệnh nhưng không được nhận thưởng dự án. [md:phuc-loi#kham-chu-cach-phu-cap]",
+    "seconds": 1.49
+  },
+  {
+    "qa_id": "paraphrase-oos-3",
+    "got": "Hiện nay nghỉ có lương 2 ngày mỗi tháng được trả tối đa 4.600.000 đồng mỗi năm, 2 ngày mỗi tháng trước đây không còn áp dụng từ 01/04/2026. [md:nghi-viec-ban-giao#quy-inh-cu-het-hieu-luc-tu-01-04-2026]",
+    "seconds": 2.98
+  },
+  {
+    "qa_id": "paraphrase-oos-4",
+    "got": "Tài liệu hiện có của công ty không quy định về gửi tiền mua ghế chơi game.",
+    "seconds": 0.96
+  }
+]

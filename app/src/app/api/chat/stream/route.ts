@@ -1,4 +1,5 @@
 import { chatStream } from "@/lib/chat";
+import { todayVn } from "@/lib/plan";
 import { loadStore } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
       const send = (event: string, data: unknown) => ctrl.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`));
       try {
         let text = "";
-        const result = await chatStream(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model }, (t) => { text += t; send("progress", { words: text.trim().split(/\s+/).length }); }, req.signal, (stage) => send("stage", { name: stage }));
+        const result = await chatStream(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model, today: process.env.USE_TODAY === "1" ? todayVn() : undefined }, (t) => { text += t; send("progress", { words: text.trim().split(/\s+/).length }); }, req.signal, (stage) => send("stage", { name: stage }));
         send("result", result);
       } catch (e) {
         if (!req.signal.aborted) send("error", { error: `Không kết nối được mô hình: ${(e as Error).message}` });

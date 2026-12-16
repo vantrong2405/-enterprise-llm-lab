@@ -87,6 +87,7 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 | `experiments/` | Trials kept apart from the main code ([experiments/README.md](experiments/README.md)) |
 | `tests/` | Pipeline tests |
 | `assets/` | Pictures used by this README |
+| `tomosia-vn-demo-slides.html` | Ten-slide Vietnamese walkthrough of Qwen3 fine-tuning with LoRA: training data, answer-only loss, run settings, evaluation and Q4 export; use arrow keys to present and F for fullscreen |
 
 ## Deployment
 

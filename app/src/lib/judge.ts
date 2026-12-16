@@ -5,9 +5,9 @@ const CITE_STRIP = /\[(?:md|pdf|tbl|db):[^\]]+\]/g;
 
 export const refused = (a: string) => REFUSAL.test(a);
 
-export function numbers(text: string): Set<string> {
-  return new Set((text.replace(CITE_STRIP, "").match(NUM) ?? []).map((n) => n.replace(/[.,]+$/, "").replace(/,/g, "")));
-}
+export const numberTokens = (text: string) => (text.replace(CITE_STRIP, "").replace(/(^|\n)[ \t]*\d+[.)][ \t]+/g, "$1").match(NUM) ?? []).map((n) => n.replace(/[.,]+$/, "").replace(/,/g, ""));
+
+export function numbers(text: string): Set<string> { return new Set(numberTokens(text)); }
 
 /** In-scope answer is right when it is not a refusal and carries every number of the gold answer. */
 export function correct(gold: string, answer: string): boolean {
@@ -20,8 +20,8 @@ export function correct(gold: string, answer: string): boolean {
 /** The cited chunk must contain every number the answer states (FR-16, the part needing no judge model). */
 export function supported(answer: string, chunkTexts: string[]): boolean {
   if (!chunkTexts.length) return false;
-  const joined = chunkTexts.join(" ").replace(/,/g, "");
-  return [...numbers(answer)].every((n) => joined.includes(n));
+  const cited = new Set(chunkTexts.flatMap(numberTokens));
+  return numberTokens(answer).every((n) => cited.has(n));
 }
 
 /** Numbers and capitalised words that appear in both the answer and the chunk: a hint for highlighting, not proof. */

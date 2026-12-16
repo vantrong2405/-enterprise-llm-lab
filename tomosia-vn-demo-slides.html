@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Làm R&amp;D với model nhỏ</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c2410c'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #fbf7f2;
+      --white: #fffdfb;
+      --ink: #2d221c;
+      --muted: #5e5148;
+      --soft: #786c63;
+      --rule: #e8d9cd;
+      --peach: #ffe8d5;
+      --peach-soft: #fff2e7;
+      --orange: #c2410c;
+      --orange-strong: #9a3412;
+      --orange-bright: #f97316;
+      --warning: #9a3412;
+      --warning-bg: #fff0e5;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { display: inline-block; width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      display: grid;
+      grid-template-rows: 1fr;
+      color: var(--ink);
+      background: #eee5dd;
+      font-family: var(--sans);
+      overflow: hidden;
+    }
+    button { font: inherit; }
+    .stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      margin: auto;
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--paper);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      grid-template-rows: auto 1fr auto;
+      gap: clamp(12px, 1.7vw, 24px);
+      padding: clamp(26px, 3.5vw, 52px) clamp(30px, 5vw, 76px) clamp(20px, 2.8vw, 42px);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(234,88,12,.075), transparent 29%),
+        var(--paper);
+      overflow: hidden;
+    }
+    .slide:first-of-type:not(:target), .slide:target { display: grid; }
+    .slide-head, .topline, .slide-foot, .foot-left, .foot-right,
+    .eyebrow-row, .metric-head, .status-row, .controls, .brand-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .topline {
+      min-height: 22px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .brand-line { justify-content: flex-start; gap: 9px; }
+    .brand-mark {
+      display: inline-grid;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--orange);
+      font: 700 12px var(--sans);
+      letter-spacing: 0;
+    }
+    .pill, .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 6px 9px;
+      color: var(--muted);
+      background: rgba(255,255,255,.7);
+      font-size: 11px;
+      line-height: 1.2;
+      letter-spacing: .02em;
+    }
+    .pill.warning {
+      color: var(--warning);
+      border-color: #efc6a5;
+      background: var(--warning-bg);
+    }
+    .slide-index {
+      flex: 0 0 auto;
+      color: var(--orange);
+      font: 600 11px var(--mono);
+      letter-spacing: .08em;
+    }
+    .slide-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eyebrow {
+      margin: 0;
+      color: var(--orange);
+      font: 600 12px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 {
+      margin-bottom: 0;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.02;
+    }
+    h1 { max-width: 800px; font-size: clamp(44px, 4.8vw, 68px); }
+    h2 { max-width: 1000px; font-size: clamp(38px, 4vw, 52px); }
+    h3 { margin-bottom: 7px; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.18; }
+    .lede {
+      max-width: 850px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: clamp(18px, 1.65vw, 22px);
+      line-height: 1.45;
+    }
+    .slide-foot {
+      min-height: 20px;
+      border-top: 1px solid var(--rule);
+      padding-top: 10px;
+      color: var(--soft);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .slide-foot a { color: inherit; text-decoration-color: #c4b1a3; text-underline-offset: 2px; }
+    .foot-right { display: flex; align-items: center; gap: 12px; }
+    .slide-nav { display: flex; align-items: center; gap: 5px; }
+    .source { max-width: 78%; }
+    .takeaway {
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 650;
+      text-align: right;
+    }
+    .content { min-height: 0; display: grid; grid-template-rows: auto 1fr; gap: clamp(12px, 1.7vw, 24px); }
+    .cover .content { display: grid; grid-template-columns: 1.08fr .92fr; grid-template-rows: 1fr auto; align-items: center; gap: 20px 28px; }
+    .opening-title { grid-column: 1; grid-row: 1; max-width: 100%; }
+    .opening-title .eyebrow { margin-bottom: 18px; }
+    .opening-title h1 { max-width: 640px; margin-bottom: 19px; font-size: clamp(48px, 4.5vw, 58px); line-height: 1.04; }
+    .cover .opening-title .lede { max-width: 550px; font-size: clamp(18px, 1.65vw, 21px); }
+    .opening-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; color: var(--muted); font-size: 14px; }
+    .opening-meta strong { color: var(--ink); font-weight: 650; }
+    .opening-role { color: var(--orange-strong); font: 600 11px var(--mono); letter-spacing: .08em; }
+    .meta-divider { color: var(--orange); }
+    .cover-art { grid-column: 2; grid-row: 1; justify-self: center; width: min(100%, 460px); }
+    .cover-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .opening-bottom { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: center; gap: 12px; width: 100%; border-top: 1px solid var(--rule); padding-top: 14px; color: var(--muted); font: 600 11px var(--mono); letter-spacing: .09em; }
+    .opening-bottom .separator { color: var(--orange); }
+    .overview-content { grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
+    .overview-content .cover-map { align-self: center; }
+    .overview-content .cover-map svg { max-height: 280px; }
+    .small { color: var(--muted); font-size: 16px; line-height: 1.45; }
+    .micro { color: var(--soft); font-size: 14px; line-height: 1.4; }
+    .strong { color: var(--ink); font-weight: 700; }
+    .accent-text { color: var(--orange); }
+    .warning-text { color: var(--warning); }
+
+    /* Cover */
+    .cover { gap: 14px; }
+    .cover-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+    }
+    .cover h1 { max-width: 720px; }
+    .cover .lede { max-width: 670px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(104px, 1fr));
+      gap: 8px;
+      min-width: 245px;
+    }
+    .hero-stat {
+      border: 1px solid var(--rule);
+      padding: 9px 11px;
+      background: rgba(255,255,255,.6);
+    }
+    .hero-stat strong { display: block; color: var(--orange); font: 600 19px var(--mono); }
+    .hero-stat span { color: var(--muted); font-size: 10px; }
+    .cover-map { width: 100%; align-self: center; }
+    .cover-map svg { display: block; width: 100%; height: auto; }
+    .cover-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 3px solid var(--orange);
+      padding: 8px 12px;
+      color: var(--muted);
+      background: var(--peach-soft);
+      font-size: 14px;
+    }
+    .cover-note strong { color: var(--ink); }
+    .case-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      border-left: 2px solid var(--orange);
+      padding: 6px 9px;
+      color: var(--muted);
+      background: var(--peach-soft);
+      font-size: 12px;
+    }
+    /* Agenda */
+    .agenda-layout { display: grid; grid-template-columns: 1.2fr .8fr; gap: 34px; align-items: stretch; height: 100%; }
+    .agenda-list { display: grid; grid-template-rows: repeat(6, 1fr); border-top: 1px solid var(--rule); }
+    .agenda-item { display: grid; grid-template-columns: 54px 1fr; gap: 12px; align-items: center; border-bottom: 1px solid var(--rule); }
+    .agenda-no { display: flex; align-items: center; gap: 7px; color: var(--orange-strong); font: 600 11px var(--mono); }
+    .agenda-no .icon { width: 20px; height: 20px; }
+    .agenda-item h3 { margin: 0 0 4px; color: var(--ink); font-size: 15px; }
+    .agenda-item p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .agenda-case { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border-left: 3px solid var(--orange); padding: 24px; background: var(--peach); }
+    .agenda-case .label { color: var(--orange); font: 600 11px var(--mono); letter-spacing: .08em; }
+    .agenda-case blockquote { margin: 20px 0; font-size: clamp(22px, 2.4vw, 32px); }
+    .agenda-case p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .training-route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+    .route-step { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 11px; min-height: 190px; border: 1px solid var(--rule); padding: 17px; background: var(--white); }
+    .route-step:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -15px; z-index: 1; transform: translate(50%, -50%); color: var(--orange); background: var(--paper); font-size: 22px; }
+    .route-step .icon { width: 29px; height: 29px; color: var(--orange); }
+    .route-step strong { font-size: 18px; line-height: 1.2; }
+    .route-step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.4; }
+    .agenda-flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 8px; }
+    .agenda-node { display: grid; justify-items: center; gap: 6px; color: var(--orange-strong); font: 600 10px var(--mono); text-align: center; }
+    .agenda-node .icon { width: 23px; height: 23px; }
+    .agenda-arrow { color: var(--orange); font-size: 18px; }
+
+    /* Slide 2 */
+    .data-layout {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      gap: clamp(24px, 4vw, 60px);
+      align-items: stretch;
+      height: 100%;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-content: start;
+    }
+    .stat {
+      position: relative;
+      min-height: 126px;
+      border-top: 2px solid var(--orange);
+      padding: 16px 12px 10px 0;
+    }
+    .stat-icon { position: absolute; top: 15px; right: 9px; width: 20px; height: 20px; color: var(--orange); }
+    .stat strong { display: block; color: var(--orange); font: 500 clamp(30px, 3.6vw, 53px) var(--serif); }
+    .stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+    .stat-detail { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 15px; }
+    .fact-card {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--rule);
+      padding: clamp(17px, 2vw, 28px);
+      background: var(--white);
+    }
+    .quote-mark { color: var(--orange-bright); font: 50px/.6 var(--serif); }
+    blockquote {
+      margin: 14px 0;
+      color: var(--ink);
+      font: 400 clamp(20px, 2vw, 29px)/1.25 var(--serif);
+    }
+    .fact-meta { border-top: 1px solid var(--rule); padding-top: 12px; }
+    .dataset-warning { margin-top: 14px; }
+
+    /* Slide 3 */
+    .pipeline-wrap { display: grid; grid-template-rows: auto 1fr; gap: 18px; height: 100%; }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      align-items: center;
+      position: relative;
+    }
+    .pipeline-step {
+      position: relative;
+      min-height: 185px;
+      border: 1px solid var(--rule);
+      padding: 18px 16px;
+      background: rgba(255,255,255,.84);
+    }
+    .pipeline-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      top: 50%;
+      right: -22px;
+      transform: translateY(-50%);
+      color: var(--orange);
+      font-size: 23px;
+      font-weight: 400;
+    }
+    .step-no { display: block; margin-bottom: 18px; color: var(--orange-strong); font: 600 12px var(--mono); }
+    .step-icon {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 13px;
+      place-items: center;
+      border: 1px solid #efc6a5;
+      color: var(--orange);
+      background: var(--peach-soft);
+    }
+    .step-icon .icon { width: 22px; height: 22px; }
+    .pipeline-step p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .outputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .output {
+      border-top: 2px solid var(--ink);
+      padding: 10px 12px 0;
+      background: var(--peach-soft);
+    }
+    .output { padding-bottom: 12px; }
+    .output code { color: var(--orange); font: 600 13px var(--mono); }
+    .output p { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .human-callout {
+      grid-column: 1 / -1;
+      border-left: 3px solid var(--orange);
+      padding: 8px 12px;
+      color: var(--muted);
+      background: rgba(234,88,12,.08);
+      font-size: 13px;
+    }
+    .pipeline-wrap .human-callout { margin-top: 12px; }
+
+    /* Slide 4 */
+    .training-layout {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 34px;
+      align-items: stretch;
+      height: 100%;
+    }
+    .model-equation {
+      display: grid;
+      grid-template-columns: 1fr 42px 1fr;
+      align-items: center;
+      gap: 10px;
+      min-height: 195px;
+    }
+    .model-box {
+      min-height: 125px;
+      border: 1px solid var(--rule);
+      padding: 17px;
+      background: var(--white);
+    }
+    .model-box.adapter { border-color: #efb27e; background: var(--peach); }
+    .model-box .label { display: block; margin-bottom: 15px; color: var(--soft); font: 600 10px var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+    .model-box strong { display: block; font: 500 clamp(19px, 1.9vw, 27px)/1.12 var(--serif); }
+    .model-box p { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .plus-arrow { color: var(--orange); font-size: 24px; text-align: center; }
+    .learning-note {
+      border-left: 3px solid var(--orange);
+      padding: 10px 13px;
+      color: var(--muted);
+      background: var(--peach-soft);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .training-facts { display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 9px; }
+    .training-fact { display: grid; grid-template-columns: 30px 1fr; gap: 10px; border-top: 1px solid var(--rule); padding: 11px 0 0; }
+    .training-fact > .icon { width: 24px; height: 24px; color: var(--orange); }
+    .training-fact strong { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; }
+    .training-fact .fact-copy span { color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .model-box { position: relative; }
+    .model-box .model-icon { position: absolute; top: 13px; right: 13px; width: 39px; height: 39px; padding: 7px; color: var(--orange); border: 1px solid #efc6a5; background: var(--peach-soft); }
+    .tool-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .tool-strip .tag { color: var(--ink); background: var(--white); font-family: var(--mono); }
+
+    /* Slide 5 */
+    .pack-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 36px; height: 100%; align-items: stretch; }
+    .pack-flow { display: grid; grid-template-rows: repeat(3, 1fr); gap: 10px; }
+    .pack-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      align-items: center;
+      gap: 13px;
+      border: 1px solid var(--rule);
+      padding: 13px 15px;
+      background: var(--white);
+    }
+    .pack-step:not(:last-child)::after {
+      content: "↓";
+      position: absolute;
+      bottom: -17px;
+      left: 29px;
+      z-index: 1;
+      color: var(--orange);
+      background: var(--paper);
+      font-size: 19px;
+    }
+    .pack-step .step-icon { margin: 0; }
+    .pack-step p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .compression-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--rule);
+      padding: clamp(18px, 2.2vw, 30px);
+      background: var(--white);
+    }
+    .big-size { color: var(--orange); font: 500 clamp(42px, 5vw, 72px)/1 var(--serif); letter-spacing: -.04em; }
+    .size-caption { margin: 5px 0 20px; color: var(--muted); font-size: 12px; }
+    .compare-lines { display: grid; gap: 11px; }
+    .compare-line { display: grid; grid-template-columns: 83px 1fr 84px; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; }
+    .track { height: 8px; background: #f2e7df; }
+    .fill { height: 100%; background: #d8b9a3; }
+    .fill.q4 { background: var(--orange); }
+    .compare-line b { color: var(--ink); font: 600 11px var(--mono); text-align: right; }
+    .tradeoff { border-left: 3px solid var(--orange); padding: 9px 12px; color: var(--muted); background: var(--peach-soft); font-size: 12px; line-height: 1.4; }
+
+    /* Fine-tuning objective: supervised examples and LoRA. */
+    .sft-layout { display: grid; grid-template-rows: 1fr auto; gap: 13px; height: 100%; }
+    .sft-flow { display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) 24px minmax(0, 1fr); gap: 12px; align-items: stretch; }
+    .sft-card { display: flex; flex-direction: column; gap: 11px; min-width: 0; border: 1px solid var(--rule); padding: 17px; background: var(--white); }
+    .sft-card .icon { width: 26px; height: 26px; color: var(--orange); }
+    .sft-card h3 { margin: 0; font-size: 16px; }
+    .sft-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .sft-arrow { align-self: center; color: var(--orange); font-size: 21px; text-align: center; }
+    .example-pair { display: grid; gap: 8px; }
+    .example-line { border-left: 2px solid var(--rule); padding: 7px 9px; color: var(--muted); background: var(--peach-soft); font-size: 11px; line-height: 1.35; }
+    .example-line.target { border-color: var(--orange); color: var(--ink); background: var(--peach); }
+    .example-line b { display: block; margin-bottom: 3px; color: var(--orange-strong); font: 600 9px var(--mono); }
+    .weight-stack { display: grid; grid-template-rows: 1fr auto 1fr; align-items: center; gap: 7px; flex: 1; }
+    .weight-box { display: flex; align-items: center; gap: 9px; border: 1px solid var(--rule); padding: 9px; color: var(--muted); font-size: 11px; }
+    .weight-box .icon { width: 21px; height: 21px; }
+    .weight-box.base { background: #f2e7df; }
+    .weight-box.adapter { border-color: #efb27e; color: var(--orange-strong); background: var(--peach); }
+    .weight-plus { color: var(--orange); font: 600 18px var(--mono); text-align: center; }
+    .loss-compare { display: grid; gap: 7px; }
+    .loss-row { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--rule); padding: 6px 0; color: var(--muted); font-size: 10px; }
+    .loss-row strong { color: var(--ink); font-weight: 650; }
+    .loss-chip { align-self: flex-start; border: 1px solid #efb27e; padding: 5px 8px; color: var(--orange-strong); background: var(--peach); font: 600 10px var(--mono); }
+    .sft-note { display: flex; align-items: center; gap: 10px; border-left: 3px solid var(--orange); padding: 10px 13px; color: var(--muted); background: var(--peach-soft); font-size: 13px; line-height: 1.4; }
+    .sft-note .icon { width: 21px; height: 21px; flex: 0 0 auto; color: var(--orange); }
+
+    /* Slide 7 */
+    .results-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; height: 100%; }
+    .chart-card, .target-card { border: 1px solid var(--rule); padding: 17px 19px; background: var(--white); }
+    .chart-title { margin-bottom: 14px; color: var(--muted); font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .bars { display: grid; gap: 13px; }
+    .bar-row { display: grid; grid-template-columns: 92px 1fr 74px; align-items: center; gap: 10px; }
+    .bar-label { color: var(--muted); font-size: 12px; }
+    .bar-rail { height: 17px; border: 1px solid var(--rule); background: #f2e7df; }
+    .bar-fill { height: 100%; background: #efb27e; }
+    .bar-fill.baseline { background: #d3c5ba; }
+    .bar-fill.seed { background: var(--orange); }
+    .bar-fill.low { background: #9a3412; }
+    .bar-value { color: var(--ink); font: 600 11px var(--mono); text-align: right; }
+    .chart-foot { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 9px; color: var(--soft); font-size: 10px; line-height: 1.35; }
+    .seed-callout { margin-top: 12px; color: var(--warning); font-size: 12px; font-weight: 650; }
+    .target-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .target-list { display: grid; gap: 10px; }
+    .target-row { display: grid; grid-template-columns: 1fr auto; gap: 9px; align-items: center; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+    .target-row span { color: var(--muted); font-size: 12px; }
+    .target-row b { color: var(--ink); font: 600 12px var(--mono); white-space: nowrap; }
+    .target-row em { color: var(--orange); font-style: normal; }
+    .target-note { color: var(--soft); font-size: 10px; line-height: 1.35; }
+
+    /* Slide 8 */
+    .close-layout { display: grid; grid-template-columns: 1fr .85fr; gap: 34px; height: 100%; align-items: stretch; }
+    .loop-list { display: grid; grid-template-rows: repeat(5, 1fr); gap: 7px; }
+    .loop-step { display: grid; grid-template-columns: 30px 1fr; gap: 11px; align-items: center; border-bottom: 1px solid var(--rule); padding: 6px 0; }
+    .loop-step .step-no { display: grid; width: 25px; height: 25px; margin: 0; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
+    .loop-heading { display: flex; align-items: center; gap: 7px; }
+    .loop-heading .icon { width: 17px; height: 17px; color: var(--orange); }
+    .loop-step strong { display: block; font-size: 13px; }
+    .loop-step span:last-child { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.3; }
+    .status-panel { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border: 1px solid var(--rule); padding: 18px; background: var(--white); }
+    .status-panel h3 { font: 400 23px var(--serif); }
+    .status-row { justify-content: flex-start; align-items: flex-start; gap: 11px; border-top: 1px solid var(--rule); padding-top: 10px; }
+    .status-badge { flex: 0 0 auto; min-width: 72px; border: 1px solid var(--rule); padding: 4px 6px; color: var(--muted); font: 600 10px var(--mono); text-align: center; }
+    .status-badge.live { border-color: #efb27e; color: var(--orange); background: var(--peach); }
+    .status-row p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
+    .final-line { border-left: 3px solid var(--orange); padding: 10px 12px; color: var(--ink); background: var(--peach-soft); font: 400 17px/1.25 var(--serif); }
+    .source-list { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+
+    /* Controls */
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      width: min(100vw, calc((100vh - 42px) * 16 / 9));
+      margin: 0 auto;
+      padding: 0 4px;
+      color: var(--muted);
+    }
+    .progress-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .progress-rail { width: min(220px, 22vw); height: 3px; background: #e8d9cd; }
+    .progress-bar { width: 12.5%; height: 100%; background: var(--orange); transition: width .18s ease; }
+    .counter { font: 11px var(--mono); white-space: nowrap; }
+    .key-hint { color: var(--soft); font-size: 10px; text-align: center; }
+    .controls { justify-content: flex-end; gap: 6px; }
+    .control {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 31px;
+      height: 29px;
+      border: 1px solid #e8d9cd;
+      border-radius: 4px;
+      color: var(--ink);
+      background: var(--paper);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .control:hover:not(:disabled), .control:focus-visible { border-color: var(--orange); outline: 2px solid rgba(194,65,12,.18); }
+    .control:disabled { color: #786c63; cursor: default; }
+    .control.fullscreen { min-width: 54px; font-size: 11px; }
+
+    /* Presentation type scale: keep body copy readable from the back of a room. */
+    .slide .eyebrow { font-size: 14px; }
+    .slide .slide-foot { font-size: 12px; }
+    .slide .agenda-item h3 { font-size: 17px; }
+    .slide .agenda-item p { font-size: 14px; line-height: 1.35; }
+    .slide .agenda-case p { font-size: 15px; }
+    .slide .agenda-case blockquote { font-size: clamp(25px, 2.5vw, 34px); }
+    .slide .pill, .slide .tag { font-size: 13px; }
+    .slide .stat span, .slide .stat-detail, .slide .human-callout, .slide .output p,
+    .slide .pipeline-step p, .slide .model-box p, .slide .learning-note,
+    .slide .training-fact .fact-copy span, .slide .pack-step p, .slide .tradeoff,
+    .slide .chart-foot, .slide .seed-callout, .slide .target-row span,
+    .slide .target-note, .slide .loop-step span:last-child, .slide .status-row p {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .slide .model-box .label { font-size: 12px; }
+    .slide .model-box strong { font-size: clamp(23px, 2.1vw, 29px); }
+    .slide .training-fact strong, .slide .loop-step strong { font-size: 17px; }
+    .slide .tool-strip .tag { font-size: 13px; }
+    .slide .theory-label, .slide .example-line b { font-size: 12px; }
+    .slide .sft-card h3 { font-size: 20px; }
+    .slide .sft-card p, .slide .example-line { font-size: 15px; line-height: 1.4; }
+    .slide .weight-box, .slide .loss-row { font-size: 14px; }
+    .slide .loss-chip { font-size: 13px; }
+    .slide .route-step strong { font-size: 19px; }
+    .slide .route-step p { font-size: 16px; }
+    .slide .chart-title { font-size: 12px; }
+    .slide .bar-label { font-size: 14px; }
+    .slide .bar-value, .slide .target-row b { font-size: 13px; }
+    .slide .status-panel h3 { font-size: 27px; }
+    .slide .status-badge { font-size: 12px; }
+    .slide .final-line { font-size: 20px; }
+
+    @media (max-width: 760px) {
+      body { grid-template-rows: 1fr 42px; }
+      .slide { padding: 20px 22px 16px; gap: 8px; }
+      .topline { font-size: 8px; }
+      .pill { font-size: 9px; padding: 4px 6px; }
+      .cover .content { grid-template-columns: 1.08fr .92fr; gap: 12px; }
+      .opening-title h1 { font-size: clamp(36px, 5vw, 48px); }
+      .cover-art { width: 100%; }
+      .opening-meta { gap: 7px; font-size: 12px; }
+      .opening-bottom { gap: 7px; font-size: 9px; }
+      .hero-stats { display: none; }
+      .data-layout, .training-layout, .pack-layout, .results-layout, .close-layout, .agenda-layout { gap: 14px; }
+      .data-layout { grid-template-columns: .8fr 1.2fr; }
+      .agenda-layout { grid-template-columns: 1.15fr .85fr; }
+      .agenda-case { padding: 14px; }
+      .agenda-case blockquote { margin: 12px 0; font-size: clamp(17px, 2vw, 24px); }
+      .agenda-case p { font-size: 11px; }
+      .agenda-flow { gap: 4px; }
+      .agenda-node { font-size: 8px; }
+      .stats { gap: 4px; }
+      .stat { min-height: 88px; }
+      .stat strong { font-size: 30px; }
+      .fact-card { padding: 11px; }
+      blockquote { font-size: 18px; }
+      .pipeline { gap: 14px; }
+      .pipeline-step { min-height: 150px; padding: 10px; }
+      .pipeline-step:not(:last-child)::after { right: -15px; font-size: 16px; }
+      .model-equation { grid-template-columns: 1fr 22px 1fr; gap: 5px; }
+      .model-box { min-height: 105px; padding: 10px; }
+      .model-box strong { font-size: 18px; }
+      .chart-card, .target-card { padding: 11px; }
+      .bar-row { grid-template-columns: 65px 1fr 58px; gap: 6px; }
+      .source { max-width: 70%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+    @media print {
+      @page { size: 13.333in 7.5in; margin: 0; }
+      html, body { width: 13.333in; height: auto; overflow: visible; background: white; display: block; }
+      .stage { width: 13.333in; height: 7.5in; max-width: none; max-height: none; border: 0; overflow: visible; }
+      .slide, .slide.active { display: grid !important; position: relative; width: 13.333in; height: 7.5in; page-break-after: always; break-after: page; }
+      .toolbar { display: none; }
+      .cover-map svg { max-height: 2.2in; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16z"/></symbol>
+    <symbol id="i-chunks" viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="2.5"/><path d="M4 5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V5M4 11v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><circle cx="12" cy="13" r="2.2"/><path d="M10.9 6.9L6.1 16M13.1 6.9l4.8 9.1M7.3 18h9.4M12 7.2v3.6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4.5 7.8L12 12l7.5-4.2M12 12v8.5M8 5.2l8 4.5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5h16v11H10l-5 3v-3H4zM8 9h8M8 13h5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.6 2.6L16.5 9"/></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2M8 18h2M14 18h2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V5M4 20h17M8 17v-5h3v5M14 17V8h3v9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l9 17H3L12 3zM12 9v5M12 17h.01"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-.8L19 8.2 15.8 5 4.8 16zM13.8 7l3.2 3.2M4 20h16"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3h6v2M8 12h8M8 16h4"/></symbol>
+    <symbol id="i-arrows" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1 5-1 6-1 0 1 0 3-1 6l-7 7-5-5zM7 11l-3 1-1 4 5-1M13 17l-1 3-4 1 1-5M15 8h.01"/><circle cx="15" cy="8" r="1.5"/></symbol>
+  </svg>
+  <main class="stage" id="stage" role="region" aria-label="Bài chia sẻ kiến thức về làm R&D với model ngôn ngữ nhỏ">
+    <section class="slide cover" id="slide-1" aria-label="Slide 1: Trang bìa">
+      <div class="topline">
+        <div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div>
+      </div>
+      <div class="content opening-content">
+        <div class="opening-title">
+          <p class="eyebrow">CHIA SẺ KIẾN THỨC · 16/12/2026</p>
+          <h1>Fine-tune model AI<br>cho doanh nghiệp.</h1>
+          <p class="lede">Cách dạy một model nhỏ kiến thức riêng của công ty: nó học như thế nào, quy trình làm ra sao, và đo thế nào cho đúng. Minh họa bằng một case thật: trả lời quy chế nội bộ.</p>
+          <div class="opening-meta"><span class="opening-role">TRÌNH BÀY</span><strong>Trọng Đoàn</strong></div>
+        </div>
+        <div class="cover-art">
+          <svg viewBox="0 0 520 360" role="img" aria-labelledby="cover-art-title cover-art-desc">
+            <title id="cover-art-title">Dữ liệu đi vào model, adapter được học, rồi xuất ra file chạy thật</title>
+            <desc id="cover-art-desc">Ví dụ huấn luyện đi vào model gốc, adapter LoRA được học, rồi đóng gói thành file chạy local.</desc>
+            <circle cx="280" cy="180" r="145" fill="#fff2e7"/>
+            <g fill="#fffdfb" stroke="#e8d9cd" stroke-width="2">
+              <rect x="36" y="72" width="112" height="148" rx="10" transform="rotate(-8 36 72)"/>
+              <rect x="61" y="94" width="116" height="154" rx="10" transform="rotate(4 61 94)" stroke="#efc6a5"/>
+            </g>
+            <g fill="none" stroke="#c2410c" stroke-linecap="round" stroke-width="3">
+              <path d="M87 139h52M84 157h61M82 175h47M82 194h56"/>
+              <path d="M176 178c23-20 35-23 51-21" stroke-dasharray="5 8"/>
+              <path d="M215 151l13 6-10 10"/>
+            </g>
+            <circle cx="286" cy="174" r="67" fill="#fffdfb" stroke="#c2410c" stroke-width="3"/>
+            <g fill="none" stroke="#f97316" stroke-linecap="round" stroke-width="2.5">
+              <path d="M258 150l28 22 30-25M258 150l-4 39 32-17 21 31M254 189l-15 16M316 147l11-12M307 203l15 10"/>
+            </g>
+            <g fill="#c2410c" stroke="#fffdfb" stroke-width="3">
+              <circle cx="258" cy="150" r="8"/><circle cx="286" cy="172" r="9"/><circle cx="316" cy="147" r="8"/><circle cx="254" cy="189" r="8"/><circle cx="310" cy="203" r="8"/>
+            </g>
+            <path d="M354 176h28" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M373 168l12 8-12 8" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="393" y="94" width="107" height="123" rx="12" fill="#fffdfb" stroke="#c2410c" stroke-width="2.5"/>
+            <g fill="none" stroke="#f97316" stroke-linecap="round" stroke-width="3">
+              <path d="M414 151h56M414 170h43M414 189h31"/>
+              <rect x="391" y="230" width="110" height="33" rx="8" fill="#ffe8d5" stroke="#efc6a5" stroke-width="1.5"/>
+            </g>
+            <text x="446.5" y="129" fill="#9a3412" text-anchor="middle" font-size="15" font-weight="700" font-family="system-ui, sans-serif">LoRA</text>
+            <text x="446" y="251" fill="#9a3412" text-anchor="middle" font-size="11" font-weight="650" font-family="ui-monospace, monospace">GGUF</text>
+            <path d="M438 72l4-12 4 12 12 4-12 4-4 12-4-12-12-4z" fill="#f97316"/>
+            <circle cx="78" cy="278" r="5" fill="#f97316"/><circle cx="349" cy="92" r="4" fill="#c2410c"/>
+          </svg>
+        </div>
+        <div class="opening-bottom"><span>DỮ LIỆU</span><span class="separator">→</span><span>FINE-TUNE</span><span class="separator">→</span><span>ĐO</span><span class="separator">→</span><span>ĐÓNG GÓI</span></div>
+      </div>
+      <div class="slide-foot"><span class="source">← → chuyển slide · F toàn màn hình</span><span class="foot-right"><span class="slide-index">01 / 15</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-2" aria-label="Slide 2: Model AI chưa biết gì về công ty bạn.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">02 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Vấn đề</p>
+          <h2>Model AI chưa biết gì về công ty bạn.</h2>
+          <p class="lede">Model chung được học từ dữ liệu công khai. Quy chế nội bộ của một công ty thì nó chưa từng thấy.</p>
+        </div>
+        <div class="training-layout">
+          <div class="fact-card">
+            <div>
+              <span class="pill">Câu hỏi về quy chế nội bộ</span>
+              <blockquote style="margin-top:18px">“Ngân sách team building mỗi người một năm là bao nhiêu?”</blockquote>
+            </div>
+            <div class="fact-meta">
+              <p class="small" style="margin:0 0 10px"><span class="strong">Model chung:</span> nói không biết, hoặc tệ hơn là đoán bừa nghe rất hợp lý.</p>
+              <p class="small" style="margin:0"><span class="strong">Model đã được dạy:</span> trả lời đúng mức quy định và nói rõ lấy từ tài liệu nào.</p>
+            </div>
+          </div>
+          <div class="training-facts">
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>Bịa còn nguy hiểm hơn không biết</strong><span>Một câu trả lời sai nhưng tự tin dễ bị tin.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><div class="fact-copy"><strong>Tài liệu riêng không có trong model</strong><span>Muốn model biết, phải đưa kiến thức đó vào bằng một cách nào đó.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><div class="fact-copy"><strong>Dữ liệu doanh nghiệp thường nhạy cảm</strong><span>Nên cần một model nhỏ chạy ngay trên máy của mình.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Câu hỏi cần trả lời: làm sao đưa kiến thức riêng của công ty vào model?</span><span class="foot-right"><span class="slide-index">02 / 15</span><span class="slide-nav"><a class="control" href="#slide-1" aria-label="Slide trước">←</a><a class="control" href="#slide-3" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-3" aria-label="Slide 3: Ba cách đưa kiến thức vào model.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">03 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Các hướng đi</p>
+          <h2>Ba cách đưa kiến thức vào model.</h2>
+          <p class="lede">Không có cách nào tốt nhất. Mỗi cách hợp với một hoàn cảnh khác nhau.</p>
+        </div>
+        <div class="training-route" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="list">
+          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 1 · PROMPT</span><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><strong>Dán tài liệu vào câu hỏi</strong><p>Mỗi lần hỏi, kèm luôn đoạn tài liệu cần thiết.</p><p><b>Hợp khi:</b> tài liệu ngắn.</p><p><b>Hạn chế:</b> giới hạn độ dài, và phải dán lại mỗi lần.</p></article>
+          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 2 · RAG</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><strong>Tra cứu rồi đưa cho model đọc</strong><p>Hệ thống tìm đoạn liên quan, rồi đưa kèm câu hỏi.</p><p><b>Hợp khi:</b> tài liệu nhiều, hay thay đổi.</p><p><b>Hạn chế:</b> cần hệ thống tìm kiếm; tìm sai thì trả lời sai.</p></article>
+          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 3 · FINE-TUNE</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><strong>Dạy kiến thức vào model</strong><p>Cho model học qua ví dụ hỏi và đáp, để nó nhớ.</p><p><b>Hợp khi:</b> kiến thức ổn định, cần model nhỏ chạy local.</p><p><b>Hạn chế:</b> tài liệu đổi thì phải dạy lại.</p></article>
+        </div>
+        <div class="cover-note"><strong>Buổi này đi theo cách 3:</strong><span>vì mục tiêu là hiểu fine-tune hoạt động thế nào và cách đo nó cho đúng.</span></div>
+      </div>
+      <div class="slide-foot"><span class="source">Ba cách có thể kết hợp với nhau; ở đây chỉ tách riêng để so sánh.</span><span class="foot-right"><span class="slide-index">03 / 15</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide trước">←</a><a class="control" href="#slide-4" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-4" aria-label="Slide 4: Model gốc biết chung, chưa biết riêng.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">04 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Model học thế nào</p>
+          <h2>Model gốc biết chung, chưa biết riêng.</h2>
+          <p class="lede">Model ngôn ngữ là hệ thống dự đoán từ tiếp theo. Cái nó “biết” nằm trong một lượng rất lớn các con số gọi là tham số.</p>
+        </div>
+        <div class="pack-layout">
+          <div class="pack-flow">
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><div><h3>Pretrain</h3><p>Đọc lượng chữ khổng lồ để học ngôn ngữ và kiến thức chung.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></span><div><h3>Model gốc (base)</h3><p>Biết nói, biết nhiều thứ chung, chưa biết việc của riêng mình.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><h3>Fine-tune</h3><p>Học thêm từ ví dụ riêng để làm tốt một việc cụ thể.</p></div></div>
+          </div>
+          <div class="compression-card">
+            <div>
+              <span class="eyebrow">Hình dung</span>
+              <p class="small" style="margin:14px 0"><span class="strong">Model gốc</span> giống một người vừa tốt nghiệp: kiến thức nền rộng, nói chuyện được.</p>
+              <p class="small" style="margin:0"><span class="strong">Fine-tune</span> giống đào tạo nhân viên mới về quy chế của công ty mình.</p>
+            </div>
+            <div class="tradeoff">Phần tốn kém là pretrain, đã có người làm sẵn. Mình chỉ làm phần đào tạo thêm, nhẹ hơn rất nhiều.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Ở đây dùng model gốc Qwen3 làm điểm xuất phát.</span><span class="foot-right"><span class="slide-index">04 / 15</span><span class="slide-nav"><a class="control" href="#slide-3" aria-label="Slide trước">←</a><a class="control" href="#slide-5" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-5" aria-label="Slide 5: Fine-tune là ghi nhớ">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">05 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Fine-tune</p>
+          <h2>Fine-tune là dạy model ghi nhớ.</h2>
+          <p class="lede">Model học qua các cặp câu hỏi và câu trả lời mẫu; sai lệch được dùng để chỉnh một phần nhỏ tham số.</p>
+        </div>
+        <div class="sft-layout">
+          <div class="sft-flow" role="img" aria-label="Cặp câu hỏi và câu trả lời mẫu đi vào model gốc cộng adapter; sai lệch được dùng để cập nhật adapter">
+            <article class="sft-card">
+              <span class="theory-label">01 · MẪU HỌC</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>
+              <h3>Câu hỏi + câu trả lời mẫu</h3>
+              <div class="example-pair">
+                <div class="example-line"><b>CÂU HỎI</b>“Ngân sách team building mỗi người một năm là bao nhiêu?”</div>
+                <div class="example-line target"><b>TRẢ LỜI MẪU</b>“Mức tiền quy định, kèm mã tài liệu nguồn.”</div>
+              </div>
+              <p>Phần trả lời mẫu là thứ model cần học thuộc.</p>
+            </article>
+            <span class="sft-arrow" aria-hidden="true">→</span>
+            <article class="sft-card">
+              <span class="theory-label">02 · THAM SỐ</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>
+              <h3>Model gốc + adapter LoRA</h3>
+              <div class="weight-stack">
+                <div class="weight-box base"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg><span>Model gốc: <b>giữ nguyên</b></span></div>
+                <div class="weight-plus">+</div>
+                <div class="weight-box adapter"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Adapter: <b>phần nhỏ được học thêm</b></span></div>
+              </div>
+            </article>
+            <span class="sft-arrow" aria-hidden="true">→</span>
+            <article class="sft-card">
+              <span class="theory-label">03 · SAI LỆCH &amp; CẬP NHẬT</span><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>
+              <h3>So dự đoán với đáp án mẫu</h3>
+              <div class="loss-compare">
+                <div class="loss-row"><span>Model dự đoán</span><strong>từng từ một</strong></div>
+                <div class="loss-row"><span>Đáp án mẫu</span><strong>từng từ một</strong></div>
+              </div>
+              <span class="loss-chip">SAI LỆCH → CHỈNH ADAPTER</span>
+              <p>Chỉ phần trả lời bị chấm; câu hỏi chỉ làm ngữ cảnh.</p>
+            </article>
+          </div>
+          <div class="sft-note"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Hệ quả: kiến thức nằm trong tham số, không phải tra cứu. Tài liệu đổi thì phải dạy lại, khác với RAG (tra tài liệu lúc hỏi).</span></div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">05 / 15</span><span class="slide-nav"><a class="control" href="#slide-4" aria-label="Slide trước">←</a><a class="control" href="#slide-6" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-6" aria-label="Slide 6: LoRA: không sửa model, chỉ kẹp thêm ghi chú.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">06 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · LoRA</p>
+          <h2>LoRA: không sửa model, chỉ kẹp thêm ghi chú.</h2>
+          <p class="lede">Chỉnh toàn bộ tham số thì tốn GPU và dễ làm hỏng điều model đã biết. LoRA né điều đó.</p>
+        </div>
+        <div class="training-layout">
+          <div>
+            <div class="model-equation">
+              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-network"/></svg><span class="label">Model gốc</span><strong>Giữ<br>nguyên</strong><p>không bị chỉnh sửa</p></div>
+              <div class="plus-arrow">+</div>
+              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-sliders"/></svg><span class="label">Adapter</span><strong>Phần nhỏ<br>học thêm</strong><p>chỉ phần này được huấn luyện</p></div>
+            </div>
+            <div class="learning-note"><span class="strong">Hình dung:</span> sách giáo khoa gốc không bị sửa, chỉ kẹp thêm một tờ ghi chú. Đổi công ty thì đổi tờ ghi chú.</div>
+          </div>
+          <div class="training-facts">
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><div class="fact-copy"><strong>Nhẹ về GPU</strong><span>GPU miễn phí trên Kaggle hoặc Colab là đủ để làm thử.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div class="fact-copy"><strong>Không phá cái model đã biết</strong><span>Phần gốc vẫn nguyên, nên khả năng nói chuyện chung được giữ.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><div class="fact-copy"><strong>Gộp lại khi đóng gói</strong><span>Adapter được gộp vào model để ra một file duy nhất.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">06 / 15</span><span class="slide-nav"><a class="control" href="#slide-5" aria-label="Slide trước">←</a><a class="control" href="#slide-7" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-7" aria-label="Slide 7: Nén model để chạy trên máy thường.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">07 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Lượng tử hóa</p>
+          <h2>Nén model để chạy trên máy thường.</h2>
+          <p class="lede">Model sau khi học vẫn rất nặng. Lượng tử hóa làm tròn các con số thô hơn để file nhẹ đi.</p>
+        </div>
+        <div class="pack-layout">
+          <div class="pack-flow">
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span><div><h3>Tham số chính xác cao</h3><p>Nặng, cần GPU mạnh để chạy.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-arrows"/></svg></span><div><h3>Lượng tử hóa</h3><p>Làm tròn thô hơn, đổi độ chính xác lấy kích thước.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><div><h3>File GGUF</h3><p>Định dạng để chạy model ngay trên máy, ví dụ qua Ollama.</p></div></div>
+          </div>
+          <div class="compression-card">
+            <div>
+              <span class="eyebrow">Đổi cái gì lấy cái gì</span>
+              <div class="target-list" style="margin-top:16px">
+                <div class="target-row"><span>File nhỏ hơn</span><b>được</b></div>
+                <div class="target-row"><span>Chạy nhanh hơn, ít RAM hơn</span><b>được</b></div>
+                <div class="target-row"><span>Chất lượng có thể giảm</span><b>mất</b></div>
+              </div>
+            </div>
+            <div class="tradeoff">Nén vừa phải thì mất ít. Nén quá tay thì model hỏng. Vì vậy mức nén cũng phải được đo, không đoán.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Q4_K_M là tên một mức nén phổ biến: nhẹ nhưng vẫn giữ được chất lượng khá tốt.</span><span class="foot-right"><span class="slide-index">07 / 15</span><span class="slide-nav"><a class="control" href="#slide-6" aria-label="Slide trước">←</a><a class="control" href="#slide-8" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-8" aria-label="Slide 8: Trả lời đúng câu đã học chưa có nghĩa là hiểu.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">08 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 1 · Lý thuyết · Học thuộc và hiểu</p>
+          <h2>Trả lời đúng câu đã học chưa có nghĩa là hiểu.</h2>
+          <p class="lede">Model rất giỏi học thuộc. Nếu chỉ thi lại đúng đề ôn, điểm cao chẳng chứng minh được gì.</p>
+        </div>
+        <div class="results-layout">
+          <div class="chart-card">
+            <p class="chart-title">Hai kiểu model</p>
+            <div class="target-list">
+              <div class="target-row"><span>Đúng khi hỏi y như lúc học, sai khi hỏi cách khác.</span><b>HỌC THUỘC</b></div>
+              <div class="target-row"><span>Đúng cả khi người dùng hỏi theo cách mình chưa dạy.</span><b>TỔNG QUÁT HÓA</b></div>
+            </div>
+            <p class="chart-foot">Học thuộc quá mức gọi là overfit. Nó là rủi ro chính khi dạy model với dữ liệu ít và lặp lại.</p>
+          </div>
+          <div class="target-card">
+            <div>
+              <p class="chart-title">Vì vậy phải có</p>
+              <div class="target-list">
+                <div class="target-row"><span>Đề ôn: để model học</span><b>train</b></div>
+                <div class="target-row"><span>Đề thi: chưa từng cho xem</span><b>exam</b></div>
+                <div class="target-row"><span>Độ lệch khi học (loss)</span><b>chỉ báo phụ</b></div>
+              </div>
+            </div>
+            <p class="target-note">Loss giảm chỉ cho biết model khớp đề ôn. Chỉ đề thi mới cho biết model có hiểu hay không.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Đây là nền tảng cho phần thực hành tiếp theo.</span><span class="foot-right"><span class="slide-index">08 / 15</span><span class="slide-nav"><a class="control" href="#slide-7" aria-label="Slide trước">←</a><a class="control" href="#slide-9" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide" id="slide-9" aria-label="Slide 9: Quy trình và câu hỏi tự kiểm tra">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">09 / 15</span></div>
+      <div class="content overview-content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 2 · Thực hành · Quy trình</p>
+          <h2>Mỗi bước có một câu hỏi để tự kiểm tra.</h2>
+          <p class="lede">Làm R&amp;D là trả lời được những câu hỏi này, không phải chạy cho xong.</p>
+        </div>
+        <div class="training-route" role="list" aria-label="Năm bước và câu hỏi tự kiểm tra">
+          <article class="route-step" role="listitem"><span class="theory-label">01 · HIỂU BÀI TOÁN</span><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><strong>Cần model nhớ gì?</strong><p>Kiến thức này đổi thường xuyên hay ít đổi? Tra cứu hay ghi nhớ?</p></article>
+          <article class="route-step" role="listitem"><span class="theory-label">02 · DỮ LIỆU</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><strong>Người dùng thật sẽ hỏi thế nào?</strong><p>Dữ liệu có phản ánh cách hỏi đời thường chưa, hay chỉ câu chữ gọn gàng?</p></article>
+          <article class="route-step" role="listitem"><span class="theory-label">03 · TRAIN</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><strong>Mình đổi đúng một thứ chứ?</strong><p>Đổi nhiều thứ một lúc thì không biết điều gì tạo ra khác biệt.</p></article>
+          <article class="route-step" role="listitem"><span class="theory-label">04 · ĐO</span><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><strong>Đề thi có bị lộ không?</strong><p>Kết quả có lặp lại được khi chạy lại không?</p></article>
+          <article class="route-step" role="listitem"><span class="theory-label">05 · ĐÓNG GÓI</span><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><strong>Đã đo đúng file sẽ ship chưa?</strong><p>Bản đo và bản chạy thật có thật sự là một không?</p></article>
+        </div>
+        <div class="cover-note"><strong>Ý chính:</strong><span>Điểm số chỉ là chứng cứ. Thứ cần học là cách đặt câu hỏi và cách không tự lừa mình.</span></div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md</a></span><span class="foot-right"><span class="slide-index">09 / 15</span><span class="slide-nav"><a class="control" href="#slide-8" aria-label="Slide trước">←</a><a class="control" href="#slide-10" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-10" aria-label="Slide 10: Dữ liệu và cách hỏi">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">10 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 2 · Thực hành · Dữ liệu</p>
+          <h2>Cách đặt câu hỏi quan trọng hơn train lâu.</h2>
+          <p class="lede">Model chỉ học được điều dữ liệu dạy nó. Nếu dữ liệu chỉ có một cách hỏi, model chỉ quen một cách hỏi.</p>
+        </div>
+        <div class="data-layout">
+          <div class="stats">
+            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-message"/></svg><strong>Đời thường</strong><span>nói như người thật nói</span></div>
+            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-pencil"/></svg><strong>Viết tắt</strong><span>và không gõ dấu</span></div>
+            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><strong>Gián tiếp</strong><span>hỏi vòng, lẫn tiếng Anh</span></div>
+            <div class="stat-detail small"><span class="strong">Một sự kiện, rất nhiều cách hỏi.</span> Người viết dữ liệu phải liệt kê những cách đó, vì model không tự đoán ra.</div>
+            <div class="human-callout dataset-warning">Thêm một ít cách hỏi mới hiệu quả hơn nhiều so với kéo dài thời gian train. Train quá lâu còn làm model nói chuyện thường kém đi.</div>
+          </div>
+          <div class="fact-card">
+            <div>
+              <span class="pill">Ví dụ dữ kiện · giả lập</span>
+              <div class="quote-mark" style="margin-top:14px">“</div>
+              <blockquote>Ngân sách team building là một mức cố định cho mỗi nhân viên mỗi năm.</blockquote>
+            </div>
+            <div class="fact-meta">
+              <div class="eyebrow-row"><span class="tag">CÂU TRẢ LỜI + NGUỒN</span><span class="tag">NHIỀU CÁCH HỎI</span></div>
+              <p class="small" style="margin:10px 0 0"><span class="strong">Cũng cần dạy model từ chối.</span> Câu hỏi gần chủ đề nhưng tài liệu không nói tới thì model phải nói “không có thông tin”, thay vì bịa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · mẹo viết câu hỏi</a></span><span class="foot-right"><span class="slide-index">10 / 15</span><span class="slide-nav"><a class="control" href="#slide-9" aria-label="Slide trước">←</a><a class="control" href="#slide-11" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-11" aria-label="Slide 11: Tách đề thi khỏi đề ôn">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">11 / 15</span></div>
+      <div class="content pipeline-wrap">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 2 · Thực hành · Đề thi và đề ôn</p>
+          <h2>Tách đề thi khỏi đề ôn.</h2>
+          <p class="lede">Máy lo đọc và đóng gói; con người quyết định dạy gì, thi gì, và kiểm tra hai bộ không lẫn nhau.</p>
+        </div>
+        <div>
+          <div class="pipeline">
+            <article class="pipeline-step"><span class="step-no">01</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Đăng ký nguồn</h3><p>Mỗi tài liệu có mã, loại file và nơi lấy.</p></article>
+            <article class="pipeline-step"><span class="step-no">02</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3>Đọc và làm sạch</h3><p>Bỏ phần thừa, giữ nội dung cần học.</p></article>
+            <article class="pipeline-step"><span class="step-no">03</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chunks"/></svg></span><h3>Cắt đoạn, gắn nguồn</h3><p>Mỗi đoạn có mã để trích dẫn và đối chiếu sau này.</p></article>
+            <article class="pipeline-step"><span class="step-no">04</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Tạo hai bộ riêng</h3><p>Một bộ để dạy, một bộ để thi.</p></article>
+          </div>
+          <div class="outputs">
+            <div class="output"><code>train.jsonl</code><p>Bộ đề ôn: câu hỏi và câu trả lời mẫu model được xem.</p></div>
+            <div class="output"><code>exam.jsonl</code><p>Bộ đề thi: model chưa từng thấy, dùng để chấm.</p></div>
+          </div>
+          <div class="human-callout">Lỗi thật đã gặp: một dòng dữ liệu bị lẫn ký tự rác, đếm dòng vẫn đủ. Phải đọc từng dòng, không lấy “đủ dòng” làm bằng chứng.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="pipeline/README.md">pipeline/README.md</a></span><span class="foot-right"><span class="slide-index">11 / 15</span><span class="slide-nav"><a class="control" href="#slide-10" aria-label="Slide trước">←</a><a class="control" href="#slide-12" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-12" aria-label="Slide 12: Một lần chạy có thể nói dối">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">12 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 3 · Bài học · Độ tin cậy của phép đo</p>
+          <h2>Một lần chạy có thể nói dối.</h2>
+          <p class="lede">Cùng dữ liệu, cùng cấu hình, chỉ đổi hạt giống ngẫu nhiên, kết quả vẫn có thể lệch đáng kể ở vài nhóm câu.</p>
+        </div>
+        <div class="training-layout">
+          <div>
+            <div class="model-equation">
+              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-database"/></svg><span class="label">Không đổi</span><strong>Dữ liệu<br>và cấu hình</strong><p>giữ cố định</p></div>
+              <div class="plus-arrow">+</div>
+              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><span class="label">Chỉ đổi</span><strong>Hạt giống<br>ngẫu nhiên</strong><p>kết quả vẫn khác</p></div>
+            </div>
+            <div class="learning-note"><span class="strong">Hệ quả:</span> chọn model theo một lần chạy đẹp nhất là chọn theo may rủi. Phải chạy nhiều lần rồi mới kết luận.</div>
+            <div class="tool-strip"><span class="tag">Unsloth</span><span class="tag">Kaggle T4</span><span class="tag">nhiều hạt giống</span></div>
+          </div>
+          <div class="training-facts">
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div class="fact-copy"><strong>Chạy lại bằng hạt giống khác</strong><span>Nếu kết quả đổi nhiều, thứ đang đo chưa đủ ổn định để tin.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>So sánh phải công bằng</strong><span>Từng so một bản dạy ngắn với bản cũ dạy dài hơn nhiều, rồi nhầm khác biệt đó là do dữ liệu.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><div class="fact-copy"><strong>Dạy lâu hơn không làm model thông minh hơn</strong><span>Nó chỉ nhớ kỹ hơn những gì đã thấy, và dễ quên cách nói chuyện thường.</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · hai thứ đã làm sai</a></span><span class="foot-right"><span class="slide-index">12 / 15</span><span class="slide-nav"><a class="control" href="#slide-11" aria-label="Slide trước">←</a><a class="control" href="#slide-13" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-13" aria-label="Slide 13: Đo đúng thứ sẽ chạy thật">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">13 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 3 · Bài học · Thứ mình thực sự ship</p>
+          <h2>Đo đúng file sẽ chạy thật.</h2>
+          <p class="lede">Model được nén nhỏ lại để chạy trên máy local. Bản nén là một model hơi khác, nên phải đo lại trên chính nó.</p>
+        </div>
+        <div class="pack-layout">
+          <div class="pack-flow">
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><h3>Adapter sau khi học</h3><p>Kết quả học được trên GPU của Kaggle.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span><div><h3>Gộp và lượng tử hóa</h3><p>Giảm độ chính xác của trọng số để file nhẹ đi.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><div><h3>Chạy qua Ollama</h3><p>Cách sản phẩm thực sự dùng model.</p></div></div>
+          </div>
+          <div class="compression-card">
+            <div>
+              <span class="eyebrow">Vì sao phải đo lại</span>
+              <div class="target-list" style="margin-top:16px">
+                <div class="target-row"><span>Bản trên GPU, trước khi nén</span><b>chỉ để tham khảo</b></div>
+                <div class="target-row"><span>Bản đã nén, chạy qua Ollama</span><b>thứ được ship</b></div>
+                <div class="target-row"><span>Câu gõ tay không có phần chỉ dẫn của app</span><b>không phản ánh app</b></div>
+              </div>
+            </div>
+            <div class="tradeoff">Nén nhỏ đổi lấy chất lượng. Từng có lúc điểm đo trên GPU đẹp hơn hẳn điểm đo trên file chạy thật. Nếu chỉ tin bản đầu, mình sẽ ship một thứ chưa từng được đo.</div>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · đo bản đóng gói</a></span><span class="foot-right"><span class="slide-index">13 / 15</span><span class="slide-nav"><a class="control" href="#slide-12" aria-label="Slide trước">←</a><a class="control" href="#slide-14" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-14" aria-label="Slide 14: Quan sát chưa phải nguyên nhân">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">14 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 3 · Bài học · Từ hiện tượng đến nguyên nhân</p>
+          <h2>Quan sát chưa phải nguyên nhân.</h2>
+          <p class="lede">Thấy hai thứ cùng xuất hiện chưa có nghĩa cái này gây ra cái kia. Phải tách riêng và thử.</p>
+        </div>
+        <div class="results-layout">
+          <div class="chart-card">
+            <p class="chart-title">Cách đi từ hiện tượng đến nguyên nhân</p>
+            <div class="target-list">
+              <div class="target-row"><span>Bản mới thiếu nhóm câu hỏi diễn đạt lại mà bản cũ có.</span><b>QUAN SÁT</b></div>
+              <div class="target-row"><span>Thiếu nhóm đó là lý do bản mới kém ở câu diễn đạt lại.</span><b>GIẢ THUYẾT</b></div>
+              <div class="target-row"><span>Thêm đúng nhóm đó, giữ nguyên mọi thứ khác, rồi đo lại.</span><b>KIỂM CHỨNG</b></div>
+            </div>
+            <p class="chart-foot">Chưa kiểm chứng thì chỉ được gọi là giả thuyết. Gọi nó là nguyên nhân quá sớm sẽ dẫn đi sửa sai chỗ và tốn GPU vô ích.</p>
+          </div>
+          <div class="target-card">
+            <div>
+              <p class="chart-title">Quyết định phát hành bản mới</p>
+              <div class="target-list">
+                <div class="target-row"><span>Bộ thi thường</span><b><em>tốt hơn</em></b></div>
+                <div class="target-row"><span>Câu diễn đạt lại</span><b>kém hơn</b></div>
+                <div class="target-row"><span>Kết luận</span><b>chưa qua cổng</b></div>
+              </div>
+            </div>
+            <p class="target-note">Điểm cao ở bộ thi thường không đủ để phát hành. Nhóm câu người dùng thật hay hỏi mới là thứ quyết định.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="experiments/tomosia-multipart/README.md">experiments/tomosia-multipart</a></span><span class="foot-right"><span class="slide-index">14 / 15</span><span class="slide-nav"><a class="control" href="#slide-13" aria-label="Slide trước">←</a><a class="control" href="#slide-15" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+
+    <section class="slide" id="slide-15" aria-label="Slide 15: Quy trình khi mọi thứ chưa tốt">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">15 / 15</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Phần 3 · Bài học · Khi mọi thứ chưa tốt</p>
+          <h2>Quy trình tốt là quy trình chặn được bản kém.</h2>
+          <p class="lede">Kết quả chưa đẹp không có nghĩa là thất bại, nếu mình biết vì sao và không ship nhầm.</p>
+        </div>
+        <div class="close-layout">
+          <div class="loop-list">
+            <div class="loop-step"><span class="step-no">1</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><strong>Xem câu sai trước khi tốn GPU</strong></span><span>Xếp lỗi theo loại, chỉ sửa loại thực sự sai.</span></div></div>
+            <div class="loop-step"><span class="step-no">2</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><strong>Mỗi lần chỉ đổi một thứ</strong></span><span>Để biết điều gì tạo ra khác biệt.</span></div></div>
+            <div class="loop-step"><span class="step-no">3</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><strong>Giữ đề thi riêng</strong></span><span>Và có bộ cố định để thấy bản mới làm hỏng gì.</span></div></div>
+            <div class="loop-step"><span class="step-no">4</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><strong>Chạy nhiều lần, đo file thật</strong></span><span>Và mở từng trích dẫn xem có đúng đối tượng không.</span></div></div>
+            <div class="loop-step"><span class="step-no">5</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><strong>Giữ bản cũ để quay lại</strong></span><span>Ship có đường lùi.</span></div></div>
+          </div>
+          <aside class="status-panel">
+            <div>
+              <h3>Những lần sai đáng nhớ</h3>
+              <div class="status-row"><span class="status-badge live">DỮ LIỆU</span><p>Dòng lỗi mà đếm dòng không thấy.</p></div>
+              <div class="status-row"><span class="status-badge">XÓA NHẦM</span><p>Từng xóa nhầm file model khi dọn dẹp. Luôn giữ một bản sao.</p></div>
+              <div class="status-row"><span class="status-badge">CHẠY NGẦM</span><p>Script tải kết quả chết giữa đêm mà không ai biết. Chờ job dài thì kiểm tra bằng lệnh.</p></div>
+            </div>
+            <div class="final-line">Bản mới không qua cổng phát hành. Đó không phải thất bại: quy trình đo đã chặn một bản kém trước khi ship.</div>
+          </aside>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source source-list">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · lỗi đã gặp</a></span><span class="foot-right"><span class="slide-index">15 / 15</span><span class="slide-nav"><a class="control" href="#slide-14" aria-label="Slide trước">←</a><a class="control" href="#slide-1" aria-label="Về đầu">↺</a></span></span></div>
+    </section>
+  </main>
+  <script>
+    const slideCount = document.querySelectorAll(".slide").length;
+    const currentSlide = () => {
+      const match = location.hash.match(/^#slide-(\d+)$/);
+      return match ? Number(match[1]) : 1;
+    };
+    const goToSlide = (number) => {
+      const next = Math.min(slideCount, Math.max(1, number));
+      location.hash = `slide-${next}`;
+    };
+    document.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (["ArrowRight", "PageDown", " "].includes(event.key)) {
+        event.preventDefault();
+        goToSlide(currentSlide() + 1);
+      } else if (["ArrowLeft", "PageUp"].includes(event.key)) {
+        event.preventDefault();
+        goToSlide(currentSlide() - 1);
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        goToSlide(1);
+      } else if (event.key === "End") {
+        event.preventDefault();
+        goToSlide(slideCount);
+      } else if (event.key.toLowerCase() === "f") {
+        event.preventDefault();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        else {
+          const stage = document.querySelector("#stage");
+          if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,3277 @@
+[
+  {
+    "qa_id": "qa-00010",
+    "qtype": "direct",
+    "question": "Thời gian làm việc của Lưu Tuấn Anh ở OKWave Nhật là bao lâu?",
+    "gold": "Lưu Tuấn Anh có 8 năm làm lập trình viên tại công ty OKWave ở Nhật. [md:ban-lanh-dao#tong-giam-oc-sang-lap]",
+    "got": "Lưu Tuấn Anh có 8 năm làm lập trình viên tại công ty OKWave Nhật. [md:ban-lanh-dao#tong-giam-oc-sang-lap]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:ban-lanh-dao#tong-giam-oc-sang-lap]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:ban-lanh-dao#tong-giam-oc-sang-lap]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 40,
+      "words": 16,
+      "modelMs": 1167,
+      "firstPieceMs": 154,
+      "tokensPerSecond": 39.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00072",
+    "qtype": "exception",
+    "question": "Trong trường hợp cần dữ liệu thật của khách để tái hiện lỗi, quy định yêu cầu gì và ai duyệt?",
+    "gold": "Khi cần dữ liệu thật để tái hiện lỗi, chỉ được xem trực tiếp trên môi trường khách chỉ định và phải có Quản lý bộ phận duyệt bằng văn bản. [md:bao-mat-iso27001#du-lieu-khach-hang]",
+    "got": "Khi cần dữ liệu thật để tái hiện lỗi, chỉ được xem trực tiếp trên môi trường khách chỉ định và phải có Quản lý bộ phận duyệt bằng văn bản. [md:bao-mat-iso27001#du-lieu-khach-hang]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:bao-mat-iso27001#du-lieu-khach-hang]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:bao-mat-iso27001#du-lieu-khach-hang]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 192,
+      "answerTokens": 59,
+      "words": 32,
+      "modelMs": 1647,
+      "firstPieceMs": 158,
+      "tokensPerSecond": 39.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01968",
+    "qtype": "chat",
+    "question": "Bạn tên là gì?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi là trợ lý của công ty TOMOSIA. Tôi trả lời các câu hỏi về quy định và quy trình của công ty.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 173,
+      "answerTokens": 28,
+      "words": 23,
+      "modelMs": 747,
+      "firstPieceMs": 67,
+      "tokensPerSecond": 41.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00413",
+    "qtype": "direct",
+    "question": "Ứng dụng WAKUMO dùng để làm gì?",
+    "gold": "WAKUMO là ứng dụng kết nối việc làm theo ngày. [md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+    "got": "WAKUMO là ứng dụng kết nối việc làm theo ngày. [md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:du-an-tieu-bieu#ung-dung-cho-khach-hang]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 181,
+      "answerTokens": 37,
+      "words": 11,
+      "modelMs": 1012,
+      "firstPieceMs": 103,
+      "tokensPerSecond": 40.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01387",
+    "qtype": "approver",
+    "question": "Khi người có quyền duyệt tự đề nghị chi cho mình thì khoản chi được xử lý thế nào?",
+    "gold": "Không ai được tự duyệt khoản chi của chính mình; khoản đó chuyển lên cấp kế tiếp để duyệt. [md:phan-quyen-duyet-chi#thoi-han-va-nguyen-tac]",
+    "got": "Không ai được tự duyệt khoản chi của chính mình; khoản đó chuyển lên cấp kế tiếp để duyệt. [md:phan-quyen-duyet-chi#thoi-han-va-nguyen-tac]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phan-quyen-duyet-chi#thoi-han-va-nguyen-tac]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phan-quyen-duyet-chi#thoi-han-va-nguyen-tac]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 44,
+      "words": 20,
+      "modelMs": 1235,
+      "firstPieceMs": 129,
+      "tokensPerSecond": 39.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01927",
+    "qtype": "chat",
+    "question": "Tôi có thể hỏi bạn điều gì?",
+    "gold": "Bạn có thể hỏi tôi về nghỉ phép, công tác phí, tạm ứng, phúc lợi và các quy trình khác của công ty. Tôi sẽ trả lời bằng tiếng Việt.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 942,
+      "firstPieceMs": 90,
+      "tokensPerSecond": 39.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00255",
+    "qtype": "exception",
+    "question": "Khi khách hàng Nhật đã bố trí chỗ ở, công ty thanh toán và không thanh toán những khoản nào?",
+    "gold": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "got": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:cong-tac-nhat-ban#ngoai-le]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:cong-tac-nhat-ban#ngoai-le]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 193,
+      "answerTokens": 46,
+      "words": 27,
+      "modelMs": 1408,
+      "firstPieceMs": 184,
+      "tokensPerSecond": 37.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00875",
+    "qtype": "direct",
+    "question": "Trần số giờ làm thêm theo tháng và theo năm của một nhân viên là bao nhiêu?",
+    "gold": "Mỗi nhân viên được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "got": "Mỗi nhân viên được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-them-gio#gioi-han-va-ang-ky]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-them-gio#gioi-han-va-ang-ky]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 44,
+      "words": 18,
+      "modelMs": 1483,
+      "firstPieceMs": 155,
+      "tokensPerSecond": 33.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01740",
+    "qtype": "oos",
+    "question": "Thông báo nào quy định kỳ nghỉ Tết Dương lịch 2027?",
+    "gold": "Tài liệu hiện có của công ty không quy định về kỳ nghỉ Tết Dương lịch 2027.",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 28,
+      "words": 22,
+      "modelMs": 881,
+      "firstPieceMs": 151,
+      "tokensPerSecond": 38.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01105",
+    "qtype": "deadline",
+    "question": "Hạn chót để báo nghỉ ốm trong ngày là lúc nào?",
+    "gold": "Nhân viên ốm phải nhắn cho Trưởng nhóm dự án trước 9:00 sáng của ngày nghỉ, nếu ốm đột ngột sau giờ đó thì báo ngay khi có thể. [md:nghi-om#bao-nghi]",
+    "got": "Nhân viên ốm phải nhắn cho Trưởng nhóm dự án trước 9:00 sáng của ngày nghỉ, nếu ốm đột ngột sau giờ đó thì báo ngay khi có thể. [md:nghi-om#bao-nghi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-om#bao-nghi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-om#bao-nghi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 55,
+      "words": 30,
+      "modelMs": 1530,
+      "firstPieceMs": 139,
+      "tokensPerSecond": 39.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01723",
+    "qtype": "version",
+    "question": "Hiện nay biên bản họp với khách hàng Nhật phải được gửi trong bao nhiêu giờ làm việc?",
+    "gold": "Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc. [md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+    "got": "Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc. [md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 89,
+      "words": 31,
+      "modelMs": 2571,
+      "firstPieceMs": 145,
+      "tokensPerSecond": 36.7,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00455",
+    "qtype": "exception",
+    "question": "Dữ liệu có thông tin cá nhân phải xử lý thế nào trước khi dùng TomoGPT và có ngoại lệ gì?",
+    "gold": "Dữ liệu có thông tin cá nhân như tên hoặc số điện thoại phải được che trước khi đưa vào TomoGPT, trừ khi hợp đồng với khách cho phép rõ ràng. [md:dung-ai-tomogpt#du-lieu-ca-nhan-va-hop-ong]",
+    "got": "Dữ liệu có thông tin cá nhân như tên hoặc số điện thoại phải được che trước khi đưa vào TomoGPT, trừ khi hợp đồng với khách cho phép rõ ràng. [md:dung-ai-tomogpt#du-lieu-ca-nhan-va-hop-ong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:dung-ai-tomogpt#du-lieu-ca-nhan-va-hop-ong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:dung-ai-tomogpt#du-lieu-ca-nhan-va-hop-ong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 194,
+      "answerTokens": 61,
+      "words": 32,
+      "modelMs": 1817,
+      "firstPieceMs": 254,
+      "tokensPerSecond": 39,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01681",
+    "qtype": "exception",
+    "question": "Chuyến onsite tại Nhật cho tạm ứng đến bao nhiêu phần trăm dự toán?",
+    "gold": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán. [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "got": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán. [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tam-ung#pham-vi-va-muc-tam-ung]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tam-ung#pham-vi-va-muc-tam-ung]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 41,
+      "words": 16,
+      "modelMs": 1872,
+      "firstPieceMs": 151,
+      "tokensPerSecond": 23.9,
+      "checkMs": 5,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00591",
+    "qtype": "direct",
+    "question": "Chi nhánh của công ty ở Đà Nẵng có địa chỉ cụ thể là gì?",
+    "gold": "Chi nhánh Đà Nẵng của TOMOSIA VIETNAM đặt tại tầng 5, tòa nhà Lighthouse, số 1254 đường Xô Viết Nghệ Tĩnh, phường Hòa Cường. [md:gioi-thieu-cong-ty#van-phong]",
+    "got": "Chi nhánh Đà Nẵng: khách sạn tối đa 980.000 đồng mỗi đêm, ăn uống 350.000 đồng mỗi ngày, đi lại nội thành 100.000 đồng mỗi ngày. [tbl:dinh-muc-cong-tac#k=Da_Nang]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[tbl:dinh-muc-cong-tac#k=Da_Nang]"
+    ],
+    "checked": [
+      {
+        "cite": "[tbl:dinh-muc-cong-tac#k=Da_Nang]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 70,
+      "words": 27,
+      "modelMs": 1913,
+      "firstPieceMs": 140,
+      "tokensPerSecond": 39.4,
+      "checkMs": 5,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00151",
+    "qtype": "direct",
+    "question": "Chất lượng dự án được kiểm soát bởi những đội nào?",
+    "gold": "Công ty có đội tester và đội PMO quản lý chéo các dự án, và mọi sản phẩm được kiểm trước khi giao. [md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+    "got": "Công ty có đội tester và đội PMO quản lý chéo các dự án, và mọi sản phẩm được kiểm trước khi giao. [md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 181,
+      "answerTokens": 49,
+      "words": 24,
+      "modelMs": 1340,
+      "firstPieceMs": 117,
+      "tokensPerSecond": 40.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00438",
+    "qtype": "version",
+    "question": "Chu kỳ rà soát dự án của PMO hiện hành là bao lâu, mức cũ còn áp dụng không?",
+    "gold": "PMO hiện rà soát dự án mỗi 2 tuần; chu kỳ 3 tuần trước đây không còn áp dụng từ 01/06/2026. [md:du-an-tieu-bieu#quy-inh-cu-het-hieu-luc-tu-01-06-2026]",
+    "got": "Quy mô đội là 5-20 người, tăng giảm linh hoạt, và công ty áp dụng agile từ lúc thành lập. [md:chung-nhan-va-chat-luong#cach-to-chuc-oi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-nhan-va-chat-luong#cach-to-chuc-oi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-nhan-va-chat-luong#cach-to-chuc-oi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 192,
+      "answerTokens": 50,
+      "words": 21,
+      "modelMs": 1390,
+      "firstPieceMs": 162,
+      "tokensPerSecond": 40.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01996",
+    "qtype": "chat",
+    "question": "Alo",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi là trợ lý của công ty TOMOSIA. Tôi trả lời các câu hỏi về quy định và quy trình của công ty.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 170,
+      "answerTokens": 28,
+      "words": 23,
+      "modelMs": 738,
+      "firstPieceMs": 54,
+      "tokensPerSecond": 40.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00586",
+    "qtype": "direct",
+    "question": "Trụ sở chính của công ty đặt ở địa chỉ nào?",
+    "gold": "Trụ sở chính của TOMOSIA VIETNAM ở tầng 2, tòa nhà Au Viet, số 1 đường Lê Đức Thọ, phường Từ Liêm, Hà Nội. [md:gioi-thieu-cong-ty#van-phong]",
+    "got": "Trụ sở chính của TOMOSIA VIETNAM ở tầng 2, tòa nhà Au Viet, số 1 đường Lê Đức Thọ, phường Từ Liêm, Hà Nội. [md:gioi-thieu-cong-ty#van-phong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-cong-ty#van-phong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-cong-ty#van-phong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 181,
+      "answerTokens": 56,
+      "words": 25,
+      "modelMs": 1491,
+      "firstPieceMs": 106,
+      "tokensPerSecond": 40.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01189",
+    "qtype": "direct",
+    "question": "Một bạn nữ sinh con thì được nghỉ thai sản trong bao nhiêu tháng?",
+    "gold": "Nhân viên nữ được nghỉ thai sản 6 tháng và hưởng chế độ bảo hiểm xã hội. [md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+    "got": "Nhân viên nữ được nghỉ thai sản 6 tháng và hưởng chế độ bảo hiểm xã hội. [md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 42,
+      "words": 18,
+      "modelMs": 1298,
+      "firstPieceMs": 128,
+      "tokensPerSecond": 35.9,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00329",
+    "qtype": "direct",
+    "question": "Số kỹ sư Java và NodeJS của công ty lần lượt là bao nhiêu?",
+    "gold": "Công ty có 5 kỹ sư Java dùng Spring và 8 kỹ sư NodeJS dùng ExpressJS. [md:dich-vu-va-cong-nghe#so-ky-su-theo-cong-nghe]",
+    "got": "Công ty có 5 kỹ sư Java dùng Spring và 8 kỹ sư NodeJS dùng ExpressJS. [md:dich-vu-va-cong-nghe#so-ky-su-theo-cong-nghe]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:dich-vu-va-cong-nghe#so-ky-su-theo-cong-nghe]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:dich-vu-va-cong-nghe#so-ky-su-theo-cong-nghe]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 46,
+      "words": 17,
+      "modelMs": 1543,
+      "firstPieceMs": 137,
+      "tokensPerSecond": 32.6,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01236",
+    "qtype": "direct",
+    "question": "Thời gian báo trước khi nghỉ việc khác nhau thế nào theo từng loại hợp đồng?",
+    "gold": "Nhân viên có hợp đồng không xác định thời hạn phải báo trước 45 ngày, hợp đồng xác định thời hạn báo trước 30 ngày và đang thử việc báo trước 3 ngày. [md:nghi-viec-ban-giao#thoi-han-bao-truoc]",
+    "got": "1) thời gian báo trước khi nghỉ việc: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.\n2) Loi do công ty gây ra được sửa miễn phí, còn lỗi phát sinh do khách thay đổi yêu cầu không thuộc phạm vi bảo hành. [md:hop-dong-bao-hanh-khach-hang#bao-hanh]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:hop-dong-bao-hanh-khach-hang#bao-hanh]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:hop-dong-bao-hanh-khach-hang#bao-hanh]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 30,
+      "words": 52,
+      "modelMs": 4801,
+      "firstPieceMs": 152,
+      "tokensPerSecond": 40.6,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00890",
+    "qtype": "direct",
+    "question": "Tiền làm thêm giờ ngày lễ so với ngày thường được tính hệ số thế nào?",
+    "gold": "Giờ làm thêm được trả theo tiền lương giờ với hệ số 150% ngày thường, 200% ngày cuối tuần và 300% ngày lễ. [md:lam-them-gio#he-so-tinh-tien]",
+    "got": "Giờ làm thêm được trả theo tiền lương giờ với hệ số 150% ngày thường, 200% ngày cuối tuần và 300% ngày lễ. [md:lam-them-gio#he-so-tinh-tien]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-them-gio#he-so-tinh-tien]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-them-gio#he-so-tinh-tien]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 56,
+      "words": 24,
+      "modelMs": 1525,
+      "firstPieceMs": 138,
+      "tokensPerSecond": 40.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01147",
+    "qtype": "direct",
+    "question": "Một năm mình có tổng cộng bao nhiêu ngày phép có lương?",
+    "gold": "Mỗi nhân viên chính thức có 13 ngày phép năm có lương. [md:nghi-phep-nam#so-ngay-phep]",
+    "got": "Mỗi nhân viên chính thức có 13 ngày phép năm có lương. [md:nghi-phep-nam#so-ngay-phep]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-phep-nam#so-ngay-phep]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-phep-nam#so-ngay-phep]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 182,
+      "answerTokens": 33,
+      "words": 13,
+      "modelMs": 921,
+      "firstPieceMs": 111,
+      "tokensPerSecond": 40.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00156",
+    "qtype": "combined",
+    "question": "BrSE và quản lý dự án của TOMOSIA VIETNAM có nền tảng gì về Nhật Bản?",
+    "gold": "BrSE và quản lý dự án đã từng làm việc hoặc du học ở Nhật, giao tiếp bằng tiếng Nhật và hiểu văn hóa làm việc Nhật. [md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+    "got": "BrSE và quản lý dự án đã từng làm việc hoặc du học ở Nhật, giao tiếp bằng tiếng Nhật và hiểu văn hóa làm việc Nhật. [md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-nhan-va-chat-luong#kiem-soat-chat-luong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 192,
+      "answerTokens": 52,
+      "words": 28,
+      "modelMs": 1456,
+      "firstPieceMs": 162,
+      "tokensPerSecond": 40.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01948",
+    "qtype": "chat",
+    "question": "Bạn biết những quy định của công ty nào?",
+    "gold": "Tôi học từ các quy chế và thông báo nội bộ của công ty TOMOSIA.",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:quy-trinh-du-an-offshore#han-muc-theo-cap-duyet]",
+        "ok": false,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 178,
+      "answerTokens": 55,
+      "words": 56,
+      "modelMs": 5508,
+      "firstPieceMs": 109,
+      "tokensPerSecond": 39.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01998",
+    "qtype": "chat",
+    "question": "Ok cảm ơn nhé",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Không có gì! Nếu cần hỏi thêm về quy định của công ty, bạn cứ hỏi tiếp nhé.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 173,
+      "answerTokens": 22,
+      "words": 18,
+      "modelMs": 619,
+      "firstPieceMs": 83,
+      "tokensPerSecond": 40.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01335",
+    "qtype": "approver",
+    "question": "Buddy do ai chọn và phải đạt cấp độ tối thiểu nào?",
+    "gold": "Trưởng nhóm dự án chọn buddy và buddy phải từ cấp Middle trở lên. [md:onboarding-brse#nguoi-kem-cap]",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:onboarding-brse#lo-trinh-rieng]",
+        "ok": false,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 181,
+      "answerTokens": 31,
+      "words": 15,
+      "modelMs": 940,
+      "firstPieceMs": 122,
+      "tokensPerSecond": 37.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01266",
+    "qtype": "deadline",
+    "question": "Tài khoản công ty bị khóa vào thời điểm nào của ngày làm việc cuối?",
+    "gold": "Tài khoản công ty bị khóa lúc 18:00 của ngày làm việc cuối, và laptop phải trả cho bộ phận Hành chính – IT chậm nhất ngày làm việc cuối. [md:nghi-viec-ban-giao#ban-giao-trong-nhung-ngay-cuoi]",
+    "got": "Tài khoản công ty bị khóa lúc 18:00 của ngày làm việc cuối, và laptop phải trả cho bộ phận Hành chính – IT chậm nhất ngày làm việc cuối. [md:nghi-viec-ban-giao#ban-giao-trong-nhung-ngay-cuoi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-viec-ban-giao#ban-giao-trong-nhung-ngay-cuoi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-viec-ban-giao#ban-giao-trong-nhung-ngay-cuoi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 63,
+      "words": 31,
+      "modelMs": 1845,
+      "firstPieceMs": 134,
+      "tokensPerSecond": 36.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00638",
+    "qtype": "direct",
+    "question": "Mỗi người được nhận thưởng giới thiệu tối đa bao nhiêu lượt trong một năm?",
+    "gold": "Mỗi người nhận thưởng giới thiệu tối đa 6 lượt mỗi năm. [md:gioi-thieu-ung-vien#ieu-kien]",
+    "got": "Mỗi người nhận thưởng giới thiệu tối đa 6 lượt mỗi năm. [md:gioi-thieu-ung-vien#ieu-kien]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-ung-vien#ieu-kien]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-ung-vien#ieu-kien]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 31,
+      "words": 13,
+      "modelMs": 943,
+      "firstPieceMs": 142,
+      "tokensPerSecond": 38.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00470",
+    "qtype": "approver",
+    "question": "Ai phải kiểm tra tài liệu tiếng Nhật do AI dịch trước khi gửi cho khách?",
+    "gold": "Tài liệu tiếng Nhật do AI dịch phải được BrSE kiểm tra trước khi gửi khách. [md:dung-ai-tomogpt#kiem-tra-ket-qua]",
+    "got": "Tài liệu tiếng Nhật do AI dịch phải được BrSE kiểm tra trước khi gửi khách. [md:dung-ai-tomogpt#kiem-tra-ket-qua]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:dung-ai-tomogpt#kiem-tra-ket-qua]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:dung-ai-tomogpt#kiem-tra-ket-qua]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 37,
+      "words": 17,
+      "modelMs": 1104,
+      "firstPieceMs": 144,
+      "tokensPerSecond": 38.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01503",
+    "qtype": "direct",
+    "question": "Dự án bị chấm Vàng khi tiến độ chậm trong khoảng nào?",
+    "gold": "Dự án bị chấm Vàng khi chậm từ 5% đến dưới 12% và không có lỗi S1. [md:pmo-bao-cao-tuan#health-check]",
+    "got": "Dự án bị chấm Vàng khi chậm từ 5% đến dưới 12% và không có lỗi S1. [md:pmo-bao-cao-tuan#health-check]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:pmo-bao-cao-tuan#health-check]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:pmo-bao-cao-tuan#health-check]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 183,
+      "answerTokens": 42,
+      "words": 18,
+      "modelMs": 1230,
+      "firstPieceMs": 138,
+      "tokensPerSecond": 38.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01691",
+    "qtype": "deadline",
+    "question": "Kế toán phải chuyển khoản tạm ứng trong bao nhiêu ngày làm việc sau khi được phê duyệt đủ?",
+    "gold": "Sau khi đủ chữ ký phê duyệt, Kế toán chuyển khoản tiền tạm ứng trong 2 ngày làm việc. [md:tam-ung#e-nghi-va-thoi-han-chi]",
+    "got": "Sau khi đủ chữ ký phê duyệt, Kế toán chuyển khoản tiền tạm ứng trong 2 ngày làm việc. [md:tam-ung#e-nghi-va-thoi-han-chi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tam-ung#e-nghi-va-thoi-han-chi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tam-ung#e-nghi-va-thoi-han-chi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 190,
+      "answerTokens": 43,
+      "words": 20,
+      "modelMs": 1296,
+      "firstPieceMs": 175,
+      "tokensPerSecond": 38.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01340",
+    "qtype": "combined",
+    "question": "BrSE mới cần đáp ứng điều kiện gì trước khi tự dẫn họp với khách Nhật và hạn chế nào trong 6 tuần đầu?",
+    "gold": "Trước khi tự dẫn một cuộc họp với khách Nhật, BrSE mới phải tham dự ít nhất 7 buổi họp với vai trò quan sát cùng buddy và được buddy ký xác nhận; ngoài ra trong 6 tuần đầu không được đứng một mình trên cuộc gọi với khách. [md:onboarding-brse#lo-trinh-rieng-cho-brse]",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:onboarding-brse#lo-trinh-rieng-cho-brse]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 195,
+      "answerTokens": 61,
+      "words": 37,
+      "modelMs": 2018,
+      "firstPieceMs": 213,
+      "tokensPerSecond": 33.8,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-02006",
+    "qtype": "chat",
+    "question": "Bạn có bạn bè không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi không có bạn bè.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 174,
+      "answerTokens": 7,
+      "words": 5,
+      "modelMs": 251,
+      "firstPieceMs": 92,
+      "tokensPerSecond": 44.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00445",
+    "qtype": "version",
+    "question": "Hiện nay dữ liệu của khách hàng được phép dùng với công cụ AI nào?",
+    "gold": "Với dữ liệu hoặc nội dung thuộc khách hàng chỉ được dùng TomoGPT; việc dùng công cụ AI công cộng với dữ liệu khách ẩn danh trước đây không còn được phép. [md:dung-ai-tomogpt#cong-cu-uoc-phep]",
+    "got": "Với dữ liệu hoặc nội dung thuộc khách hàng chỉ được dùng TomoGPT; việc dùng công cụ AI công cộng với dữ liệu khách ẩn danh trước đây không còn được phép. [md:dung-ai-tomogpt#cong-cu-uoc-phep]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:dung-ai-tomogpt#cong-cu-uoc-phep]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:dung-ai-tomogpt#cong-cu-uoc-phep]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 60,
+      "words": 33,
+      "modelMs": 1770,
+      "firstPieceMs": 150,
+      "tokensPerSecond": 37,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00408",
+    "qtype": "direct",
+    "question": "Dự án GULLIVER AUTO cung cấp chức năng gì?",
+    "gold": "GULLIVER AUTO là ứng dụng định giá và mua xe, có hỏi đáp qua chat. [md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+    "got": "GULLIVER AUTO là ứng dụng định giá và mua xe, có hỏi đáp qua chat. [md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:du-an-tieu-bieu#ung-dung-cho-khach-hang]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:du-an-tieu-bieu#ung-dung-cho-khach-hang]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 181,
+      "answerTokens": 42,
+      "words": 16,
+      "modelMs": 1433,
+      "firstPieceMs": 265,
+      "tokensPerSecond": 36,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01718",
+    "qtype": "version",
+    "question": "Phụ cấp cho mỗi ca trực on-call 7 ngày hiện nay là bao nhiêu?",
+    "gold": "Phụ cấp trực on-call là 2.450.000 đồng cho mỗi ca trực 7 ngày, áp dụng từ 19/10/2026 và thay thế mức cũ 2.100.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]",
+    "got": "Phụ cấp trực on-call là 2.450.000 đồng cho mỗi ca trực 7 ngày, áp dụng từ 19/10/2026 và thay thế mức cũ 2.100.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 94,
+      "words": 25,
+      "modelMs": 2834,
+      "firstPieceMs": 183,
+      "tokensPerSecond": 35.5,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00381",
+    "qtype": "direct",
+    "question": "Công tác ở Nagoya được thanh toán tối đa bao nhiêu đồng cho khách sạn, ăn uống và đi lại?",
+    "gold": "Nagoya: khách sạn tối đa 1.462.000 đồng mỗi đêm, ăn uống 578.000 đồng mỗi ngày, đi lại nội thành 129.200 đồng mỗi ngày. [tbl:dinh-muc-cong-tac#k=Nagoya]",
+    "got": "Nagoya: khách sạn tối đa 1.462.000 đồng mỗi đêm, ăn uống 578.000 đồng mỗi ngày, đi lại nội thành 129.200 đồng mỗi ngày. [tbl:dinh-muc-cong-tac#k=Nagoya]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[tbl:dinh-muc-cong-tac#k=Nagoya]"
+    ],
+    "checked": [
+      {
+        "cite": "[tbl:dinh-muc-cong-tac#k=Nagoya]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 193,
+      "answerTokens": 68,
+      "words": 24,
+      "modelMs": 2147,
+      "firstPieceMs": 214,
+      "tokensPerSecond": 35.1,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00109",
+    "qtype": "direct",
+    "question": "Mỗi cấp JLPT N3, N2, N1 đỗ được thưởng một lần bao nhiêu tiền?",
+    "gold": "Thưởng một lần khi đỗ JLPT là N3 2.800.000 đồng, N2 5.600.000 đồng và N1 9.200.000 đồng. [md:chung-chi-tieng-nhat#thuong-chung-chi-jlpt]",
+    "got": "Thưởng một lần khi đỗ JLPT là N3 2.800.000 đồng, N2 5.600.000 đồng và N1 9.200.000 đồng. [md:chung-chi-tieng-nhat#thuong-chung-chi-jlpt]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-chi-tieng-nhat#thuong-chung-chi-jlpt]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-chi-tieng-nhat#thuong-chung-chi-jlpt]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 191,
+      "answerTokens": 76,
+      "words": 18,
+      "modelMs": 2396,
+      "firstPieceMs": 187,
+      "tokensPerSecond": 34.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01916",
+    "qtype": "combined",
+    "question": "Để nhận hỗ trợ gửi ô tô ở Hà Nội thì nhân viên cần đáp ứng những điều kiện nào và mức hỗ trợ là bao nhiêu?",
+    "gold": "Nhân viên đi ô tô đến Hà Nội chỉ được hỗ trợ 1.350.000 đồng mỗi tháng khi đã đăng ký biển số với Hành chính – IT và còn trong số 12 chỗ ô tô. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "got": "Nhân viên đi ô tô đến Hà Nội chỉ được hỗ trợ 1.350.000 đồng mỗi tháng khi đã đăng ký biển số với Hành chính – IT và còn trong số 12 chỗ ô tô. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:van-phong-ha-noi-da-nang#gui-xe]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:van-phong-ha-noi-da-nang#gui-xe]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 197,
+      "answerTokens": 67,
+      "words": 36,
+      "modelMs": 2121,
+      "firstPieceMs": 311,
+      "tokensPerSecond": 37,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00910",
+    "qtype": "direct",
+    "question": "Một giờ làm thêm ngày thường đổi lấy nghỉ bù thì được bao nhiêu giờ?",
+    "gold": "Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù. [md:lam-them-gio#nghi-bu-thay-tien]",
+    "got": "Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù. [md:lam-them-gio#nghi-bu-thay-tien]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-them-gio#nghi-bu-thay-tien]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-them-gio#nghi-bu-thay-tien]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 44,
+      "words": 19,
+      "modelMs": 1344,
+      "firstPieceMs": 160,
+      "tokensPerSecond": 37.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01869",
+    "qtype": "combined",
+    "question": "Điều kiện đăng ký và việc cộng dồn ngày nghỉ tình nguyện được quy định thế nào?",
+    "gold": "Nhân viên phải đăng ký với Nhân sự trước ít nhất 7 ngày, và số ngày nghỉ tình nguyện không cộng dồn sang năm sau. [md:van-hoa-va-trach-nhiem-xa-hoi#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "got": "Nhân viên phải đăng ký với Nhân sự trước ít nhất 7 ngày, và số ngày nghỉ tình nguyện không cộng dồn sang năm sau. [md:van-hoa-va-trach-nhiem-xa-hoi#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:van-hoa-va-trach-nhiem-xa-hoi#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:van-hoa-va-trach-nhiem-xa-hoi#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 69,
+      "words": 26,
+      "modelMs": 2046,
+      "firstPieceMs": 173,
+      "tokensPerSecond": 36.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01829",
+    "qtype": "oos",
+    "question": "Hệ số cấp bậc khi chia thưởng dự án cụ thể là bao nhiêu cho từng cấp?",
+    "gold": "Tài liệu hiện có của công ty không quy định về giá trị cụ thể của hệ số cấp bậc dùng để chia thưởng dự án.",
+    "got": "Tài liệu hiện có của công ty không quy định về hệ số cấp bậc khi chia thưởng dự án cụ thể.",
+    "refused": true,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 25,
+      "words": 22,
+      "modelMs": 814,
+      "firstPieceMs": 170,
+      "tokensPerSecond": 38.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00833",
+    "qtype": "direct",
+    "question": "Lỗi mức S1 được định nghĩa ra sao và hạn sửa là bao lâu?",
+    "gold": "Lỗi mức S1 là hệ thống dừng hoặc mất dữ liệu và phải sửa trong 4 giờ làm việc. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "got": "Lỗi mức S1 là hệ thống dừng hoặc mất dữ liệu và phải sửa trong 4 giờ làm việc. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:kiem-thu-chat-luong#muc-o-loi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:kiem-thu-chat-luong#muc-o-loi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 40,
+      "words": 20,
+      "modelMs": 1349,
+      "firstPieceMs": 193,
+      "tokensPerSecond": 34.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00566",
+    "qtype": "oos",
+    "question": "Khi đi công tác sang Nhật thì giờ làm việc và giờ nghỉ trưa tính như thế nào?",
+    "gold": "Tài liệu hiện có của công ty không quy định về giờ làm việc khi đi công tác sang Nhật.",
+    "got": "Giờ làm việc Nhật nhanh hơn giờ Việt Nam 2 giờ, nên khi bắt đầu giờ lõi lúc 9:00 ở Việt Nam thì bên Nhật là 11:00. [md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 78,
+      "words": 28,
+      "modelMs": 2393,
+      "firstPieceMs": 176,
+      "tokensPerSecond": 35.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01209",
+    "qtype": "combined",
+    "question": "Nghỉ khi vợ sinh phải dùng trong khoảng thời gian nào và được tách tối đa mấy lần?",
+    "gold": "Nhân viên nam phải dùng số ngày nghỉ khi vợ sinh trong 30 ngày đầu kể từ ngày vợ sinh, có thể chia tối đa 2 đợt, và nộp giấy chứng sinh trong vòng 10 ngày làm việc sau khi đi làm lại. [md:nghi-thai-san#nghi-khi-vo-sinh-cua-nhan-vien-nam]",
+    "got": "Nhân viên nam phải dùng số ngày nghỉ khi vợ sinh trong 30 ngày đầu kể từ ngày vợ sinh, có thể chia tối đa 2 đợt, và nộp giấy chứng sinh trong vòng 10 ngày làm việc sau khi đi làm lại. [md:nghi-thai-san#nghi-khi-vo-sinh-cua-nhan-vien-nam]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-thai-san#nghi-khi-vo-sinh-cua-nhan-vien-nam]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-thai-san#nghi-khi-vo-sinh-cua-nhan-vien-nam]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 190,
+      "answerTokens": 80,
+      "words": 44,
+      "modelMs": 3578,
+      "firstPieceMs": 344,
+      "tokensPerSecond": 24.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01367",
+    "qtype": "approver",
+    "question": "Hạn mức duyệt chi một lần của Quản lý bộ phận hiện nay là bao nhiêu?",
+    "gold": "Quản lý bộ phận được duyệt các khoản chi đến 18.000.000 đồng. [md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+    "got": "Quản lý bộ phận được duyệt các khoản chi đến 18.000.000 đồng. [md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 44,
+      "words": 13,
+      "modelMs": 1447,
+      "firstPieceMs": 183,
+      "tokensPerSecond": 34.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00774",
+    "qtype": "direct",
+    "question": "Tổng mức phạt khi giao trễ bị giới hạn ở bao nhiêu phần trăm giá trị hợp đồng?",
+    "gold": "Tổng mức phạt khi giao trễ không vượt quá 6% giá trị hợp đồng. [md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+    "got": "Tổng mức phạt khi giao trễ không vượt quá 6% giá trị hợp đồng. [md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 190,
+      "answerTokens": 45,
+      "words": 15,
+      "modelMs": 1495,
+      "firstPieceMs": 207,
+      "tokensPerSecond": 34.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00344",
+    "qtype": "direct",
+    "question": "Chatbot TomoGPT dựa trên công nghệ gì và dùng để làm gì?",
+    "gold": "TomoGPT là chatbot 5.0 dựa trên công nghệ ChatGPT, kết nối API LINE và Facebook Messenger để trả lời hỏi đáp và đặt chỗ. [md:dich-vu-va-cong-nghe#chatbot-tomogpt]",
+    "got": "TomoGPT là chatbot 5.0 dựa trên công nghệ ChatGPT, kết nối API LINE và Facebook Messenger để trả lời hỏi đáp và đặt chỗ. [md:dich-vu-va-cong-nghe#chatbot-tomogpt]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:dich-vu-va-cong-nghe#chatbot-tomogpt]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:dich-vu-va-cong-nghe#chatbot-tomogpt]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 57,
+      "words": 25,
+      "modelMs": 1762,
+      "firstPieceMs": 179,
+      "tokensPerSecond": 36,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01978",
+    "qtype": "chat",
+    "question": "Bạn có nhớ cuộc trò chuyện trước không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 177,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1014,
+      "firstPieceMs": 109,
+      "tokensPerSecond": 37.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-02005",
+    "qtype": "chat",
+    "question": "Tôi buồn quá",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 172,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1836,
+      "firstPieceMs": 82,
+      "tokensPerSecond": 19.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01881",
+    "qtype": "direct",
+    "question": "Giờ nghỉ trưa theo quy định văn phòng là khi nào?",
+    "gold": "Giờ nghỉ trưa của văn phòng là 12:00-13:00. [md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]",
+    "got": "Giờ nghỉ trưa của văn phòng là 12:00-13:00. [md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 183,
+      "answerTokens": 48,
+      "words": 9,
+      "modelMs": 1793,
+      "firstPieceMs": 176,
+      "tokensPerSecond": 29.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00062",
+    "qtype": "deadline",
+    "question": "Tài khoản của người nghỉ việc phải được khóa trong bao lâu sau khi Nhân sự thông báo?",
+    "gold": "Tài khoản của người nghỉ việc bị khóa trong vòng 3 giờ kể từ khi Nhân sự thông báo. [md:bao-mat-iso27001#truy-cap-he-thong]",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:bao-mat-iso27001#truy-cap-he-thong]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 43,
+      "words": 19,
+      "modelMs": 2188,
+      "firstPieceMs": 324,
+      "tokensPerSecond": 23.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01355",
+    "qtype": "exception",
+    "question": "Với chứng chỉ JLPT nào thì BrSE mới khỏi làm bài kiểm tra tiếng Nhật nội bộ?",
+    "gold": "BrSE có chứng chỉ JLPT N2 trở lên được miễn bài kiểm tra tiếng Nhật nội bộ ở tuần thứ 4. [md:onboarding-brse#ngoai-le]",
+    "got": "BrSE có chứng chỉ JLPT N2 trở lên được miễn bài kiểm tra tiếng Nhật nội bộ ở tuần thứ 4. [md:onboarding-brse#ngoai-le]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:onboarding-brse#ngoai-le]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:onboarding-brse#ngoai-le]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 38,
+      "words": 22,
+      "modelMs": 1816,
+      "firstPieceMs": 257,
+      "tokensPerSecond": 24.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00779",
+    "qtype": "exception",
+    "question": "Trễ hạn do khách thay đổi yêu cầu có bị phạt không, và PM phải báo ai khi dự báo trễ trên 5 ngày?",
+    "gold": "Nếu trễ do khách thay đổi yêu cầu thì công ty không bị phạt; còn khi dự báo trễ trên 5 ngày, PM phải báo ngay cho Giám đốc Delivery. [md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+    "got": "Nếu trễ do khách thay đổi yêu cầu thì công ty không bị phạt; còn khi dự báo trễ trên 5 ngày, PM phải báo ngay cho khách. [md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:hop-dong-bao-hanh-khach-hang#phat-khi-tre-han]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 198,
+      "answerTokens": 62,
+      "words": 29,
+      "modelMs": 2734,
+      "firstPieceMs": 561,
+      "tokensPerSecond": 28.5,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00999",
+    "qtype": "deadline",
+    "question": "Theo kế hoạch mốc, đến ngày nào phải hoàn tất đánh giá CMMI mức 3?",
+    "gold": "Kế hoạch nội bộ đặt hạn hoàn tất đánh giá CMMI mức 3 trước 30/09/2024. [md:lich-su-phat-trien#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "got": "Kế hoạch nội bộ đặt hạn hoàn tất đánh giá CMMI mức 3 trước 30/09/2024. [md:lich-su-phat-trien#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lich-su-phat-trien#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lich-su-phat-trien#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 62,
+      "words": 16,
+      "modelMs": 2179,
+      "firstPieceMs": 357,
+      "tokensPerSecond": 34,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00487",
+    "qtype": "deadline",
+    "question": "Báo cáo tiến độ hằng ngày gửi khách hàng Nhật có hạn chót lúc mấy giờ?",
+    "gold": "Báo cáo tiến độ hằng ngày cho khách được gửi bằng tiếng Nhật trước 15:30 giờ Việt Nam, tức 17:30 giờ Nhật. [md:giao-tiep-khach-nhat#bao-cao-hou]",
+    "got": "Báo cáo tiến độ hằng ngày cho khách được gửi bằng tiếng Nhật trước 15:30 giờ Việt Nam, tức 17:30 giờ Nhật. [md:giao-tiep-khach-nhat#bao-cao-hou]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:giao-tiep-khach-nhat#bao-cao-hou]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:giao-tiep-khach-nhat#bao-cao-hou]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 55,
+      "words": 23,
+      "modelMs": 1589,
+      "firstPieceMs": 183,
+      "tokensPerSecond": 39.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01976",
+    "qtype": "chat",
+    "question": "Thế là xong rồi nhỉ",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "1) thế là xong rồi nhỉ: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.\n2) Các ngày cách ly vì bệnh truyền nhiễm theo yêu cầu của bác sĩ và có giấy xác nhận không tính vào giới hạn 4 lần nghỉ không cần giấy mỗi năm. [md:nghi-om#truong-hop-ac-biet]\n3) Việc làm thêm giờ phải đăng ký trên hệ thống chấm công trước 16:30 cùng ngày và do Trưởng nhóm dự án duyệt. [md:lam-them-gio#gioi-han-va-ang-ky]\n4) Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù. [md:lam-them-gio#nghi-bu-thay-tien]\n5) Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù. [md:lam-them-gio#nghi-bu-thay-tien]\n6) Với giờ làm thêm ngày thường, 1 giờ làm thêm được quy đổi thành 1,5 giờ nghỉ bù. [md:lam-them-gio#nghi-bu-thay-tien]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-om#truong-hop-ac-biet]",
+      "[md:lam-them-gio#gioi-han-va-ang-ky]",
+      "[md:lam-them-gio#nghi-bu-thay-tien]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-om#truong-hop-ac-biet]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:lam-them-gio#gioi-han-va-ang-ky]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:lam-them-gio#nghi-bu-thay-tien]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 85,
+      "words": 141,
+      "modelMs": 20933,
+      "firstPieceMs": 108,
+      "tokensPerSecond": 31.3,
+      "checkMs": 13,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01990",
+    "qtype": "chat",
+    "question": "Bạn có biết giá vàng hôm nay không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tài liệu hiện có của công ty không quy định về giá vàng hôm nay.",
+    "refused": true,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 178,
+      "answerTokens": 18,
+      "words": 15,
+      "modelMs": 1370,
+      "firstPieceMs": 265,
+      "tokensPerSecond": 16.3,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01004",
+    "qtype": "version",
+    "question": "Năm 2025 công ty đặt mục tiêu bao nhiêu nhân sự, và mức cũ còn hiệu lực không?",
+    "gold": "Mục tiêu nhân sự năm 2025 hiện hành là 170 người; mức 190 người của bản kế hoạch trước không còn áp dụng. [md:lich-su-phat-trien#quy-inh-cu-het-hieu-luc-tu-02-01-2024]",
+    "got": "Mục tiêu nhân sự năm 2025 hiện hành là 170 người; mức 190 người của bản kế hoạch trước không còn áp dụng. [md:lich-su-phat-trien#quy-inh-cu-het-hieu-luc-tu-02-01-2024]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lich-su-phat-trien#quy-inh-cu-het-hieu-luc-tu-02-01-2024]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lich-su-phat-trien#quy-inh-cu-het-hieu-luc-tu-02-01-2024]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 193,
+      "answerTokens": 73,
+      "words": 24,
+      "modelMs": 2950,
+      "firstPieceMs": 265,
+      "tokensPerSecond": 27.2,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00885",
+    "qtype": "deadline",
+    "question": "Giờ làm thêm đã làm nhưng quên đăng ký thì còn bao lâu để bổ sung?",
+    "gold": "Nếu quên đăng ký làm thêm giờ thì được bổ sung muộn trong vòng 3 ngày làm việc, quá hạn đó giờ làm thêm không được tính. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "got": "Nếu quên đăng ký làm thêm giờ thì được bổ sung muộn trong vòng 3 ngày làm việc, sau khi được Quản lý bộ phận duyệt. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-them-gio#gioi-han-va-ang-ky]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-them-gio#gioi-han-va-ang-ky]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 52,
+      "words": 27,
+      "modelMs": 3562,
+      "firstPieceMs": 197,
+      "tokensPerSecond": 15.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00848",
+    "qtype": "direct",
+    "question": "Lỗi mức S4 là loại lỗi gì và được sửa vào lúc nào?",
+    "gold": "Lỗi mức S4 là lỗi giao diện hoặc chính tả và được sửa ở mốc giao hàng kế tiếp. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "got": "Lỗi mức S4 là lỗi giao diện hoặc chính tả và được sửa ở mốc giao hàng kế tiếp. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:kiem-thu-chat-luong#muc-o-loi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:kiem-thu-chat-luong#muc-o-loi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 42,
+      "words": 20,
+      "modelMs": 3894,
+      "firstPieceMs": 1357,
+      "tokensPerSecond": 16.3,
+      "checkMs": 13,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01984",
+    "qtype": "chat",
+    "question": "Bạn có thể nói chậm lại không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Được, bạn cho tôi biết rõ hơn bạn muốn hỏi phần nào, tôi sẽ trả lời lại.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 21,
+      "words": 17,
+      "modelMs": 1252,
+      "firstPieceMs": 353,
+      "tokensPerSecond": 23.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01706",
+    "qtype": "version",
+    "question": "Từ 01/08/2026, tỷ lệ tạm ứng tối đa là bao nhiêu và mức cũ ra sao?",
+    "gold": "Mức tạm ứng hiện hành là 70% dự toán (80% với công tác Nhật Bản); mức cũ 60% dự toán cho mọi loại chi phí không còn áp dụng từ 01/08/2026. [md:tam-ung#quy-inh-cu-het-hieu-luc-tu-01-08-2026]",
+    "got": "Mức tạm ứng hiện hành là 70% dự toán (80% với công tác Nhật Bản); mức cũ 60% dự toán cho mọi loại chi phí không còn áp dụng từ 01/08/2026. [md:tam-ung#quy-inh-cu-het-hieu-luc-tu-01-08-2026]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tam-ung#quy-inh-cu-het-hieu-luc-tu-01-08-2026]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tam-ung#quy-inh-cu-het-hieu-luc-tu-01-08-2026]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 198,
+      "answerTokens": 87,
+      "words": 32,
+      "modelMs": 5049,
+      "firstPieceMs": 676,
+      "tokensPerSecond": 19.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01827",
+    "qtype": "combined",
+    "question": "Người đã chuyển dự án khác và xếp loại D kỳ gần nhất nhận bao nhiêu phần trăm thưởng dự án của mình?",
+    "gold": "Thành viên đã chuyển sang dự án khác nhưng xếp loại D ở kỳ đánh giá gần nhất vẫn nhận thưởng theo số tháng đã tham gia, nhưng chỉ nhận 50% phần thưởng dự án của mình. [md:thuong-danh-gia#ngoai-le]",
+    "got": "Thành viên đã chuyển sang dự án khác nhưng xếp loại D ở kỳ gần nhất vẫn nhận thưởng theo số tháng đã tham gia, nhưng chỉ nhận 50% phần thưởng dự án của mình. [md:thuong-danh-gia#ngoai-le]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thuong-danh-gia#ngoai-le]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thuong-danh-gia#ngoai-le]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 193,
+      "answerTokens": 57,
+      "words": 36,
+      "modelMs": 2002,
+      "firstPieceMs": 237,
+      "tokensPerSecond": 32.3,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-02001",
+    "qtype": "chat",
+    "question": "Hôm nay là thứ mấy?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 175,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1145,
+      "firstPieceMs": 113,
+      "tokensPerSecond": 33.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01493",
+    "qtype": "exception",
+    "question": "Dự án dưới 4 người báo cáo cho PMO với tần suất nào?",
+    "gold": "Dự án dưới 4 người chỉ cần báo cáo 2 tuần một lần. [md:pmo-bao-cao-tuan#bao-cao-tuan]",
+    "got": "Dự án dưới 4 người chỉ cần báo cáo 2 tuần một lần. [md:pmo-bao-cao-tuan#bao-cao-tuan]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:pmo-bao-cao-tuan#bao-cao-tuan]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:pmo-bao-cao-tuan#bao-cao-tuan]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 35,
+      "words": 14,
+      "modelMs": 1248,
+      "firstPieceMs": 222,
+      "tokensPerSecond": 34,
+      "checkMs": 2,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01649",
+    "qtype": "deadline",
+    "question": "Khi mất laptop, nhân viên phải báo cho ai và trong bao lâu?",
+    "gold": "Khi mất máy phải báo Hành chính – IT và Trưởng nhóm dự án trong 24 giờ. [md:tai-san-laptop#mat-may-va-hu-hong]",
+    "got": "Khi mất máy phải báo Hành chính – IT và Trưởng nhóm dự án trong 24 giờ. [md:tai-san-laptop#mat-may-va-hu-hong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tai-san-laptop#mat-may-va-hu-hong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tai-san-laptop#mat-may-va-hu-hong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 42,
+      "words": 18,
+      "modelMs": 1327,
+      "firstPieceMs": 181,
+      "tokensPerSecond": 36.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01896",
+    "qtype": "direct",
+    "question": "Mỗi tháng nhân viên đi ô tô đến văn phòng Đà Nẵng được hỗ trợ bao nhiêu?",
+    "gold": "Nhân viên đi ô tô đến văn phòng Đà Nẵng được hỗ trợ 900.000 đồng mỗi tháng. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "got": "Nhân viên đi ô tô đến văn phòng Đà Nẵng được hỗ trợ 900.000 đồng mỗi tháng. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:van-phong-ha-noi-da-nang#gui-xe]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:van-phong-ha-noi-da-nang#gui-xe]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 44,
+      "words": 18,
+      "modelMs": 1491,
+      "firstPieceMs": 178,
+      "tokensPerSecond": 33.5,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00596",
+    "qtype": "direct",
+    "question": "TOMOSIA VIETNAM đề cao những giá trị cốt lõi nào?",
+    "gold": "Công ty có hai giá trị cốt lõi: lấy \"không làm được\" làm gợi ý để tìm cách làm được, và có tinh thần khởi nghiệp. [md:gioi-thieu-cong-ty#gia-tri-cot-loi]",
+    "got": "Công ty có hai giá trị cốt lõi: lấy \"không làm được\" làm gợi ý để tìm cách làm được, và có tinh thần khởi nghiệp. [md:gioi-thieu-cong-ty#gia-tri-cot-loi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-cong-ty#gia-tri-cot-loi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-cong-ty#gia-tri-cot-loi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 57,
+      "words": 27,
+      "modelMs": 2124,
+      "firstPieceMs": 177,
+      "tokensPerSecond": 29.3,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01229",
+    "qtype": "exception",
+    "question": "Thai chưa đến 5 tuần mà bị sảy thì được nghỉ bao nhiêu ngày?",
+    "gold": "Khi sảy thai lúc thai dưới 5 tuần, nhân viên nữ được nghỉ 10 ngày và cần giấy của cơ sở y tế. [md:nghi-thai-san#sau-thai-san-va-cac-truong-hop-khac]",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:lam-them-gio#nghi-bu-thay-tien]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 48,
+      "words": 24,
+      "modelMs": 1568,
+      "firstPieceMs": 184,
+      "tokensPerSecond": 34.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01986",
+    "qtype": "chat",
+    "question": "Tôi không hiểu câu trả lời",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 175,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1038,
+      "firstPieceMs": 117,
+      "tokensPerSecond": 36.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01308",
+    "qtype": "deadline",
+    "question": "Báo cáo post-mortem sau sự cố phải gửi cho PMO trong bao nhiêu ngày làm việc?",
+    "gold": "Báo cáo post-mortem phải gửi cho PMO trong 3 ngày làm việc kể từ khi sự cố kết thúc. [md:on-call-su-co#sau-su-co]",
+    "got": "Báo cáo post-mortem phải gửi cho PMO trong 3 ngày làm việc kể từ khi sự cố kết thúc. [md:on-call-su-co#sau-su-co]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:on-call-su-co#sau-su-co]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:on-call-su-co#sau-su-co]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 37,
+      "words": 20,
+      "modelMs": 1159,
+      "firstPieceMs": 189,
+      "tokensPerSecond": 38.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01051",
+    "qtype": "version",
+    "question": "Thời hạn phản hồi ước lượng cho yêu cầu thay đổi hiện là bao nhiêu và mức cũ còn hiệu lực không?",
+    "gold": "Công ty hiện phản hồi ước lượng cho yêu cầu thay đổi của kiểu dự án trong 3 ngày làm việc; mức 5 ngày làm việc trước đây không còn áp dụng từ 01/07/2026. [md:mo-hinh-hop-tac-khach-hang#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "got": "Công ty hiện phản hồi ước lượng cho yêu cầu thay đổi của kiểu dự án trong 3 ngày làm việc; mức 5 ngày làm việc trước đây không còn áp dụng từ 01/07/2026. [md:mo-hinh-hop-tac-khach-hang#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:mo-hinh-hop-tac-khach-hang#quy-inh-cu-het-hieu-luc-tu-01-07-2026]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:mo-hinh-hop-tac-khach-hang#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 194,
+      "answerTokens": 92,
+      "words": 35,
+      "modelMs": 2940,
+      "firstPieceMs": 222,
+      "tokensPerSecond": 33.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01711",
+    "qtype": "combined",
+    "question": "Một Thực tập sinh đi công tác Nhật muốn tạm ứng thì cần điều kiện gì và được tối đa bao nhiêu phần trăm?",
+    "gold": "Thực tập sinh chỉ được tạm ứng cho chuyến công tác Nhật Bản khi Quản lý bộ phận đứng tên bảo lãnh bằng văn bản, và khi đó mức tối đa là 80% dự toán. [md:tam-ung#ieu-kien-va-ngoai-le] [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "got": "Thực tập sinh chỉ được tạm ứng cho chuyến công tác Nhật Bản khi Quản lý bộ phận đứng tên bảo lãnh bằng văn bản, và khi đó mức tối đa là 80% dự toán. [md:tam-ung#ieu-kien-va-ngoai-le] [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tam-ung#ieu-kien-va-ngoai-le]",
+      "[md:tam-ung#pham-vi-va-muc-tam-ung]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tam-ung#ieu-kien-va-ngoai-le]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:tam-ung#pham-vi-va-muc-tam-ung]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 194,
+      "answerTokens": 78,
+      "words": 37,
+      "modelMs": 2663,
+      "firstPieceMs": 237,
+      "tokensPerSecond": 32.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01745",
+    "qtype": "direct",
+    "question": "Một nhân viên kỹ thuật mới vào phải thử việc trong bao nhiêu ngày?",
+    "gold": "Thời gian thử việc là 60 ngày. [md:thu-viec#thoi-gian-va-muc-luong]",
+    "got": "Thời gian thử việc là 60 ngày. [md:thu-viec#thoi-gian-va-muc-luong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thu-viec#thoi-gian-va-muc-luong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thu-viec#thoi-gian-va-muc-luong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 31,
+      "words": 8,
+      "modelMs": 985,
+      "firstPieceMs": 159,
+      "tokensPerSecond": 37.8,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00781",
+    "qtype": "oos",
+    "question": "Phí bảo trì sau khi hết thời gian bảo hành là bao nhiêu đồng mỗi tháng?",
+    "gold": "Tài liệu hiện có của công ty không quy định về phí bảo trì sau khi hết thời gian bảo hành.",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:hop-dong-bao-hanh-khach-hang#bao-tri]",
+        "ok": false,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 44,
+      "words": 19,
+      "modelMs": 1813,
+      "firstPieceMs": 169,
+      "tokensPerSecond": 26.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01634",
+    "qtype": "direct",
+    "question": "Các cấp Senior, Lead và Quản lý được thay laptop sau bao nhiêu tháng?",
+    "gold": "Laptop của cấp Senior, Lead và Quản lý được thay thế theo chu kỳ 36 tháng. [md:tai-san-laptop#chu-ky-thay-the]",
+    "got": "Laptop của cấp Senior, Lead và Quản lý được thay thế theo chu kỳ 36 tháng. [md:tai-san-laptop#chu-ky-thay-the]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:tai-san-laptop#chu-ky-thay-the]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:tai-san-laptop#chu-ky-thay-the]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 38,
+      "words": 17,
+      "modelMs": 1425,
+      "firstPieceMs": 305,
+      "tokensPerSecond": 33.9,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01377",
+    "qtype": "approver",
+    "question": "Giám đốc Tài chính duyệt đến mức nào và từ mức nào phải do Tổng giám đốc duyệt?",
+    "gold": "Giám đốc Tài chính duyệt các khoản chi đến 220.000.000 đồng, còn khoản chi trên 220.000.000 đồng do Tổng giám đốc phê duyệt. [md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+    "got": "Giám đốc Tài chính duyệt các khoản chi đến 220.000.000 đồng, còn khoản chi trên 220.000.000 đồng do Tổng giám đốc phê duyệt. [md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 68,
+      "words": 24,
+      "modelMs": 2784,
+      "firstPieceMs": 173,
+      "tokensPerSecond": 26,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00104",
+    "qtype": "direct",
+    "question": "Sau khi được công ty hỗ trợ học phí tiếng Nhật, nhân viên phải làm tiếp ít nhất bao lâu?",
+    "gold": "Người nhận hỗ trợ học phí cam kết làm việc tiếp ít nhất 12 tháng sau khi kết thúc khóa. [md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+    "got": "Người nhận hỗ trợ học phí cam kết làm việc tiếp ít nhất 12 tháng sau khi kết thúc khóa. [md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 191,
+      "answerTokens": 53,
+      "words": 21,
+      "modelMs": 1834,
+      "firstPieceMs": 274,
+      "tokensPerSecond": 34,
+      "checkMs": 2,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00549",
+    "qtype": "deadline",
+    "question": "Một BrSE được làm ca sớm liên tục tối đa bao lâu và lịch được chốt trước bao nhiêu ngày?",
+    "gold": "Ca sớm luân phiên giữa các BrSE, mỗi người làm tối đa 2 tuần liên tục, và lịch ca sớm do Trưởng nhóm dự án chốt trước ít nhất 3 ngày làm việc. [md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]",
+    "got": "Ca sớm luân phiên giữa các BrSE, mỗi người làm tối đa 2 tuần liên tục, và lịch ca sớm do Trưởng nhóm dự án chốt trước 9:00 sáng thứ Hai. [md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 193,
+      "answerTokens": 75,
+      "words": 32,
+      "modelMs": 3308,
+      "firstPieceMs": 399,
+      "tokensPerSecond": 25.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01508",
+    "qtype": "combined",
+    "question": "Dự án chậm 7% và còn lỗi S1 đang mở thì health check ra màu gì?",
+    "gold": "Dự án chậm ở mức Vàng (từ 5% đến dưới 12%) nhưng đang có lỗi S1 mở vẫn bị chấm Đỏ, vì có lỗi S1 đang mở là đủ điều kiện chấm Đỏ. [md:pmo-bao-cao-tuan#health-check]",
+    "got": "Dự án chậm ở mức Vàng (từ 5% đến dưới 12%) nhưng đang có lỗi S1 mở vẫn bị chấm Đỏ, vì có lỗi S1 đang mở là đủ điều kiện chấm Đỏ. [md:pmo-bao-cao-tuan#health-check]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:pmo-bao-cao-tuan#health-check]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:pmo-bao-cao-tuan#health-check]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 65,
+      "words": 34,
+      "modelMs": 2615,
+      "firstPieceMs": 245,
+      "tokensPerSecond": 27.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00082",
+    "qtype": "deadline",
+    "question": "Khi mất thiết bị hoặc nghi lộ dữ liệu thì phải báo cho ai và trong bao lâu?",
+    "gold": "Mất thiết bị hoặc nghi lộ dữ liệu phải báo cho bộ phận Hành chính – IT trong 2 giờ. [md:bao-mat-iso27001#thiet-bi]",
+    "got": "Mất thiết bị hoặc nghi lộ dữ liệu phải báo cho bộ phận Hành chính – IT trong 2 giờ. [md:bao-mat-iso27001#thiet-bi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:bao-mat-iso27001#thiet-bi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:bao-mat-iso27001#thiet-bi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 44,
+      "words": 21,
+      "modelMs": 1448,
+      "firstPieceMs": 201,
+      "tokensPerSecond": 35.3,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01441",
+    "qtype": "direct",
+    "question": "Hạn mức bảo hiểm sức khỏe tư nhân cho điều trị nội trú mỗi năm là bao nhiêu?",
+    "gold": "Bảo hiểm sức khỏe tư nhân có hạn mức 95.000.000 đồng mỗi năm cho điều trị nội trú. [md:phuc-loi#bao-hiem]",
+    "got": "Bảo hiểm sức khỏe tư nhân có hạn mức 95.000.000 đồng mỗi năm cho điều trị nội trú. [md:phuc-loi#bao-hiem]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#bao-hiem]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#bao-hiem]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 42,
+      "words": 19,
+      "modelMs": 1370,
+      "firstPieceMs": 194,
+      "tokensPerSecond": 35.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00863",
+    "qtype": "approver",
+    "question": "Ai xác nhận cổng chất lượng cuối cùng và Tester cần thỏa điều kiện độc lập nào?",
+    "gold": "Cổng chất lượng cuối cùng trước release do PMO xác nhận, và Tester phải là người độc lập không thuộc nhóm phát triển của dự án đó. [md:kiem-thu-chat-luong#cong-chat-luong-truoc-release]",
+    "got": "Cổng chất lượng cuối cùng trước release do PMO xác nhận, và Tester phải là người độc lập không thuộc nhóm phát triển của chính xác. [md:kiem-thu-chat-luong#cong-chat-luong-truoc-release]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:kiem-thu-chat-luong#cong-chat-luong-truoc-release]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:kiem-thu-chat-luong#cong-chat-luong-truoc-release]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 52,
+      "words": 27,
+      "modelMs": 1651,
+      "firstPieceMs": 202,
+      "tokensPerSecond": 35.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01997",
+    "qtype": "chat",
+    "question": "Xin chào, bạn có đó không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi là trợ lý của công ty TOMOSIA. Tôi trả lời các câu hỏi về quy định và quy trình của công ty.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 28,
+      "words": 23,
+      "modelMs": 850,
+      "firstPieceMs": 100,
+      "tokensPerSecond": 37.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-02000",
+    "qtype": "chat",
+    "question": "Bạn nói tiếng Anh được không?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Được chứ, bạn cứ hỏi bằng tiếng Việt, tôi sẽ trả lời bằng tiếng Việt.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 19,
+      "words": 15,
+      "modelMs": 766,
+      "firstPieceMs": 219,
+      "tokensPerSecond": 34.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01782",
+    "qtype": "oos",
+    "question": "Nếu không đạt thử việc lần này thì sau bao lâu có thể ứng tuyển lại công ty?",
+    "gold": "Tài liệu hiện có của công ty không quy định về thời gian được ứng tuyển lại sau khi không đạt thử việc.",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-ung-vien#ieu-kien]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 38,
+      "words": 19,
+      "modelMs": 1491,
+      "firstPieceMs": 296,
+      "tokensPerSecond": 31.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01041",
+    "qtype": "direct",
+    "question": "Hợp đồng bảo trì của TOMOSIA VIETNAM có đặc điểm gì?",
+    "gold": "Hợp đồng bảo trì là bảo trì định kỳ với ngân sách cố định, hỗ trợ nhanh và tư vấn chủ động. [md:mo-hinh-hop-tac-khach-hang#hop-ong-bao-tri]",
+    "got": "Hợp đồng bảo trì là bảo trì định kỳ với ngân sách cố định, hỗ trợ nhanh và tư vấn chủ động. [md:mo-hinh-hop-tac-khach-hang#hop-ong-bao-tri]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:mo-hinh-hop-tac-khach-hang#hop-ong-bao-tri]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:mo-hinh-hop-tac-khach-hang#hop-ong-bao-tri]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 52,
+      "words": 23,
+      "modelMs": 2017,
+      "firstPieceMs": 233,
+      "tokensPerSecond": 29.2,
+      "checkMs": 7,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00927",
+    "qtype": "exception",
+    "question": "Thử việc hoặc thực tập thì làm việc từ xa được mấy ngày trong tuần?",
+    "gold": "Nhân viên đang thử việc và thực tập sinh chỉ được làm việc từ xa 1 ngày mỗi tuần. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "got": "Nhân viên đang thử việc và thực tập sinh chỉ được làm việc từ xa 1 ngày mỗi tuần. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 45,
+      "words": 20,
+      "modelMs": 1756,
+      "firstPieceMs": 164,
+      "tokensPerSecond": 28.3,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01954",
+    "qtype": "chat",
+    "question": "Nói gì đó cho vui đi",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 177,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 2414,
+      "firstPieceMs": 929,
+      "tokensPerSecond": 22.9,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01140",
+    "qtype": "direct",
+    "question": "Năm nay tối đa mình được hưởng bao nhiêu ngày nghỉ ốm theo bảo hiểm xã hội?",
+    "gold": "Tổng số ngày nghỉ ốm hưởng bảo hiểm xã hội tối đa là 30 ngày mỗi năm theo quy định bảo hiểm. [md:nghi-om#luong-khi-nghi-om]",
+    "got": "Tổng số ngày nghỉ ốm hưởng bảo hiểm xã hội tối đa là 30 ngày mỗi năm theo quy định bảo hiểm. [md:nghi-om#luong-khi-nghi-om]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-om#luong-khi-nghi-om]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-om#luong-khi-nghi-om]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 191,
+      "answerTokens": 45,
+      "words": 23,
+      "modelMs": 1501,
+      "firstPieceMs": 235,
+      "tokensPerSecond": 35.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01073",
+    "qtype": "exception",
+    "question": "Thực tập sinh có được mua màn hình riêng theo quy định không?",
+    "gold": "Thực tập sinh không được cấp màn hình riêng. [md:mua-sam-thiet-bi#han-muc-theo-cap-bac]",
+    "got": "Thực tập sinh không được cấp màn hình riêng. [md:mua-sam-thiet-bi#han-muc-theo-cap-bac]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:mua-sam-thiet-bi#han-muc-theo-cap-bac]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:mua-sam-thiet-bi#han-muc-theo-cap-bac]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 31,
+      "words": 10,
+      "modelMs": 1070,
+      "firstPieceMs": 191,
+      "tokensPerSecond": 35.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01607",
+    "qtype": "deadline",
+    "question": "Phải đăng ký ngày tình nguyện với Nhân sự trước bao nhiêu ngày?",
+    "gold": "Phải đăng ký ngày tình nguyện với Nhân sự trước ít nhất 10 ngày. [md:su-kien-team-building#tinh-nguyen]",
+    "got": "Phải đăng ký ngày tình nguyện với Nhân sự trước ít nhất 10 ngày. [md:su-kien-team-building#tinh-nguyen]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#tinh-nguyen]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#tinh-nguyen]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 33,
+      "words": 15,
+      "modelMs": 1051,
+      "firstPieceMs": 153,
+      "tokensPerSecond": 36.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01985",
+    "qtype": "chat",
+    "question": "Ý bạn là sao?",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 175,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1163,
+      "firstPieceMs": 108,
+      "tokensPerSecond": 32.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00030",
+    "qtype": "approver",
+    "question": "Hạn mức phê duyệt mỗi khoản chi của Quản lý bộ phận là bao nhiêu?",
+    "gold": "Quản lý bộ phận duyệt được khoản chi đến 18.500.000 đồng; khoản chi từ mức đó đến 76.000.000 đồng do Giám đốc Delivery duyệt. [md:ban-lanh-dao#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "got": "Quản lý bộ phận duyệt được khoản chi đến 18.500.000 đồng; khoản chi từ mức đó đến 76.000.000 đồng do Giám đốc Delivery duyệt. [md:ban-lanh-dao#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:ban-lanh-dao#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:ban-lanh-dao#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 77,
+      "words": 25,
+      "modelMs": 2325,
+      "firstPieceMs": 167,
+      "tokensPerSecond": 35.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01523",
+    "qtype": "direct",
+    "question": "PMO kiểm tra sâu mỗi dự án với chu kỳ bao nhiêu tuần?",
+    "gold": "Mỗi dự án được PMO kiểm tra sâu mỗi 8 tuần. [md:pmo-bao-cao-tuan#health-check]",
+    "got": "Mỗi dự án được PMO kiểm tra sâu mỗi 8 tuần. [md:pmo-bao-cao-tuan#health-check]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:pmo-bao-cao-tuan#health-check]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:pmo-bao-cao-tuan#health-check]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 30,
+      "words": 12,
+      "modelMs": 1197,
+      "firstPieceMs": 149,
+      "tokensPerSecond": 28.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01891",
+    "qtype": "direct",
+    "question": "Nhân viên đi ô tô đến văn phòng Hà Nội được hỗ trợ bao nhiêu tiền mỗi tháng?",
+    "gold": "Nhân viên đi ô tô đến văn phòng Hà Nội được hỗ trợ 1.350.000 đồng mỗi tháng. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "got": "Nhân viên đi ô tô đến văn phòng Hà Nội được hỗ trợ 1.350.000 đồng mỗi tháng. [md:van-phong-ha-noi-da-nang#gui-xe]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:van-phong-ha-noi-da-nang#gui-xe]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:van-phong-ha-noi-da-nang#gui-xe]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 46,
+      "words": 18,
+      "modelMs": 1935,
+      "firstPieceMs": 389,
+      "tokensPerSecond": 29.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00989",
+    "qtype": "direct",
+    "question": "Năm 2022 công ty thay đổi mô hình hoạt động ra sao và có bao nhiêu nhân sự?",
+    "gold": "Năm 2022 công ty có 110 người, chuyển từ mô hình gia công sang công ty giải pháp CNTT, xây hệ thống quản lý dự án dựa trên Redmine và hệ thống quản lý tri thức dựa trên SECI. [md:lich-su-phat-trien#giai-oan-2022-2023]",
+    "got": "Năm 2022 công ty có 110 người, chuyển từ mô hình gia công sang công ty giải pháp CNTT, xây hệ thống quản lý dự án dựa trên Redmine và hệ thống quản lý tri thức dựa trên SECI. [md:lich-su-phat-trien#giai-oan-2022-2023]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lich-su-phat-trien#giai-oan-2022-2023]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lich-su-phat-trien#giai-oan-2022-2023]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 194,
+      "answerTokens": 81,
+      "words": 40,
+      "modelMs": 2784,
+      "firstPieceMs": 233,
+      "tokensPerSecond": 31.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01733",
+    "qtype": "version",
+    "question": "Ngân sách team building cho mỗi nhân viên mỗi năm hiện nay là bao nhiêu?",
+    "gold": "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "got": "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 92,
+      "words": 26,
+      "modelMs": 2887,
+      "firstPieceMs": 195,
+      "tokensPerSecond": 34.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01256",
+    "qtype": "version",
+    "question": "Hiện tại khách Nhật phải được báo về người thay thế BrSE trước ngày nghỉ bao nhiêu ngày?",
+    "gold": "Hiện nay khách hàng Nhật phải được báo về người thay thế trước ngày nghỉ chính thức ít nhất 14 ngày; mức cũ 7 ngày không còn áp dụng. [md:nghi-viec-ban-giao#ban-giao-voi-khach-hang-nhat] [md:nghi-viec-ban-giao#quy-inh-cu-het-hieu-luc-tu-01-09-2026]",
+    "got": "Hiện nay khách hàng Nhật phải được báo về người thay thế trước ngày nghỉ chính thức ít nhất 14 ngày; mức cũ 7 ngày không còn áp dụng. [md:nghi-viec-ban-giao#ban-giao-voi-khach-hang-nhat] [md:nghi-viec-ban-giao#quy-inh-cu-het-hieu-luc-tu-01-09-2026]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-viec-ban-giao#ban-giao-voi-khach-hang-nhat]",
+      "[md:nghi-viec-ban-giao#quy-inh-cu-het-hieu-luc-tu-01-09-2026]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-viec-ban-giao#ban-giao-voi-khach-hang-nhat]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:nghi-viec-ban-giao#quy-inh-cu-het-hieu-luc-tu-01-09-2026]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 190,
+      "answerTokens": 99,
+      "words": 31,
+      "modelMs": 3598,
+      "firstPieceMs": 191,
+      "tokensPerSecond": 29.1,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00702",
+    "qtype": "combined",
+    "question": "Một người đi công tác Nhật hoàn ứng trễ hơn 5 ngày làm việc so với hạn thì khoản tạm ứng chưa hoàn bị xử lý ra sao?",
+    "gold": "Có, vì hạn hoàn ứng chuyến Nhật là 9 ngày làm việc kể từ ngày về và nếu quá hạn hơn 5 ngày làm việc thì Kế toán trừ phần tạm ứng chưa hoàn vào lương kỳ kế tiếp. [pdf:hoan-ung-chung-tu#p1]",
+    "got": "Có, vì hạn hoàn ứng chuyến Nhật là 9 ngày làm việc kể từ ngày về và nếu quá hạn hơn 5 ngày làm việc thì Kế toán trừ phần tạm ứng chưa hoàn vào lương kỳ kế tiếp. [pdf:hoan-ung-chung-tu#p1]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[pdf:hoan-ung-chung-tu#p1]"
+    ],
+    "checked": [
+      {
+        "cite": "[pdf:hoan-ung-chung-tu#p1]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 200,
+      "answerTokens": 60,
+      "words": 40,
+      "modelMs": 2085,
+      "firstPieceMs": 325,
+      "tokensPerSecond": 34.1,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00517",
+    "qtype": "direct",
+    "question": "Biên bản họp với khách hàng Nhật do ai soạn và bằng ngôn ngữ nào?",
+    "gold": "Biên bản họp với khách viết bằng tiếng Nhật và do BrSE soạn. [md:giao-tiep-khach-nhat#bien-ban-hop]",
+    "got": "Biên bản họp với khách viết bằng tiếng Nhật và do BrSE soạn. [md:giao-tiep-khach-nhat#bien-ban-hop]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:giao-tiep-khach-nhat#bien-ban-hop]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:giao-tiep-khach-nhat#bien-ban-hop]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 37,
+      "words": 14,
+      "modelMs": 1312,
+      "firstPieceMs": 172,
+      "tokensPerSecond": 32.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00428",
+    "qtype": "direct",
+    "question": "Hai dự án KDCAREER và KIROKU khác nhau thế nào về chức năng?",
+    "gold": "KDCAREER là hệ thống tuyển dụng, còn KIROKU là ứng dụng album chia sẻ. [md:du-an-tieu-bieu#tai-chinh-so-va-tuyen-dung]",
+    "got": "KDCAREER là hệ thống tuyển dụng, còn KIROKU là ứng dụng album chia sẻ. [md:du-an-tieu-bieu#tai-chinh-so-va-tuyen-dung]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:du-an-tieu-bieu#tai-chinh-so-va-tuyen-dung]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:du-an-tieu-bieu#tai-chinh-so-va-tuyen-dung]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 46,
+      "words": 15,
+      "modelMs": 1495,
+      "firstPieceMs": 196,
+      "tokensPerSecond": 35.4,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00816",
+    "qtype": "exception",
+    "question": "Vi phạm nghiêm trọng về bảo mật dữ liệu khách hàng có thể bị xử lý ra sao?",
+    "gold": "Vi phạm nghiêm trọng về bảo mật dữ liệu khách hàng có thể bị chấm dứt hợp đồng ngay mà không cần qua các mức kỷ luật trước. [md:khieu-nai-ky-luat#cac-muc-ky-luat]",
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:ban-lanh-dao#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "trace": {
+      "promptTokens": 188,
+      "answerTokens": 53,
+      "words": 12,
+      "modelMs": 2394,
+      "firstPieceMs": 199,
+      "tokensPerSecond": 24.2,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00539",
+    "qtype": "direct",
+    "question": "Nhật nhanh hơn Việt Nam mấy tiếng, và khách bắt đầu làm lúc mấy giờ giờ mình?",
+    "gold": "Giờ Nhật sớm hơn giờ Việt Nam 2 giờ, nên 9:00 sáng ở Việt Nam là 11:00 ở Nhật và khách Nhật bắt đầu ngày làm lúc 7:00 giờ Việt Nam. [md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]",
+    "got": "Giờ Nhật nhanh hơn giờ Việt Nam 2 giờ, nên khi bắt đầu giờ lõi lúc 9:00 ở Việt Nam thì bên Nhật là 11:00. [md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 76,
+      "words": 26,
+      "modelMs": 2854,
+      "firstPieceMs": 217,
+      "tokensPerSecond": 28.8,
+      "checkMs": 2,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00571",
+    "qtype": "direct",
+    "question": "Ngày thành lập chính thức của công ty TOMOSIA VIET NAM là ngày nào?",
+    "gold": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "got": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-cong-ty#thong-tin-chung]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-cong-ty#thong-tin-chung]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 43,
+      "words": 9,
+      "modelMs": 2308,
+      "firstPieceMs": 310,
+      "tokensPerSecond": 21.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00801",
+    "qtype": "exception",
+    "question": "Khiếu nại ẩn danh có được xử lý không và với điều kiện nào?",
+    "gold": "Khiếu nại ẩn danh vẫn được nhận nhưng chỉ xử lý khi có kèm bằng chứng. [md:khieu-nai-ky-luat#gui-va-giai-quyet-khieu-nai]",
+    "got": "Khiếu nại ẩn danh vẫn được nhận nhưng chỉ xử lý khi có kèm bằng chứng. [md:khieu-nai-ky-luat#gui-va-giai-quyet-khieu-nai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:khieu-nai-ky-luat#gui-va-giai-quyet-khieu-nai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:khieu-nai-ky-luat#gui-va-giai-quyet-khieu-nai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 47,
+      "words": 17,
+      "modelMs": 1494,
+      "firstPieceMs": 219,
+      "tokensPerSecond": 36.7,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00047",
+    "qtype": "version",
+    "question": "Độ dài tối thiểu của mật khẩu hiện nay là bao nhiêu ký tự?",
+    "gold": "Mật khẩu dài tối thiểu 14 ký tự; mức cũ 10 ký tự không còn áp dụng. [md:bao-mat-iso27001#truy-cap-he-thong] [md:bao-mat-iso27001#quy-inh-cu-het-hieu-luc-tu-01-02-2026]",
+    "got": "Mật khẩu dài tối thiểu 14 ký tự; mức cũ 10 ký tự không còn áp dụng. [md:bao-mat-iso27001#truy-cap-he-thong] [md:bao-mat-iso27001#quy-inh-cu-het-hieu-luc-tu-01-02-2026]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:bao-mat-iso27001#truy-cap-he-thong]",
+      "[md:bao-mat-iso27001#quy-inh-cu-het-hieu-luc-tu-01-02-2026]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:bao-mat-iso27001#truy-cap-he-thong]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:bao-mat-iso27001#quy-inh-cu-het-hieu-luc-tu-01-02-2026]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 86,
+      "words": 19,
+      "modelMs": 2825,
+      "firstPieceMs": 177,
+      "tokensPerSecond": 32.5,
+      "checkMs": 1,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01498",
+    "qtype": "direct",
+    "question": "Dự án bị PMO chấm Đỏ trong những điều kiện nào?",
+    "gold": "Dự án bị chấm Đỏ khi tiến độ chậm hơn kế hoạch từ 12% trở lên hoặc có lỗi S1 đang mở. [md:pmo-bao-cao-tuan#health-check]",
+    "got": "Dự án bị chấm Đỏ khi tiến độ chậm hơn kế hoạch từ 12% trở lên hoặc có lỗi S1 đang mở. [md:pmo-bao-cao-tuan#health-check]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:pmo-bao-cao-tuan#health-check]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:pmo-bao-cao-tuan#health-check]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 183,
+      "answerTokens": 45,
+      "words": 23,
+      "modelMs": 1388,
+      "firstPieceMs": 156,
+      "tokensPerSecond": 36.5,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00643",
+    "qtype": "exception",
+    "question": "Những ai không được nhận thưởng giới thiệu cho vị trí đang tuyển?",
+    "gold": "Nhân sự và người trực tiếp quản lý vị trí đang tuyển không được nhận thưởng giới thiệu cho vị trí đó. [md:gioi-thieu-ung-vien#ngoai-le]",
+    "got": "Nhân sự và người trực tiếp quản lý vị trí đang tuyển không được nhận thưởng giới thiệu cho vị trí đó. [md:gioi-thieu-ung-vien#ngoai-le]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:gioi-thieu-ung-vien#ngoai-le]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:gioi-thieu-ung-vien#ngoai-le]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 182,
+      "answerTokens": 40,
+      "words": 23,
+      "modelMs": 1180,
+      "firstPieceMs": 136,
+      "tokensPerSecond": 38.3,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01987",
+    "qtype": "chat",
+    "question": "Xin lỗi, tôi hỏi nhầm",
+    "gold": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "got": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi.",
+    "refused": false,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "trace": {
+      "promptTokens": 176,
+      "answerTokens": 34,
+      "words": 28,
+      "modelMs": 1007,
+      "firstPieceMs": 101,
+      "tokensPerSecond": 37.6,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01592",
+    "qtype": "deadline",
+    "question": "Kế hoạch sự kiện phải được nộp trước ngày tổ chức tối thiểu bao nhiêu ngày?",
+    "gold": "Kế hoạch sự kiện phải nộp trước ngày tổ chức ít nhất 14 ngày. [md:su-kien-team-building#ngan-sach-team-building]",
+    "got": "Kế hoạch sự kiện phải nộp trước ngày tổ chức ít nhất 14 ngày. [md:su-kien-team-building#ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 187,
+      "answerTokens": 35,
+      "words": 15,
+      "modelMs": 1167,
+      "firstPieceMs": 167,
+      "tokensPerSecond": 35,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01182",
+    "qtype": "version",
+    "question": "Số ngày phép được dồn sang năm mới và hạn chót sử dụng hiện nay là gì?",
+    "gold": "Hiện nay phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 31/03; mức cũ là 2 ngày, dùng trước 28/02, không còn áp dụng. [md:nghi-phep-nam#phep-chua-dung-het] [md:nghi-phep-nam#ang-ky-va-phe-duyet] [md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "got": "Hiện nay phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 31/03; mức cũ là 2 ngày, dùng trước 28/02, không còn áp dụng. [md:nghi-phep-nam#phep-chua-dung-het] [md:nghi-phep-nam#ang-ky-va-phe-duyet] [md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-phep-nam#phep-chua-dung-het]",
+      "[md:nghi-phep-nam#ang-ky-va-phe-duyet]",
+      "[md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-phep-nam#phep-chua-dung-het]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:nghi-phep-nam#ang-ky-va-phe-duyet]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 189,
+      "answerTokens": 124,
+      "words": 34,
+      "modelMs": 3963,
+      "firstPieceMs": 248,
+      "tokensPerSecond": 33.4,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00077",
+    "qtype": "direct",
+    "question": "Laptop làm việc phải thỏa những yêu cầu nào về mã hóa và khóa màn hình?",
+    "gold": "Laptop làm việc phải mã hóa ổ đĩa và tự khóa màn hình sau 5 phút không dùng. [md:bao-mat-iso27001#thiet-bi]",
+    "got": "Laptop làm việc phải mã hóa ổ đĩa và tự khóa màn hình sau 5 phút không dùng. [md:bao-mat-iso27001#thiet-bi]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:bao-mat-iso27001#thiet-bi]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:bao-mat-iso27001#thiet-bi]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 185,
+      "answerTokens": 42,
+      "words": 19,
+      "modelMs": 1554,
+      "firstPieceMs": 188,
+      "tokensPerSecond": 30.8,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-01194",
+    "qtype": "deadline",
+    "question": "Đơn nghỉ thai sản cần nộp sớm nhất bao nhiêu ngày trước ngày dự sinh?",
+    "gold": "Nhân viên nữ phải gửi đơn nghỉ thai sản cho phòng Nhân sự trước ít nhất 50 ngày so với ngày dự sinh, kèm giấy xác nhận thai. [md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+    "got": "Nhân viên nữ phải gửi đơn nghỉ thai sản cho phòng Nhân sự trước ít nhất 50 ngày so với ngày dự sinh, kèm giấy xác nhận thai. [md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 186,
+      "answerTokens": 55,
+      "words": 29,
+      "modelMs": 1757,
+      "firstPieceMs": 171,
+      "tokensPerSecond": 34.7,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  },
+  {
+    "qa_id": "qa-00099",
+    "qtype": "approver",
+    "question": "Thủ tục xin hỗ trợ học phí tiếng Nhật phải qua những cấp nào?",
+    "gold": "Trưởng nhóm dự án xác nhận nhu cầu học, Quản lý bộ phận duyệt hỗ trợ và phòng Tài chính – Kế toán chi trả sau khi nộp biên lai. [md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+    "got": "Trưởng nhóm dự án xác nhận nhu cầu học, Quản lý bộ phận duyệt hỗ trợ và phòng Tài chính – Kế toán chi trả sau khi nộp biên lai. [md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "trace": {
+      "promptTokens": 184,
+      "answerTokens": 65,
+      "words": 31,
+      "modelMs": 2454,
+      "firstPieceMs": 160,
+      "tokensPerSecond": 28.2,
+      "checkMs": 0,
+      "systemChars": 548
+    }
+  }
+]

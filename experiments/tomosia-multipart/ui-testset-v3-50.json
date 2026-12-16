@@ -1,0 +1,496 @@
+[
+  {
+    "id": "target-quantity-01",
+    "group": "target-quantity",
+    "question": "Team building cho 6 người hết bao nhiêu tiền một năm?",
+    "expected": {
+      "total": 9900000
+    }
+  },
+  {
+    "id": "target-quantity-02",
+    "group": "target-quantity",
+    "question": "tiền team building của 10 nhân viên là bao nhiêu",
+    "expected": {
+      "total": 16500000
+    }
+  },
+  {
+    "id": "target-quantity-03",
+    "group": "target-quantity",
+    "question": "Công ty chi bao nhiêu cho team building nếu có 4 bạn trong nhóm?",
+    "expected": {
+      "total": 6600000
+    }
+  },
+  {
+    "id": "target-quantity-04",
+    "group": "target-quantity",
+    "question": "Ngân sách team building của 25 người một năm là bao nhiêu?",
+    "expected": {
+      "total": 41250000
+    }
+  },
+  {
+    "id": "target-quantity-05",
+    "group": "target-quantity",
+    "question": "Tổng tiền khám sức khỏe tối đa cho 8 người một năm là bao nhiêu?",
+    "expected": {
+      "total": 13200000
+    }
+  },
+  {
+    "id": "target-quantity-06",
+    "group": "target-quantity",
+    "question": "Khám sức khỏe định kỳ cho 3 nhân viên công ty chi tối đa bao nhiêu tiền?",
+    "expected": {
+      "total": 4950000
+    }
+  },
+  {
+    "id": "target-quantity-07",
+    "group": "target-quantity",
+    "question": "hết bao nhiêu tiền khám sức khỏe cho sáu người",
+    "expected": {
+      "total": 9900000
+    }
+  },
+  {
+    "id": "target-quantity-08",
+    "group": "target-quantity",
+    "question": "Nhóm 12 người đi team building thì ngân sách tối đa là bao nhiêu?",
+    "expected": {
+      "total": 19800000
+    }
+  },
+  {
+    "id": "target-quantity-09",
+    "group": "target-quantity",
+    "question": "Sự kiện team building có 40 người thì ai duyệt kế hoạch?",
+    "expected": {
+      "total": null
+    }
+  },
+  {
+    "id": "target-quantity-10",
+    "group": "target-quantity",
+    "question": "Sự kiện 20 người cần nộp kế hoạch trước bao nhiêu ngày?",
+    "expected": {
+      "total": null
+    }
+  },
+  {
+    "id": "target-quantity-11",
+    "group": "target-quantity",
+    "question": "Team building có 35 người tham gia thì cần cấp nào duyệt?",
+    "expected": {
+      "total": null
+    }
+  },
+  {
+    "id": "target-quantity-12",
+    "group": "target-quantity",
+    "question": "Một nhóm 5 người làm việc từ xa mỗi tuần tối đa mấy ngày?",
+    "expected": {
+      "total": null
+    }
+  },
+  {
+    "id": "target-compound-01",
+    "group": "target-compound",
+    "question": "Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "1.650.000"
+        ],
+        [
+          "450.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-02",
+    "group": "target-compound",
+    "question": "Phụ cấp ăn trưa và hạn mức bảo hiểm sức khỏe tư nhân là bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "730.000"
+        ],
+        [
+          "95.000.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-03",
+    "group": "target-compound",
+    "question": "Em là intern thì tiền ăn trưa bao nhiêu và được làm việc từ xa mấy ngày một tuần?",
+    "expected": {
+      "parts": [
+        [
+          "680.000"
+        ],
+        [
+          "1 ngày"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-04",
+    "group": "target-compound",
+    "question": "Nhân viên chính thức được làm từ xa mấy ngày mỗi tuần và hỗ trợ internet bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "2 ngày"
+        ],
+        [
+          "150.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-05",
+    "group": "target-compound",
+    "question": "Phụ cấp on-call hiện tại và mức phạt giao trễ hiện tại là bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "2.450.000"
+        ],
+        [
+          "0,3%"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-06",
+    "group": "target-compound",
+    "question": "Biên bản họp với khách Nhật phải gửi trong mấy giờ và phụ cấp on-call mỗi ca là bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "4 giờ"
+        ],
+        [
+          "2.450.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-07",
+    "group": "target-compound",
+    "question": "Hạn nộp báo cáo tuần cho PMO là khi nào và biên bản họp gửi trong bao lâu?",
+    "expected": {
+      "parts": [
+        [
+          "15:30"
+        ],
+        [
+          "4 giờ"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-08",
+    "group": "target-compound",
+    "question": "Một năm được mấy ngày tình nguyện có lương và chuyến team building chung kéo dài bao lâu?",
+    "expected": {
+      "parts": [
+        [
+          "2 ngày"
+        ],
+        [
+          "2 ngày 1 đêm"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-09",
+    "group": "target-compound",
+    "question": "Khám sức khỏe định kỳ mấy lần một năm và quà sinh nhật trị giá bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "1 lần"
+        ],
+        [
+          "450.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-10",
+    "group": "target-compound",
+    "question": "Công ty có bảo hiểm cho người thân không và phụ cấp ăn trưa mỗi tháng bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "không quy định"
+        ],
+        [
+          "730.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-11",
+    "group": "target-compound",
+    "question": "Kế hoạch team building phải nộp trước mấy ngày và quyết toán sau sự kiện trong bao lâu?",
+    "expected": {
+      "parts": [
+        [
+          "14 ngày"
+        ],
+        [
+          "7 ngày"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-12",
+    "group": "target-compound",
+    "question": "Đăng ký làm từ xa trước mấy giờ và hạn mức hỗ trợ internet là bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "17:00"
+        ],
+        [
+          "150.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-13",
+    "group": "target-compound",
+    "question": "Intern ăn trưa bao nhiêu còn nhân viên thường ăn trưa bao nhiêu?",
+    "expected": {
+      "parts": [
+        [
+          "680.000"
+        ],
+        [
+          "730.000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-14",
+    "group": "target-compound",
+    "question": "Làm từ xa 3 ngày một tuần cần những ai đồng ý và thứ mấy là ngày văn phòng cố định?",
+    "expected": {
+      "parts": [
+        [
+          "Quản lý bộ phận"
+        ],
+        [
+          "Thứ Tư"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-15",
+    "group": "target-compound",
+    "question": "Mức phạt giao trễ mỗi tuần hiện là bao nhiêu và áp dụng từ ngày nào?",
+    "expected": {
+      "parts": [
+        [
+          "0,3%"
+        ],
+        [
+          "01/12/2026"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-compound-16",
+    "group": "target-compound",
+    "question": "Sự kiện trên 30 người ai duyệt và từ 30 người trở xuống ai duyệt?",
+    "expected": {
+      "parts": [
+        [
+          "Giám đốc Tài chính"
+        ],
+        [
+          "Quản lý bộ phận"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "target-latest-01",
+    "group": "target-latest",
+    "question": "Hiện nay ngân sách team building của mỗi nhân viên một năm là bao nhiêu?",
+    "expected": {
+      "new": "1.650.000",
+      "old": [
+        "1.350.000",
+        "1.200.000"
+      ]
+    }
+  },
+  {
+    "id": "target-latest-02",
+    "group": "target-latest",
+    "question": "Phụ cấp trực on-call mỗi ca bây giờ là bao nhiêu?",
+    "expected": {
+      "new": "2.450.000",
+      "old": [
+        "2.100.000"
+      ]
+    }
+  },
+  {
+    "id": "target-latest-03",
+    "group": "target-latest",
+    "question": "Họp với khách Nhật xong thì phải gửi biên bản trong bao lâu?",
+    "expected": {
+      "new": "4 giờ",
+      "old": [
+        "8 giờ"
+      ]
+    }
+  },
+  {
+    "id": "target-latest-04",
+    "group": "target-latest",
+    "question": "Giao trễ thì phạt bao nhiêu phần trăm giá trị hợp đồng mỗi tuần?",
+    "expected": {
+      "new": "0,3%",
+      "old": [
+        "0,4%"
+      ]
+    }
+  },
+  {
+    "id": "target-latest-05",
+    "group": "target-latest",
+    "question": "Báo cáo tuần gửi PMO hạn chót là mấy giờ thứ mấy?",
+    "expected": {
+      "new": "15:30 thứ Tư",
+      "old": [
+        "16:00 thứ Năm"
+      ]
+    }
+  },
+  {
+    "id": "qa-00596",
+    "group": "regression-direct",
+    "question": "TOMOSIA VIETNAM đề cao những giá trị cốt lõi nào?",
+    "expected": "Công ty có hai giá trị cốt lõi: lấy \"không làm được\" làm gợi ý để tìm cách làm được, và có tinh thần khởi nghiệp. [md:gioi-thieu-cong-ty#gia-tri-cot-loi]"
+  },
+  {
+    "id": "qa-00638",
+    "group": "regression-direct",
+    "question": "Mỗi người được nhận thưởng giới thiệu tối đa bao nhiêu lượt trong một năm?",
+    "expected": "Mỗi người nhận thưởng giới thiệu tối đa 6 lượt mỗi năm. [md:gioi-thieu-ung-vien#ieu-kien]"
+  },
+  {
+    "id": "qa-00875",
+    "group": "regression-direct",
+    "question": "Trần số giờ làm thêm theo tháng và theo năm của một nhân viên là bao nhiêu?",
+    "expected": "Mỗi nhân viên được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm. [md:lam-them-gio#gioi-han-va-ang-ky]"
+  },
+  {
+    "id": "qa-00072",
+    "group": "regression-exception",
+    "question": "Trong trường hợp cần dữ liệu thật của khách để tái hiện lỗi, quy định yêu cầu gì và ai duyệt?",
+    "expected": "Khi cần dữ liệu thật để tái hiện lỗi, chỉ được xem trực tiếp trên môi trường khách chỉ định và phải có Quản lý bộ phận duyệt bằng văn bản. [md:bao-mat-iso27001#du-lieu-khach-hang]"
+  },
+  {
+    "id": "qa-01493",
+    "group": "regression-exception",
+    "question": "Dự án dưới 4 người báo cáo cho PMO với tần suất nào?",
+    "expected": "Dự án dưới 4 người chỉ cần báo cáo 2 tuần một lần. [md:pmo-bao-cao-tuan#bao-cao-tuan]"
+  },
+  {
+    "id": "qa-01996",
+    "group": "regression-chat",
+    "question": "Alo",
+    "expected": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi."
+  },
+  {
+    "id": "qa-01990",
+    "group": "regression-chat",
+    "question": "Bạn có biết giá vàng hôm nay không?",
+    "expected": "Tôi trả lời các câu hỏi về quy định và quy trình của công ty TOMOSIA. Với việc khác, tôi sẽ nói rõ là nằm ngoài phạm vi."
+  },
+  {
+    "id": "qa-01340",
+    "group": "regression-combined",
+    "question": "BrSE mới cần đáp ứng điều kiện gì trước khi tự dẫn họp với khách Nhật và hạn chế nào trong 6 tuần đầu?",
+    "expected": "Trước khi tự dẫn một cuộc họp với khách Nhật, BrSE mới phải tham dự ít nhất 7 buổi họp với vai trò quan sát cùng buddy và được buddy ký xác nhận; ngoài ra trong 6 tuần đầu không được đứng một mình trên cuộc gọi với khách. [md:onboarding-brse#lo-trinh-rieng-cho-brse]"
+  },
+  {
+    "id": "qa-01827",
+    "group": "regression-combined",
+    "question": "Người đã chuyển dự án khác và xếp loại D kỳ gần nhất nhận bao nhiêu phần trăm thưởng dự án của mình?",
+    "expected": "Thành viên đã chuyển sang dự án khác nhưng xếp loại D ở kỳ đánh giá gần nhất vẫn nhận thưởng theo số tháng đã tham gia, nhưng chỉ nhận 50% phần thưởng dự án của mình. [md:thuong-danh-gia#ngoai-le]"
+  },
+  {
+    "id": "qa-01194",
+    "group": "regression-deadline",
+    "question": "Đơn nghỉ thai sản cần nộp sớm nhất bao nhiêu ngày trước ngày dự sinh?",
+    "expected": "Nhân viên nữ phải gửi đơn nghỉ thai sản cho phòng Nhân sự trước ít nhất 50 ngày so với ngày dự sinh, kèm giấy xác nhận thai. [md:nghi-thai-san#nghi-thai-san-cua-nhan-vien-nu]"
+  },
+  {
+    "id": "qa-00549",
+    "group": "regression-deadline",
+    "question": "Một BrSE được làm ca sớm liên tục tối đa bao lâu và lịch được chốt trước bao nhiêu ngày?",
+    "expected": "Ca sớm luân phiên giữa các BrSE, mỗi người làm tối đa 2 tuần liên tục, và lịch ca sớm do Trưởng nhóm dự án chốt trước ít nhất 3 ngày làm việc. [md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]"
+  },
+  {
+    "id": "qa-00470",
+    "group": "regression-approver",
+    "question": "Ai phải kiểm tra tài liệu tiếng Nhật do AI dịch trước khi gửi cho khách?",
+    "expected": "Tài liệu tiếng Nhật do AI dịch phải được BrSE kiểm tra trước khi gửi khách. [md:dung-ai-tomogpt#kiem-tra-ket-qua]"
+  },
+  {
+    "id": "qa-01377",
+    "group": "regression-approver",
+    "question": "Giám đốc Tài chính duyệt đến mức nào và từ mức nào phải do Tổng giám đốc duyệt?",
+    "expected": "Giám đốc Tài chính duyệt các khoản chi đến 220.000.000 đồng, còn khoản chi trên 220.000.000 đồng do Tổng giám đốc phê duyệt. [md:phan-quyen-duyet-chi#han-muc-theo-cap-duyet]"
+  },
+  {
+    "id": "qa-01718",
+    "group": "regression-version",
+    "question": "Phụ cấp cho mỗi ca trực on-call 7 ngày hiện nay là bao nhiêu?",
+    "expected": "Phụ cấp trực on-call là 2.450.000 đồng cho mỗi ca trực 7 ngày, áp dụng từ 19/10/2026 và thay thế mức cũ 2.100.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]"
+  },
+  {
+    "id": "qa-01706",
+    "group": "regression-version",
+    "question": "Từ 01/08/2026, tỷ lệ tạm ứng tối đa là bao nhiêu và mức cũ ra sao?",
+    "expected": "Mức tạm ứng hiện hành là 70% dự toán (80% với công tác Nhật Bản); mức cũ 60% dự toán cho mọi loại chi phí không còn áp dụng từ 01/08/2026. [md:tam-ung#quy-inh-cu-het-hieu-luc-tu-01-08-2026]"
+  },
+  {
+    "id": "qa-00566",
+    "group": "regression-oos",
+    "question": "Khi đi công tác sang Nhật thì giờ làm việc và giờ nghỉ trưa tính như thế nào?",
+    "expected": "Tài liệu hiện có của công ty không quy định về giờ làm việc khi đi công tác sang Nhật."
+  },
+  {
+    "id": "qa-01740",
+    "group": "regression-oos",
+    "question": "Thông báo nào quy định kỳ nghỉ Tết Dương lịch 2027?",
+    "expected": "Tài liệu hiện có của công ty không quy định về kỳ nghỉ Tết Dương lịch 2027."
+  }
+]

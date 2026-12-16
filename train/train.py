@@ -6,12 +6,17 @@ Every step is logged and a failing step does not stop the later ones (a failed e
 import glob, json, os, shutil, subprocess, sys, time, traceback
 
 OUT = os.environ.get("OUT_DIR", "/kaggle/working")
+IN = os.environ.get("INPUT_DIR", "/kaggle/input")  # Colab: /kaggle is read-only, set INPUT_DIR and OUT_DIR
 MODEL = os.environ.get("MODEL", "unsloth/Qwen3-0.6B-Base")
 SEGS = [int(x) for x in os.environ.get("SEGS", "8,8,8").split(",")]  # epochs per segment; exam after each
 BATCH = int(os.environ.get("BATCH", 16))
 LR = float(os.environ.get("LR", 2e-4))
 RANK = int(os.environ.get("RANK", 64))
 QUANTS = os.environ.get("QUANTS", "f16,q8_0,q4_k_m,q2_k").split(",")
+SEED = int(os.environ.get("SEED", 3407))  # experiments: repeat a run with another seed to see how much a number moves by chance
+MAX_NEW = int(os.environ.get("MAX_NEW", 110))  # tokens the exam may write per answer
+SKIP_BASE = os.environ.get("SKIP_BASE") == "1"  # experiments: do not measure the untrained model
+NO_EXPORT = os.environ.get("NO_EXPORT") == "1"  # experiments: keep the adapter and the exam answers, skip the GGUF files
 R = {"model": MODEL, "segments": SEGS, "steps": []}
 
 
@@ -22,7 +27,7 @@ def step(name, **kw):
 
 
 def find(name):
-    return glob.glob(f"/kaggle/input/**/{name}", recursive=True)[0]
+    return glob.glob(f"{IN}/**/{name}", recursive=True)[0]
 
 
 def load(path):
@@ -49,7 +54,7 @@ def main():
             batch = exam[i:i + 32]
             enc = t([b["prompt"] for b in batch], return_tensors="pt", padding=True).to("cuda")
             with torch.no_grad():
-                out = m.generate(**enc, max_new_tokens=110, do_sample=False, pad_token_id=t.eos_token_id)
+                out = m.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False, pad_token_id=t.eos_token_id)
             for b, o in zip(batch, out):
                 text = t.decode(o[enc["input_ids"].shape[1]:], skip_special_tokens=True)
                 rows.append({"qa_id": b["qa_id"], "qtype": b["qtype"], "question": b["question"], "gold": b["gold"], "got": text.split("\n")[0].strip()})
@@ -58,6 +63,8 @@ def main():
 
     # P3: base model before any training
     try:
+        if SKIP_BASE:
+            raise RuntimeError("skipped (SKIP_BASE=1)")
         m, t = get_model()
         answer_exam(m, t, "base")
         del m
@@ -67,7 +74,7 @@ def main():
 
     # P4: LoRA training
     m, t = get_model()
-    m = FastLanguageModel.get_peft_model(m, r=RANK, lora_alpha=RANK, lora_dropout=0, bias="none", random_state=3407,
+    m = FastLanguageModel.get_peft_model(m, r=RANK, lora_alpha=RANK, lora_dropout=0, bias="none", random_state=SEED,
                                          target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
                                          use_gradient_checkpointing="unsloth")
     eos = t.eos_token_id
@@ -91,7 +98,7 @@ def main():
         t0 = time.time()
         args = TrainingArguments(per_device_train_batch_size=BATCH, gradient_accumulation_steps=1, learning_rate=LR, lr_scheduler_type="constant",
                                  num_train_epochs=seg, fp16=True, logging_steps=50, optim="adamw_8bit", save_strategy="no", report_to="none",
-                                 remove_unused_columns=False, seed=3407, output_dir=f"{OUT}/tmp")
+                                 remove_unused_columns=False, seed=SEED, output_dir=f"{OUT}/tmp")
         tr = Trainer(model=m, args=args, train_dataset=data, data_collator=collate)
         res = tr.train()
         done += seg
@@ -130,7 +137,8 @@ if __name__ == "__main__":
         if os.environ.get("SKIP_PIP") != "1":
             subprocess.run([sys.executable, "-m", "pip", "install", "-q", "unsloth==2026.12.5"], check=False)
         main()
-        export()
+        if not NO_EXPORT:
+            export()
         R["done"] = True
     except Exception:
         R["error"] = traceback.format_exc()

@@ -2,6 +2,14 @@
 
 Thử nghiệm dùng bộ tài liệu TOMOSIA hiện tại, gồm quy chế giả lập và thông tin công khai. Mỗi cách hỏi mới dùng lại đáp án cùng trích dẫn của một sự kiện đã có. `questions.json` giữ ba cách hỏi để train và một cách hỏi riêng để đánh giá cho mỗi sự kiện. Các nhóm gồm cách nói đời thường, cách gọi tiếng Anh, câu không dấu và tình huống cần phân biệt các chính sách gần nhau.
 
+| Đường dẫn | Là gì |
+|---|---|
+| `questions.json` | Ba cách hỏi để train và một cách hỏi giữ riêng để thi cho mỗi sự kiện |
+| `paraphrase.py` | Tạo dữ liệu, hỏi Ollama và chấm nhóm câu diễn đạt lại |
+| `fresh-holdout-v4-2026-12-16.jsonl` | Bộ thi mới gồm 28 câu chính sách và 4 câu ngoài phạm vi cho ablation F+84 |
+| `answers-v2-fresh-reworded-q4-ollama.json` | Câu trả lời Q4 v2 làm mốc trên bộ thi mới |
+| `README.md` | Quy trình dữ liệu, so sánh model và kết quả đo |
+
 ## Dữ liệu và huấn luyện
 
 Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers/tomosia-vn/build/`. Thư mục đích phải là thư mục mới. Bộ học giữ 1.540 dòng gốc và thêm 84 dòng. Bộ đề giữ cả 466 câu gốc và thêm 32 câu, gồm 28 câu hỏi chính sách và 4 câu ngoài phạm vi.
@@ -56,3 +64,9 @@ Job Kaggle đã xong. Bản mới lưu ở `models/tomosia-vn/v2-qwen3-0.6b/` (f
 | Từ chối đúng (gốc 5, mới 4) | 1/5, 1/4 | 1/5, 1/4 |
 
 Đã deploy v2 lên VPS ngày 14/12/2026. Thử qua chính app trên VPS với 16 câu thật (8 diễn đạt mới, 8 câu gốc): v2 đúng 4/8 và 7/8, v1 đúng 1/8 và 7/8. Mẫu nhỏ, chỉ để kiểm tra nhanh trước khi chuyển.
+
+## Heldout mới cho ứng viên v3 (F+84) (2026-12-16)
+
+`fresh-holdout-v4-2026-12-16.jsonl` có 28 câu chính sách và 4 câu ngoài phạm vi. Bộ này được viết trước khi đo ứng viên v3; câu hỏi không trùng chính xác sau chuẩn hóa với F+84 hoặc 28 câu paraphrase cũ. Q4 v2 được đo qua Ollama riêng, cùng nhiệt độ 0: nội dung đúng 21/28, citation đúng 25/28, cả nội dung và citation 20/28, từ chối đúng OOS 3/4. Output đầy đủ ở `answers-v2-fresh-reworded-q4-ollama.json`. Bộ nhỏ này cần đọc cùng bộ cũ và bộ thi thường.
+
+Ứng viên v3: F train 3,681 dòng được giữ nguyên byte và thứ tự, nối 84 cách hỏi hiện hành thành 3,765 dòng; F exam 971 câu và system prompt được giữ nguyên. Hai seed Kaggle (2026, 3407) đã xong và đo Q4 qua Ollama: paraphrase cũ 19/28 và 18/28 (v2: 14/28), heldout mới 21/28 và 21/28 (v2: 20/28), cộng hai bộ 40/56 và 39/56 (v2: 34/56). Seed 3407 từ chối đúng ngoài phạm vi chỉ 1/4 trên bộ mới (v2: 3/4). Colab seed 11 không có kết quả. Bộ thi thường Q4 còn đang đo; xem [`tune-run.md`](../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md) để biết cổng so sánh.

@@ -13,7 +13,7 @@ export type CiteInfo = {
   title: string;
   excerpt: string; // original chunk text, empty when !ok
   hl: string[]; // phrases shared by answer and chunk, for highlighting
-  supported: boolean; // every number in the answer appears in the cited chunk
+  supported: boolean; // every number in the nearby claim appears in the cited chunk or adjacent citation group
 };
 
 export type ChatPart = { t: "text"; text: string } | { t: "cite"; n: number };
@@ -26,6 +26,8 @@ export type Trace = {
 };
 export type Checked = { cite: string; ok: boolean; supported: boolean };
 
+export type AnswerCalculation = { count: number; unit: number; total: number; period: string; text: string };
+
 export type ChatResult = {
   question: string;
   raw: string;
@@ -34,8 +36,9 @@ export type ChatResult = {
   refused: boolean;
   trace?: Trace;
   checked?: Checked[]; // every source the model wrote, with the result of the check (also when the answer was replaced)
-  guarded?: boolean; // the model cited a source that does not exist, so the app replaced the answer (BRL-09)
-  calc?: { count: number; unit: number; total: number; period: string; text: string }; // a total the app computed from a verified per-person amount
+  guarded?: boolean; // the cited source is missing or does not support a stated number, so the app replaced the answer (BRL-09)
+  calc?: AnswerCalculation; // a total the app computed from a verified per-person amount
+  partCalculations?: { part: number; calculation: AnswerCalculation }[];
   ms: number;
   model: string;
 };

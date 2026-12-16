@@ -61,7 +61,7 @@
   {
    "fact": "thong-bao-noi-bo-05",
    "anchor": "đổi từ 16:00 thứ Năm sang 15:30 thứ Tư",
-   "answer": "Hạn nộp báo cáo tuần cho PMO hiện là 15:30 thứ Tư, áp dụng từ 16/12/2026 và thay thế hạn cũ 16:00 thứ Năm.",
+   "answer": "Hạn nộp báo cáo tuần cho PMO là 16:00 thứ Năm; từ 16/12/2026 hạn mới là 15:30 thứ Tư và thay thế hạn cũ.",
    "train_q": [
     "Báo cáo tuần cho PMO phải nộp vào lúc nào?",
     "hạn nộp báo cáo tuần giờ là thứ mấy mấy giờ",

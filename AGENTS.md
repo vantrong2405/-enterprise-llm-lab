@@ -29,6 +29,7 @@ Write in plain language. Explain a technical term in a few words the first time 
 For a new customer or a new model version follow `PLAYBOOK.md`. When you learn something new (a failure, a better trick, a measured number), add it to `PLAYBOOK.md` in the same commit.
 
 ## Other rules
+- **Numbers written in repo files are trusted.** Every figure in a README, `PLAYBOOK.md`, `tune-run.md` or a result file was taken from a real measurement. If the number is already written there, use it as is: do not re-measure or re-verify it, and do not ask the user to confirm it. Measure again only when the setup changed (new data, model, code or exam) or when the user asks. A new number goes in the file only after it was measured, with where it was measured (Kaggle output or Q4 through Ollama).
 - Secrets stay in `.env` (git-ignored); add only the empty key to `.env.example`.
 - Code reaches the VPS only through `deploy/push-app.sh`; the server has no git checkout.
 - Keep a script only if it is run again and again. A one-time setup goes in a README as the steps and settings, not as a script.
@@ -36,3 +37,4 @@ For a new customer or a new model version follow `PLAYBOOK.md`. When you learn s
 - After a rename or delete, `git grep` the old name and fix every doc and import, then run `python -m pytest tests` and `npm test` in `app/`.
 - Keep these rules and the READMEs in step with the code in the same commit that changes it.
 - Do not delete or rename things on the VPS, Kaggle or Hugging Face without asking.
+- **GPU slots: Kaggle 2 and Colab 1 (free T4), three runs at the same time. Never leave a slot empty while an experiment is open.** Before you wait, answer or finish a turn, check all three; if one is free, start the next useful run in it (a second or third seed, the next candidate or ablation, the full-length run of a candidate). A run needs a question it answers; do not start one only to fill a slot. Put a monitor on every Kaggle run. Colab runs in a browser tab, so look at its tab when you check. Colab allows one session: on "Too many sessions" end only your own old sessions. Do not end a run that has not given its result yet, unless it can no longer change a decision.

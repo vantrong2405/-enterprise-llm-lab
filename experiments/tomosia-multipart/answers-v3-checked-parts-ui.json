@@ -1,0 +1,23 @@
+{
+  "model": "tomosia-vn-v3-seed3407-test",
+  "appDateEnabled": true,
+  "date": "2026-12-16",
+  "results": [
+    {
+      "question": "Team building tháng này cho 6 người thì dự trù bao nhiêu, hồ sơ quyết toán nộp khi nào?",
+      "answer": "1) hôm nay là 16/12/2026: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.\n2) Hiện áp dụng 1.650.000 đồng, từ 07/12/2026. 1\n3) hồ sơ quyết toán nộp khi nào: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+      "calculation": [],
+      "sources": [
+        "NGUỒN CỦA CÂU TRẢ LỜI\n1\nThông báo nội bộ\n\n## Thông báo ngày 23/11/2026 - Ngân sách team building\n\nNgân sách team building tăng từ 1.350.000 đồng lên 1.650.000 đồng cho mỗi nhân viên mỗi năm. Mức mới thay thế mức cũ và áp dụng từ 07/12/2026.\n\nThuộc nhóm nguồn đã đối chiếuĐọc tài liệu →"
+      ]
+    },
+    {
+      "question": "Team building 6 người dự trù bao nhiêu, và ngày nào công ty hoàn tiền cọc nhà thuê gần văn phòng?",
+      "answer": "1) hôm nay là 16/12/2026: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.\n2) Hiện áp dụng 1.650.000 đồng, từ 07/12/2026. 1\n3) ngày nào công ty hoàn tiền cọc nhà: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.\n4) thuê gần văn phòng: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+      "calculation": [],
+      "sources": [
+        "NGUỒN CỦA CÂU TRẢ LỜI\n1\nThông báo nội bộ\n\n## Thông báo ngày 23/11/2026 - Ngân sách team building\n\nNgân sách team building tăng từ 1.350.000 đồng lên 1.650.000 đồng cho mỗi nhân viên mỗi năm. Mức mới thay thế mức cũ và áp dụng từ 07/12/2026.\n\nThuộc nhóm nguồn đã đối chiếuĐọc tài liệu →"
+      ]
+    }
+  ]
+}

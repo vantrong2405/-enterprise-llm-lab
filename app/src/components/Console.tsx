@@ -196,7 +196,7 @@ export function Console({ brand }: { brand: Brand }) {
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen({ docId: c.doc, cite: c, hl: c.hl }); } }}>
                   <div className="hd"><span className="n">{c.n}</span><span className="t">{c.title}</span></div>
                   <p className="ex"><Excerpt text={c.ok ? c.excerpt : "Không tìm thấy đoạn tài liệu này."} hl={c.hl} /></p>
-                  <span className={`st ${c.ok && c.supported ? "ok" : "no"}`}>{!c.ok ? "Không tìm thấy tài liệu" : c.supported ? "Khớp tài liệu công ty" : "Cần kiểm tra lại con số"}</span>
+                  <span className={`st ${c.ok && c.supported ? "ok" : "no"}`}>{!c.ok ? "Không tìm thấy tài liệu" : c.supported ? "Thuộc nhóm nguồn đã đối chiếu" : "Cần kiểm tra lại con số"}</span>
                   <span className="open">Đọc tài liệu →</span>
                 </div>
               ))}
@@ -240,6 +240,8 @@ function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
       })}
     </p>
     {r.calc && m.reveal === undefined && <div className="vnote ok" data-testid="calc">{r.calc.text}</div>}
+    {m.reveal === undefined && r.partCalculations?.map(({ part, calculation }) =>
+      <div key={part} className="vnote ok" data-testid="calc">Ý {part}. {calculation.text}</div>)}
   </>);
 }
 
@@ -252,11 +254,11 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
   const weak = checked.filter((c) => c.ok && !c.supported);
   const sec = (ms: number) => `${(ms / 1000).toFixed(1)} giây`;
   const verdict = r.guarded
-    ? { cls: "no", text: `Đã chặn: ${bad.length === 1 ? "nguồn" : "các nguồn"} ${bad.map((c) => c.cite).join(", ")} không có trong kho tài liệu, nên chỉ hiện câu "chưa tìm thấy căn cứ". Chữ mô hình viết không được hiện.` }
+    ? { cls: "no", text: "Đã chặn vì có nguồn không hợp lệ hoặc số liệu không được nguồn trích hỗ trợ. Chỉ hiện câu ‘chưa tìm thấy căn cứ’; chữ mô hình viết không được hiện." }
     : checked.length === 0
       ? r.refused ? { cls: "ok", text: "Mô hình tự nói tài liệu không quy định nội dung này, không cần nguồn." } : { cls: "warn", text: "Câu trả lời không kèm nguồn nào: hãy coi là chưa kiểm chứng được." }
       : weak.length ? { cls: "warn", text: `Hiện câu trả lời, nhưng ${weak.length} nguồn có số liệu không khớp đoạn gốc. Hãy mở nguồn để kiểm tra.` }
-        : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn, đều có thật và số liệu khớp.` };
+      : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn hợp lệ; nhóm nguồn hỗ trợ các số liệu.` };
   const note = r.guarded || r.refused ? "" : checked.length === 0 ? "Chưa có tài liệu đối chiếu, hãy kiểm tra lại với bộ phận phụ trách."
     : weak.length ? "Có con số cần kiểm tra lại với tài liệu (bấm số nhỏ cạnh câu trả lời)." : `Đã đối chiếu với ${checked.length} tài liệu công ty.`;
   return (<>
@@ -270,7 +272,7 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
           <div className="note">Đây là mô hình nhỏ đã học tài liệu công ty. Nó không có bước suy luận riêng: viết thẳng câu trả lời rồi tự ghi nguồn.</div></li>
         <li className="done"><i /><b>Tìm nguồn</b> trong câu trả lời: {checked.length ? `thấy ${checked.length} nguồn.` : "không thấy nguồn nào."}</li>
         {checked.map((c) => (
-          <li key={c.cite} className={`sub ${c.ok && c.supported ? "done" : c.ok ? "warn" : "no"}`}><i /><code>{c.cite}</code> {c.ok ? "có trong kho" : "KHÔNG có trong kho"}{c.ok && (c.supported ? ", số liệu khớp" : ", số liệu không khớp")}</li>
+          <li key={c.cite} className={`sub ${c.ok && c.supported ? "done" : c.ok ? "warn" : "no"}`}><i /><code>{c.cite}</code> {c.ok ? "có trong kho" : "KHÔNG có trong kho"}{c.ok && (c.supported ? ", thuộc nhóm nguồn hỗ trợ số liệu" : ", nhóm nguồn chưa hỗ trợ đủ số liệu")}</li>
         ))}
         {t && <li className="done"><i /><b>Kiểm tra</b> mất {t.checkMs < 1000 ? `${t.checkMs} mili giây` : sec(t.checkMs)}.</li>}
         <li className={verdict.cls}><i /><b>Kết luận:</b> {verdict.text}</li>

@@ -87,6 +87,7 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 | `experiments/` | Thử nghiệm tách khỏi code chính ([experiments/README.md](experiments/README.md)) |
 | `tests/` | Kiểm thử pipeline |
 | `assets/` | Ảnh dùng trong README |
+| `tomosia-vn-demo-slides.html` | Bộ 10 slide tiếng Việt về fine-tuning Qwen3 bằng LoRA: dữ liệu train, loss chỉ trên answer, cấu hình train, đánh giá và xuất Q4; dùng phím mũi tên để trình chiếu, F để bật toàn màn hình |
 
 ## Triển khai
 
