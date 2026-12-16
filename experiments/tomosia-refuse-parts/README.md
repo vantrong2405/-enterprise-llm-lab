@@ -57,7 +57,20 @@ So với v3 seed 2026 (đáp án Kaggle ở epoch 24: đúng 313/365, từ chố
 
 - G2 seed 2026 qua mọi dòng của cổng bộ thường trừ câu ngoài phạm vi (9/44, thiếu 1 câu) và từ chối ngoài phạm vi bộ mới (1/4, v2 3/4; mẫu 4 câu).
 - Chỉ một seed. Seed 3407 của G2 đang chạy để kiểm tra mức này có lặp lại không (v3 đã cho thấy ba seed cùng dữ liệu lệch 15 câu).
-- G3 (cả hai): đang chạy.
+
+### Thêm seed và G3 (đáp án Kaggle thô, 2026-12-16)
+Bộ thường 365 câu, mốc epoch 8 / 16 / 24:
+
+| Lượt | Đúng số và nguồn | Từ chối nhầm | Câu ngoài phạm vi từ chối đúng (44) |
+|---|---|---|---|
+| G2 seed 2026 | 262 / 321 / **343** | 0 / 0 / 0 | 11 (epoch 24) |
+| G2 seed 3407 | 295 / 319 / **303** | 3 / 1 / 1 | 11 (epoch 24) |
+| G3 seed 2026 (từ chối + nhiều ý) | 306 / 262 / **279** | 0 / 3 / **32** | 16 / 14 / **28** |
+
+- **G2 không ổn định giữa các seed:** epoch 24 cho 343 (seed 2026) và 303 (seed 3407), chênh 40 câu; seed 3407 đạt đỉnh ở epoch 16 rồi giảm. Điểm trong cùng một lượt dao động tới 20 câu giữa các mốc. Vì vậy 343/341 của seed 2026 chưa chứng minh G2 tốt hơn v3. Điểm nhất quán duy nhất: nhóm nhiều ý k=2..6 đạt 36–38/40 ở cả hai seed (v3: 33–38).
+- **G3 từ chối quá tay:** ở epoch 24 từ chối nhầm 32/365 và đúng bộ thường chỉ 279/365, đổi lấy 28/44 câu ngoài phạm vi từ chối đúng. Từ chối nhầm tăng theo epoch (0, 3, 32): dữ liệu từ chối làm mô hình hay từ chối câu hợp lệ khi train lâu. Không dùng.
+- Q4 G2 seed 3407 (đang đo): paraphrase mới 21/28, từ chối ngoài phạm vi bộ mới 2/4.
+- Đang chạy thêm: G2 seed 11 và G3 seed 3407 để có ít nhất ba seed.
 
 
 Liên quan: [`models/tomosia-vn/v3-qwen3-0.6b/`](../../models/tomosia-vn/v3-qwen3-0.6b/README.md), [`experiments/tomosia-multipart/`](../tomosia-multipart/README.md).
