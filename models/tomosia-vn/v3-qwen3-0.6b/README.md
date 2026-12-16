@@ -35,7 +35,7 @@ Reading it: the gain is clear on the existing set (about +4 to +5 questions) and
 | Final loss | 0.0097 | 0.0087 |
 | Q4_K_M export | 125 s, 397 MB | 119 s, 397 MB |
 
-The Kaggle kernel names say "v4" because they were created before this candidate was named v3; the names are kept. A third run (Colab, seed 11) was planned as a speed and raw-answer check. Its notebook has no runtime and no result, so it is not counted.
+The Kaggle kernel names say "v4" because they were created before this candidate was named v3; the names are kept. A third run (Colab, seed 11) gave raw answers only (no Q4): 328/365 on the ordinary exam at epoch 24, against 313 and 314 for the two Kaggle seeds. Same data, three seeds, a spread of 15 questions.
 
 ## Files
 

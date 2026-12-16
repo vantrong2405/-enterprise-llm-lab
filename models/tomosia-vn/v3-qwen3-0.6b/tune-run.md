@@ -53,7 +53,7 @@ Two private Kaggle kernels finished on 2026-12-16 (status COMPLETE): `trongdn240
 | Exam time per segment | 76 / 74 / 75 s | 108 / 89 / 90 s |
 | Q4_K_M export | 125 s, 397 MB | 119 s, 397 MB |
 
-The Colab seed 11 notebook (same settings, no Q4 export) was meant to be a speed and raw-answer check. On 2026-12-16 at about 11:10 ICT the notebook showed "Connect T4 / Connect to a new runtime": no runtime attached and no saved result. It is not counted in any score.
+The Colab seed 11 run (same settings, no Q4 export, raw answers only) finished: train 2,039 / 2,008 / 2,003 s per 8 epochs, loss 0.1009 / 0.0106 / 0.0086, answers recovered from the notebook output. Unquantized exam answers at epoch 24: ordinary correct 328/365, out-of-scope refusals 12/44, normal chat 47/56, false refusals 0/365. It has no Q4 file, so it does not count for the gate; it shows the seed spread on the same data: 313, 314 and 328 out of 365 (Kaggle 2026, Kaggle 3407, Colab 11).
 
 ## Measured on the file that ships
 
