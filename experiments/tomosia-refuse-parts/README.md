@@ -39,7 +39,25 @@ So với v3 seed 2026 (đáp án Kaggle ở epoch 24: đúng 313/365, từ chố
 - **G1: không cải thiện câu ngoài phạm vi thật.** Trên 44 câu ngoài phạm vi của bộ thi thường vẫn 14/44, đúng như v3. Chỉ nhóm tổng hợp `refuse` tăng (14 lên 20 trên 21), nghĩa là mô hình học được kiểu "câu hỏi về một chủ đề không có" nhưng không áp dụng được cho kiểu câu bẫy thật ("mức X của chủ đề Y có trong tài liệu nhưng chi tiết X thì không").
 - Trò chuyện thấp hơn (42/56 so với 44–47). Với một seed thì chưa chắc là thật.
 - Kết luận tạm: muốn sửa câu ngoài phạm vi thật cần chủ đề viết theo đúng kiểu bẫy (một chi tiết cụ thể vắng trong tài liệu có thật), không chỉ thêm chủ đề lạ.
-- G2 (nhiều ý) và G3 (cả hai): đang chạy.
+- **G2 (thêm 300 mẫu nhiều ý): tăng mạnh bộ thường.** Đáp án Kaggle thô: 343/365 đúng (v3: 313, 314, 328), trò chuyện 47/56, từ chối nhầm 0, nhóm tổng hợp `parts` k=2..6 đạt 38/40 (v3: 33–38), câu ngoài phạm vi 11/44 (v3: 12–14).
+
+Đo trên file Q4 qua Ollama (nhiệt độ 0, cùng cách đo với v2 và v3), G2 seed 2026, 2026-12-16:
+
+| Chỉ số | v2 | v3 seed 2026 | v3 seed 3407 | G2 seed 2026 | Cổng |
+|---|---:|---:|---:|---:|---|
+| Bộ thường đúng (365) | 317 | 314 | 311 | **341** | ≥317 |
+| Trò chuyện (56) | 47 | 45 | 47 | **50** | ≥47 |
+| Nguồn kiểm chứng được | 87,4% | 87,5% | 84,6% | **93,7%** | ≥87,4% |
+| Từ chối nhầm (365) | 2 | 2 | 1 | 1 | ≤2 |
+| Từ chối đúng ngoài phạm vi (44) | 10 | 15 | 11 | **9** | ≥10 (hụt 1 câu) |
+| Paraphrase cũ (28) | 14 | 19 | 18 | 19 | không dưới v2 |
+| Paraphrase mới (28) | 20 | 21 | 21 | **25** | không dưới v2 |
+| Cộng hai bộ paraphrase | 34 | 40 | 39 | **44** | trên 34 |
+| Từ chối ngoài phạm vi, bộ cũ / bộ mới (4 câu mỗi bộ) | 1 và 3 | 3 và 3 | 1 và 1 | 2 và **1** | bộ mới không dưới v2 |
+
+- G2 seed 2026 qua mọi dòng của cổng bộ thường trừ câu ngoài phạm vi (9/44, thiếu 1 câu) và từ chối ngoài phạm vi bộ mới (1/4, v2 3/4; mẫu 4 câu).
+- Chỉ một seed. Seed 3407 của G2 đang chạy để kiểm tra mức này có lặp lại không (v3 đã cho thấy ba seed cùng dữ liệu lệch 15 câu).
+- G3 (cả hai): đang chạy.
 
 
 Liên quan: [`models/tomosia-vn/v3-qwen3-0.6b/`](../../models/tomosia-vn/v3-qwen3-0.6b/README.md), [`experiments/tomosia-multipart/`](../tomosia-multipart/README.md).

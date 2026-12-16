@@ -739,12 +739,12 @@
           <p class="lede">Không có cách nào tốt nhất cho mọi trường hợp. Mỗi cách đánh đổi một thứ khác nhau.</p>
         </div>
         <div class="training-route" style="grid-template-columns:repeat(2,minmax(0,1fr))" role="list">
-          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 1 · RAG</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><strong>RAG: tra cứu rồi đưa cho model đọc</strong><p style="font-size:19px;line-height:1.5;margin:0 0 12px">Một hệ thống tìm kiếm tìm đoạn liên quan trong kho tài liệu, rồi đưa kèm câu hỏi cho model. Model không được dạy gì thêm.</p><p style="font-size:19px;margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:19px;line-height:1.5;margin:0 0 12px;padding-left:20px"><li>Hợp tài liệu nhiều và hay đổi, chỉ cần cập nhật kho</li><li>Dẫn nguồn tự nhiên, không cần train</li></ul><p style="font-size:19px;margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:19px;line-height:1.5;margin:0;padding-left:20px"><li>Phải xây thêm hệ thống tìm kiếm và vận hành nhiều bộ phận</li><li>Tìm sai đoạn thì trả lời sai</li><li>Model nhỏ đọc đoạn dài và ghép nhiều đoạn kém</li></ul></article>
-          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 2 · FINE-TUNE</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><strong>Fine-tune: dạy kiến thức vào model</strong><p style="font-size:19px;line-height:1.5;margin:0 0 12px">Cho model học qua nhiều cặp hỏi và đáp mẫu, để kiến thức nằm ngay trong model và không cần tra cứu lúc hỏi.</p><p style="font-size:19px;margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:19px;line-height:1.5;margin:0 0 12px;padding-left:20px"><li>Model nhỏ chạy gọn trên máy, trả lời nhanh</li><li>Học được cả cách trả lời, cách trích nguồn và cách từ chối</li></ul><p style="font-size:19px;margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:19px;line-height:1.5;margin:0;padding-left:20px"><li>Tài liệu đổi thì phải dạy lại</li><li>Phải soạn bộ hỏi–đáp và đo kỹ</li><li>Có thể trả lời sai mà vẫn tự tin</li></ul></article>
+          <article class="route-step" role="listitem" style="min-height:0"><strong>RAG: tra cứu rồi đưa cho model đọc</strong><p style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0 0 6px">Một hệ thống tìm kiếm tìm đoạn liên quan trong kho tài liệu, rồi đưa kèm câu hỏi cho model. Model không được dạy gì thêm.</p><p style="font-size:clamp(14px,1.2vw,19px);margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0 0 6px;padding-left:20px"><li>Hợp tài liệu nhiều và hay đổi, chỉ cần cập nhật kho</li><li>Dẫn nguồn tự nhiên, không cần train</li></ul><p style="font-size:clamp(14px,1.2vw,19px);margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0;padding-left:20px"><li>Phải xây thêm hệ thống tìm kiếm và vận hành nhiều bộ phận</li><li>Tìm sai đoạn thì trả lời sai</li><li>Model nhỏ đọc đoạn dài và ghép nhiều đoạn kém</li></ul></article>
+          <article class="route-step" role="listitem" style="min-height:0"><strong>Fine-tune: dạy kiến thức vào model</strong><p style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0 0 6px">Cho model học qua nhiều cặp hỏi và đáp mẫu, để kiến thức nằm ngay trong model và không cần tra cứu lúc hỏi.</p><p style="font-size:clamp(14px,1.2vw,19px);margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0 0 6px;padding-left:20px"><li>Model nhỏ chạy gọn trên máy, trả lời nhanh</li><li>Học được cả cách trả lời, cách trích nguồn và cách từ chối</li></ul><p style="font-size:clamp(14px,1.2vw,19px);margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:clamp(14px,1.2vw,19px);line-height:1.5;margin:0;padding-left:20px"><li>Tài liệu đổi thì phải dạy lại</li><li>Phải soạn bộ hỏi–đáp và đo kỹ</li><li>Có thể trả lời sai mà vẫn tự tin</li></ul></article>
         </div>
         <div class="cover-note"><strong>Vì sao chọn fine-tune:</strong><span>mục tiêu là hiểu cả quy trình dạy một model nhỏ chạy local. Nếu tài liệu đổi liên tục, RAG thường thực tế hơn.</span></div>
       </div>
-      <div class="slide-foot"><span class="source">Hai cách có thể kết hợp với nhau; ở đây tách riêng để so sánh.</span><span class="foot-right"><span class="slide-index">03 / 14</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide trước">←</a><a class="control" href="#slide-4" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source"></span><span class="foot-right"><span class="slide-index">03 / 14</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide trước">←</a><a class="control" href="#slide-4" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
     <section class="slide" id="slide-4" aria-label="Slide 4: Toàn bộ quy trình">
       <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">04 / 14</span></div>
@@ -1028,22 +1028,21 @@
         <div class="slide-head">
           <p class="eyebrow">Bước 5 · Đo nhiều lần</p>
           <h2>Một lần chạy có thể nói dối.</h2>
-          <p class="lede">Cùng dữ liệu, cùng cấu hình, chỉ đổi hạt giống ngẫu nhiên, kết quả vẫn có thể lệch đáng kể ở vài nhóm câu.</p>
+          <p class="lede">Train hai lần với cùng dữ liệu và cùng cách làm, model vẫn có thể cho điểm khác nhau, vì quá trình học có một phần ngẫu nhiên (gọi là seed).</p>
         </div>
         <div class="training-layout">
           <div>
             <div class="model-equation">
-              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-database"/></svg><span class="label">Không đổi</span><strong>Dữ liệu<br>và cấu hình</strong><p>giữ cố định</p></div>
+              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-database"/></svg><span class="label">Giữ nguyên</span><strong>Dữ liệu<br>và cách train</strong><p>hai lần train giống hệt nhau</p></div>
               <div class="plus-arrow">+</div>
-              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><span class="label">Chỉ đổi</span><strong>Hạt giống<br>ngẫu nhiên</strong><p>kết quả vẫn khác</p></div>
+              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><span class="label">Chỉ khác</span><strong>Seed<br>ngẫu nhiên</strong><p>điểm số vẫn lệch nhau</p></div>
             </div>
-            <div class="learning-note"><span class="strong">Hệ quả:</span> chọn model theo một lần chạy đẹp nhất là chọn theo may rủi. Phải chạy nhiều lần rồi mới kết luận.</div>
-            <div class="tool-strip"><span class="tag">Unsloth</span><span class="tag">Kaggle T4</span><span class="tag">nhiều hạt giống</span></div>
+            <div class="learning-note"><span class="strong">Vì vậy:</span> nếu chỉ train một lần, hoặc chọn lần cho điểm cao nhất, thì đó có thể chỉ là may mắn chứ chưa chắc là tốt hơn. Cần train vài lần rồi nhìn cả nhóm kết quả.</div>
           </div>
           <div class="training-facts">
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div class="fact-copy"><strong>Chạy lại bằng hạt giống khác</strong><span>Nếu kết quả đổi nhiều, thứ đang đo chưa đủ ổn định để tin.</span></div></div>
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>So sánh phải công bằng</strong><span>Từng so một bản dạy ngắn với bản cũ dạy dài hơn nhiều, rồi nhầm khác biệt đó là do dữ liệu.</span></div></div>
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><div class="fact-copy"><strong>Dạy lâu hơn không làm model thông minh hơn</strong><span>Nó chỉ nhớ kỹ hơn những gì đã thấy, và dễ quên cách nói chuyện thường.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div class="fact-copy"><strong>Train lại với seed khác</strong><span>Nếu điểm thay đổi nhiều giữa các lần, kết quả đó chưa đủ ổn định để tin.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>So sánh phải công bằng</strong><span>Từng có lúc so bản train ngắn với bản cũ train lâu hơn nhiều, rồi tưởng khác biệt là do dữ liệu mới. Phải giữ các điều kiện còn lại giống nhau.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><div class="fact-copy"><strong>Train lâu hơn không làm model giỏi hơn</strong><span>Model chỉ nhớ kỹ hơn những câu đã học, và có thể nói chuyện bình thường kém đi.</span></div></div>
           </div>
         </div>
       </div>
