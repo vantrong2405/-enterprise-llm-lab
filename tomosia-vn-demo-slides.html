@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Làm R&amp;D với model nhỏ</title>
+  <title>Fine-tune model AI cho doanh nghiệp</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c2410c'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -700,11 +700,10 @@
         </div>
         <div class="opening-bottom"><span>DỮ LIỆU</span><span class="separator">→</span><span>FINE-TUNE</span><span class="separator">→</span><span>ĐO</span><span class="separator">→</span><span>ĐÓNG GÓI</span></div>
       </div>
-      <div class="slide-foot"><span class="source">← → chuyển slide · F toàn màn hình</span><span class="foot-right"><span class="slide-index">01 / 15</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">← → chuyển slide · F toàn màn hình</span><span class="foot-right"><span class="slide-index">01 / 14</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-
-    <section class="slide theory" id="slide-2" aria-label="Slide 2: Model AI chưa biết gì về công ty bạn.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">02 / 15</span></div>
+    <section class="slide theory" id="slide-2" aria-label="Slide 2">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">02 / 14</span></div>
       <div class="content">
         <div class="slide-head">
           <p class="eyebrow">Bài toán đặt ra</p>
@@ -723,59 +722,188 @@
             </div>
           </div>
           <div class="explain">
-            <p>Model AI được học từ dữ liệu công khai trên mạng. Quy chế nội bộ của một công ty không nằm trong đó, nên khi bị hỏi, model chỉ có hai đường: nói không biết, hoặc đoán. Đoán nghe rất tự tin, nên dễ bị tin nhầm.</p>
-            <p>Thêm vào đó, tài liệu doanh nghiệp thường nhạy cảm, không nên gửi ra dịch vụ bên ngoài. Vì vậy mình cần một model <strong>nhỏ, chạy ngay trên máy của mình</strong>.</p>
+            <p>Model AI học từ dữ liệu công khai trên mạng. Quy chế nội bộ của một công ty không nằm trong đó, nên khi bị hỏi, model chỉ có hai đường: nói không biết, hoặc đoán. Đoán nghe rất tự tin nên dễ bị tin nhầm.</p>
+            <p>Tài liệu doanh nghiệp lại nhạy cảm, không nên gửi ra dịch vụ bên ngoài. Vì vậy cần một model <strong>nhỏ, chạy ngay trên máy của mình</strong>.</p>
           </div>
         </div>
         <div class="cover-note"><strong>Bài toán:</strong><span>làm sao để một model nhỏ trả lời đúng về tài liệu riêng, và nói rõ nó lấy từ đâu?</span></div>
       </div>
-      <div class="slide-foot"><span class="source">Đây là bài toán xuyên suốt buổi chia sẻ.</span><span class="foot-right"><span class="slide-index">02 / 15</span><span class="slide-nav"><a class="control" href="#slide-1" aria-label="Slide trước">←</a><a class="control" href="#slide-3" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Đây là bài toán xuyên suốt buổi chia sẻ.</span><span class="foot-right"><span class="slide-index">02 / 14</span><span class="slide-nav"><a class="control" href="#slide-1" aria-label="Slide trước">←</a><a class="control" href="#slide-3" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-    <section class="slide theory" id="slide-3" aria-label="Slide 3: Ba cách đưa kiến thức vào model.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">03 / 15</span></div>
+    <section class="slide theory" id="slide-3" aria-label="Slide 3">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">03 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Giải pháp · Các hướng đi</p>
-          <h2>Ba cách đưa kiến thức vào model.</h2>
+          <p class="eyebrow">Giải pháp · So sánh hai hướng</p>
+          <h2>Hai cách đưa kiến thức vào model.</h2>
           <p class="lede">Không có cách nào tốt nhất cho mọi trường hợp. Mỗi cách đánh đổi một thứ khác nhau.</p>
         </div>
-        <div class="training-route" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="list">
-          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 1 · PROMPT</span><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><strong>Dán tài liệu vào câu hỏi</strong><p style="font-size:17px;line-height:1.55">Mỗi lần hỏi, mình đính kèm luôn đoạn tài liệu liên quan để model đọc rồi trả lời. Đơn giản nhất, nhưng câu hỏi có giới hạn độ dài và phải dán lại mỗi lần, nên chỉ hợp với tài liệu ngắn.</p></article>
-          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 2 · RAG</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><strong>Tra cứu rồi đưa cho model đọc</strong><p style="font-size:17px;line-height:1.55">Một hệ thống tìm kiếm đi tìm đoạn liên quan trong kho tài liệu, rồi đưa kèm câu hỏi cho model. Hợp với tài liệu nhiều và hay đổi, nhưng tìm sai đoạn thì model trả lời sai.</p></article>
-          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 3 · FINE-TUNE</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><strong>Dạy kiến thức vào model</strong><p style="font-size:17px;line-height:1.55">Cho model học qua nhiều ví dụ hỏi và đáp, để kiến thức nằm ngay trong model. Không cần tra cứu lúc hỏi nên model nhỏ chạy gọn trên máy, nhưng tài liệu đổi thì phải dạy lại.</p></article>
+        <div class="training-route" style="grid-template-columns:repeat(2,minmax(0,1fr))" role="list">
+          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 1 · RAG</span><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><strong>RAG: tra cứu rồi đưa cho model đọc</strong><p style="font-size:19px;line-height:1.5;margin:0 0 12px">Một hệ thống tìm kiếm tìm đoạn liên quan trong kho tài liệu, rồi đưa kèm câu hỏi cho model. Model không được dạy gì thêm.</p><p style="font-size:19px;margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:19px;line-height:1.5;margin:0 0 12px;padding-left:20px"><li>Hợp tài liệu nhiều và hay đổi, chỉ cần cập nhật kho</li><li>Dẫn nguồn tự nhiên, không cần train</li></ul><p style="font-size:19px;margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:19px;line-height:1.5;margin:0;padding-left:20px"><li>Phải xây thêm hệ thống tìm kiếm và vận hành nhiều bộ phận</li><li>Tìm sai đoạn thì trả lời sai</li><li>Model nhỏ đọc đoạn dài và ghép nhiều đoạn kém</li></ul></article>
+          <article class="route-step" role="listitem" style="min-height:0"><span class="theory-label">CÁCH 2 · FINE-TUNE</span><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><strong>Fine-tune: dạy kiến thức vào model</strong><p style="font-size:19px;line-height:1.5;margin:0 0 12px">Cho model học qua nhiều cặp hỏi và đáp mẫu, để kiến thức nằm ngay trong model và không cần tra cứu lúc hỏi.</p><p style="font-size:19px;margin:0 0 4px"><b>Ưu</b></p><ul style="font-size:19px;line-height:1.5;margin:0 0 12px;padding-left:20px"><li>Model nhỏ chạy gọn trên máy, trả lời nhanh</li><li>Học được cả cách trả lời, cách trích nguồn và cách từ chối</li></ul><p style="font-size:19px;margin:0 0 4px"><b>Nhược</b></p><ul style="font-size:19px;line-height:1.5;margin:0;padding-left:20px"><li>Tài liệu đổi thì phải dạy lại</li><li>Phải soạn bộ hỏi–đáp và đo kỹ</li><li>Có thể trả lời sai mà vẫn tự tin</li></ul></article>
         </div>
-        <div class="cover-note"><strong>Giải pháp được chọn: cách 3.</strong><span>Cần model nhỏ chạy local, và mục tiêu là hiểu fine-tune hoạt động thế nào, đo ra sao.</span></div>
+        <div class="cover-note"><strong>Vì sao chọn fine-tune:</strong><span>mục tiêu là hiểu cả quy trình dạy một model nhỏ chạy local. Nếu tài liệu đổi liên tục, RAG thường thực tế hơn.</span></div>
       </div>
-      <div class="slide-foot"><span class="source">Ba cách có thể kết hợp với nhau; ở đây tách riêng để so sánh.</span><span class="foot-right"><span class="slide-index">03 / 15</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide trước">←</a><a class="control" href="#slide-4" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Hai cách có thể kết hợp với nhau; ở đây tách riêng để so sánh.</span><span class="foot-right"><span class="slide-index">03 / 14</span><span class="slide-nav"><a class="control" href="#slide-2" aria-label="Slide trước">←</a><a class="control" href="#slide-4" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-    <section class="slide theory" id="slide-4" aria-label="Slide 4: Model gốc biết chung, chưa biết riêng.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">04 / 15</span></div>
+    <section class="slide" id="slide-4" aria-label="Slide 4: Toàn bộ quy trình">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">04 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Giải pháp · Model học thế nào</p>
-          <h2>Model gốc biết chung, chưa biết riêng.</h2>
-          <p class="lede">Model ngôn ngữ chỉ làm một việc: đoán từ tiếp theo.</p>
+          <p class="eyebrow">Tổng quan quy trình từ A đến Z</p>
+          <h2>Từ tài liệu đến model chạy thật.</h2>
+          <p class="lede">Sáu bước, và một vòng lặp: kết quả đo cho biết phải sửa dữ liệu ở đâu.</p>
+        </div>
+        <figure style="margin:0">
+          <svg viewBox="-2 0 1154 322" role="img" aria-label="Quy trình từ tài liệu nội bộ đến model chạy thật: gom tài liệu, viết hỏi đáp mẫu, build bộ train và bộ thi, train LoRA trên Kaggle GPU, đo bản nén qua Ollama, lưu và deploy; kết quả đo quay lại bước bổ sung dữ liệu" style="display:block;width:100%;height:auto;color:#2d221c;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker>
+              <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#c2410c"/></marker>
+            </defs>
+            <rect x="0" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
+<text x="14" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
+<text x="14" y="78" font-size="17" font-weight="700" fill="currentColor">Tài liệu</text>
+<text x="14" y="99" font-size="17" font-weight="700" fill="currentColor">nội bộ</text>
+<text x="14" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Gom quy chế,</text>
+<text x="14" y="150" font-size="13" fill="currentColor" fill-opacity=".72">khai báo nguồn</text>
+<rect x="0" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="82.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">raw/ + manifest</text>
+<line x1="82.5" y1="184" x2="82.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<line x1="168" y1="104" x2="192" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="197" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
+<text x="211" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
+<text x="211" y="78" font-size="17" font-weight="700" fill="currentColor">Chia đoạn, viết</text>
+<text x="211" y="99" font-size="17" font-weight="700" fill="currentColor">hỏi–đáp mẫu</text>
+<text x="211" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Mỗi sự kiện nhiều</text>
+<text x="211" y="150" font-size="13" fill="currentColor" fill-opacity=".72">cách hỏi, kèm mã đoạn</text>
+<rect x="197" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="279.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">chunks + qa_src</text>
+<line x1="279.5" y1="184" x2="279.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<line x1="365" y1="104" x2="389" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="394" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
+<text x="408" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
+<text x="408" y="78" font-size="17" font-weight="700" fill="currentColor">Build bộ train</text>
+<text x="408" y="99" font-size="17" font-weight="700" fill="currentColor">và bộ thi</text>
+<text x="408" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Ghép nguồn, tách</text>
+<text x="408" y="150" font-size="13" fill="currentColor" fill-opacity=".72">riêng, kiểm tra rò rỉ</text>
+<rect x="394" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="476.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">bộ train + bộ thi</text>
+<line x1="476.5" y1="184" x2="476.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<line x1="562" y1="104" x2="586" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="591" y="24" width="165" height="160" rx="8" fill="#ffe8d5" stroke="#c2410c" stroke-width="2.5"/>
+<text x="605" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">KAGGLE · GPU</text>
+<text x="605" y="78" font-size="17" font-weight="700" fill="currentColor">Train LoRA</text>
+<text x="605" y="99" font-size="17" font-weight="700" fill="currentColor">trên GPU</text>
+<text x="605" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Học adapter, xuất</text>
+<text x="605" y="150" font-size="13" fill="currentColor" fill-opacity=".72">file nén GGUF</text>
+<rect x="591" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="673.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">adapter → .gguf</text>
+<line x1="673.5" y1="184" x2="673.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<line x1="759" y1="104" x2="783" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="788" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
+<text x="802" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
+<text x="802" y="78" font-size="17" font-weight="700" fill="currentColor">Đo bản nén</text>
+<text x="802" y="99" font-size="17" font-weight="700" fill="currentColor">qua Ollama</text>
+<text x="802" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Cùng đề thi,</text>
+<text x="802" y="150" font-size="13" fill="currentColor" fill-opacity=".72">nhiều hạt giống</text>
+<rect x="788" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="870.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">answers.json</text>
+<line x1="870.5" y1="184" x2="870.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+<line x1="956" y1="104" x2="980" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="985" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
+<text x="999" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">HF → SERVER</text>
+<text x="999" y="78" font-size="17" font-weight="700" fill="currentColor">Lưu và</text>
+<text x="999" y="99" font-size="17" font-weight="700" fill="currentColor">deploy</text>
+<text x="999" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Giữ bản cũ để</text>
+<text x="999" y="150" font-size="13" fill="currentColor" fill-opacity=".72">quay lại</text>
+<rect x="985" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
+<text x="1067.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">HF → Ollama</text>
+<line x1="1067.5" y1="184" x2="1067.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
+            <path d="M870.5 234 V272 Q870.5 288 854.5 288 H295.5 Q279.5 288 279.5 272 V240" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ahr)"/>
+            <text x="575.0" y="311" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">Xem câu sai → bổ sung dữ liệu → train lại</text>
+          </svg>
+          <figcaption class="micro" style="margin-top:6px">Tài liệu không được đưa cho model đọc lúc hỏi: mỗi đoạn chỉ để biết câu trả lời lấy từ đâu, rồi model học qua các cặp hỏi–đáp. Chỉ bước train cần GPU (Kaggle). Hàng nhỏ dưới mỗi hộp là thứ bước đó tạo ra.</figcaption>
+        </figure>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md</a></span><span class="foot-right"><span class="slide-index">04 / 14</span><span class="slide-nav"><a class="control" href="#slide-3" aria-label="Slide trước">←</a><a class="control" href="#slide-5" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide theory" id="slide-5" aria-label="Slide 5">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">05 / 14</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Bước 1 · Bộ tài liệu</p>
+          <h2>Bắt đầu từ nguồn kiến thức.</h2>
+          <p class="lede">Model chỉ học được điều có trong tài liệu, nên chất lượng đầu vào quyết định mọi thứ phía sau.</p>
         </div>
         <div class="pack-layout">
           <div class="pack-flow">
-            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><div><h3>Pretrain</h3><p>Đọc lượng chữ khổng lồ để học ngôn ngữ.</p></div></div>
-            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-network"/></svg></span><div><h3>Model gốc (base)</h3><p>Biết nói, biết nhiều điều chung.</p></div></div>
-            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><h3>Fine-tune</h3><p>Học thêm một việc cụ thể.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><div><h3>Tài liệu gốc</h3><p>Quy chế, quy định, thông báo nội bộ.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><div><h3>Đăng ký nguồn (manifest)</h3><p>Mỗi tài liệu có mã, loại file, nơi lấy.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><div><h3>Sẵn sàng để xử lý</h3><p>Đọc được, đúng phiên bản.</p></div></div>
           </div>
           <div class="explain">
-            <p>Để đoán từ tiếp theo thật giỏi, model được đọc một lượng chữ khổng lồ. Những gì nó học được nằm trong rất nhiều con số gọi là <strong>tham số</strong>. Bước này gọi là pretrain, rất tốn kém và đã có người làm sẵn.</p>
-            <p>Kết quả là <strong>model gốc</strong>: nói tự nhiên, biết nhiều điều chung, nhưng không biết quy chế công ty bạn. Fine-tune giống đào tạo một nhân viên mới: người đó đã có nền tảng, chỉ cần học thêm việc cụ thể.</p>
+            <p>Đây là <strong>bộ tài liệu</strong>: toàn bộ văn bản mình muốn model biết. Việc đầu tiên là gom đủ và chọn đúng bản đang có hiệu lực, vì tài liệu cũ hoặc mâu thuẫn sẽ dạy model sai.</p>
+            <p>Mỗi tài liệu được ghi vào <strong>manifest</strong>, một danh sách cho biết nó là gì và lấy từ đâu. Nhờ đó sau này model có thể trích dẫn nguồn, và mình kiểm tra được câu trả lời dựa trên tài liệu nào. Tài liệu nội bộ giữ trên máy mình, không đưa lên kho mã chung.</p>
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source">Ở đây dùng model gốc Qwen3 làm điểm xuất phát.</span><span class="foot-right"><span class="slide-index">04 / 15</span><span class="slide-nav"><a class="control" href="#slide-3" aria-label="Slide trước">←</a><a class="control" href="#slide-5" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="pipeline/README.md">pipeline/README.md</a></span><span class="foot-right"><span class="slide-index">05 / 14</span><span class="slide-nav"><a class="control" href="#slide-4" aria-label="Slide trước">←</a><a class="control" href="#slide-6" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-    <section class="slide theory" id="slide-5" aria-label="Slide 5: Fine-tune là ghi nhớ">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">05 / 15</span></div>
+    <section class="slide" id="slide-6" aria-label="Slide 6: Biến tài liệu thành bộ hỏi–đáp">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">06 / 14</span></div>
+      <div class="content pipeline-wrap">
+        <div class="slide-head">
+          <p class="eyebrow">Bước 2 · Làm sạch và tạo bộ hỏi–đáp</p>
+          <h2>Biến tài liệu thành bộ hỏi–đáp.</h2>
+          <p class="lede">Model học qua ví dụ chứ không đọc tài liệu như người, nên mỗi sự kiện phải được viết thành các cặp hỏi và đáp.</p>
+        </div>
+        <div>
+          <div class="pipeline">
+            <article class="pipeline-step"><span class="step-no">01</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Đọc và làm sạch</h3><p>Bỏ phần thừa, giữ nội dung cần học.</p></article>
+            <article class="pipeline-step"><span class="step-no">02</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3>Chia đoạn, đặt mã</h3><p>Mỗi đoạn có mã để làm nguồn.</p></article>
+            <article class="pipeline-step"><span class="step-no">03</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chunks"/></svg></span><h3>Viết hỏi–đáp mẫu</h3><p>Nhiều cách hỏi, kèm mã đoạn.</p></article>
+            <article class="pipeline-step"><span class="step-no">04</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Tách hai bộ riêng</h3><p>Một bộ để dạy, một bộ để thi.</p></article>
+          </div>
+          <div class="outputs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <div class="output"><code>train.jsonl</code><p>Bộ đề ôn: câu hỏi và câu trả lời mẫu model được xem.</p></div>
+            <div class="output"><code>exam.jsonl</code><p>Bộ đề thi: model chưa từng thấy, dùng để chấm.</p></div>
+            <div class="output"><code>system.txt</code><p>Khối chỉ dẫn gửi kèm mỗi câu hỏi, giống lúc app chạy thật.</p></div>
+          </div>
+          <div class="human-callout">Một sự kiện cần nhiều cách hỏi: đời thường, viết tắt, không dấu, hỏi vòng. Model không tự đoán ra cách hỏi mình chưa dạy. Cũng nên có câu hỏi mà tài liệu không nói tới, để model học cách nói “không có thông tin”.</div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="pipeline/README.md">pipeline/README.md</a></span><span class="foot-right"><span class="slide-index">06 / 14</span><span class="slide-nav"><a class="control" href="#slide-5" aria-label="Slide trước">←</a><a class="control" href="#slide-7" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide theory" id="slide-7" aria-label="Slide 7: Mang lên Kaggle để train.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">07 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Giải pháp · Fine-tune</p>
-          <h2>Fine-tune là dạy model ghi nhớ.</h2>
+          <p class="eyebrow">Bước 3 · Train trên Kaggle</p>
+          <h2>Mang lên Kaggle để train.</h2>
+          <p class="lede">Train cần GPU mạnh. Mình dùng GPU miễn phí của Kaggle, và chỉ train phần nhỏ nhờ LoRA.</p>
+        </div>
+        <div class="training-layout">
+          <div>
+            <div class="model-equation">
+              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-network"/></svg><span class="label">Model gốc</span><strong>Giữ<br>nguyên</strong><p>không bị chỉnh sửa</p></div>
+              <div class="plus-arrow">+</div>
+              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-sliders"/></svg><span class="label">Adapter</span><strong>Phần nhỏ<br>học thêm</strong><p>chỉ phần này được huấn luyện</p></div>
+            </div>
+            <div class="learning-note" style="margin-top:22px"><span class="strong">Đưa lên Kaggle:</span> một <strong>dataset</strong> gồm <code>train.jsonl</code>, <code>exam.jsonl</code>, <code>system.txt</code> (từ bước 2), và một <strong>kernel</strong> gồm <code>train.py</code> (mã train dùng chung) cùng file cấu hình <code>kernel-metadata.json</code>.</div>
+          </div>
+          <div class="explain">
+            <p><strong>Kaggle</strong> là nền tảng cho chạy notebook trên GPU miễn phí. Mình tải bộ train lên đó, chạy notebook và chờ model học. Chỉnh hết mọi tham số của model thì cần GPU rất mạnh, nên mình dùng <strong>LoRA</strong>: giữ nguyên model gốc, chỉ gắn thêm một phần rất nhỏ gọi là adapter và chỉ huấn luyện phần đó.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">07 / 14</span><span class="slide-nav"><a class="control" href="#slide-6" aria-label="Slide trước">←</a><a class="control" href="#slide-8" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide theory" id="slide-8" aria-label="Slide 8: Model học từng cặp hỏi–đáp">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">08 / 14</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Bước 3 · Trong lúc train</p>
+          <h2>Model học từng cặp hỏi–đáp.</h2>
           <p class="lede">Mình đưa cho model hàng loạt cặp câu hỏi và câu trả lời mẫu. Với mỗi cặp, model thử đoán, so với đáp án mẫu, rồi chỉnh nhẹ để lần sau đoán gần hơn.</p>
         </div>
         <div class="sft-layout">
@@ -814,38 +942,13 @@
           <div class="sft-note"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Hệ quả: kiến thức nằm trong tham số, không phải tra cứu. Tài liệu đổi thì phải dạy lại, khác với RAG (tra tài liệu lúc hỏi).</span></div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">05 / 15</span><span class="slide-nav"><a class="control" href="#slide-4" aria-label="Slide trước">←</a><a class="control" href="#slide-6" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">08 / 14</span><span class="slide-nav"><a class="control" href="#slide-7" aria-label="Slide trước">←</a><a class="control" href="#slide-9" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-
-    <section class="slide theory" id="slide-6" aria-label="Slide 6: LoRA: chỉ học thêm một phần nhỏ.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">06 / 15</span></div>
+    <section class="slide theory" id="slide-9" aria-label="Slide 9: Nén model để chạy trên máy thường.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">09 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Giải pháp · LoRA</p>
-          <h2>LoRA: chỉ học thêm một phần nhỏ.</h2>
-          <p class="lede">Chỉnh toàn bộ model thì tốn GPU và dễ làm nó quên điều đã biết.</p>
-        </div>
-        <div class="training-layout">
-          <div>
-            <div class="model-equation">
-              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-network"/></svg><span class="label">Model gốc</span><strong>Giữ<br>nguyên</strong><p>không bị chỉnh sửa</p></div>
-              <div class="plus-arrow">+</div>
-              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-sliders"/></svg><span class="label">Adapter</span><strong>Phần nhỏ<br>học thêm</strong><p>chỉ phần này được huấn luyện</p></div>
-            </div>
-          </div>
-          <div class="explain">
-            <p>Một model có rất nhiều tham số, chỉnh hết chúng cần GPU rất mạnh. LoRA làm khác: <strong>giữ nguyên model gốc</strong>, chỉ gắn thêm một phần rất nhỏ gọi là adapter và chỉ huấn luyện phần đó.</p>
-            <p>Hình dung sách giáo khoa gốc không bị sửa, chỉ kẹp thêm một tờ ghi chú. Vì nhẹ nên GPU miễn phí trên Kaggle hay Colab là đủ. Khi xong, adapter được gộp vào model để ra một file duy nhất.</p>
-          </div>
-        </div>
-      </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="https://arxiv.org/abs/2106.09685">LoRA · bài báo gốc</a></span><span class="foot-right"><span class="slide-index">06 / 15</span><span class="slide-nav"><a class="control" href="#slide-5" aria-label="Slide trước">←</a><a class="control" href="#slide-7" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-    <section class="slide theory" id="slide-7" aria-label="Slide 7: Nén model để chạy trên máy thường.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">07 / 15</span></div>
-      <div class="content">
-        <div class="slide-head">
-          <p class="eyebrow">Giải pháp · Lượng tử hóa</p>
+          <p class="eyebrow">Bước 4 · Nén model</p>
           <h2>Nén model để chạy trên máy thường.</h2>
           <p class="lede">Model sau khi học vẫn rất nặng và cần GPU mạnh để chạy.</p>
         </div>
@@ -861,206 +964,13 @@
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source">Q4_K_M là tên một mức nén phổ biến: nhẹ nhưng vẫn giữ chất lượng khá tốt.</span><span class="foot-right"><span class="slide-index">07 / 15</span><span class="slide-nav"><a class="control" href="#slide-6" aria-label="Slide trước">←</a><a class="control" href="#slide-8" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Q4_K_M là tên một mức nén phổ biến: nhẹ nhưng vẫn giữ chất lượng khá tốt.</span><span class="foot-right"><span class="slide-index">09 / 14</span><span class="slide-nav"><a class="control" href="#slide-8" aria-label="Slide trước">←</a><a class="control" href="#slide-10" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-    <section class="slide theory" id="slide-8" aria-label="Slide 8: Học thuộc khác với hiểu.">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">08 / 15</span></div>
+    <section class="slide" id="slide-10" aria-label="Slide 10: Đo đúng thứ sẽ chạy thật">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">10 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Giải pháp · Học thuộc và hiểu</p>
-          <h2>Học thuộc khác với hiểu.</h2>
-          <p class="lede">Model rất giỏi học thuộc, nên điểm cao trên đề ôn chẳng chứng minh được gì.</p>
-        </div>
-        <div class="results-layout">
-          <div class="chart-card">
-            <p class="chart-title">Học thuộc và hiểu</p>
-            <div class="explain" style="align-self:flex-start;margin-top:8px">
-              <p>Model học thuộc chỉ trả lời đúng khi câu hỏi y như lúc học, và sai khi người dùng hỏi cách khác. Model hiểu thì trả lời đúng cả khi gặp cách hỏi mình chưa từng dạy.</p>
-              <p>Học thuộc quá mức gọi là <strong>overfit</strong>, rủi ro chính khi dữ liệu ít và lặp lại.</p>
-            </div>
-          </div>
-          <div class="target-card">
-            <p class="chart-title">Cách kiểm tra</p>
-            <div class="explain" style="align-self:flex-start;margin-top:8px">
-              <p>Mình chia dữ liệu làm hai bộ: <strong>đề ôn (train)</strong> để model học, và <strong>đề thi (exam)</strong> tuyệt đối không cho xem.</p>
-              <p>Trong lúc học, model có một chỉ số độ lệch gọi là loss. Loss giảm chỉ cho biết model khớp đề ôn; chỉ điểm trên đề thi mới cho biết model có thật sự hiểu.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-foot"><span class="source">Đây là nền tảng cho phần thực hành tiếp theo.</span><span class="foot-right"><span class="slide-index">08 / 15</span><span class="slide-nav"><a class="control" href="#slide-7" aria-label="Slide trước">←</a><a class="control" href="#slide-9" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-    <section class="slide" id="slide-9" aria-label="Slide 9: Toàn bộ quy trình">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">09 / 15</span></div>
-      <div class="content">
-        <div class="slide-head">
-          <p class="eyebrow">Quy trình từ A đến Z</p>
-          <h2>Từ tài liệu đến model chạy thật.</h2>
-          <p class="lede">Sáu bước, và một vòng lặp: kết quả đo cho biết phải sửa dữ liệu ở đâu.</p>
-        </div>
-        <figure style="margin:0">
-          <svg viewBox="-2 0 1154 322" role="img" aria-label="Quy trình từ tài liệu nội bộ đến model chạy thật: gom tài liệu, viết hỏi đáp mẫu, build bộ train và bộ thi, train LoRA trên Kaggle GPU, đo bản nén qua Ollama, lưu và deploy; kết quả đo quay lại bước bổ sung dữ liệu" style="display:block;width:100%;height:auto;color:#2d221c;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">
-            <defs>
-              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="currentColor"/></marker>
-              <marker id="ahr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#c2410c"/></marker>
-            </defs>
-            <rect x="0" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
-<text x="14" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
-<text x="14" y="78" font-size="17" font-weight="700" fill="currentColor">Tài liệu</text>
-<text x="14" y="99" font-size="17" font-weight="700" fill="currentColor">nội bộ</text>
-<text x="14" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Gom quy chế,</text>
-<text x="14" y="150" font-size="13" fill="currentColor" fill-opacity=".72">khai báo nguồn</text>
-<rect x="0" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="82.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">raw/ + manifest</text>
-<line x1="82.5" y1="184" x2="82.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-<line x1="168" y1="104" x2="192" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="197" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
-<text x="211" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
-<text x="211" y="78" font-size="17" font-weight="700" fill="currentColor">Viết hỏi–đáp</text>
-<text x="211" y="99" font-size="17" font-weight="700" fill="currentColor">mẫu</text>
-<text x="211" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Mỗi sự kiện,</text>
-<text x="211" y="150" font-size="13" fill="currentColor" fill-opacity=".72">nhiều cách hỏi</text>
-<rect x="197" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="279.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">qa_src/*.json</text>
-<line x1="279.5" y1="184" x2="279.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-<line x1="365" y1="104" x2="389" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="394" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
-<text x="408" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
-<text x="408" y="78" font-size="17" font-weight="700" fill="currentColor">Build bộ train</text>
-<text x="408" y="99" font-size="17" font-weight="700" fill="currentColor">và bộ thi</text>
-<text x="408" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Tách riêng, kiểm</text>
-<text x="408" y="150" font-size="13" fill="currentColor" fill-opacity=".72">tra rò rỉ</text>
-<rect x="394" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="476.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">bộ train + bộ thi</text>
-<line x1="476.5" y1="184" x2="476.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-<line x1="562" y1="104" x2="586" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="591" y="24" width="165" height="160" rx="8" fill="#ffe8d5" stroke="#c2410c" stroke-width="2.5"/>
-<text x="605" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">KAGGLE · GPU</text>
-<text x="605" y="78" font-size="17" font-weight="700" fill="currentColor">Train LoRA</text>
-<text x="605" y="99" font-size="17" font-weight="700" fill="currentColor">trên GPU</text>
-<text x="605" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Học adapter, xuất</text>
-<text x="605" y="150" font-size="13" fill="currentColor" fill-opacity=".72">file nén GGUF</text>
-<rect x="591" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="673.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">adapter → .gguf</text>
-<line x1="673.5" y1="184" x2="673.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-<line x1="759" y1="104" x2="783" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="788" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
-<text x="802" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">MÁY LOCAL</text>
-<text x="802" y="78" font-size="17" font-weight="700" fill="currentColor">Đo bản nén</text>
-<text x="802" y="99" font-size="17" font-weight="700" fill="currentColor">qua Ollama</text>
-<text x="802" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Cùng đề thi,</text>
-<text x="802" y="150" font-size="13" fill="currentColor" fill-opacity=".72">nhiều hạt giống</text>
-<rect x="788" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="870.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">answers.json</text>
-<line x1="870.5" y1="184" x2="870.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-<line x1="956" y1="104" x2="980" y2="104" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/>
-<rect x="985" y="24" width="165" height="160" rx="8" fill="#fffdfb" stroke="currentColor" stroke-width="1.5" stroke-opacity=".35"/>
-<text x="999" y="48" font-size="11" font-family="ui-monospace,Menlo,monospace" font-weight="700" letter-spacing=".08em" fill="#c2410c">HF → SERVER</text>
-<text x="999" y="78" font-size="17" font-weight="700" fill="currentColor">Lưu và</text>
-<text x="999" y="99" font-size="17" font-weight="700" fill="currentColor">deploy</text>
-<text x="999" y="132" font-size="13" fill="currentColor" fill-opacity=".72">Giữ bản cũ để</text>
-<text x="999" y="150" font-size="13" fill="currentColor" fill-opacity=".72">quay lại</text>
-<rect x="985" y="198" width="165" height="28" rx="4" fill="#fff2e7" stroke="#e8d9cd"/>
-<text x="1067.5" y="216" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace" fill="currentColor">HF → Ollama</text>
-<line x1="1067.5" y1="184" x2="1067.5" y2="198" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="3 3"/>
-            <path d="M870.5 234 V272 Q870.5 288 854.5 288 H295.5 Q279.5 288 279.5 272 V240" fill="none" stroke="#c2410c" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ahr)"/>
-            <text x="575.0" y="311" text-anchor="middle" font-size="14" font-weight="700" fill="#c2410c">Xem câu sai → bổ sung dữ liệu → train lại</text>
-          </svg>
-          <figcaption class="micro" style="margin-top:6px">Chỉ bước train cần GPU (Kaggle). Các bước còn lại chạy trên máy thường. Hàng nhỏ bên dưới mỗi hộp là thứ bước đó tạo ra.</figcaption>
-        </figure>
-      </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md</a></span><span class="foot-right"><span class="slide-index">09 / 15</span><span class="slide-nav"><a class="control" href="#slide-8" aria-label="Slide trước">←</a><a class="control" href="#slide-10" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-    <section class="slide" id="slide-10" aria-label="Slide 10: Dữ liệu và cách hỏi">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">10 / 15</span></div>
-      <div class="content">
-        <div class="slide-head">
-          <p class="eyebrow">Chi tiết từng bước · Dữ liệu</p>
-          <h2>Cách đặt câu hỏi quan trọng hơn train lâu.</h2>
-          <p class="lede">Model chỉ học được điều dữ liệu dạy nó. Nếu dữ liệu chỉ có một cách hỏi, model chỉ quen một cách hỏi.</p>
-        </div>
-        <div class="data-layout">
-          <div class="stats">
-            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-message"/></svg><strong>Đời thường</strong><span>nói như người thật nói</span></div>
-            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-pencil"/></svg><strong>Viết tắt</strong><span>và không gõ dấu</span></div>
-            <div class="stat"><svg class="stat-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><strong>Gián tiếp</strong><span>hỏi vòng, lẫn tiếng Anh</span></div>
-            <div class="stat-detail small"><span class="strong">Một sự kiện, rất nhiều cách hỏi.</span> Người viết dữ liệu phải liệt kê những cách đó, vì model không tự đoán ra.</div>
-            <div class="human-callout dataset-warning">Thêm một ít cách hỏi mới hiệu quả hơn nhiều so với kéo dài thời gian train. Train quá lâu còn làm model nói chuyện thường kém đi.</div>
-          </div>
-          <div class="fact-card">
-            <div>
-              <span class="pill">Ví dụ dữ kiện · giả lập</span>
-              <div class="quote-mark" style="margin-top:14px">“</div>
-              <blockquote>Ngân sách team building là một mức cố định cho mỗi nhân viên mỗi năm.</blockquote>
-            </div>
-            <div class="fact-meta">
-              <div class="eyebrow-row"><span class="tag">CÂU TRẢ LỜI + NGUỒN</span><span class="tag">NHIỀU CÁCH HỎI</span></div>
-              <p class="small" style="margin:10px 0 0"><span class="strong">Cũng cần dạy model từ chối.</span> Câu hỏi gần chủ đề nhưng tài liệu không nói tới thì model phải nói “không có thông tin”, thay vì bịa.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · mẹo viết câu hỏi</a></span><span class="foot-right"><span class="slide-index">10 / 15</span><span class="slide-nav"><a class="control" href="#slide-9" aria-label="Slide trước">←</a><a class="control" href="#slide-11" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-
-    <section class="slide" id="slide-11" aria-label="Slide 11: Tách đề thi khỏi đề ôn">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">11 / 15</span></div>
-      <div class="content pipeline-wrap">
-        <div class="slide-head">
-          <p class="eyebrow">Chi tiết từng bước · Đề thi và đề ôn</p>
-          <h2>Tách đề thi khỏi đề ôn.</h2>
-          <p class="lede">Máy lo đọc và đóng gói; con người quyết định dạy gì, thi gì, và kiểm tra hai bộ không lẫn nhau.</p>
-        </div>
-        <div>
-          <div class="pipeline">
-            <article class="pipeline-step"><span class="step-no">01</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Đăng ký nguồn</h3><p>Mỗi tài liệu có mã, loại file và nơi lấy.</p></article>
-            <article class="pipeline-step"><span class="step-no">02</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg></span><h3>Đọc và làm sạch</h3><p>Bỏ phần thừa, giữ nội dung cần học.</p></article>
-            <article class="pipeline-step"><span class="step-no">03</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-chunks"/></svg></span><h3>Cắt đoạn, gắn nguồn</h3><p>Mỗi đoạn có mã để trích dẫn và đối chiếu sau này.</p></article>
-            <article class="pipeline-step"><span class="step-no">04</span><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Tạo hai bộ riêng</h3><p>Một bộ để dạy, một bộ để thi.</p></article>
-          </div>
-          <div class="outputs">
-            <div class="output"><code>train.jsonl</code><p>Bộ đề ôn: câu hỏi và câu trả lời mẫu model được xem.</p></div>
-            <div class="output"><code>exam.jsonl</code><p>Bộ đề thi: model chưa từng thấy, dùng để chấm.</p></div>
-          </div>
-          <div class="human-callout">Lỗi thật đã gặp: một dòng dữ liệu bị lẫn ký tự rác, đếm dòng vẫn đủ. Phải đọc từng dòng, không lấy “đủ dòng” làm bằng chứng.</div>
-        </div>
-      </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="pipeline/README.md">pipeline/README.md</a></span><span class="foot-right"><span class="slide-index">11 / 15</span><span class="slide-nav"><a class="control" href="#slide-10" aria-label="Slide trước">←</a><a class="control" href="#slide-12" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-
-    <section class="slide" id="slide-12" aria-label="Slide 12: Một lần chạy có thể nói dối">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">12 / 15</span></div>
-      <div class="content">
-        <div class="slide-head">
-          <p class="eyebrow">Bài học rút ra · Độ tin cậy của phép đo</p>
-          <h2>Một lần chạy có thể nói dối.</h2>
-          <p class="lede">Cùng dữ liệu, cùng cấu hình, chỉ đổi hạt giống ngẫu nhiên, kết quả vẫn có thể lệch đáng kể ở vài nhóm câu.</p>
-        </div>
-        <div class="training-layout">
-          <div>
-            <div class="model-equation">
-              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-database"/></svg><span class="label">Không đổi</span><strong>Dữ liệu<br>và cấu hình</strong><p>giữ cố định</p></div>
-              <div class="plus-arrow">+</div>
-              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><span class="label">Chỉ đổi</span><strong>Hạt giống<br>ngẫu nhiên</strong><p>kết quả vẫn khác</p></div>
-            </div>
-            <div class="learning-note"><span class="strong">Hệ quả:</span> chọn model theo một lần chạy đẹp nhất là chọn theo may rủi. Phải chạy nhiều lần rồi mới kết luận.</div>
-            <div class="tool-strip"><span class="tag">Unsloth</span><span class="tag">Kaggle T4</span><span class="tag">nhiều hạt giống</span></div>
-          </div>
-          <div class="training-facts">
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div class="fact-copy"><strong>Chạy lại bằng hạt giống khác</strong><span>Nếu kết quả đổi nhiều, thứ đang đo chưa đủ ổn định để tin.</span></div></div>
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>So sánh phải công bằng</strong><span>Từng so một bản dạy ngắn với bản cũ dạy dài hơn nhiều, rồi nhầm khác biệt đó là do dữ liệu.</span></div></div>
-            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><div class="fact-copy"><strong>Dạy lâu hơn không làm model thông minh hơn</strong><span>Nó chỉ nhớ kỹ hơn những gì đã thấy, và dễ quên cách nói chuyện thường.</span></div></div>
-          </div>
-        </div>
-      </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · hai thứ đã làm sai</a></span><span class="foot-right"><span class="slide-index">12 / 15</span><span class="slide-nav"><a class="control" href="#slide-11" aria-label="Slide trước">←</a><a class="control" href="#slide-13" aria-label="Slide tiếp theo">→</a></span></span></div>
-    </section>
-
-    <section class="slide" id="slide-13" aria-label="Slide 13: Đo đúng thứ sẽ chạy thật">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">13 / 15</span></div>
-      <div class="content">
-        <div class="slide-head">
-          <p class="eyebrow">Bài học rút ra · Thứ mình thực sự ship</p>
+          <p class="eyebrow">Bước 5 · Đo bản đã nén</p>
           <h2>Đo đúng file sẽ chạy thật.</h2>
           <p class="lede">Model được nén nhỏ lại để chạy trên máy local. Bản nén là một model hơi khác, nên phải đo lại trên chính nó.</p>
         </div>
@@ -1083,71 +993,110 @@
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · đo bản đóng gói</a></span><span class="foot-right"><span class="slide-index">13 / 15</span><span class="slide-nav"><a class="control" href="#slide-12" aria-label="Slide trước">←</a><a class="control" href="#slide-14" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · đo bản đóng gói</a></span><span class="foot-right"><span class="slide-index">10 / 14</span><span class="slide-nav"><a class="control" href="#slide-9" aria-label="Slide trước">←</a><a class="control" href="#slide-11" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-
-    <section class="slide" id="slide-14" aria-label="Slide 14: Quan sát chưa phải nguyên nhân">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">14 / 15</span></div>
+    <section class="slide theory" id="slide-11" aria-label="Slide 11: Học thuộc khác với hiểu.">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">11 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Bài học rút ra · Từ hiện tượng đến nguyên nhân</p>
-          <h2>Quan sát chưa phải nguyên nhân.</h2>
-          <p class="lede">Thấy hai thứ cùng xuất hiện chưa có nghĩa cái này gây ra cái kia. Phải tách riêng và thử.</p>
+          <p class="eyebrow">Bước 5 · Đề thi</p>
+          <h2>Học thuộc khác với hiểu.</h2>
+          <p class="lede">Model rất giỏi học thuộc, nên điểm cao trên đề ôn chẳng chứng minh được gì.</p>
         </div>
         <div class="results-layout">
           <div class="chart-card">
-            <p class="chart-title">Cách đi từ hiện tượng đến nguyên nhân</p>
-            <div class="target-list">
-              <div class="target-row"><span>Bản mới thiếu nhóm câu hỏi diễn đạt lại mà bản cũ có.</span><b>QUAN SÁT</b></div>
-              <div class="target-row"><span>Thiếu nhóm đó là lý do bản mới kém ở câu diễn đạt lại.</span><b>GIẢ THUYẾT</b></div>
-              <div class="target-row"><span>Thêm đúng nhóm đó, giữ nguyên mọi thứ khác, rồi đo lại.</span><b>KIỂM CHỨNG</b></div>
+            <p class="chart-title">Học thuộc và hiểu</p>
+            <div class="explain" style="align-self:flex-start;margin-top:8px">
+              <p>Model học thuộc chỉ trả lời đúng khi câu hỏi y như lúc học, và sai khi người dùng hỏi cách khác. Model hiểu thì trả lời đúng cả khi gặp cách hỏi mình chưa từng dạy.</p>
+              <p>Học thuộc quá mức gọi là <strong>overfit</strong>, rủi ro chính khi dữ liệu ít và lặp lại.</p>
             </div>
-            <p class="chart-foot">Chưa kiểm chứng thì chỉ được gọi là giả thuyết. Gọi nó là nguyên nhân quá sớm sẽ dẫn đi sửa sai chỗ và tốn GPU vô ích.</p>
           </div>
-          <div class="target-card">
-            <div>
-              <p class="chart-title">Quyết định phát hành bản mới</p>
-              <div class="target-list">
-                <div class="target-row"><span>Bộ thi thường</span><b><em>tốt hơn</em></b></div>
-                <div class="target-row"><span>Câu diễn đạt lại</span><b>kém hơn</b></div>
-                <div class="target-row"><span>Kết luận</span><b>chưa qua cổng</b></div>
-              </div>
+          <div class="target-card" style="justify-content:flex-start">
+            <p class="chart-title">Cách kiểm tra</p>
+            <div class="explain" style="align-self:flex-start;margin-top:8px">
+              <p>Mình chia dữ liệu làm hai bộ: <strong>đề ôn (train)</strong> để model học, và <strong>đề thi (exam)</strong> tuyệt đối không cho xem.</p>
+              <p>Trong lúc học, model có một chỉ số độ lệch gọi là loss. Loss giảm chỉ cho biết model khớp đề ôn; chỉ điểm trên đề thi mới cho biết model có thật sự hiểu.</p>
             </div>
-            <p class="target-note">Điểm cao ở bộ thi thường không đủ để phát hành. Nhóm câu người dùng thật hay hỏi mới là thứ quyết định.</p>
           </div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source">Nguồn: <a href="experiments/tomosia-multipart/README.md">experiments/tomosia-multipart</a></span><span class="foot-right"><span class="slide-index">14 / 15</span><span class="slide-nav"><a class="control" href="#slide-13" aria-label="Slide trước">←</a><a class="control" href="#slide-15" aria-label="Slide tiếp theo">→</a></span></span></div>
+      <div class="slide-foot"><span class="source">Đề thi đã được tách riêng từ bước 2.</span><span class="foot-right"><span class="slide-index">11 / 14</span><span class="slide-nav"><a class="control" href="#slide-10" aria-label="Slide trước">←</a><a class="control" href="#slide-12" aria-label="Slide tiếp theo">→</a></span></span></div>
     </section>
-
-    <section class="slide" id="slide-15" aria-label="Slide 15: Quy trình khi mọi thứ chưa tốt">
-      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">15 / 15</span></div>
+    <section class="slide" id="slide-12" aria-label="Slide 12: Một lần chạy có thể nói dối">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">12 / 14</span></div>
       <div class="content">
         <div class="slide-head">
-          <p class="eyebrow">Bài học rút ra · Khi mọi thứ chưa tốt</p>
-          <h2>Quy trình tốt là quy trình chặn được bản kém.</h2>
-          <p class="lede">Kết quả chưa đẹp không có nghĩa là thất bại, nếu mình biết vì sao và không ship nhầm.</p>
+          <p class="eyebrow">Bước 5 · Đo nhiều lần</p>
+          <h2>Một lần chạy có thể nói dối.</h2>
+          <p class="lede">Cùng dữ liệu, cùng cấu hình, chỉ đổi hạt giống ngẫu nhiên, kết quả vẫn có thể lệch đáng kể ở vài nhóm câu.</p>
         </div>
-        <div class="close-layout">
-          <div class="loop-list">
-            <div class="loop-step"><span class="step-no">1</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><strong>Xem câu sai trước khi tốn GPU</strong></span><span>Xếp lỗi theo loại, chỉ sửa loại thực sự sai.</span></div></div>
-            <div class="loop-step"><span class="step-no">2</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><strong>Mỗi lần chỉ đổi một thứ</strong></span><span>Để biết điều gì tạo ra khác biệt.</span></div></div>
-            <div class="loop-step"><span class="step-no">3</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg><strong>Giữ đề thi riêng</strong></span><span>Và có bộ cố định để thấy bản mới làm hỏng gì.</span></div></div>
-            <div class="loop-step"><span class="step-no">4</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><strong>Chạy nhiều lần, đo file thật</strong></span><span>Và mở từng trích dẫn xem có đúng đối tượng không.</span></div></div>
-            <div class="loop-step"><span class="step-no">5</span><div><span class="loop-heading"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg><strong>Giữ bản cũ để quay lại</strong></span><span>Ship có đường lùi.</span></div></div>
-          </div>
-          <aside class="status-panel">
-            <div>
-              <h3>Những lần sai đáng nhớ</h3>
-              <div class="status-row"><span class="status-badge live">DỮ LIỆU</span><p>Dòng lỗi mà đếm dòng không thấy.</p></div>
-              <div class="status-row"><span class="status-badge">XÓA NHẦM</span><p>Từng xóa nhầm file model khi dọn dẹp. Luôn giữ một bản sao.</p></div>
-              <div class="status-row"><span class="status-badge">CHẠY NGẦM</span><p>Script tải kết quả chết giữa đêm mà không ai biết. Chờ job dài thì kiểm tra bằng lệnh.</p></div>
+        <div class="training-layout">
+          <div>
+            <div class="model-equation">
+              <div class="model-box"><svg class="model-icon icon" aria-hidden="true"><use href="#i-database"/></svg><span class="label">Không đổi</span><strong>Dữ liệu<br>và cấu hình</strong><p>giữ cố định</p></div>
+              <div class="plus-arrow">+</div>
+              <div class="model-box adapter"><svg class="model-icon icon" aria-hidden="true"><use href="#i-arrows"/></svg><span class="label">Chỉ đổi</span><strong>Hạt giống<br>ngẫu nhiên</strong><p>kết quả vẫn khác</p></div>
             </div>
-            <div class="final-line">Bản mới không qua cổng phát hành. Đó không phải thất bại: quy trình đo đã chặn một bản kém trước khi ship.</div>
-          </aside>
+            <div class="learning-note"><span class="strong">Hệ quả:</span> chọn model theo một lần chạy đẹp nhất là chọn theo may rủi. Phải chạy nhiều lần rồi mới kết luận.</div>
+            <div class="tool-strip"><span class="tag">Unsloth</span><span class="tag">Kaggle T4</span><span class="tag">nhiều hạt giống</span></div>
+          </div>
+          <div class="training-facts">
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><div class="fact-copy"><strong>Chạy lại bằng hạt giống khác</strong><span>Nếu kết quả đổi nhiều, thứ đang đo chưa đủ ổn định để tin.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><div class="fact-copy"><strong>So sánh phải công bằng</strong><span>Từng so một bản dạy ngắn với bản cũ dạy dài hơn nhiều, rồi nhầm khác biệt đó là do dữ liệu.</span></div></div>
+            <div class="training-fact"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><div class="fact-copy"><strong>Dạy lâu hơn không làm model thông minh hơn</strong><span>Nó chỉ nhớ kỹ hơn những gì đã thấy, và dễ quên cách nói chuyện thường.</span></div></div>
+          </div>
         </div>
       </div>
-      <div class="slide-foot"><span class="source source-list">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · lỗi đã gặp</a></span><span class="foot-right"><span class="slide-index">15 / 15</span><span class="slide-nav"><a class="control" href="#slide-14" aria-label="Slide trước">←</a><a class="control" href="#slide-1" aria-label="Về đầu">↺</a></span></span></div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md · hai thứ đã làm sai</a></span><span class="foot-right"><span class="slide-index">12 / 14</span><span class="slide-nav"><a class="control" href="#slide-11" aria-label="Slide trước">←</a><a class="control" href="#slide-13" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide theory" id="slide-13" aria-label="Slide 13">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">13 / 14</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Bước 6 · Lưu và deploy</p>
+          <h2>Đưa model lên chạy, luôn có đường lùi.</h2>
+          <p class="lede">Model đạt yêu cầu được lưu lại, rồi đưa lên máy chủ để người dùng thật sử dụng.</p>
+        </div>
+        <div class="pack-layout">
+          <div class="pack-flow">
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span><div><h3>Lưu lên Hugging Face</h3><p>Kho lưu file model, có phiên bản.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><div><h3>Kéo về máy chủ</h3><p>Nạp vào Ollama để chạy.</p></div></div>
+            <div class="pack-step"><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-rocket"/></svg></span><div><h3>Ứng dụng gọi model</h3><p>Người dùng hỏi, model trả lời.</p></div></div>
+          </div>
+          <div class="explain">
+            <p>File model khá nặng nên không để trong kho mã; nó được lưu ở <strong>Hugging Face</strong>, giống một kho chứa file lớn. Máy chủ tải về rồi chạy qua <strong>Ollama</strong>, chương trình giúp chạy model ngay trên máy.</p>
+            <p>Mỗi lần train ra một <strong>phiên bản mới</strong> với tên riêng, không ghi đè bản cũ. Nếu bản mới có vấn đề, chỉ cần trỏ lại bản trước: đó là đường lùi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Nguồn: <a href="PLAYBOOK.md">PLAYBOOK.md</a></span><span class="foot-right"><span class="slide-index">13 / 14</span><span class="slide-nav"><a class="control" href="#slide-12" aria-label="Slide trước">←</a><a class="control" href="#slide-14" aria-label="Slide tiếp theo">→</a></span></span></div>
+    </section>
+    <section class="slide theory" id="slide-14" aria-label="Slide 14: Demo">
+      <div class="topline"><div class="brand-line"><span class="brand-mark">R</span><span>Chia sẻ kiến thức</span></div><span class="slide-index">14 / 14</span></div>
+      <div class="content">
+        <div class="slide-head">
+          <p class="eyebrow">Demo</p>
+          <h2>Thử hỏi model ngay trên điện thoại.</h2>
+          <p class="lede">Quét mã QR để mở trang demo, đăng nhập rồi hỏi về quy chế công ty giả lập.</p>
+        </div>
+        <div style="display:flex;gap:56px;align-items:center;margin-top:8px">
+          <div style="padding:16px;background:#fff;border:1px solid #e8d9cd;flex:none"><svg viewBox="0 0 31 31" role="img" aria-label="Mã QR mở trang demo" shape-rendering="crispEdges" style="width:300px;height:300px;display:block;background:#fff"><path d="M1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM26 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM29 1h1v1h-1zM1 2h1v1h-1zM7 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM7 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM16 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM23 5h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM18 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM2 10h1v1h-1zM9 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM29 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM21 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM11 14h1v1h-1zM13 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM29 14h1v1h-1zM1 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM13 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM24 16h1v1h-1zM28 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM13 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM25 19h1v1h-1zM27 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM29 21h1v1h-1zM9 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM1 23h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM1 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM13 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM1 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM7 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM1 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM16 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h1v1h-1zM12 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM23 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM28 28h1v1h-1zM1 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM5 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1z" fill="#2d221c"/></svg></div>
+          <div style="flex:1;min-width:0">
+            <div class="fact-card" style="margin:0">
+              <div>
+                <span class="pill">Đăng nhập (Basic Auth)</span>
+                <table style="margin-top:18px;font-size:26px;border-collapse:collapse">
+                  <tr><td style="padding:6px 28px 6px 0;color:#6b5a50">Tài khoản</td><td><code style="font-size:28px;font-weight:700">admin</code></td></tr>
+                  <tr><td style="padding:6px 28px 6px 0;color:#6b5a50">Mật khẩu</td><td><code style="font-size:28px;font-weight:700">Admin123@</code></td></tr>
+                </table>
+              </div>
+              <div class="fact-meta"><p class="small" style="margin:0">Địa chỉ: <a href="https://llm-tms.vantrongdng.id.vn/">llm-tms.vantrongdng.id.vn</a></p></div>
+            </div>
+            <p class="small" style="margin:16px 0 0">Gợi ý câu hỏi: ngân sách team building, mức công tác phí, một câu ngoài tài liệu để xem model từ chối.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot"><span class="source">Model chạy trên máy chủ riêng qua Ollama, đúng như bước 6.</span><span class="foot-right"><span class="slide-index">14 / 14</span><span class="slide-nav"><a class="control" href="#slide-13" aria-label="Slide trước">←</a><a class="control" href="#slide-1" aria-label="Về đầu">↺</a></span></span></div>
     </section>
   </main>
   <script>

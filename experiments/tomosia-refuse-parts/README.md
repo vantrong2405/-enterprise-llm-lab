@@ -25,6 +25,21 @@ Dữ liệu và notebook nằm trong `scratch/tomosia-v3/` (không đưa vào gi
 So với v3 seed 2026 (đáp án Kaggle ở epoch 24: đúng 313/365, từ chối đúng 14/44): lượt tốt khi từ chối đúng tăng rõ mà số câu đúng không giảm. Chọn lượt thắng rồi chạy thêm ít nhất một seed khác và đo Q4 qua Ollama; chênh vài câu trong cùng một seed có thể chỉ là may rủi (ba seed cùng dữ liệu đã lệch 15 câu: 313, 314, 328).
 
 ## Kết quả
-Đang chạy. Điền vào đây khi xong.
+Đáp án Kaggle chưa lượng tử hóa ở epoch 24, cùng bộ thi 971 câu, một lượt mỗi dòng (chưa có Q4). Cột v3 là hai seed Kaggle và seed Colab đã có:
+
+| Chỉ số | v3 seed 2026 | v3 seed 3407 | v3 Colab seed 11 | G1 (thêm từ chối) seed 2026 |
+|---|---:|---:|---:|---:|
+| Bộ thường: đúng số và nguồn (365) | 313 | 314 | 328 | 319 |
+| Bộ thường: câu ngoài phạm vi từ chối đúng (44) | 14 | 13 | 12 | **14** |
+| Bộ thường: từ chối nhầm (365, thấp là tốt) | 1 | 0 | 0 | 2 |
+| Bộ thường: trò chuyện (56) | 44 | 45 | 47 | 42 |
+| Nhóm tổng hợp `refuse` (21 câu chủ đề chưa dạy, kiểu cũ) | 14 | 15 | 13 | **20** |
+| Nhóm tổng hợp `parts` (60) | 43 | 44 | 49 | 47 |
+
+- **G1: không cải thiện câu ngoài phạm vi thật.** Trên 44 câu ngoài phạm vi của bộ thi thường vẫn 14/44, đúng như v3. Chỉ nhóm tổng hợp `refuse` tăng (14 lên 20 trên 21), nghĩa là mô hình học được kiểu "câu hỏi về một chủ đề không có" nhưng không áp dụng được cho kiểu câu bẫy thật ("mức X của chủ đề Y có trong tài liệu nhưng chi tiết X thì không").
+- Trò chuyện thấp hơn (42/56 so với 44–47). Với một seed thì chưa chắc là thật.
+- Kết luận tạm: muốn sửa câu ngoài phạm vi thật cần chủ đề viết theo đúng kiểu bẫy (một chi tiết cụ thể vắng trong tài liệu có thật), không chỉ thêm chủ đề lạ.
+- G2 (nhiều ý) và G3 (cả hai): đang chạy.
+
 
 Liên quan: [`models/tomosia-vn/v3-qwen3-0.6b/`](../../models/tomosia-vn/v3-qwen3-0.6b/README.md), [`experiments/tomosia-multipart/`](../tomosia-multipart/README.md).
