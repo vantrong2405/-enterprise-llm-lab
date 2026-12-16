@@ -99,3 +99,9 @@ Mở file câu trả lời, lấy những câu sai, xếp theo loại (diễn đ
 - Colab seed 11: notebook mở ra không có runtime, không có kết quả. Đừng tin dòng "vẫn chạy trên T4" từ monitor cũ hay log dán lại: mở tab Colab (nút hiện "Connect T4" là chưa có runtime) và `kaggle kernels status` trước khi báo trạng thái.
 - `score_synth.py` lỗi `KeyError: 'style'` khi chấm file đáp án của bộ thi F; chạy được khi đọc `style` bằng `.get`. Bản sửa trong repo chưa làm.
 - Điểm Kaggle chưa lượng tử hóa chỉ để so các lượt với nhau (313 và 314/365 ở epoch 24); số của bản phát hành phải đo trên file Q4 qua Ollama.
+
+### Test v3 trên giao diện VPS, 2026-12-16 (đo thật, mỗi câu một lần)
+
+- Test bằng cách gõ vào giao diện app trên VPS, câu mới đổi cách hỏi. Đúng: hỏi trực tiếp một thông tin (phúc lợi, phụ cấp, quy định mới nhất), câu ngoài phạm vi (thưởng tháng 13, công thức nấu ăn, giá vàng, Tết 2027), trò chuyện. Sai hoặc thiếu: câu có nhiều ý nối bằng dấu phẩy và "và" (thường chỉ trả lời một ý), câu cần tự cộng hoặc nhân (tổng phụ cấp, tiền ăn trưa cả năm, tiền làm thêm giờ: mô hình chỉ nêu các số thành phần, app chỉ tự tính được "đơn giá × số người").
+- Sửa trong app (kèm test): tách câu "A và B ... là bao nhiêu?" thành hai câu hỏi riêng (`andParts` trong `plan.ts`); câu hỏi nhắc một năm mà không tài liệu nào có năm đó thì từ chối (`unknownYear` trong `chat.ts`); câu từ chối không còn hiện khối "Chi tiết kỹ thuật" và không lặp lại câu "chưa tìm thấy" ở cột nguồn.
+- Dữ liệu `customers/<khách>/build` và `raw` trên VPS không đi theo `push-app.sh`. Lần này VPS còn dòng team building 1.200.000 cũ nên thẻ nguồn hiện sai mức. Sau khi đổi tài liệu phải chép lại các file đó và restart `llm-app` (sao lưu trước bằng `tar`).

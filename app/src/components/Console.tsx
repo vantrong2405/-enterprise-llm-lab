@@ -174,7 +174,7 @@ export function Console({ brand }: { brand: Brand }) {
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
                       {m.result.cites.length > 0 && <button type="button" className="onlyphone" onClick={() => { setSel(m.id); setSheet(true); }}><IconBook /> Xem tài liệu</button>}
                     </div>}
-                    {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
+                    {m.reveal === undefined && !m.result.refused && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
                 )}
                 </div>
@@ -189,7 +189,8 @@ export function Console({ brand }: { brand: Brand }) {
             <div className="pane">
               <h2>Nguồn của câu trả lời</h2>
               {!current && <div className="empty"><IconBook size={20} /><br />Hỏi một câu, tài liệu công ty được dùng để trả lời sẽ hiện ở đây. Bấm vào một thẻ để đọc cả tài liệu.</div>}
-              {current && !current.cites.length && <div className="empty">{current.refused ? "Chưa tìm thấy quy định nào về việc này trong tài liệu công ty. Bạn thử hỏi cách khác, hoặc hỏi bộ phận phụ trách." : "Câu trả lời này chưa có tài liệu đối chiếu, nên chưa kiểm chứng được. Hãy hỏi lại hoặc xác nhận với bộ phận phụ trách."}</div>}
+              {/* a refusal already says so in the chat; repeating it here (or showing checks for nothing) is noise */}
+              {current && !current.cites.length && !current.refused && <div className="empty">Câu trả lời này chưa có tài liệu đối chiếu, nên chưa kiểm chứng được. Hãy hỏi lại hoặc xác nhận với bộ phận phụ trách.</div>}
               {current?.cites.map((c) => (
                 <div key={c.n} id={`card-${c.n}`} className={`card click ${c.ok ? "" : "bad"}`} tabIndex={0} role="button"
                   onClick={() => setOpen({ docId: c.doc, cite: c, hl: c.hl })}

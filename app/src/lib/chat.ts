@@ -71,8 +71,20 @@ export async function streamOllama(question: string, o: OllamaOpts, system: stri
   return text.trim();
 }
 
+const knownYears = new WeakMap<Store, Set<string>>();
+/** A year in the question (2027, 2030…) that no company document mentions: the question is about something the documents cannot answer. */
+export function unknownYear(question: string, store: Store): boolean {
+  let known = knownYears.get(store);
+  if (!known) {
+    known = new Set([...store.chunksByCite.values()].flat().flatMap((c) => c.text.match(/\b20\d\d\b/g) ?? []));
+    knownYears.set(store, known);
+  }
+  return (question.match(/\b20\d\d\b/g) ?? []).some((y) => !known!.has(y));
+}
+
 /** Splits the model text into text and citation parts and checks every citation against the chunk store. */
 export function buildResult(question: string, rawIn: string, store: Store, model: string, ms: number): ChatResult {
+  if (!refused(rawIn) && unknownYear(question, store)) return { question, raw: GUARD, parts: [{ t: "text", text: GUARD }], cites: [], refused: true, guarded: true, ms, model, checked: [] };
   const { text: noCalc, call } = takeCalc(rawIn);
   let raw = call ? dropCount(noCalc, call.n) : noCalc; // [TÍNH ...] is read below, after the source check; "<n> người" is the user's number, not a claim
   let copyText = rawIn;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildResult, quickSet, askOllama, streamOllama, chat, chatStream } from "./chat";
+import { buildResult, quickSet, askOllama, streamOllama, chat, chatStream, unknownYear } from "./chat";
 import { parseCite, slugify, keyLoc } from "./cite";
 import { correct, numbers, refused, supported } from "./judge";
 import { loadStore } from "./store";
@@ -258,12 +258,23 @@ describe("v3 model formats", () => {
     expect(explicitParts("Team building tháng này cho 6 người thì dự trù bao nhiêu, hồ sơ quyết toán nộp khi nào?")).toEqual([
       "Team building tháng này cho 6 người thì dự trù bao nhiêu", "hồ sơ quyết toán nộp khi nào?",
     ]);
+    expect(explicitParts("Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?")).toEqual([
+      "Ngân sách team building mỗi người là bao nhiêu?", "giá trị quà sinh nhật mỗi người là bao nhiêu?",
+    ]);
+    expect(explicitParts("Phụ cấp ăn trưa và hạn mức bảo hiểm là bao nhiêu?")).toEqual(["Phụ cấp ăn trưa là bao nhiêu?", "hạn mức bảo hiểm là bao nhiêu?"]);
+    expect(explicitParts("Nghỉ phép năm là bao nhiêu ngày?")).toBeNull();
     expect(explicitParts("Chào bạn, cho mình hỏi công ty có mấy văn phòng?")).toBeNull();
     expect(explicitParts("Mức 1.650.000 đồng, có đúng không?")).toBeNull();
     expect(withPartContext("hồ sơ quyết toán nộp khi nào?", "Team building 6 người thì dự trù bao nhiêu?"))
       .toBe("Sau sự kiện team building thì quyết toán trong bao lâu và cần giấy tờ gì?");
     expect(withPartContext("ngày nào công ty hoàn tiền cọc nhà thuê?", "Team building 6 người dự trù bao nhiêu?"))
       .toBe("ngày nào công ty hoàn tiền cọc nhà thuê?");
+  });
+  it("refuses a question about a year no document mentions", () => {
+    const fake = { chunksByCite: new Map([["c", [{ text: "Hiệu lực từ 01/01/2026." }]]]) } as never;
+    expect(unknownYear("Tết Dương lịch 2027 nghỉ mấy ngày?", fake)).toBe(true);
+    expect(unknownYear("Từ 2026 nghỉ mấy ngày?", fake)).toBe(false);
+    expect(unknownYear("Nghỉ mấy ngày?", fake)).toBe(false);
   });
   it("adds today's date only when asked", () => {
     expect(withDate("hạn là mấy giờ?", "15/12/2026")).toBe("Hôm nay là 15/12/2026. hạn là mấy giờ?");

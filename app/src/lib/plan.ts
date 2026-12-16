@@ -42,9 +42,21 @@ const nextQuestion = /^(?:(?:và|còn)\s+|(?:ngày nào|khi nào|hồ sơ|thủ 
 /** Keep the user's wording when both sides of a clear clause boundary ask a question. */
 export function explicitParts(question: string): string[] | null {
   const clauses = question.split(/\s*[,;]\s*(?!\d)/u);
+  if (clauses.length === 1) return andParts(question);
   if (clauses.length < 2 || !questionWords.test(clauses[0])) return null;
   if (clauses.slice(1).some((clause) => !nextQuestion.test(clause) || !questionWords.test(clause))) return null;
   return clauses.map((clause) => clause.replace(/^(?:và|còn)\s+/iu, "").trim());
+}
+
+/** "A và B mỗi người là bao nhiêu?" -> two questions. Only the plain "<noun phrase> và <noun phrase> ... bao nhiêu" shape, one "và", at least two words each side. */
+function andParts(question: string): string[] | null {
+  const m = question.trim().match(/^(.+?)\s+và\s+(.+?)\s+(?:là\s+)?(bao nhiêu)[?.!]*$/iu);
+  if (!m || /\s(?:và|hoặc|hay)\s/iu.test(m[1] + " " + m[2])) return null;
+  const every = m[2].match(/\s+(mỗi\s+(?:người|nhân viên|tháng|năm|lần|ca))$/iu);
+  const [left, right] = [m[1].trim(), m[2].trim()];
+  if (left.split(/\s+/).length < 2 || right.split(/\s+/).length < 2) return null;
+  const first = every && !/\bmỗi\b/iu.test(left) ? `${left} ${every[1]}` : left;
+  return [`${first} là bao nhiêu?`, `${right} là bao nhiêu?`];
 }
 
 /** Resolve the implied event in a settlement question immediately following an event budget question. */
