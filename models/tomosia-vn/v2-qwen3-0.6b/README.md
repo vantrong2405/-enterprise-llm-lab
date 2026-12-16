@@ -1,6 +1,6 @@
 # tomosia-vn / v2-qwen3-0.6b
 
-**Status:** running on the VPS since 2026-12-14 (Ollama name `tomosia-vn-v2`). Q4 tested through Ollama the same day (see below).
+**Status:** removed from the VPS on 2026-12-16 when v3 took over (Ollama model `tomosia-vn-v2` and its file deleted there). The file is still on Hugging Face. Q4 tested through Ollama on 2026-12-14 (see below).
 
 ## What it does
 Answers employee questions about TOMOSIA's company policies (leave, benefits, rules) in Vietnamese, cites the policy it used, and says it cannot answer when the question is outside the documents. Trained on a mock rulebook plus public company information. Same job as v1.
