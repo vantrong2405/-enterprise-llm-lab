@@ -69,7 +69,7 @@ Bộ thường 365 câu, mốc epoch 8 / 16 / 24:
 
 - **G2 không ổn định giữa các seed:** epoch 24 cho 343 (seed 2026) và 303 (seed 3407), chênh 40 câu; seed 3407 đạt đỉnh ở epoch 16 rồi giảm. Điểm trong cùng một lượt dao động tới 20 câu giữa các mốc. Vì vậy 343/341 của seed 2026 chưa chứng minh G2 tốt hơn v3. Điểm nhất quán duy nhất: nhóm nhiều ý k=2..6 đạt 36–38/40 ở cả hai seed (v3: 33–38).
 - **G3 từ chối quá tay:** ở epoch 24 từ chối nhầm 32/365 và đúng bộ thường chỉ 279/365, đổi lấy 28/44 câu ngoài phạm vi từ chối đúng. Từ chối nhầm tăng theo epoch (0, 3, 32): dữ liệu từ chối làm mô hình hay từ chối câu hợp lệ khi train lâu. Không dùng.
-- Q4 G2 seed 3407 (đang đo): paraphrase mới 21/28, từ chối ngoài phạm vi bộ mới 2/4.
+- **Q4 G2 seed 3407 (Ollama, nhiệt độ 0):** bộ thường đúng **290/365** (cổng ≥317, không đạt), trò chuyện 50/56, nguồn kiểm chứng được 83,5% (cổng ≥87,4%, không đạt), từ chối nhầm 2/365, từ chối đúng ngoài phạm vi 8/44, paraphrase mới 21/28 (từ chối ngoài phạm vi 2/4). Cùng cấu hình G2, seed 2026 đo 341/365 trên Q4 và seed 3407 đo 290/365: lệch **51 câu**. Kết luận: seed làm lệch nhiều hơn mọi thay đổi dữ liệu đã thử; G2 chưa đạt cổng ở cả hai seed, nên chưa là ứng viên.
 - Đang chạy thêm: G2 seed 11 và G3 seed 3407 để có ít nhất ba seed.
 
 
