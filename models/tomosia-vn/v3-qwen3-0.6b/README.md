@@ -1,6 +1,6 @@
 # models/tomosia-vn/v3-qwen3-0.6b
 
-**Status:** candidate running on the VPS as a POC since 2026-12-16 (seed 2026, Ollama name `tomosia-vn-v3`). Uploaded to Hugging Face. Better than v2 on reworded questions, slightly worse on the ordinary exam (fails 2 gate lines), so it is not a release; seed 3407 and app checks are still being measured. v2 was removed from the VPS at the user's request (v2 is still on Hugging Face).
+**Status:** candidate running on the VPS as a POC since 2026-12-16 (seed 2026, Ollama name `tomosia-vn-v3`). Uploaded to Hugging Face. Better than v2 on reworded questions, slightly worse on the ordinary exam (fails 2 gate lines), so it is not a release; neither seed passed the ordinary-exam gate. v2 was removed from the VPS at the user's request (v2 is still on Hugging Face).
 
 ## What it is
 
@@ -20,7 +20,7 @@ Reading it: the gain is clear on the existing set (about +4 to +5 questions) and
 
 ## What is not known yet
 
-- Ordinary exam on the Q4 file, seed 2026 (measured 2026-12-16): correct 314/365 (v2: 317, gate: at least 317, **fails**), normal chat 45/56 (v2: 47, **fails**), out-of-scope refusals 15/44 (v2: 10, passes), false refusals 2/365 (passes), supported citations 87.5% (passes). So the deployed seed misses two ordinary-exam gate lines by 3 and 2 questions. Seed 3407: Q4 measurement still running.
+- Ordinary exam on the Q4 file, seed 2026 (measured 2026-12-16): correct 314/365 (v2: 317, gate: at least 317, **fails**), normal chat 45/56 (v2: 47, **fails**), out-of-scope refusals 15/44 (v2: 10, passes), false refusals 2/365 (passes), supported citations 87.5% (passes). So the deployed seed misses two ordinary-exam gate lines by 3 and 2 questions. Seed 3407 (same exam, Q4): correct 311/365 (**fails**), supported citations 84.6% (**fails**), chat 47/56, refusals 11/44, false refusals 1/365 (pass). Neither seed passes the ordinary-exam gate, so v3 stays a POC and is not a release.
 - Local app target and regression sets and the 50-question UI set: not run for v3 yet.
 - The gate needs **both** seeds to pass; a better seed does not replace a failing one. See [`tune-run.md`](tune-run.md).
 
