@@ -1,6 +1,6 @@
 # models/tomosia-vn/v3-qwen3-0.6b
 
-**Status:** candidate, trained and measured on the Q4 file for the reworded questions; ordinary-exam and app checks are still being measured. No release decision yet. Not uploaded to Hugging Face, not deployed. v2 stays on the VPS.
+**Status:** candidate running on the VPS as a POC since 2026-12-16 (seed 2026, Ollama name `tomosia-vn-v3`). Uploaded to Hugging Face. Reworded questions measured on the Q4 file; ordinary-exam and app checks are still being measured, so there is no release decision. v2 was removed from the VPS at the user's request (v2 is still on Hugging Face).
 
 ## What it is
 
@@ -41,7 +41,7 @@ The Kaggle kernel names say "v4" because they were created before this candidate
 
 | Path | What it is |
 |---|---|
-| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored, not uploaded yet. One file per seed exists locally under `scratch/tomosia-v3/` (checksums below) |
+| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored. Seed 2026 is uploaded to Hugging Face and deployed (SHA256 checked on the VPS); seed 3407 exists only locally under `scratch/tomosia-v3/` |
 | `README.md` | Version status and results |
 | `tune-run.md` | Training plan, data checks, gate and decision record |
 
@@ -54,7 +54,15 @@ SHA256 of the Q4 files (measured, local copies):
 
 ## Use
 
-No file is published, so there is no download command. If a candidate passes the gate, load it with `deploy/Modelfile.template` and follow `PLAYBOOK.md`.
+Load it with `deploy/Modelfile.template` and follow `PLAYBOOK.md`.
+
+## Download
+
+```
+hf download trongtk789/llm-enterprise-rnd-models models/tomosia-vn/v3-qwen3-0.6b/qwen3-0.6b-q4_k_m.gguf --local-dir .
+```
+
+SHA256 must be `92a9ef3011803a57819af3c3250e78d1a973bf63e55b34d6d777f95c3fa971ea`.
 
 ## Related
 
