@@ -2,7 +2,7 @@
 
   .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-ctrl-train -p scratch/kaggle/out-ctrl --file-pattern 'answers-e8.json'
   .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-syn-train  -p scratch/kaggle/out-syn  --file-pattern 'answers-e8.json'
-  python experiments/tomosia-multipart/score_synth.py scratch/kaggle/out-ctrl/answers-e8.json scratch/kaggle/out-syn/answers-e8.json
+  python experiments/tomosia-vn/multipart/score_synth.py scratch/kaggle/out-ctrl/answers-e8.json scratch/kaggle/out-syn/answers-e8.json
 
 One column per file. Held-out groups are the "syn-*" rows (never in training); the "normal exam" rows measure that nothing else got worse.
 These are Kaggle (unquantized) answers, good for comparing runs; the winner must be measured again on the Q4 file through Ollama."""

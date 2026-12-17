@@ -25,7 +25,7 @@ The user authorized self-execution of local preparation, private Kaggle training
 | Total training rows | 3,765 | No duplicate prompts among the added rows |
 | F exam questions | 971 | Exact file copy from F |
 | Existing reworded holdout | 28 policy + 4 OOS | Kept separate from training |
-| Fresh reworded holdout | 28 policy + 4 OOS | [`fresh-holdout-v4-2026-12-16.jsonl`](../../../experiments/tomosia-paraphrase/fresh-holdout-v4-2026-12-16.jsonl) |
+| Fresh reworded holdout | 28 policy + 4 OOS | [`fresh-holdout-v4-2026-12-16.jsonl`](../../../experiments/tomosia-vn/paraphrase/fresh-holdout-v4-2026-12-16.jsonl) |
 | 117-question app regression | 94 policy + 18 chat + 5 OOS | Existing fixed sample |
 | Actual UI audit | 50 | Existing recorded sample; includes one Japan work-hours error |
 | Check: F train vs F exam exact question overlap | 0 | Verified after JSONL parsing |
@@ -73,7 +73,8 @@ The 32 questions and expected answers in the original paraphrase set match the e
 | False refusals | 2/365 | 2/365 | 1/365 | at most 2/365: both pass |
 | Normal chat | 47/56 | 45/56 | 47/56 | at least 47/56: seed 2026 **fails**, seed 3407 passes |
 | Supported citation rate | 87.4% | 87.5% (343/392) | 84.6% (336/397) | at least 87.4%: seed 2026 passes, seed 3407 **fails** |
-| App target and regression (seed 3407) | See target numbers above | Not run | Not run | |
+| App target, same local app with date injection off | 5/12 quantity, 1/16 compound, 3/5 latest | 12/12 quantity, 7/16 compound, 4/5 latest | Not run | Seed 2026 improves all three target groups |
+| App regression, same local app with date injection off | 83/94 policy + expected source, 17/18 chat, 3/5 correct refusals | 74/94 policy + expected source, 15/18 chat, 4/5 correct refusals | Not run | Seed 2026 falls below v2 on policy and chat |
 
 Unquantized Kaggle answers at epoch 24 (for comparing runs only, not for the gate): ordinary correct 313/365 (seed 2026) and 314/365 (seed 3407); out-of-scope refusals 14/44 and 13/44; false refusals 1/365 and 2/365. Seed 3407's epoch-16 checkpoint dropped on the two-number copy group (28/56) and recovered by epoch 24 (48/56), which shows how much one checkpoint can move.
 
@@ -90,19 +91,19 @@ Replaying v2 on the current app gave these results on identical prompts, model a
 | Regression: ordinary chat | 14/18 | 17/18 |
 | Regression: correct refusals | 4/5 | 3/5 |
 
-Use the default (date injection off) as the primary paired app configuration for the candidate. The score with date injection shows a trade-off and does not lower the original v2 requirements above. Compare the employee scenarios with the [same-app v2 browser replay](../../../experiments/tomosia-multipart/answers-v2-goal-no-date-ui.json).
+Use the default (date injection off) as the primary paired app configuration for the candidate. The score with date injection shows a trade-off and does not lower the original v2 requirements above. Compare the employee scenarios with the [same-app v2 browser replay](../../../experiments/tomosia-vn/multipart/answers-v2-goal-no-date-ui.json).
 
-Not measured yet: the Q4 ordinary exam, the app sets, real user behavior outside the fixed sets, production reliability, and any VPS behavior. The known Japan work-hours out-of-scope failure remains in scope for manual review.
+Pending: paired app acceptance for the deployed seed, behavior outside the fixed sets, and production reliability. The Japan work-hours case remains in scope for manual review.
 
 ## Decision
 
-Pending Q4 results. No upload or deployment has been authorized or performed.
+Both F+84 seeds failed the ordinary Q4 exam gate. Seed 2026 was subsequently uploaded and placed on the VPS as a proof of concept, as recorded in the [version README](README.md). It is still below the release gate. The follow-up G1/G2/G3 experiments are tracked in the [refusal and multipart experiment](../../../experiments/tomosia-vn/refuse-parts/README.md).
 
-The employee scenarios in [UI acceptance](../../../experiments/tomosia-multipart/kiem-tra-nghiem-thu.md) are also required for the primary candidate. Record the final answer, the visible calculation or refusal and the passage opened from each source. Compare with the v2 baseline under the same app conditions. In the integrated budget and settlement case both parts have source evidence, so a partial answer does not pass. In the separate partial-answer case, retain the supported budget and identify the specific missing policy. The Astra review found that numeric checks and aggregate scores alone cannot verify these behaviors.
+The employee scenarios in [UI acceptance](../../../experiments/tomosia-vn/multipart/kiem-tra-nghiem-thu.md) are also required for the primary candidate. Record the final answer, the visible calculation or refusal and the passage opened from each source. Compare with the v2 baseline under the same app conditions. In the integrated budget and settlement case both parts have source evidence, so a partial answer does not pass. In the separate partial-answer case, retain the supported budget and identify the specific missing policy. The Astra review found that numeric checks and aggregate scores alone cannot verify these behaviors.
 
 ## Deploy and undo
 
-Not performed. v2 remains the running model. Any change on the VPS requires a separate user approval and a documented rollback.
+The VPS is documented as running the seed 2026 proof of concept. The v2 file is still available on Hugging Face and can be reloaded for rollback. See the [deployment runbook](../../../deploy/README.md) for the configuration backup and switchback steps.
 
 ## Lessons
 

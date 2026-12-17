@@ -1,0 +1,62 @@
+[
+  {
+    "family": "office-vehicle",
+    "question": "Bãi đỗ xe ở văn phòng Đà Nẵng bố trí cho được tối đa mấy ô tô?",
+    "answer": "Văn phòng Đà Nẵng có 8 chỗ ô tô.",
+    "cite": "[md:van-phong-ha-noi-da-nang#gui-xe]"
+  },
+  {
+    "family": "office-vehicle",
+    "question": "Bãi đỗ xe ở văn phòng Đà Nẵng tối đa chứa được bao nhiêu xe máy?",
+    "answer": null,
+    "cite": null
+  },
+  {
+    "family": "on-call-escalation",
+    "question": "Người trực đã xử lý 90 phút mà hệ thống chưa ổn thì cần báo ai trước?",
+    "answer": "Nếu sau 90 phút chưa xử lý xong thì báo Trưởng nhóm dự án.",
+    "cite": "[md:on-call-su-co#phan-hoi-va-leo-thang]"
+  },
+  {
+    "family": "on-call-escalation",
+    "question": "Khi người trực đã báo Trưởng nhóm, Trưởng nhóm có bao nhiêu phút để phản hồi lại?",
+    "answer": null,
+    "cite": null
+  },
+  {
+    "family": "sick-leave-entitlement",
+    "question": "Mấy lần được nghỉ ốm ngắn trong một năm mà không phải xin giấy khám?",
+    "answer": "Mỗi lần ốm nghỉ 1 đến 2 ngày liên tiếp không cần giấy khám bệnh, tối đa 4 lần mỗi năm.",
+    "cite": "[md:nghi-om#giay-to-can-nop]"
+  },
+  {
+    "family": "sick-leave-entitlement",
+    "question": "Nếu chỉ xin nghỉ ốm nửa ngày thì hồ sơ quy định cách quy đổi số lần ra sao?",
+    "answer": null,
+    "cite": null
+  },
+  {
+    "family": "japan-travel-approval",
+    "question": "Chuyến onsite dài 46 ngày thì sau cấp Delivery còn cần chữ ký của ai?",
+    "answer": "Chuyến công tác Nhật kéo dài hơn 45 ngày cần thêm chữ ký Tổng giám đốc.",
+    "cite": "[md:cong-tac-nhat-ban#e-nghi-va-phe-duyet]"
+  },
+  {
+    "family": "japan-travel-approval",
+    "question": "Nếu chuyến onsite dài 46 ngày rồi cần ở thêm đúng một tuần, cấp nào duyệt riêng việc gia hạn?",
+    "answer": null,
+    "cite": null
+  },
+  {
+    "family": "technology-new-topic",
+    "question": "Khi nhóm muốn thử công nghệ mới, Lead gửi đề xuất cho cấp nào?",
+    "answer": "Lead gửi đề xuất cho Quản lý bộ phận.",
+    "cite": "[md:dich-vu-va-cong-nghe#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai]"
+  },
+  {
+    "family": "technology-new-topic",
+    "question": "Khi nhận đề xuất thử công nghệ mới, Quản lý bộ phận có hạn bao lâu để trả lời?",
+    "answer": null,
+    "cite": null
+  }
+]

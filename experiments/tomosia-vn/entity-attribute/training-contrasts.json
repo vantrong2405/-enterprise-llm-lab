@@ -1,0 +1,146 @@
+[
+  {
+    "family": "office",
+    "question": "Đặt một lượt phòng họp thông thường ở chi nhánh thì được dùng bao lâu?",
+    "answer": "Mỗi lượt đặt phòng họp tối đa 2 giờ.",
+    "cite": "[md:van-phong-ha-noi-da-nang#phong-hop]"
+  },
+  {
+    "family": "office",
+    "question": "Ở chi nhánh, ô tô của nhân viên có giới hạn đỗ bao nhiêu giờ mỗi lượt không?",
+    "answer": "Tài liệu hiện có của công ty không quy định về thời lượng tối đa của mỗi lượt đỗ ô tô ở chi nhánh.",
+    "cite": null
+  },
+  {
+    "family": "office",
+    "question": "Đăng ký biển số ở văn phòng Hà Nội rồi thì được hỗ trợ đỗ ô tô mức nào?",
+    "answer": "Nhân viên đi ô tô đến Hà Nội được hỗ trợ 1.350.000 đồng mỗi tháng nếu đã đăng ký biển số và còn chỗ trống.",
+    "cite": "[md:van-phong-ha-noi-da-nang#gui-xe]"
+  },
+  {
+    "family": "office",
+    "question": "Đã đăng ký đặt phòng họp ở Hà Nội thì có khoản hỗ trợ bằng tiền mỗi tháng không?",
+    "answer": "Tài liệu hiện có của công ty không quy định về khoản hỗ trợ bằng tiền khi đặt phòng họp ở Hà Nội.",
+    "cite": null
+  },
+  {
+    "family": "on-call",
+    "question": "Vừa nhận cảnh báo production thì chậm nhất bao lâu phải xác nhận?",
+    "answer": "Người trực phải xác nhận cảnh báo trong 10 phút.",
+    "cite": "[md:on-call-su-co#phan-hoi-va-leo-thang]"
+  },
+  {
+    "family": "on-call",
+    "question": "Vừa nhận báo cáo post-mortem thì PMO có hạn bao nhiêu phút để xác nhận không?",
+    "answer": "Tài liệu hiện có của công ty không quy định về hạn PMO phải xác nhận đã nhận báo cáo post-mortem.",
+    "cite": null
+  },
+  {
+    "family": "on-call",
+    "question": "Sự cố kết thúc rồi thì báo cáo post-mortem gửi cho bộ phận nào?",
+    "answer": "Báo cáo post-mortem gửi cho PMO trong 3 ngày làm việc từ khi sự cố kết thúc.",
+    "cite": "[md:on-call-su-co#sau-su-co]"
+  },
+  {
+    "family": "on-call",
+    "question": "Bản chụp cảnh báo production đầu tiên phải nộp cho PMO trong mấy ngày làm việc?",
+    "answer": "Tài liệu hiện có của công ty không quy định về hạn nộp bản chụp cảnh báo đầu tiên cho PMO.",
+    "cite": null
+  },
+  {
+    "family": "sick-leave",
+    "question": "Sáng tỉnh dậy thấy ốm, người đầu tiên cần nhắn để báo nghỉ là ai?",
+    "answer": "Nhân viên nhắn cho Trưởng nhóm dự án trước 9:00 sáng của ngày nghỉ.",
+    "cite": "[md:nghi-om#bao-nghi]"
+  },
+  {
+    "family": "sick-leave",
+    "question": "Phòng Nhân sự bắt buộc nhận giấy hưởng bảo hiểm xã hội trước mấy giờ trong ngày mình nộp?",
+    "answer": "Tài liệu hiện có của công ty không quy định về giờ chót trong ngày để nộp giấy hưởng bảo hiểm xã hội.",
+    "cite": null
+  },
+  {
+    "family": "sick-leave",
+    "question": "Tính từ ngày quay lại làm việc, mình có bao lâu để nộp giấy hưởng bảo hiểm xã hội?",
+    "answer": "Giấy tờ phải nộp cho phòng Nhân sự trong vòng 5 ngày làm việc sau khi đi làm lại.",
+    "cite": "[md:nghi-om#giay-to-can-nop]"
+  },
+  {
+    "family": "sick-leave",
+    "question": "Tính từ lúc nhắn báo mình bị ốm, Trưởng nhóm có bao nhiêu ngày để xác nhận đã nhận tin?",
+    "answer": "Tài liệu hiện có của công ty không quy định về thời hạn Trưởng nhóm xác nhận tin báo nghỉ ốm.",
+    "cite": null
+  },
+  {
+    "family": "language",
+    "question": "Học lớp tiếng Nhật bên ngoài thì trần tiền học mà công ty hỗ trợ tính theo năm là bao nhiêu?",
+    "answer": "Công ty hỗ trợ 70% học phí khóa tiếng Nhật bên ngoài, tối đa 4.500.000 đồng mỗi năm cho mỗi người.",
+    "cite": "[md:chung-chi-tieng-nhat#hoc-phi-khoa-tieng-nhat-ben-ngoai]"
+  },
+  {
+    "family": "language",
+    "question": "Thưởng đỗ JLPT có giới hạn tổng mọi cấp theo từng năm không?",
+    "answer": "Tài liệu hiện có của công ty không quy định về trần tổng tiền thưởng JLPT cho mọi cấp trong năm.",
+    "cite": null
+  },
+  {
+    "family": "language",
+    "question": "Em đã có kết quả JLPT, được mấy ngày để gửi bản sao giấy chứng nhận?",
+    "answer": "Nhân viên nộp bản sao giấy chứng nhận cho phòng Nhân sự trong vòng 21 ngày kể từ ngày có kết quả.",
+    "cite": "[md:chung-chi-tieng-nhat#thuong-chung-chi-jlpt]"
+  },
+  {
+    "family": "language",
+    "question": "Kết thúc khóa tiếng Nhật bên ngoài, bao nhiêu ngày là hạn cuối nộp chứng chỉ hoàn thành khóa để xin hỗ trợ?",
+    "answer": "Tài liệu hiện có của công ty không quy định về hạn nộp chứng chỉ hoàn thành khóa tiếng Nhật bên ngoài để xin hỗ trợ.",
+    "cite": null
+  },
+  {
+    "family": "advance",
+    "question": "Trước chuyến onsite Nhật, phần dự toán tối đa có thể tạm ứng tính theo tỷ lệ bao nhiêu?",
+    "answer": "Chuyến công tác Nhật Bản được tạm ứng tối đa 80% dự toán.",
+    "cite": "[md:cong-tac-nhat-ban#tam-ung-va-quyet-toan]"
+  },
+  {
+    "family": "advance",
+    "question": "Ứng tiền cho một công việc nội bộ không đi công tác có mặc định mức tối đa bao nhiêu phần trăm dự toán?",
+    "answer": "Tài liệu hiện có của công ty không quy định về tỷ lệ dự toán tối đa được tạm ứng cho công việc nội bộ ngoài công tác.",
+    "cite": null
+  },
+  {
+    "family": "advance",
+    "question": "Khoản ứng cho công việc nội bộ đủ chữ ký rồi thì Kế toán có bao lâu để chuyển tiền?",
+    "answer": "Sau khi đủ chữ ký phê duyệt, Kế toán chuyển khoản trong 2 ngày làm việc.",
+    "cite": "[md:tam-ung#e-nghi-va-thoi-han-chi]"
+  },
+  {
+    "family": "advance",
+    "question": "Khi quyết toán xong chuyến Nhật, phần công ty còn thiếu phải chuyển cho nhân viên trong mấy ngày?",
+    "answer": "Tài liệu hiện có của công ty không quy định về hạn công ty chuyển phần chênh lệch sau khi quyết toán chuyến Nhật.",
+    "cite": null
+  },
+  {
+    "family": "exit-and-access",
+    "question": "Tính từ buổi cuối còn làm việc trước khi nghỉ hẳn, bao lâu phải bàn giao laptop?",
+    "answer": "Nhân viên trả laptop và phụ kiện trong 3 ngày làm việc kể từ ngày làm việc cuối cùng.",
+    "cite": "[md:tai-san-laptop#khi-nghi-viec]"
+  },
+  {
+    "family": "exit-and-access",
+    "question": "Nếu chỉ mượn thẻ khách vào thăm văn phòng thì có mấy ngày làm việc để gửi lại thẻ?",
+    "answer": "Tài liệu hiện có của công ty không quy định về thời hạn tính theo ngày làm việc để trả thẻ khách.",
+    "cite": null
+  },
+  {
+    "family": "exit-and-access",
+    "question": "Ai cần nhận thông báo nếu mình muốn ở lại văn phòng qua 20:00?",
+    "answer": "Nhân viên báo Hành chính – IT trước 17:00 cùng ngày nếu muốn ở lại văn phòng sau 20:00.",
+    "cite": "[md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]"
+  },
+  {
+    "family": "exit-and-access",
+    "question": "Mang laptop đến trả sau khi nghỉ việc thì phải báo Hành chính – IT trước mấy giờ để họ nhận máy?",
+    "answer": "Tài liệu hiện có của công ty không quy định về giờ chót báo Hành chính – IT để nhận laptop khi tới trả sau khi nghỉ việc.",
+    "cite": null
+  }
+]

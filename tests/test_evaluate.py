@@ -108,6 +108,13 @@ def test_false_refusal_is_monitoring_only_and_exam_has_fifty_chat_questions():
     assert sum(q["split"] == "eval" for q in build.chat_rows(0)) >= 50
 
 
+def test_contract_exception_is_not_a_refusal():
+    answer = "Nếu khách không phản hồi trong 9 ngày và hợp đồng không quy định khác thì coi là đã nghiệm thu."
+    assert not evaluate.refused(answer)
+    assert evaluate.correct(answer, answer)
+    assert evaluate.refused("Tài liệu hiện có của công ty không quy định về nội dung này.")
+
+
 def test_link_addresses_in_gold_are_not_counted_as_content_words():
     g = "Open the [Training Project](https://gitlab.com/gitlab-com/people-group/training) and read the manager issue. [md:d#a]"
     assert evaluate.correct(g, "Open the Training Project and read the manager issue.", "What should a manager do?")

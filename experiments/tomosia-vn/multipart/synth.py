@@ -1,6 +1,6 @@
 """Synthetic training groups for the TOMOSIA multipart experiment, each with a held-out test set.
 
-  python experiments/tomosia-multipart/synth.py --out scratch/kaggle        # writes ctrl/ and syn/ dataset folders
+  python experiments/tomosia-vn/multipart/synth.py --out scratch/kaggle        # writes ctrl/ and syn/ dataset folders
 
 ctrl/ = the current training file only (control).  syn/ = the same + the synthetic groups below.
 Both get the SAME exam.jsonl: the normal exam + the held-out rows of every group (qtype "syn-<group>"), so any difference

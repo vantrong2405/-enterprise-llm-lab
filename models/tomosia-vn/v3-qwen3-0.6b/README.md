@@ -66,4 +66,4 @@ SHA256 must be `92a9ef3011803a57819af3c3250e78d1a973bf63e55b34d6d777f95c3fa971ea
 
 ## Related
 
-[`models/tomosia-vn/README.md`](../README.md), [`experiments/tomosia-multipart/README.md`](../../../experiments/tomosia-multipart/README.md), [`experiments/tomosia-paraphrase/README.md`](../../../experiments/tomosia-paraphrase/README.md).
+[`models/tomosia-vn/README.md`](../README.md), [`experiments/tomosia-vn/multipart/README.md`](../../../experiments/tomosia-vn/multipart/README.md), [`experiments/tomosia-vn/paraphrase/README.md`](../../../experiments/tomosia-vn/paraphrase/README.md).

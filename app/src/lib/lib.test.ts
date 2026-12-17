@@ -32,6 +32,7 @@ describe("judge", () => {
     expect(correct("250.000 đồng", "Tài liệu hiện có của công ty không quy định về mức này.")).toBe(false);
     expect(refused("Tôi không có thông tin về câu hỏi này.")).toBe(true);
     expect(refused("Tài liệu hiện có của công ty không quy định về hạn mức này.")).toBe(true);
+    expect(refused("Nếu khách không phản hồi trong 9 ngày và hợp đồng không quy định khác thì coi là đã nghiệm thu.")).toBe(false);
     expect(supported("Mức 250.000 đồng", ["Phụ cấp là 250.000 đồng mỗi ngày."])).toBe(true);
     expect(supported("Mức 999.000 đồng", ["Phụ cấp là 250.000 đồng mỗi ngày."])).toBe(false);
     expect(supported("Mức 12 giờ", ["Thời hạn là 120 giờ."])).toBe(false);

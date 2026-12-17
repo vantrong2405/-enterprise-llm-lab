@@ -1,4 +1,4 @@
-# Thử nghiệm cách hỏi đa dạng cho TOMOSIA
+# experiments/tomosia-vn/paraphrase
 
 Thử nghiệm dùng bộ tài liệu TOMOSIA hiện tại, gồm quy chế giả lập và thông tin công khai. Mỗi cách hỏi mới dùng lại đáp án cùng trích dẫn của một sự kiện đã có. `questions.json` giữ ba cách hỏi để train và một cách hỏi riêng để đánh giá cho mỗi sự kiện. Các nhóm gồm cách nói đời thường, cách gọi tiếng Anh, câu không dấu và tình huống cần phân biệt các chính sách gần nhau.
 
@@ -15,7 +15,7 @@ Thử nghiệm dùng bộ tài liệu TOMOSIA hiện tại, gồm quy chế gi�
 Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers/tomosia-vn/build/`. Thư mục đích phải là thư mục mới. Bộ học giữ 1.540 dòng gốc và thêm 84 dòng. Bộ đề giữ cả 466 câu gốc và thêm 32 câu, gồm 28 câu hỏi chính sách và 4 câu ngoài phạm vi.
 
 ```sh
-.venv/bin/python experiments/tomosia-paraphrase/paraphrase.py prepare scratch/tomosia-paraphrase-v1/training-data
+.venv/bin/python experiments/tomosia-vn/paraphrase/paraphrase.py prepare scratch/tomosia-paraphrase-v1/training-data
 ```
 
 [Dataset riêng](https://www.kaggle.com/datasets/trongdn2405/llm-rnd-tomosia-paraphrase-data-v1) chứa hai tệp JSONL. [Job huấn luyện riêng](https://www.kaggle.com/code/trongdn2405/tomosia-paraphrase-v1) dùng `train/train.py` từ repo với Qwen3-0.6B-Base, LoRA và lịch 8 + 8 + 8 epoch như lần trước. Bản sao đưa lên Kaggle có thêm `QUANTS=q4_k_m` để chỉ xuất bản nén dùng cho app. Đây là lượt train lại từ base trên bộ học đã bổ sung cách hỏi.
@@ -25,7 +25,7 @@ Từ thư mục gốc, chạy lệnh sau khi đã có dữ liệu ở `customers
 Tạo hai model Ollama khác tên từ hai GGUF Q4_K_M, dùng `deploy/Modelfile.template` cho cả hai. Chạy hai lượt trên cùng máy, cùng file đề và cùng thiết lập sinh chữ. Sau đó chấm từng lượt bằng lệnh `score`.
 
 ```sh
-experiment=experiments/tomosia-paraphrase/paraphrase.py
+experiment=experiments/tomosia-vn/paraphrase/paraphrase.py
 run=scratch/tomosia-paraphrase-v1
 exam="$run/training-data/exam.jsonl"
 .venv/bin/python "$experiment" ollama "$exam" tomosia-vn-v1 "$run/baseline-q4.json"
@@ -69,4 +69,4 @@ Job Kaggle đã xong. Bản mới lưu ở `models/tomosia-vn/v2-qwen3-0.6b/` (f
 
 `fresh-holdout-v4-2026-12-16.jsonl` có 28 câu chính sách và 4 câu ngoài phạm vi. Bộ này được viết trước khi đo ứng viên v3; câu hỏi không trùng chính xác sau chuẩn hóa với F+84 hoặc 28 câu paraphrase cũ. Q4 v2 được đo qua Ollama riêng, cùng nhiệt độ 0: nội dung đúng 21/28, citation đúng 25/28, cả nội dung và citation 20/28, từ chối đúng OOS 3/4. Output đầy đủ ở `answers-v2-fresh-reworded-q4-ollama.json`. Bộ nhỏ này cần đọc cùng bộ cũ và bộ thi thường.
 
-Ứng viên v3: F train 3,681 dòng được giữ nguyên byte và thứ tự, nối 84 cách hỏi hiện hành thành 3,765 dòng; F exam 971 câu và system prompt được giữ nguyên. Hai seed Kaggle (2026, 3407) đã xong và đo Q4 qua Ollama: paraphrase cũ 19/28 và 18/28 (v2: 14/28), heldout mới 21/28 và 21/28 (v2: 20/28), cộng hai bộ 40/56 và 39/56 (v2: 34/56). Seed 3407 từ chối đúng ngoài phạm vi chỉ 1/4 trên bộ mới (v2: 3/4). Colab seed 11 không có kết quả. Bộ thi thường Q4 còn đang đo; xem [`tune-run.md`](../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md) để biết cổng so sánh.
+Ứng viên v3: F train 3,681 dòng được giữ nguyên byte và thứ tự, nối 84 cách hỏi hiện hành thành 3,765 dòng; F exam 971 câu và system prompt được giữ nguyên. Hai seed Kaggle (2026, 3407) đã xong và đo Q4 qua Ollama: paraphrase cũ 19/28 và 18/28 (v2: 14/28), heldout mới 21/28 và 21/28 (v2: 20/28), cộng hai bộ 40/56 và 39/56 (v2: 34/56). Seed 3407 từ chối đúng ngoài phạm vi chỉ 1/4 trên bộ mới (v2: 3/4). Colab seed 11 không có kết quả. Bộ thi thường Q4 còn đang đo; xem [`tune-run.md`](../../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md) để biết cổng so sánh.

@@ -28,7 +28,7 @@ Scored on the unshrunk Kaggle output (498 questions), not the Q4 file:
 | Reworded policy questions, fully right | 4/28 | 16/28 |
 | Correct refusals (original set, 44) | 10/44 | 12/44 |
 
-Kaggle run log: `experiments/tomosia-paraphrase/result-v2.json`. Reworded questions were chosen to be hard, so only compare the two versions on them.
+Kaggle run log: `experiments/tomosia-vn/paraphrase/result-v2.json`. Reworded questions were chosen to be hard, so only compare the two versions on them.
 
 ## Details
 - Trained from `unsloth/Qwen3-0.6B-Base` (a small 0.6-billion-parameter model) with LoRA, a light fine-tuning method. Compressed to Q4_K_M, about 378 MB, so it runs on a CPU-only server.

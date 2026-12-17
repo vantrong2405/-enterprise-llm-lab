@@ -1,7 +1,7 @@
 """Ask the running app the questions in testset.json and score the answers.
 
-  python experiments/tomosia-multipart/run.py --ask --host ec2-user@<IP> --key <khóa.pem> --out scratch/multipart-v2.jsonl
-  python experiments/tomosia-multipart/run.py --score scratch/multipart-v2.jsonl
+  python experiments/tomosia-vn/multipart/run.py --ask --host ec2-user@<IP> --key <khóa.pem> --out scratch/multipart-v2.jsonl
+  python experiments/tomosia-vn/multipart/run.py --score scratch/multipart-v2.jsonl
 
 --ask sends the questions through the app API on the server (read only, one question at a time); the host and key are arguments,
 never stored here. --score needs no network. Leakage check: python run.py --leak customers/tomosia-vn/build/train.jsonl

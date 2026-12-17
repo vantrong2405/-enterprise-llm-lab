@@ -1,5 +1,5 @@
 """Count what the TOMOSIA training file contains, to back the "Nỗi đau" lines of the report.
-   python experiments/tomosia-multipart/count-train.py customers/tomosia-vn/build/train.jsonl"""
+   python experiments/tomosia-vn/multipart/count-train.py customers/tomosia-vn/build/train.jsonl"""
 import json, re, sys, unicodedata
 rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
 q = lambda r: r["prompt"].split("Câu hỏi:")[-1].split("\nTrả lời:")[0].strip()

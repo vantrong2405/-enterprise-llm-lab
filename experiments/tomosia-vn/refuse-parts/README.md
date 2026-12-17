@@ -1,11 +1,10 @@
-# experiments/tomosia-refuse-parts
+# experiments/tomosia-vn/refuse-parts
 
 Thí nghiệm: sửa hai điểm yếu còn lại của v3 bằng dữ liệu train. (1) Câu **ngoài phạm vi nhưng gần chủ đề** (hỏi "phụ cấp nhà ở" thì mô hình trả lời phụ cấp ăn trưa). (2) Câu **nhiều ý** (mô hình chỉ trả lời một ý). Mỗi lượt chỉ đổi một yếu tố so với v3 (F+84, 3.765 dòng), cùng seed 2026 để so với v3 seed 2026.
 
 | Đường dẫn | Là gì |
 |---|---|
 | `refuse-topics-80.json` | 80 chủ đề viết mới, đã kiểm tra không có trong tài liệu gốc (`raw/`). 60 chủ đề dùng để dạy, 20 giữ lại để thi |
-| `fresh-oos-holdout-20.jsonl` | 20 câu ngoài phạm vi chưa từng dạy (đáp án chuẩn là câu từ chối) |
 
 ## Số liệu nền (đo, 2026-12-16)
 - Dữ liệu train v3 có 134 dòng từ chối trên 3.765 dòng (3,6%) và các câu từ chối chỉ lặp lại 30 chủ đề.
@@ -56,7 +55,7 @@ So với v3 seed 2026 (đáp án Kaggle ở epoch 24: đúng 313/365, từ chố
 | Từ chối ngoài phạm vi, bộ cũ / bộ mới (4 câu mỗi bộ) | 1 và 3 | 3 và 3 | 1 và 1 | 2 và **1** | bộ mới không dưới v2 |
 
 - G2 seed 2026 qua mọi dòng của cổng bộ thường trừ câu ngoài phạm vi (9/44, thiếu 1 câu) và từ chối ngoài phạm vi bộ mới (1/4, v2 3/4; mẫu 4 câu).
-- Chỉ một seed. Seed 3407 của G2 đang chạy để kiểm tra mức này có lặp lại không (v3 đã cho thấy ba seed cùng dữ liệu lệch 15 câu).
+- Đây là kết quả của seed 2026. Kết quả các seed đối chiếu nằm ở phần tiếp theo.
 
 ### Thêm seed và G3 (đáp án Kaggle thô, 2026-12-16)
 Bộ thường 365 câu, mốc epoch 8 / 16 / 24:
@@ -70,7 +69,12 @@ Bộ thường 365 câu, mốc epoch 8 / 16 / 24:
 - **G2 không ổn định giữa các seed:** epoch 24 cho 343 (seed 2026) và 303 (seed 3407), chênh 40 câu; seed 3407 đạt đỉnh ở epoch 16 rồi giảm. Điểm trong cùng một lượt dao động tới 20 câu giữa các mốc. Vì vậy 343/341 của seed 2026 chưa chứng minh G2 tốt hơn v3. Điểm nhất quán duy nhất: nhóm nhiều ý k=2..6 đạt 36–38/40 ở cả hai seed (v3: 33–38).
 - **G3 từ chối quá tay:** ở epoch 24 từ chối nhầm 32/365 và đúng bộ thường chỉ 279/365, đổi lấy 28/44 câu ngoài phạm vi từ chối đúng. Từ chối nhầm tăng theo epoch (0, 3, 32): dữ liệu từ chối làm mô hình hay từ chối câu hợp lệ khi train lâu. Không dùng.
 - **Q4 G2 seed 3407 (Ollama, nhiệt độ 0):** bộ thường đúng **290/365** (cổng ≥317, không đạt), trò chuyện 50/56, nguồn kiểm chứng được 83,5% (cổng ≥87,4%, không đạt), từ chối nhầm 2/365, từ chối đúng ngoài phạm vi 8/44, paraphrase mới 21/28 (từ chối ngoài phạm vi 2/4). Cùng cấu hình G2, seed 2026 đo 341/365 trên Q4 và seed 3407 đo 290/365: lệch **51 câu**. Kết luận: seed làm lệch nhiều hơn mọi thay đổi dữ liệu đã thử; G2 chưa đạt cổng ở cả hai seed, nên chưa là ứng viên.
-- Đang chạy thêm: G2 seed 11 và G3 seed 3407 để có ít nhất ba seed.
+- G2 seed 11 và G3 seed 3407 đã xong trên Kaggle. Điểm thô bộ thường ở epoch 8/16/24 lần lượt là **287/323/315** và **295/316/324** trên 365 câu. Ở epoch 24, hai lượt từ chối đúng **17/44** và **16/44**, nhưng cùng từ chối nhầm **4/365**. Đo bản Q4 qua Ollama, G2 đạt **303/365** và từ chối nhầm **6/365**; G3 đạt **312/365** và từ chối nhầm **7/365**. Cả hai đều hụt mốc v2 (**317/365**, từ chối nhầm **2/365**).
+- Hai lượt Kaggle mới dùng G2, seed 11 và 3407, dừng và xuất Q4 ở epoch 16. Cả hai đạt điểm thô cao hơn tại epoch 16 so với epoch 24. Phép thử giữ nguyên dữ liệu, seed và cấu hình để xem kết quả đó có còn sau khi nén Q4 hay không.
+- G2 epoch 16, seed 11, đo Q4 qua Ollama: bộ thường **302/365**, từ chối nhầm **5/365**, từ chối đúng ngoài phạm vi **17/44**, trò chuyện **43/56**. Điểm bộ thường gần như giữ nguyên so với Q4 epoch 24 (**303/365**) và vẫn dưới v2 (**317/365**). Đúng cả nội dung và nguồn ở **16/28** câu diễn đạt lại cũ và **22/28** câu mới, tổng **38/56** (v2: **34/56**). Từ chối đúng **2/4** câu ngoài phạm vi ở bộ mới (v2: **3/4**). Hai lỗi còn lại là lấy giờ làm chuẩn để trả lời về giờ làm khi công tác Nhật, và lấy ngày hiệu lực bảo hiểm để trả lời về việc vợ hoặc chồng có được tham gia.
+- G2 epoch 16, seed 3407, đã xuất Q4 trên Kaggle. Đo qua Ollama, bộ diễn đạt lại cũ đạt **13/28** và bộ mới **15/28**, tổng **28/56** đúng cả nội dung và nguồn (v2: **34/56**). Từ chối đúng **2/4** câu ngoài phạm vi ở mỗi bộ. Lượt đo bộ thường dừng trước khi ghi kết quả. Điểm diễn đạt lại đã dưới v2 nên seed này không đạt tiêu chí chọn bản phát hành.
 
 
-Liên quan: [`models/tomosia-vn/v3-qwen3-0.6b/`](../../models/tomosia-vn/v3-qwen3-0.6b/README.md), [`experiments/tomosia-multipart/`](../tomosia-multipart/README.md).
+Liên quan: [`models/tomosia-vn/v3-qwen3-0.6b/`](../../../models/tomosia-vn/v3-qwen3-0.6b/README.md), [`experiments/tomosia-vn/multipart/`](../multipart/README.md).
+
+Phép thử tiếp theo dùng các cặp câu cùng chủ đề. Xem [G4](../scope-pairs/README.md).

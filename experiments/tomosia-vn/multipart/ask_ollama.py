@@ -1,5 +1,5 @@
 """Ask a model running in Ollama the rows of an exam file (the file the experiment scored on Kaggle) and write answers in the same shape.
-  OLLAMA_URL=http://127.0.0.1:11439 python experiments/tomosia-multipart/ask_ollama.py <ollama-model> scratch/kaggle3/C1/exam.jsonl out.json [step] [threads]
+  OLLAMA_URL=http://127.0.0.1:11439 python experiments/tomosia-vn/multipart/ask_ollama.py <ollama-model> scratch/kaggle3/C1/exam.jsonl out.json [step] [threads]
 step N keeps every Nth synthetic row (all rows of the normal exam are always kept). Same call as the app: raw prompt, temperature 0, stop at newline.
 The result is scored with score_synth.py, so the Q4 file and the Kaggle file are compared on the same rows."""
 import json, os, sys, time, urllib.request

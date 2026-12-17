@@ -1,4 +1,4 @@
-# experiments/tomosia-multipart
+# experiments/tomosia-vn/multipart
 
 Thử nghiệm: trả lời đúng câu hỏi **có số lượng** ("team building 6 người") và câu hỏi **ghép hai ý** ("team building và quà sinh nhật"), và luôn nêu **mức mới nhất** khi một chính sách có bản cũ và bản mới.
 
@@ -9,9 +9,10 @@ Thử nghiệm: trả lời đúng câu hỏi **có số lượng** ("team build
 | `answers-v3-seed3407-ollama.json`, `answers-v3-seed11-ollama.json`, `answers-v3-seed2026-ollama.json` | (lượt thử F, trước đây gọi là v3) Câu trả lời Q4 qua Ollama để chấm ba seed trên cùng bộ thi. |
 | `ui-testset-v3-50.json`, `answers-v3-ui-50.json` | (lượt thử F) 50 câu và câu trả lời đã kiểm tra đầy đủ trên giao diện web local. |
 | `answers-v3-app-target.json`, `answers-v3-app-regression.json` | (lượt thử F) Kết quả app mục tiêu 33 câu và mẫu hồi quy 117 câu. |
-| `bao-cao-de-hieu.html` | Báo cáo tiếng Việt về lỗi quan sát được, giả thuyết và kết quả lượt thử F (trước đây gọi là v3). |
+| `bao-cao-de-hieu.html` | Bảng câu trả lời thực tế của v2 và v3 trên Chrome local, kèm đoạn nguồn đã mở và trích dẫn nghiên cứu cho từng nhóm giải pháp. |
 | [`kiem-tra-nghiem-thu.md`](kiem-tra-nghiem-thu.md) | Các câu hỏi cụ thể trong goal và hành vi cần kiểm trên giao diện trước khi bàn giao. |
 | `synth.py`, `score_synth.py`, `make_colab.py`, `ask_ollama.py`, `count-train.py` | Tạo/chấm dữ liệu tổng hợp, chuẩn bị notebook Colab, đo Ollama và thống kê dữ liệu train. |
+| [`prototype/`](prototype/README.md) | Mã lưu lại từ thử nghiệm tách câu hỏi bằng từ vựng chính sách. |
 
 ## Kết quả nền: v2 đang chạy trên máy chủ (2026-12-15)
 Đo qua chính app, 33 câu, mỗi câu một lần, `temperature 0`.
@@ -86,7 +87,7 @@ Lượt xFormers Kaggle xác nhận xFormers 0.0.35 đã nạp, batch 16 train m
 
 Lượt thử F Q4 thấp hơn v2 trên câu hỏi diễn đạt lại. Dữ liệu F 3.681 dòng không chứa 84 câu paraphrase hiện hành có trong dữ liệu v2; đây là khác biệt quan sát được, còn việc nó gây ra điểm thấp là giả thuyết chưa được cô lập. Đã tạo bộ ablation giữ nguyên byte và thứ tự của 3.681 dòng F, nối đúng 84 câu đó thành 3.765 dòng, đồng thời giữ nguyên file thi F 971 câu. Kiểm tra JSONL, exact overlap train/thi và trùng câu với heldout cũ đều đạt 0.
 
-Một heldout mới 28 câu chính sách + 4 câu ngoài phạm vi đã được viết trước khi chạy ứng viên v3 (F+84), lưu ở `experiments/tomosia-paraphrase/fresh-holdout-v4-2026-12-16.jsonl`. V2 Q4 đạt 20/28 cả nội dung và nguồn trên nhóm chính sách, từ chối đúng 3/4 câu ngoài phạm vi. Ứng viên v3 dùng ba seed: hai Kaggle xuất Q4; Colab là đối chiếu tốc độ và câu trả lời thô, không dùng điểm raw để phát hành. Tiêu chí và trạng thái từng job ghi ở [`models/tomosia-vn/v3-qwen3-0.6b/tune-run.md`](../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md).
+Một heldout mới 28 câu chính sách + 4 câu ngoài phạm vi đã được viết trước khi chạy ứng viên v3 (F+84), lưu ở `experiments/tomosia-vn/paraphrase/fresh-holdout-v4-2026-12-16.jsonl`. V2 Q4 đạt 20/28 cả nội dung và nguồn trên nhóm chính sách, từ chối đúng 3/4 câu ngoài phạm vi. Ứng viên v3 dùng ba seed: hai Kaggle xuất Q4; Colab là đối chiếu tốc độ và câu trả lời thô, không dùng điểm raw để phát hành. Tiêu chí và trạng thái từng job ghi ở [`models/tomosia-vn/v3-qwen3-0.6b/tune-run.md`](../../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md).
 
 ## Kết quả F+84 (v3), 2026-12-16
 Hai lượt Kaggle (seed 2026 và 3407, 24 epoch, batch 16, 3.765 dòng) đã xong và xuất Q4. Đo Q4 qua Ollama, nhiệt độ 0, chấm nội dung kèm nguồn, cùng bộ đề với v2:
@@ -105,7 +106,7 @@ Hai lượt Kaggle (seed 2026 và 3407, 24 epoch, batch 16, 3.765 dòng) đã xo
 - Colab seed 11: notebook không còn runtime và không có kết quả, không tính.
 - Chưa chạy bộ app (33 câu mục tiêu, 117 câu hồi quy) và 50 câu UI cho v3.
 
-Chi tiết cổng và số liệu: [`models/tomosia-vn/v3-qwen3-0.6b/tune-run.md`](../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md).
+Chi tiết cổng và số liệu: [`models/tomosia-vn/v3-qwen3-0.6b/tune-run.md`](../../../models/tomosia-vn/v3-qwen3-0.6b/tune-run.md).
 
 ## Nguồn tham khảo (đọc qua tóm tắt tìm kiếm, chưa đọc toàn văn)
 Allen-Zhu & Li 2309.14316 (kiến thức cần dữ liệu đa dạng cách diễn đạt mới lấy ra được); Ovadia và cộng sự 2312.05934 (nhiều biến thể của một sự kiện giúp học; RAG vẫn tốt hơn); Goat 2305.14201, IGC 2501.00684, Calc-X 2305.15017 (mô hình nhỏ nhân nhiều chữ số không đáng tin, giao cho máy tính); Divide-or-Conquer 2402.15000 (tách câu hỏi rồi giải riêng); 2406.04496 và 2505.07968 (mô hình giữ cả bản cũ lẫn bản mới). Không có bài nào thử đúng tình huống "chính sách mới thay chính sách cũ", nên phần đó tự đo.
