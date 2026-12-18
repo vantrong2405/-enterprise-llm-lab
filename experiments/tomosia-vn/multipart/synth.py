@@ -6,7 +6,7 @@ ctrl/ = the current training file only (control).  syn/ = the same + the synthet
 Both get the SAME exam.jsonl: the normal exam + the held-out rows of every group (qtype "syn-<group>"), so any difference
 between the two runs comes from the synthetic training rows alone.
 
-Groups (hypotheses in docs/bao-cao-de-hieu.html):
+Groups (hypotheses in docs/tomosia-v2-v3-evaluation.html):
   parts    H1  a question with k topics -> "Các ý: 1) ...; 2) ..." (train k=2..6, test k=2..6 on new combinations and k=8,10)
   calc     H2  "N người" -> "[TÍNH unit*N]" (train N up to 3 digits, test N with 1 to 7 digits)
   premise  H3  "...<number>, đúng không?" -> "Không đúng." / "Đúng." (test on facts never trained)
