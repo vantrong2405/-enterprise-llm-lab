@@ -174,7 +174,7 @@ export function Console({ brand }: { brand: Brand }) {
                       <button type="button" disabled={busy} onClick={() => send(m.question)}><IconRetry /> Hỏi lại</button>
                       {m.result.cites.length > 0 && <button type="button" className="onlyphone" onClick={() => { setSel(m.id); setSheet(true); }}><IconBook /> Xem tài liệu</button>}
                     </div>}
-                    {m.reveal === undefined && <TracePanel r={m.result} system={quick.data?.system} />}
+                    {m.reveal === undefined && !m.result.refused && <TracePanel r={m.result} system={quick.data?.system} />}
                   </div>
                 )}
                 </div>
@@ -189,14 +189,15 @@ export function Console({ brand }: { brand: Brand }) {
             <div className="pane">
               <h2>Nguồn của câu trả lời</h2>
               {!current && <div className="empty"><IconBook size={20} /><br />Hỏi một câu, tài liệu công ty được dùng để trả lời sẽ hiện ở đây. Bấm vào một thẻ để đọc cả tài liệu.</div>}
-              {current && !current.cites.length && <div className="empty">{current.refused ? "Chưa tìm thấy quy định nào về việc này trong tài liệu công ty. Bạn thử hỏi cách khác, hoặc hỏi bộ phận phụ trách." : "Câu trả lời này chưa có tài liệu đối chiếu, nên chưa kiểm chứng được. Hãy hỏi lại hoặc xác nhận với bộ phận phụ trách."}</div>}
+              {/* a refusal already says so in the chat; repeating it here (or showing checks for nothing) is noise */}
+              {current && !current.cites.length && !current.refused && <div className="empty">Câu trả lời này chưa có tài liệu đối chiếu, nên chưa kiểm chứng được. Hãy hỏi lại hoặc xác nhận với bộ phận phụ trách.</div>}
               {current?.cites.map((c) => (
                 <div key={c.n} id={`card-${c.n}`} className={`card click ${c.ok ? "" : "bad"}`} tabIndex={0} role="button"
                   onClick={() => setOpen({ docId: c.doc, cite: c, hl: c.hl })}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setOpen({ docId: c.doc, cite: c, hl: c.hl }); } }}>
                   <div className="hd"><span className="n">{c.n}</span><span className="t">{c.title}</span></div>
                   <p className="ex"><Excerpt text={c.ok ? c.excerpt : "Không tìm thấy đoạn tài liệu này."} hl={c.hl} /></p>
-                  <span className={`st ${c.ok && c.supported ? "ok" : "no"}`}>{!c.ok ? "Không tìm thấy tài liệu" : c.supported ? "Khớp tài liệu công ty" : "Cần kiểm tra lại con số"}</span>
+                  <span className={`st ${c.ok && c.supported ? "ok" : "no"}`}>{!c.ok ? "Không tìm thấy tài liệu" : c.supported ? "Thuộc nhóm nguồn đã đối chiếu" : "Cần kiểm tra lại con số"}</span>
                   <span className="open">Đọc tài liệu →</span>
                 </div>
               ))}
@@ -230,7 +231,7 @@ export function Console({ brand }: { brand: Brand }) {
 function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
   const r = m.result!;
   const parts = m.reveal === undefined ? r.parts : visibleParts(r.parts, m.reveal);
-  return (
+  return (<>
     <p>
       {parts.map((p, i) => {
         if (p.t === "text") return <span key={i}>{p.text}</span>;
@@ -239,7 +240,10 @@ function Answer({ m, onPick }: { m: Msg; onPick: (c: CiteInfo) => void }) {
           onClick={() => onPick(c)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(c); } }}>{p.n}</sup>;
       })}
     </p>
-  );
+    {r.calc && m.reveal === undefined && <div className="vnote ok" data-testid="calc">{r.calc.text}</div>}
+    {m.reveal === undefined && r.partCalculations?.map(({ part, calculation }) =>
+      <div key={part} className="vnote ok" data-testid="calc">Ý {part}. {calculation.text}</div>)}
+  </>);
 }
 
 /** Expandable "how this answer was made": what the app really did, with measured numbers. The model has no separate reasoning step,
@@ -251,11 +255,11 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
   const weak = checked.filter((c) => c.ok && !c.supported);
   const sec = (ms: number) => `${(ms / 1000).toFixed(1)} giây`;
   const verdict = r.guarded
-    ? { cls: "no", text: `Đã chặn: ${bad.length === 1 ? "nguồn" : "các nguồn"} ${bad.map((c) => c.cite).join(", ")} không có trong kho tài liệu, nên chỉ hiện câu "chưa tìm thấy căn cứ". Chữ mô hình viết không được hiện.` }
+    ? { cls: "no", text: "Đã chặn vì có nguồn không hợp lệ hoặc số liệu không được nguồn trích hỗ trợ. Chỉ hiện câu ‘chưa tìm thấy căn cứ’; chữ mô hình viết không được hiện." }
     : checked.length === 0
       ? r.refused ? { cls: "ok", text: "Mô hình tự nói tài liệu không quy định nội dung này, không cần nguồn." } : { cls: "warn", text: "Câu trả lời không kèm nguồn nào: hãy coi là chưa kiểm chứng được." }
       : weak.length ? { cls: "warn", text: `Hiện câu trả lời, nhưng ${weak.length} nguồn có số liệu không khớp đoạn gốc. Hãy mở nguồn để kiểm tra.` }
-        : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn, đều có thật và số liệu khớp.` };
+      : { cls: "ok", text: `Hiện câu trả lời kèm ${checked.length} nguồn hợp lệ; nhóm nguồn hỗ trợ các số liệu.` };
   const note = r.guarded || r.refused ? "" : checked.length === 0 ? "Chưa có tài liệu đối chiếu, hãy kiểm tra lại với bộ phận phụ trách."
     : weak.length ? "Có con số cần kiểm tra lại với tài liệu (bấm số nhỏ cạnh câu trả lời)." : `Đã đối chiếu với ${checked.length} tài liệu công ty.`;
   return (<>
@@ -269,7 +273,7 @@ function TracePanel({ r, system }: { r: ChatResult; system?: string }) {
           <div className="note">Đây là mô hình nhỏ đã học tài liệu công ty. Nó không có bước suy luận riêng: viết thẳng câu trả lời rồi tự ghi nguồn.</div></li>
         <li className="done"><i /><b>Tìm nguồn</b> trong câu trả lời: {checked.length ? `thấy ${checked.length} nguồn.` : "không thấy nguồn nào."}</li>
         {checked.map((c) => (
-          <li key={c.cite} className={`sub ${c.ok && c.supported ? "done" : c.ok ? "warn" : "no"}`}><i /><code>{c.cite}</code> {c.ok ? "có trong kho" : "KHÔNG có trong kho"}{c.ok && (c.supported ? ", số liệu khớp" : ", số liệu không khớp")}</li>
+          <li key={c.cite} className={`sub ${c.ok && c.supported ? "done" : c.ok ? "warn" : "no"}`}><i /><code>{c.cite}</code> {c.ok ? "có trong kho" : "KHÔNG có trong kho"}{c.ok && (c.supported ? ", thuộc nhóm nguồn hỗ trợ số liệu" : ", nhóm nguồn chưa hỗ trợ đủ số liệu")}</li>
         ))}
         {t && <li className="done"><i /><b>Kiểm tra</b> mất {t.checkMs < 1000 ? `${t.checkMs} mili giây` : sec(t.checkMs)}.</li>}
         <li className={verdict.cls}><i /><b>Kết luận:</b> {verdict.text}</li>

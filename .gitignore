@@ -16,3 +16,4 @@ models/**/*.gguf
 # BA documents and Claude config stay on this machine only
 .docs
 .claude/
+.agents/

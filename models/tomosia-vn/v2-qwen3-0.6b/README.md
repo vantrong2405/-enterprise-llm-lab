@@ -1,6 +1,6 @@
 # tomosia-vn / v2-qwen3-0.6b
 
-**Status:** running on the VPS since 2026-12-14 (Ollama name `tomosia-vn-v2`). Q4 tested through Ollama the same day (see below).
+**Status:** removed from the VPS on 2026-12-16 when v3 took over (Ollama model `tomosia-vn-v2` and its file deleted there). The file is still on Hugging Face. Q4 tested through Ollama on 2026-12-14 (see below).
 
 ## What it does
 Answers employee questions about TOMOSIA's company policies (leave, benefits, rules) in Vietnamese, cites the policy it used, and says it cannot answer when the question is outside the documents. Trained on a mock rulebook plus public company information. Same job as v1.
@@ -28,7 +28,7 @@ Scored on the unshrunk Kaggle output (498 questions), not the Q4 file:
 | Reworded policy questions, fully right | 4/28 | 16/28 |
 | Correct refusals (original set, 44) | 10/44 | 12/44 |
 
-Kaggle run log: `experiments/tomosia-paraphrase/result-v2.json`. Reworded questions were chosen to be hard, so only compare the two versions on them.
+Kaggle run log: `experiments/tomosia-vn/paraphrase/result-v2.json`. Reworded questions were chosen to be hard, so only compare the two versions on them.
 
 ## Details
 - Trained from `unsloth/Qwen3-0.6B-Base` (a small 0.6-billion-parameter model) with LoRA, a light fine-tuning method. Compressed to Q4_K_M, about 378 MB, so it runs on a CPU-only server.

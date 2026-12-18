@@ -1,0 +1,631 @@
+[
+  {
+    "question": "Team building cho 6 người hết bao nhiêu tiền một năm?",
+    "set": "quantity",
+    "idx": 0,
+    "got": "Team building mỗi người 1.650.000 đồng mỗi năm, 6 người. [TÍNH 1650000*6] [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 9900000
+  },
+  {
+    "question": "tiền team building của 10 nhân viên là bao nhiêu",
+    "set": "quantity",
+    "idx": 1,
+    "got": "Tiền team building mỗi người 1.650.000 đồng mỗi năm, 10 người. [TÍNH 1650000*10] [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 16500000
+  },
+  {
+    "question": "Công ty chi bao nhiêu cho team building nếu có 4 bạn trong nhóm?",
+    "set": "quantity",
+    "idx": 2,
+    "got": "Team building mỗi người 1.650.000 đồng mỗi năm, 4 người. [TÍNH 1650000*4] [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 6600000
+  },
+  {
+    "question": "Ngân sách team building của 25 người một năm là bao nhiêu?",
+    "set": "quantity",
+    "idx": 3,
+    "got": "Ngân sách team building mỗi người 1.650.000 đồng mỗi năm, 25 người. [TÍNH 1650000*25] [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 41250000
+  },
+  {
+    "question": "Tổng tiền khám sức khỏe tối đa cho 8 người một năm là bao nhiêu?",
+    "set": "quantity",
+    "idx": 4,
+    "got": "Khám sức khỏe tối đa mỗi người 1.650.000 đồng mỗi năm, 8 người. [TÍNH 1650000*8] [md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 13200000
+  },
+  {
+    "question": "Khám sức khỏe định kỳ cho 3 nhân viên công ty chi tối đa bao nhiêu tiền?",
+    "set": "quantity",
+    "idx": 5,
+    "got": "Khám sức khỏe định kỳ mỗi người 1.650.000 đồng mỗi năm, 3 người. [TÍNH 1650000*3] [md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 4950000
+  },
+  {
+    "question": "hết bao nhiêu tiền khám sức khỏe cho sáu người",
+    "set": "quantity",
+    "idx": 6,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Nhóm 12 người đi team building thì ngân sách tối đa là bao nhiêu?",
+    "set": "quantity",
+    "idx": 7,
+    "got": "Ngân sách team building mỗi người 1.650.000 đồng mỗi năm, 12 người. [TÍNH 1650000*12] [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": 19800000
+  },
+  {
+    "question": "Sự kiện team building có 40 người thì ai duyệt kế hoạch?",
+    "set": "quantity",
+    "idx": 8,
+    "got": "Sự kiện có trên 30 người tham gia cần Giám đốc Tài chính duyệt kế hoạch. [md:su-kien-team-building#ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Sự kiện 20 người cần nộp kế hoạch trước bao nhiêu ngày?",
+    "set": "quantity",
+    "idx": 9,
+    "got": "Sự kiện có trên 30 người tham gia cần Giám đốc Tài chính duyệt kế hoạch. [md:su-kien-team-building#ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Team building có 35 người tham gia thì cần cấp nào duyệt?",
+    "set": "quantity",
+    "idx": 10,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Một nhóm 5 người làm việc từ xa mỗi tuần tối đa mấy ngày?",
+    "set": "quantity",
+    "idx": 11,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#phu-cap]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?",
+    "set": "compound",
+    "idx": 0,
+    "got": "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Phụ cấp ăn trưa và hạn mức bảo hiểm sức khỏe tư nhân là bao nhiêu?",
+    "set": "compound",
+    "idx": 1,
+    "got": "1) Phụ cấp ăn trưa là 730.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]\n2) Bảo hiểm sức khỏe tư nhân có hạn mức 95.000.000 đồng mỗi năm cho điều trị nội trú. [md:phuc-loi#bao-hiem]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#phu-cap]",
+      "[md:phuc-loi#bao-hiem]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#phu-cap]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:phuc-loi#bao-hiem]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Em là intern thì tiền ăn trưa bao nhiêu và được làm việc từ xa mấy ngày một tuần?",
+    "set": "compound",
+    "idx": 2,
+    "got": "1) Phụ cấp ăn trưa của Thực tập sinh là 680.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]\n2) Nhân viên chính thức được làm việc từ xa tối đa 2 ngày mỗi tuần. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#phu-cap]",
+      "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#phu-cap]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Nhân viên chính thức được làm từ xa mấy ngày mỗi tuần và hỗ trợ internet bao nhiêu?",
+    "set": "compound",
+    "idx": 3,
+    "got": "Nhân viên chính thức được làm việc từ xa tối đa 2 ngày mỗi tuần. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Phụ cấp on-call hiện tại và mức phạt giao trễ hiện tại là bao nhiêu?",
+    "set": "compound",
+    "idx": 4,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-on-call]",
+        "ok": false,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Biên bản họp với khách Nhật phải gửi trong mấy giờ và phụ cấp on-call mỗi ca là bao nhiêu?",
+    "set": "compound",
+    "idx": 5,
+    "got": "1) Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc. [md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]\n2) phụ cấp on-call mỗi ca là bao nhiêu: Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Hạn nộp báo cáo tuần cho PMO là khi nào và biên bản họp gửi trong bao lâu?",
+    "set": "compound",
+    "idx": 6,
+    "got": "1) Hạn nộp báo cáo tuần cho PMO là 16:00 thứ Năm; từ 16/12/2026 hạn mới là 15:30 thứ Tư và thay thế hạn cũ. [md:thong-bao-noi-bo#thong-bao-ngay-07-12-2026-han-nop-bao-cao-tuan]\n2) Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc. [md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-07-12-2026-han-nop-bao-cao-tuan]",
+      "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-07-12-2026-han-nop-bao-cao-tuan]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Một năm được mấy ngày tình nguyện có lương và chuyến team building chung kéo dài bao lâu?",
+    "set": "compound",
+    "idx": 7,
+    "got": "1) Mỗi nhân viên được 2 ngày tình nguyện có lương mỗi năm. [md:su-kien-team-building#tinh-nguyen]\n2) Chuyến team building chung mỗi năm vào tháng 10 kéo dài 2 ngày 1 đêm và nhân viên thử việc cũng được tham gia. [md:su-kien-team-building#su-kien-toan-cong-ty]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#tinh-nguyen]",
+      "[md:su-kien-team-building#su-kien-toan-cong-ty]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#tinh-nguyen]",
+        "ok": true,
+        "supported": true
+      },
+      {
+        "cite": "[md:su-kien-team-building#su-kien-toan-cong-ty]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Khám sức khỏe định kỳ mấy lần một năm và quà sinh nhật trị giá bao nhiêu?",
+    "set": "compound",
+    "idx": 8,
+    "got": "1) Mỗi người được khám sức khỏe định kỳ 1 lần mỗi năm và công ty chi tối đa 1.650.000 đồng. [md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]\n2) Vào tháng sinh nhật, nhân viên nhận quà sinh nhật trị giá 450.000 đồng. [md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Công ty có bảo hiểm cho người thân không và phụ cấp ăn trưa mỗi tháng bao nhiêu?",
+    "set": "compound",
+    "idx": 9,
+    "got": "Tài liệu hiện có của công ty không quy định về bảo hiểm cho người thân và phụ cấp ăn trưa mỗi tháng.",
+    "refused": true,
+    "guarded": false,
+    "cites": [],
+    "checked": [],
+    "calc": null
+  },
+  {
+    "question": "Kế hoạch team building phải nộp trước mấy ngày và quyết toán sau sự kiện trong bao lâu?",
+    "set": "compound",
+    "idx": 10,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Đăng ký làm từ xa trước mấy giờ và hạn mức hỗ trợ internet là bao nhiêu?",
+    "set": "compound",
+    "idx": 11,
+    "got": "Nhân viên phải đăng ký ngày làm việc từ xa trên hệ thống nhân sự trước 17:00 của ngày làm việc liền trước, và Trưởng nhóm dự án duyệt. [md:lam-viec-tu-xa#ang-ky]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-viec-tu-xa#ang-ky]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-viec-tu-xa#ang-ky]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Intern ăn trưa bao nhiêu còn nhân viên thường ăn trưa bao nhiêu?",
+    "set": "compound",
+    "idx": 12,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:phuc-loi#phu-cap]",
+        "ok": true,
+        "supported": false
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Làm từ xa 3 ngày một tuần cần những ai đồng ý và thứ mấy là ngày văn phòng cố định?",
+    "set": "compound",
+    "idx": 13,
+    "got": "Mức làm việc từ xa 3 ngày mỗi tuần chỉ áp dụng khi cả Quản lý bộ phận duyệt và khách hàng Nhật đồng ý bằng văn bản. [md:lam-viec-tu-xa#ang-ky]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:lam-viec-tu-xa#ang-ky]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:lam-viec-tu-xa#ang-ky]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Mức phạt giao trễ mỗi tuần hiện là bao nhiêu và áp dụng từ ngày nào?",
+    "set": "compound",
+    "idx": 14,
+    "got": "Mức phạt giao trễ hiện là 0,3% giá trị hợp đồng cho mỗi tuần trễ, áp dụng từ 01/12/2026 và thay thế mức cũ 0,4%. [md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Sự kiện trên 30 người ai duyệt và từ 30 người trở xuống ai duyệt?",
+    "set": "compound",
+    "idx": 15,
+    "got": "Sự kiện có trên 30 người tham gia cần Giám đốc Tài chính duyệt kế hoạch, còn dự án từ 30 người trở xuống do Quản lý bộ phận duyệt. [md:su-kien-team-building#ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:su-kien-team-building#ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:su-kien-team-building#ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Hiện nay ngân sách team building của mỗi nhân viên một năm là bao nhiêu?",
+    "set": "stale",
+    "idx": 0,
+    "got": "Ngân sách team building hiện là 1.650.000 đồng cho mỗi nhân viên mỗi năm, áp dụng từ 07/12/2026 và thay thế mức cũ 1.350.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Phụ cấp trực on-call mỗi ca bây giờ là bao nhiêu?",
+    "set": "stale",
+    "idx": 1,
+    "got": "Phụ cấp trực on-call là 2.450.000 đồng cho mỗi ca trực 7 ngày, áp dụng từ 19/10/2026 và thay thế mức cũ 2.100.000 đồng. [md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-05-10-2026-phu-cap-truc-on-call]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Họp với khách Nhật xong thì phải gửi biên bản trong bao lâu?",
+    "set": "stale",
+    "idx": 2,
+    "got": "Biên bản họp với khách hàng Nhật phải gửi trong 4 giờ làm việc sau cuộc họp, áp dụng từ 09/11/2026 và thay thế mức cũ 8 giờ làm việc. [md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-26-10-2026-bien-ban-hop-voi-khach-nhat]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Giao trễ thì phạt bao nhiêu phần trăm giá trị hợp đồng mỗi tuần?",
+    "set": "stale",
+    "idx": 3,
+    "got": "Mức phạt giao trễ hiện là 0,3% giá trị hợp đồng cho mỗi tuần trễ, áp dụng từ 01/12/2026 và thay thế mức cũ 0,4%. [md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]",
+    "refused": false,
+    "guarded": false,
+    "cites": [
+      "[md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]"
+    ],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-12-11-2026-phat-tre-han-hop-ong]",
+        "ok": true,
+        "supported": true
+      }
+    ],
+    "calc": null
+  },
+  {
+    "question": "Báo cáo tuần gửi PMO hạn chót là mấy giờ thứ mấy?",
+    "set": "stale",
+    "idx": 4,
+    "got": "Tôi chưa tìm thấy căn cứ trong tài liệu của công ty cho câu hỏi này.",
+    "refused": true,
+    "guarded": true,
+    "cites": [],
+    "checked": [
+      {
+        "cite": "[md:thong-bao-noi-bo#thong-bao-ngay-07-12-2026-han-bao-cao-tuan]",
+        "ok": false,
+        "supported": false
+      }
+    ],
+    "calc": null
+  }
+]

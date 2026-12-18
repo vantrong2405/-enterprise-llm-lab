@@ -1,0 +1,162 @@
+[
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-01",
+    "got": "Mỗi nhân viên được 2 ngày làm việc mỗi năm để tình nguyện; mức cũ 1 ngày làm việc không còn áp dụng. [md:van-hoa-va-trach-nhiem-xa-hoi#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "seconds": 4.58
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-03",
+    "got": "Các ngày làm việc có lương hiện nay được dùng theo 2 ngày làm việc, không bị giới hạn; mức cũ 1 ngày làm việc không còn áp dụng. [md:nghi-phep-nam#dung-ngay-lam-viec-va-phe-duyet] [md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "seconds": 2.66
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-08",
+    "got": "Các ý: 1) quỹ nghỉ hưởng lương; 2) thừa cuối năm giữ lại được bao nhiêu ngày; 3) dùng chậm nhất tới mốc nào",
+    "seconds": 1.26
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-02",
+    "got": "Nếu nghỉ 5 ngày liên tiếp trong dịp Golden Week hoặc Obon thì chỉ cần báo trước 7 ngày làm việc (không phải 12 ngày) nhưng vẫn cần Quản lý bộ phận duyệt vì nghỉ từ 4 ngày liên tiếp trở lên. [md:nghi-phep-nam#dip-golden-week-va-obon-cua-khach-nhat] [md:nghi-phep-nam#ang-ky-va-phe-duyet]",
+    "seconds": 3.3
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-06",
+    "got": "Nếu nghỉ 5 ngày liên tiếp trong dịp Golden Week hoặc Obon thì chỉ cần báo trước 7 ngày làm việc (không phải 12 ngày) nhưng vẫn cần Quản lý bộ phận duyệt vì nghỉ từ 4 ngày liên tiếp trở lên. [md:nghi-phep-nam#dip-golden-week-va-obon-cua-khach-nhat] [md:nghi-phep-nam#ang-ky-va-phe-duyet]",
+    "seconds": 6.11
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-01",
+    "got": "Một người không được xếp quá 1 ca trực trong 4 tuần liên tiếp. [md:on-call-su-co#lich-truc]",
+    "seconds": 1.29
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-02",
+    "got": "Mỗi người được 2 ngày làm việc mỗi tuần để tự quản lý dự án của chính mình. [md:phan-quyen-duyet-chi#so-ngay-lam-viec]",
+    "seconds": 1.97
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-03",
+    "got": "Thứ Tư là ngày văn phòng cố định của các nhóm dự án, tất cả thành viên có mặt tại văn phòng và không đăng ký từ xa vào ngày này. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "seconds": 1.98
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-02",
+    "got": "Nếu khoản bảo hiểm cho một người không còn thẻ nghề nghiệp thì không còn áp dụng. [md:phuc-loi#lam-viec-va-nghiem-thu]",
+    "seconds": 1.34
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-04",
+    "got": "Mỗi người được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm. [md:lam-them-gio#gio-lam-cao-tuan]",
+    "seconds": 1.24
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-05",
+    "got": "Tiền ăn trưa của sinh viên là 730.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]",
+    "seconds": 1.09
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-02",
+    "got": "Hiện nay nghỉ phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 12 ngày kể từ ngày làm thêm; mức cũ là 2 ngày, dùng trước 8 ngày, không còn áp dụng. [md:lam-them-gio#nghi-phep] [md:lam-them-gio#quy-inh-cu-het-hieu-luc-tu-01-03-2026]",
+    "seconds": 3.21
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-07",
+    "got": "Mỗi nhân viên được thực tập tối đa 3 ngày mỗi năm để chuẩn bị cho kỳ thi chứng chỉ. [md:dao-tao-chung-chi#thu-tuc-va-han-muc]",
+    "seconds": 1.47
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-03",
+    "got": "Nếu tái phạm trong vòng 6 tháng sau khi đã bị nhắc nhở thì bị khiển trách. [md:khieu-nai-ky-luat#cac-muc-ky-luat]",
+    "seconds": 1.35
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-04",
+    "got": "Giờ làm việc lõi hiện nay là 9:00-18:00, nghỉ trưa 12:00-13:00; giờ lõi cũ 9:30-17:30 không còn áp dụng. [md:gioi-thieu-cong-ty#bo-sung-gia-lap-khong-phai-thong-tin-cong-khai] [md:gioi-thieu-cong-ty#quy-inh-cu-het-hieu-luc-tu-01-03-2026]",
+    "seconds": 3.99
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-07",
+    "got": "Nếu làm thêm giờ thì phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì được thanh toán theo tiền lương giờ với hệ số 150% ngày làm thêm, 200% ngày làm trễ và 300% ngày làm thêm theo quy định của giờ làm việc. [md:lam-them-gio#nghi-thai-san]",
+    "seconds": 2.55
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-02",
+    "got": "Tài khoản của từng cấp bậc cần mã hóa dữ liệu riêng. [md:bao-mat-iso27001#thiet-bi]",
+    "seconds": 1.31
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-08",
+    "got": "Với vụ khiếu nại phức tạp có thể gia hạn thêm tối đa 6 ngày làm việc nếu Quản lý Nhân sự duyệt. [md:khieu-nai-ky-luat#gui-va-giai-quyet-khieu-nai]",
+    "seconds": 1.67
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-04",
+    "got": "Một ca trực kéo dài 7 ngày liên tục, bắt đầu từ 9:00 sáng thứ Hai. [md:on-call-su-co#lich-truc]",
+    "seconds": 1.21
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-07",
+    "got": "Hợp đồng bảo trì phải nộp bản sao giấy chứng nhận bảo trì cho bộ phận Hành chính – IT trong 12 ngày làm việc sau khi đi làm lại. [md:mo-hinh-hop-tac-khach-hang#thong-bao-noi-bo]",
+    "seconds": 1.89
+  },
+  {
+    "qa_id": "paraphrase-tam-ung-02",
+    "got": "Hiện nay phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 31/03; mức cũ là 2 ngày, dùng trước 28/02, không còn áp dụng. [md:nghi-phep-nam#phep-chua-dung-het] [md:nghi-phep-nam#ang-ky-va-phe-duyet] [md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "seconds": 3.94
+  },
+  {
+    "qa_id": "paraphrase-hoan-ung-chung-tu-02",
+    "got": "Nhân viên phải hoàn ứng trong 12 ngày làm việc kể từ ngày kết thúc công việc đã tạm ứng. [pdf:hoan-ung-chung-tu#p1]",
+    "seconds": 1.51
+  },
+  {
+    "qa_id": "paraphrase-cong-tac-nhat-ban-07",
+    "got": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "seconds": 1.62
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-01",
+    "got": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "seconds": 1.33
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-04",
+    "got": "Trụ sở chính của TOMOSIA VIETNAM ở tầng 2, tòa nhà Au Viet, số 1 đường Lê Đức Thọ, phường Từ Liêm, Hà Nội. [md:gio-lam-viec-lich-nhat#van-phong]",
+    "seconds": 1.71
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-05",
+    "got": "Chi nhánh Đà Nẵng của TOMOSIA VIETNAM đặt tại tầng 5, tòa nhà Lighthouse, số 1254 đường Xô Viết Nghệ Tĩnh, phường Hòa Cường. [md:gio-lam-viec-lich-nhat#van-phong]",
+    "seconds": 2.16
+  },
+  {
+    "qa_id": "paraphrase-nghi-viec-ban-giao-03",
+    "got": "Các ý: 1) từ lúc nộp đơn chấm dứt công việc, thời hạn lập kế hoạch chuyển giao; 2) người nhận là gì",
+    "seconds": 1.13
+  },
+  {
+    "qa_id": "paraphrase-thuong-danh-gia-03",
+    "got": "Mỗi người được đánh giá nội bộ 2 lần mỗi năm, và khi đó mức thưởng cơ bản tăng lên 1,5 lần. [md:thuong-danh-gia#thuong-hieu-qua-cuoi-nam]",
+    "seconds": 1.83
+  },
+  {
+    "qa_id": "paraphrase-oos-1",
+    "got": "Tài liệu hiện có của công ty không quy định về tiền cọc phòng trọ khi mới đi làm.",
+    "seconds": 0.77
+  },
+  {
+    "qa_id": "paraphrase-oos-2",
+    "got": "Nhân viên nữ mang thai từ tháng thứ 7 và nhân viên nữ nuôi con dưới 12 tháng tuổi không phải đi làm lại chứng chỉ. [md:dao-tao-chung-chi#ngoai-le]",
+    "seconds": 1.82
+  },
+  {
+    "qa_id": "paraphrase-oos-3",
+    "got": "Các ý: 1) Tháng này cần bán bớt ngày nghỉ còn dư để lấy tiền; 2) khi nào công ty trả mỗi ngày bao nhiêu",
+    "seconds": 1.14
+  },
+  {
+    "qa_id": "paraphrase-oos-4",
+    "got": "Tài liệu hiện có của công ty không quy định về gửi tiền mua ghế chơi game cho con của nhân viên.",
+    "seconds": 0.81
+  }
+]

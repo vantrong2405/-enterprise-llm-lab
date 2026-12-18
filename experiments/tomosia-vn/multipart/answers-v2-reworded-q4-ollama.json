@@ -1,0 +1,162 @@
+[
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-01",
+    "got": "Hiện nay công ty hỗ trợ 70% công tác Nhật Bản; mức cũ 50% không còn áp dụng. [md:cong-tac-nhat-ban#quy-inh-cu-het-hieu-luc-tu-01-10-2026]",
+    "seconds": 4.28
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-03",
+    "got": "Nghỉ phép năm từ 4 ngày liên tiếp trở lên phải đăng ký trước ít nhất 12 ngày làm việc và cần thêm Trưởng nhóm dự án duyệt. [md:nghi-phep-nam#ang-ky-va-phe-duyet]",
+    "seconds": 1.48
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-08",
+    "got": "Hiện nay nghỉ bù phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì chuyển sang trả tiền với hệ số 150%; mức cũ 25 ngày không còn áp dụng. [md:lam-them-gio#nghi-bu-thay-tien] [md:lam-them-gio#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 2.81
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-02",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 1.99
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-06",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 2.01
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-01",
+    "got": "Nhân viên chính thức được nghỉ 7 ngày liên tiếp trong 9 ngày làm việc từ xa. [md:nghi-viec-ban-giao#luong-khi-nghi-viec]",
+    "seconds": 1.21
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-02",
+    "got": "Khi công ty đánh giá đầu, nhân viên được nghỉ 10 ngày và công ty hiện có ưu tiên 5 ngày mỗi năm. [md:thuong-danh-gia#ky-anh-gia]",
+    "seconds": 1.4
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-03",
+    "got": "Thứ Tư là ngày văn phòng cố định của các nhóm dự án, tất cả hoạt động từ xa và không có ngày cuối cùng của công ty. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "seconds": 1.43
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-02",
+    "got": "Bảo hiểm sức khỏe tư nhân chỉ bắt đầu có hiệu lực sau khi nhân viên hết thử việc. [md:phuc-loi#bao-hiem]",
+    "seconds": 0.99
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-04",
+    "got": "Phụ cấp ăn trưa là 730.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]",
+    "seconds": 0.85
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-05",
+    "got": "Phụ cấp ăn trưa là 730.000 đồng mỗi tháng. [md:phuc-loi#phu-cap]",
+    "seconds": 0.89
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-02",
+    "got": "Hiện nay lương thưởng dự án bằng 2,8% giá trị hợp đồng được nghiệm thu; mức cũ 2,2% không còn áp dụng. [md:thuong-danh-gia#thuong-du-an-khi-trong-nghiem-thu] [md:thuong-danh-gia#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 2.57
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-07",
+    "got": "Lương kỳ thi lần 1 được trả trong 7 ngày làm việc kể từ ngày có kết quả, trong thời gian phòng vệ chất lượng. [md:thuong-danh-gia#kieu-thuong]",
+    "seconds": 1.31
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-03",
+    "got": "Hiện nay phép chưa dùng được chuyển sang năm sau tối đa 4 ngày và phải dùng trước 31/03; mức cũ là 2 ngày, dùng trước 28/02, không còn áp dụng. [md:nghi-phep-nam#phep-chua-dung-het] [md:nghi-phep-nam#ang-ky-va-phe-duyet] [md:nghi-phep-nam#quy-inh-cu-het-hieu-luc-tu-01-01-2026]",
+    "seconds": 3.48
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-04",
+    "got": "Giờ làm thêm được trả theo tiền lương giờ với hệ số 150% ngày thường, 200% ngày cuối tuần và 300% ngày lễ. [md:lam-them-gio#he-so-tinh-tien]",
+    "seconds": 1.6
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-07",
+    "got": "Hiện nay nghỉ bù phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì chuyển sang trả tiền với hệ số 150%; mức cũ 25 ngày không còn áp dụng. [md:lam-them-gio#nghi-bu-thay-tien] [md:lam-them-gio#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 2.71
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-02",
+    "got": "Tài liệu hiện có của công ty không quy định về chu kỳ làm mới thông tin bí mật dùng để đăng nhập tài khoản nội bộ.",
+    "seconds": 0.86
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-08",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 2.05
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-04",
+    "got": "Lỗi mức S1 là hệ thống dừng hoặc mất dữ liệu và phải sửa trong 4 giờ làm việc. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "seconds": 1.17
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-07",
+    "got": "Báo cáo post-mortem phải gửi cho PMO trong 3 ngày làm việc kể từ khi sự cố kết thúc. [md:on-call-su-co#sau-su-co]",
+    "seconds": 1.1
+  },
+  {
+    "qa_id": "paraphrase-tam-ung-02",
+    "got": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán. [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "seconds": 1.22
+  },
+  {
+    "qa_id": "paraphrase-hoan-ung-chung-tu-02",
+    "got": "Với chuyến công tác Nhật Bản, hạn hoàn ứng là 9 ngày làm việc kể từ ngày về Việt Nam. [pdf:hoan-ung-chung-tu#p1]",
+    "seconds": 1.2
+  },
+  {
+    "qa_id": "paraphrase-cong-tac-nhat-ban-07",
+    "got": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "seconds": 1.31
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-01",
+    "got": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "seconds": 1.23
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-04",
+    "got": "Trụ sở chính của TOMOSIA VIETNAM ở tầng 2, tòa nhà Au Viet, số 1 đường Lê Đức Thọ, phường Từ Liêm, Hà Nội. [md:gioi-thieu-cong-ty#van-phong]",
+    "seconds": 1.53
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-05",
+    "got": "Chi nhánh Đà Nẵng của TOMOSIA VIETNAM đặt tại tầng 5, tòa nhà Lighthouse, số 1254 đường Xô Viết Nghệ Tĩnh, phường Hòa Cường. [md:gioi-thieu-cong-ty#van-phong]",
+    "seconds": 1.81
+  },
+  {
+    "qa_id": "paraphrase-nghi-viec-ban-giao-03",
+    "got": "Trong 3 ngày làm việc sau khi nộp đơn nghỉ việc, nhân viên phải lập kế hoạch bàn giao gửi Trưởng nhóm dự án. [md:nghi-viec-ban-giao#ke-hoach-ban-giao-va-phe-duyet]",
+    "seconds": 3.08
+  },
+  {
+    "qa_id": "paraphrase-thuong-danh-gia-03",
+    "got": "Tài liệu hiện có của công ty không quy định về phụ cấp lương tăng thêm theo số tháng làm việc.",
+    "seconds": 1.05
+  },
+  {
+    "qa_id": "paraphrase-oos-1",
+    "got": "Công ty không tạm ứng cho thuê căn phòng của người đi làm. [md:tam-ung#ieu-kien-va-ngoai-le]",
+    "seconds": 1.45
+  },
+  {
+    "qa_id": "paraphrase-oos-2",
+    "got": "Nếu nhân viên thân cận như vợ chồng hoặc con dưới 12 tháng tuổi thì không cần giấy khám bệnh hoặc giấy nghỉ ốm, nhưng chỉ được mang giấy của cơ sở y tế 1 lần mỗi năm. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 2.4
+  },
+  {
+    "qa_id": "paraphrase-oos-3",
+    "got": "Lương, tiền thưởng dự án và tiền tạm ứng cho tháng này được trả trước ngày làm việc, tối đa 10 ngày làm việc sau ngày nghỉ. [md:nghi-viec-ban-giao#thoi-han-chi-va-nguyen-tac]",
+    "seconds": 1.87
+  },
+  {
+    "qa_id": "paraphrase-oos-4",
+    "got": "Tài liệu hiện có của công ty không quy định về việc mua ghế chơi game vì công ty không hoạt động trong thời gian này.",
+    "seconds": 1.07
+  }
+]

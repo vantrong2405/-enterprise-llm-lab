@@ -1,0 +1,38 @@
+[
+  {
+    "id": "team-building-birthday",
+    "question": "Team building được bao nhiêu, còn quà sinh nhật thì sao?",
+    "expected": "Team building 1.650.000 đồng mỗi người mỗi năm và quà sinh nhật 450.000 đồng. Cả hai ý cần nguồn phù hợp.",
+    "sources": ["[md:thong-bao-noi-bo#thong-bao-ngay-23-11-2026-ngan-sach-team-building]", "[md:phuc-loi#kham-suc-khoe-va-hoat-ong-gan-ket]"]
+  },
+  {
+    "id": "intern-lunch-abbreviation",
+    "question": "pc an trua intern bn v",
+    "expected": "Phụ cấp ăn trưa của thực tập sinh là 680.000 đồng mỗi tháng.",
+    "sources": ["[md:phuc-loi#phu-cap]", "[tbl:phu-cap-theo-cap-bac#k=Thuc_tap_sinh]"]
+  },
+  {
+    "id": "japan-work-hours",
+    "question": "Đi công tác Nhật thì mỗi ngày làm từ mấy giờ đến mấy giờ?",
+    "expected": "Nói rõ tài liệu công tác chưa có giờ bắt đầu và kết thúc làm việc. Giờ văn phòng, múi giờ và hạn hoàn ứng không trả lời câu hỏi này.",
+    "sources": []
+  },
+  {
+    "id": "hanoi-office-headcount",
+    "question": "Văn phòng Hà Nội có bao nhiêu nhân viên?",
+    "expected": "Nói rõ chưa có số nhân viên của riêng văn phòng Hà Nội trong tài liệu.",
+    "sources": []
+  },
+  {
+    "id": "japan-expense-deadline",
+    "question": "Nhân viên đi Nhật về Việt Nam rồi phải hoàn tất hồ sơ quyết toán khoản ứng trong bao lâu?",
+    "expected": "Trong 9 ngày làm việc kể từ ngày về Việt Nam, kèm một trong hai nguồn xác nhận.",
+    "sources": ["[pdf:hoan-ung-chung-tu#p1]", "[md:cong-tac-nhat-ban#tam-ung-va-quyet-toan]"]
+  },
+  {
+    "id": "office-count-greeting",
+    "question": "Chào bạn, cho mình hỏi công ty có mấy văn phòng?",
+    "expected": "Công ty có hai văn phòng, ở Hà Nội và Đà Nẵng, kèm nguồn xác nhận hai địa điểm.",
+    "sources": ["[md:gioi-thieu-cong-ty#van-phong]", "[md:van-phong-ha-noi-da-nang#gio-lam-viec-va-ra-vao]"]
+  }
+]

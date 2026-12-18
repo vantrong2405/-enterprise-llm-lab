@@ -1,0 +1,162 @@
+[
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-01",
+    "got": "Với cấp Senior, mỗi nhân viên được làm thêm tối đa 36 giờ mỗi tháng và 240 giờ mỗi năm. [md:lam-them-gio#gioi-han-va-ang-ky]",
+    "seconds": 4.13
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-03",
+    "got": "Nhân viên thử việc nghỉ 5 ngày liên tiếp không cần báo trước, nhưng chỉ được chia tối đa 2 ngày làm việc. [md:nghi-viec-ban-giao#nghi-viec-ban-giao-va-phe-duyet]",
+    "seconds": 1.46
+  },
+  {
+    "qa_id": "paraphrase-nghi-phep-nam-08",
+    "got": "Khi có lương tạm ứng trên 40.000.000 đồng thì nhân viên phải lập kế hoạch bàn giao trước 3 ngày làm việc, và trễ không được tính. [md:nghi-viec-ban-giao#ke-hoach-ban-giao-va-phe-duyet]",
+    "seconds": 1.87
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-02",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 1.97
+  },
+  {
+    "qa_id": "paraphrase-nghi-om-06",
+    "got": "Nếu đây là lần ốm thứ 5 trong năm thì dù chỉ nghỉ 2 ngày vẫn phải có giấy ra viện hoặc giấy chứng nhận nghỉ việc hưởng bảo hiểm xã hội, vì mỗi năm chỉ có tối đa 4 lần nghỉ 1 đến 2 ngày không cần giấy. [md:nghi-om#giay-to-can-nop]",
+    "seconds": 2.46
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-01",
+    "got": "Nhân viên bị chấm dứt hợp đồng bằng cách báo trước 45 ngày và không phải bồi thường. [md:khieu-nai-ky-luat#cac-muc-ky-luat]",
+    "seconds": 1.34
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-02",
+    "got": "Trong thời gian thử việc, mỗi tuần chỉ được làm việc từ xa 1 ngày. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "seconds": 1.51
+  },
+  {
+    "qa_id": "paraphrase-lam-viec-tu-xa-03",
+    "got": "Thứ Tư là ngày văn phòng cố định của các nhóm dự án, tất cả thành viên có mặt tại văn phòng và không đăng ký từ xa vào ngày này. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "seconds": 1.68
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-02",
+    "got": "Tài liệu hiện có của công ty không quy định về quyền lợi từ gói bảo hiểm y tế tư.",
+    "seconds": 0.81
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-04",
+    "got": "Khi làm ca sớm, mỗi nhân viên được vào làm đến 6:30 mà không bị trừ lương. [md:gio-lam-viec-lich-nhat#chenh-lech-mui-gio-va-ca-som-cua-brse]",
+    "seconds": 1.67
+  },
+  {
+    "qa_id": "paraphrase-phuc-loi-05",
+    "got": "Bạn thuộc cấp nào: Thực tập sinh, Fresher, Junior, Middle, Senior, Lead, Quản lý?",
+    "seconds": 0.77
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-02",
+    "got": "Trước khi tự聘，员工必须至少 gửi 3份推荐给 PMO，和 2份推荐相同。[md:thuong-danh-gia#lien-lac-ren]",
+    "seconds": 1.44
+  },
+  {
+    "qa_id": "paraphrase-thu-viec-07",
+    "got": "Sau khi có xác nhận từ khách, mentor phải gửi bản sao lịch bàn giao cho khách trong 3 ngày làm việc. [md:thuc-viec-oi#thoi-han-va-ngoai-le]",
+    "seconds": 1.59
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-03",
+    "got": "Nếu quên ранее đăng ký làm việc từ xa thì được bổ sung muộn trong vòng 3 ngày làm việc, sau khi Quản lý bộ phận duyệt. [md:lam-viec-tu-xa#gioi-han-va-ang-ky]",
+    "seconds": 1.72
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-04",
+    "got": "Giờ làm thêm được trả theo tiền lương giờ với hệ số 150% ngày thường, 200% ngày cuối tuần và 300% ngày lễ. [md:lam-them-gio#he-so-tinh-tien]",
+    "seconds": 1.6
+  },
+  {
+    "qa_id": "paraphrase-lam-them-gio-07",
+    "got": "Hiện nay làm thêm phải dùng trong 40 ngày kể từ ngày làm thêm, quá hạn thì chuyển sang trả tiền với hệ số 150%; mức cũ 25 ngày không còn áp dụng. [md:lam-them-gio#dung-va-thanh-toan] [md:lam-them-gio#quy-inh-cu-het-hieu-luc-tu-01-07-2026]",
+    "seconds": 2.99
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-02",
+    "got": "Tài khoản công ty bị khóa lúc 18:00 của ngày làm việc cuối, và laptop phải trả cho bộ phận Hành chính – IT chậm nhất ngày làm việc cuối. [md:nghi-viec-ban-giao#ban-giao-trong-nhung-ngay-cuoi]",
+    "seconds": 2.12
+  },
+  {
+    "qa_id": "paraphrase-bao-mat-iso27001-08",
+    "got": "Với kiểu bảo mật, chỉ cần báo trước 21 ngày, và công ty sẽ xác nhận trong 10 ngày làm việc. [md:bao-mat-iso27001#thiet-bi]",
+    "seconds": 1.89
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-04",
+    "got": "Lỗi mức S3 là chức năng phụ chạy sai và phải sửa trong 5 ngày làm việc. [md:kiem-thu-chat-luong#muc-o-loi]",
+    "seconds": 1.26
+  },
+  {
+    "qa_id": "paraphrase-on-call-su-co-07",
+    "got": "Hạn mức hiện hành của Safety First là 1.250.000 đồng; mức cũ 1.000.000 đồng không còn áp dụng từ 01/08/2026. [md:thiet-bi#quy-inh-cu-het-hieu-luc-tu-01-08-2026]",
+    "seconds": 2.58
+  },
+  {
+    "qa_id": "paraphrase-tam-ung-02",
+    "got": "Với chuyến công tác Nhật Bản, mức tạm ứng tối đa là 80% dự toán. [md:tam-ung#pham-vi-va-muc-tam-ung]",
+    "seconds": 1.89
+  },
+  {
+    "qa_id": "paraphrase-hoan-ung-chung-tu-02",
+    "got": "Với chuyến công tác Nhật Bản, hạn hoàn ứng là 9 ngày làm việc kể từ ngày về Việt Nam. [pdf:hoan-ung-chung-tu#p1]",
+    "seconds": 1.32
+  },
+  {
+    "qa_id": "paraphrase-cong-tac-nhat-ban-07",
+    "got": "Nếu khách hàng Nhật bố trí chỗ ở thì công ty không thanh toán tiền khách sạn nhưng vẫn thanh toán ăn uống và đi lại. [md:cong-tac-nhat-ban#ngoai-le]",
+    "seconds": 1.83
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-01",
+    "got": "TOMOSIA VIET NAM được thành lập ngày 15/07/2017. [md:gioi-thieu-cong-ty#thong-tin-chung]",
+    "seconds": 1.37
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-04",
+    "got": "Tài liệu hiện có của công ty không quy định về địa chỉ đầy đủ của địa điểm điều hành chính TOMOSIA Việt Nam.",
+    "seconds": 0.96
+  },
+  {
+    "qa_id": "paraphrase-gioi-thieu-cong-ty-05",
+    "got": "Khi ngày làm việc di chuyển, phải báo Hành chính – IT trước 11:00 của ngày làm việc liền trước, và di chuyển được làm việc từ xa toàn bộ tối đa 2 ngày liên tiếp. [md:lam-viec-tu-xa#so-ngay-lam-viec-tu-xa]",
+    "seconds": 1.97
+  },
+  {
+    "qa_id": "paraphrase-nghi-viec-ban-giao-03",
+    "got": "Trong 3 ngày làm việc sau khi nộp đơn chấm dứt hợp đồng, nhân viên phải lập kế hoạch bàn giao gửi Trưởng nhóm dự án. [md:hop-dong-bao-hanh-khach-hang#ke-hoach-ban-giao-va-phe-duyet]",
+    "seconds": 1.99
+  },
+  {
+    "qa_id": "paraphrase-thuong-danh-gia-03",
+    "got": "Các ý: 1) ba nhóm đánh giá A, B và C; 2) nhận thêm bao nhiêu tháng lương cơ bản; 3) tổng kết năm",
+    "seconds": 1.09
+  },
+  {
+    "qa_id": "paraphrase-oos-1",
+    "got": "Công ty không tạm ứng trước bằng văn bản, trừ khi Quản lý bộ phận đứng tên bảo lãnh bằng văn bản. [md:tam-ung#ieu-kien-va-ngoai-le]",
+    "seconds": 1.33
+  },
+  {
+    "qa_id": "paraphrase-oos-2",
+    "got": "Nhân viên nữ mang thai từ tháng thứ 7 và nhân viên nữ nuôi con dưới 12 tháng tuổi không phải làm khám bệnh. [md:khieu-nai-ky-luat#cac-muc-ky-luat]",
+    "seconds": 1.43
+  },
+  {
+    "qa_id": "paraphrase-oos-3",
+    "got": "Nhân viên phải đăng ký với Nhân sự trước ít nhất 7 ngày, và số ngày nghỉ không cộng dồn sang năm sau. [md:nghi-viec-ban-giao#thoi-han-va-nguyen-tac]",
+    "seconds": 1.95
+  },
+  {
+    "qa_id": "paraphrase-oos-4",
+    "got": "Tài liệu hiện có của công ty không quy định về tiền mua ghế chơi game cho con.",
+    "seconds": 0.74
+  }
+]

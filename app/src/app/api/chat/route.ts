@@ -1,4 +1,5 @@
 import { chat } from "@/lib/chat";
+import { todayVn } from "@/lib/plan";
 import { loadStore } from "@/lib/store";
 
 export async function POST(req: Request) {
@@ -8,7 +9,7 @@ export async function POST(req: Request) {
   const model = body?.base ? process.env.OLLAMA_BASE_MODEL : process.env.OLLAMA_MODEL;
   if (!model) return Response.json({ error: "model is not configured" }, { status: 400 });
   try {
-    return Response.json(await chat(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model }));
+    return Response.json(await chat(question, loadStore(), { url: process.env.OLLAMA_URL ?? "http://127.0.0.1:11434", model, today: process.env.USE_TODAY === "1" ? todayVn() : undefined }));
   } catch (e) {
     return Response.json({ error: `Could not reach the model: ${(e as Error).message}` }, { status: 502 });
   }

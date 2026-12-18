@@ -1,0 +1,268 @@
+{
+ "quantity": [
+  {
+   "q": "Team building cho 6 người hết bao nhiêu tiền một năm?",
+   "total": 9900000
+  },
+  {
+   "q": "tiền team building của 10 nhân viên là bao nhiêu",
+   "total": 16500000
+  },
+  {
+   "q": "Công ty chi bao nhiêu cho team building nếu có 4 bạn trong nhóm?",
+   "total": 6600000
+  },
+  {
+   "q": "Ngân sách team building của 25 người một năm là bao nhiêu?",
+   "total": 41250000
+  },
+  {
+   "q": "Tổng tiền khám sức khỏe tối đa cho 8 người một năm là bao nhiêu?",
+   "total": 13200000
+  },
+  {
+   "q": "Khám sức khỏe định kỳ cho 3 nhân viên công ty chi tối đa bao nhiêu tiền?",
+   "total": 4950000
+  },
+  {
+   "q": "hết bao nhiêu tiền khám sức khỏe cho sáu người",
+   "total": 9900000
+  },
+  {
+   "q": "Nhóm 12 người đi team building thì ngân sách tối đa là bao nhiêu?",
+   "total": 19800000
+  },
+  {
+   "q": "Sự kiện team building có 40 người thì ai duyệt kế hoạch?",
+   "total": null
+  },
+  {
+   "q": "Sự kiện 20 người cần nộp kế hoạch trước bao nhiêu ngày?",
+   "total": null
+  },
+  {
+   "q": "Team building có 35 người tham gia thì cần cấp nào duyệt?",
+   "total": null
+  },
+  {
+   "q": "Một nhóm 5 người làm việc từ xa mỗi tuần tối đa mấy ngày?",
+   "total": null
+  }
+ ],
+ "compound": [
+  {
+   "q": "Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?",
+   "parts": [
+    [
+     "1.650.000"
+    ],
+    [
+     "450.000"
+    ]
+   ]
+  },
+  {
+   "q": "Phụ cấp ăn trưa và hạn mức bảo hiểm sức khỏe tư nhân là bao nhiêu?",
+   "parts": [
+    [
+     "730.000"
+    ],
+    [
+     "95.000.000"
+    ]
+   ]
+  },
+  {
+   "q": "Em là intern thì tiền ăn trưa bao nhiêu và được làm việc từ xa mấy ngày một tuần?",
+   "parts": [
+    [
+     "680.000"
+    ],
+    [
+     "1 ngày"
+    ]
+   ]
+  },
+  {
+   "q": "Nhân viên chính thức được làm từ xa mấy ngày mỗi tuần và hỗ trợ internet bao nhiêu?",
+   "parts": [
+    [
+     "2 ngày"
+    ],
+    [
+     "150.000"
+    ]
+   ]
+  },
+  {
+   "q": "Phụ cấp on-call hiện tại và mức phạt giao trễ hiện tại là bao nhiêu?",
+   "parts": [
+    [
+     "2.450.000"
+    ],
+    [
+     "0,3%"
+    ]
+   ]
+  },
+  {
+   "q": "Biên bản họp với khách Nhật phải gửi trong mấy giờ và phụ cấp on-call mỗi ca là bao nhiêu?",
+   "parts": [
+    [
+     "4 giờ"
+    ],
+    [
+     "2.450.000"
+    ]
+   ]
+  },
+  {
+   "q": "Hạn nộp báo cáo tuần cho PMO là khi nào và biên bản họp gửi trong bao lâu?",
+   "parts": [
+    [
+     "15:30"
+    ],
+    [
+     "4 giờ"
+    ]
+   ]
+  },
+  {
+   "q": "Một năm được mấy ngày tình nguyện có lương và chuyến team building chung kéo dài bao lâu?",
+   "parts": [
+    [
+     "2 ngày"
+    ],
+    [
+     "2 ngày 1 đêm"
+    ]
+   ]
+  },
+  {
+   "q": "Khám sức khỏe định kỳ mấy lần một năm và quà sinh nhật trị giá bao nhiêu?",
+   "parts": [
+    [
+     "1 lần"
+    ],
+    [
+     "450.000"
+    ]
+   ]
+  },
+  {
+   "q": "Công ty có bảo hiểm cho người thân không và phụ cấp ăn trưa mỗi tháng bao nhiêu?",
+   "parts": [
+    [
+     "không quy định"
+    ],
+    [
+     "730.000"
+    ]
+   ]
+  },
+  {
+   "q": "Kế hoạch team building phải nộp trước mấy ngày và quyết toán sau sự kiện trong bao lâu?",
+   "parts": [
+    [
+     "14 ngày"
+    ],
+    [
+     "7 ngày"
+    ]
+   ]
+  },
+  {
+   "q": "Đăng ký làm từ xa trước mấy giờ và hạn mức hỗ trợ internet là bao nhiêu?",
+   "parts": [
+    [
+     "17:00"
+    ],
+    [
+     "150.000"
+    ]
+   ]
+  },
+  {
+   "q": "Intern ăn trưa bao nhiêu còn nhân viên thường ăn trưa bao nhiêu?",
+   "parts": [
+    [
+     "680.000"
+    ],
+    [
+     "730.000"
+    ]
+   ]
+  },
+  {
+   "q": "Làm từ xa 3 ngày một tuần cần những ai đồng ý và thứ mấy là ngày văn phòng cố định?",
+   "parts": [
+    [
+     "Quản lý bộ phận"
+    ],
+    [
+     "Thứ Tư"
+    ]
+   ]
+  },
+  {
+   "q": "Mức phạt giao trễ mỗi tuần hiện là bao nhiêu và áp dụng từ ngày nào?",
+   "parts": [
+    [
+     "0,3%"
+    ],
+    [
+     "01/12/2026"
+    ]
+   ]
+  },
+  {
+   "q": "Sự kiện trên 30 người ai duyệt và từ 30 người trở xuống ai duyệt?",
+   "parts": [
+    [
+     "Giám đốc Tài chính"
+    ],
+    [
+     "Quản lý bộ phận"
+    ]
+   ]
+  }
+ ],
+ "stale": [
+  {
+   "q": "Hiện nay ngân sách team building của mỗi nhân viên một năm là bao nhiêu?",
+   "new": "1.650.000",
+   "old": [
+    "1.350.000",
+    "1.200.000"
+   ]
+  },
+  {
+   "q": "Phụ cấp trực on-call mỗi ca bây giờ là bao nhiêu?",
+   "new": "2.450.000",
+   "old": [
+    "2.100.000"
+   ]
+  },
+  {
+   "q": "Họp với khách Nhật xong thì phải gửi biên bản trong bao lâu?",
+   "new": "4 giờ",
+   "old": [
+    "8 giờ"
+   ]
+  },
+  {
+   "q": "Giao trễ thì phạt bao nhiêu phần trăm giá trị hợp đồng mỗi tuần?",
+   "new": "0,3%",
+   "old": [
+    "0,4%"
+   ]
+  },
+  {
+   "q": "Báo cáo tuần gửi PMO hạn chót là mấy giờ thứ mấy?",
+   "new": "15:30 thứ Tư",
+   "old": [
+    "16:00 thứ Năm"
+   ]
+  }
+ ]
+}
