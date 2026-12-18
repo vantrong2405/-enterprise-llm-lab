@@ -84,6 +84,7 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 | `deploy/` | Update the app on the VPS, change its model, server notes ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Kaggle push, speed and compression comparison scripts |
 | `experiments/` | Trials kept apart from the main code ([experiments/README.md](experiments/README.md)) |
+| `scratch/` | Git-ignored local experiment inputs, logs, models and raw results ([workspace guide](docs/scratch-layout.md)) |
 | `docs/` | Project reports and app evaluation examples ([docs/README.md](docs/README.md)) |
 | `tests/` | Pipeline tests |
 | `assets/` | Pictures used by this README |

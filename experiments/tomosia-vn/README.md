@@ -11,3 +11,5 @@ Training and evaluation experiments for the Vietnamese TOMOSIA assistant.
 | [`entity-attribute/`](entity-attribute/README.md) | G5 test of questions that vary the requested detail and entity independently |
 
 See the [customer dataset](../../customers/tomosia-vn/README.md) and [model history](../../models/tomosia-vn/README.md).
+
+Local artifacts for each experiment go in `scratch/tomosia-vn/<experiment>/`. Use the same experiment names as in the table above. The [workspace guide](../../docs/scratch-layout.md) explains how to create the local README indexes and document what another contributor needs to reproduce the run.

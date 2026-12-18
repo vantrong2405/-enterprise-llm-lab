@@ -84,6 +84,7 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 | `deploy/` | Cập nhật app trên VPS, đổi mô hình, ghi chú máy chủ ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Đẩy job lên Kaggle, đo tốc độ, so sánh các mức nén |
 | `experiments/` | Thử nghiệm tách khỏi code chính ([experiments/README.md](experiments/README.md)) |
+| `scratch/` | Dữ liệu chạy, log, mô hình và kết quả thô trên máy local, được Git bỏ qua ([hướng dẫn tổ chức](docs/scratch-layout.md)) |
 | `docs/` | Báo cáo dự án và ví dụ kiểm thử ứng dụng ([docs/README.md](docs/README.md)) |
 | `tests/` | Kiểm thử pipeline |
 | `assets/` | Ảnh dùng trong README |

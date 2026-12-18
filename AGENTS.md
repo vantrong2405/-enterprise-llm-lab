@@ -5,7 +5,7 @@ Follow these conventions. They keep the repository readable as more customers an
 ## Naming
 - **Customer** = folder name under `customers/`, e.g. `tomosia-vn`. The same name is used in `models/`, `train/`, `experiments/`, `scratch/`, and Ollama model names `<customer>-v<N>`.
 - **Model version folder** = `models/<customer>/v<N>-<base model>/`, e.g. `v2-qwen3-0.6b`. `<N>` goes up for each new train, never reuse or overwrite. Do not put status or feature words (`deployed`, `paraphrase`) in the name.
-- **Experiment folder** = `experiments/<customer>/<what is tried>/`, e.g. `experiments/tomosia-vn/scope-pairs/`. Use the same customer and experiment names in `scratch/<customer>/<what is tried>/` for local artifacts. Group runs by `seed-<number>` when an experiment uses multiple seeds.
+- **Experiment folder** = `experiments/<customer>/<experiment>/`, e.g. `experiments/tomosia-vn/scope-pairs/`. Use the same customer and experiment names under `scratch/`.
 - **Result files** = `answers-<tag>.json` (model answers), `result.json`, `train.log`, `comparison.md`. Same names for every customer.
 - Scripts and folders: lowercase, hyphens, no spaces (Python modules use underscores).
 
@@ -19,6 +19,12 @@ Every folder (except generated or ignored ones: `node_modules`, `build/`, `raw/`
 5. Links to related folders.
 
 Write in plain language. Explain a technical term in a few words the first time (LoRA, GGUF, quantization). English for repo docs, except files already in Vietnamese (`PLAYBOOK.md`, `deploy/README.md`, `app/README.md`, the experiment notes in `experiments/<customer>/<experiment>/`, `README.vi.md`).
+
+## Local experiment workspace (`scratch/`)
+
+- Use `scratch/<customer>/<experiment>/` for prepared inputs, training packages, logs, model files and raw evaluation results. Group runs by `seed-<number>` when using multiple seeds. Put new experiment files inside the appropriate experiment folder.
+- Keep all of `scratch/` Git-ignored. Create or update local `README.md` indexes at the root, customer and experiment levels when you add or reorganize work. Generated download, cache and output folders can be described in their parent README.
+- Document how to reproduce the run under `experiments/<customer>/<experiment>/`. Record the source of inputs, commands, key results and the corresponding local path so a fresh checkout can recreate the needed files. Use the [scratch layout guide](docs/scratch-layout.md), which is available even when the local folder is absent.
 
 ## Models
 - Never commit `.gguf` files (git-ignored). They live in the Hugging Face repo `trongtk789/llm-enterprise-rnd-models`, same paths as `models/`.
