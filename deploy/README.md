@@ -10,9 +10,9 @@
 Máy chủ không có bản checkout git, code chỉ tới đó qua `push-app.sh`. File mô hình lấy từ HuggingFace, xem [`models/README.md`](../models/README.md).
 
 ## Máy đang chạy
-AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy mô hình TOMOSIA v3 (Q4_K_M, 397 MB, tên Ollama `tomosia-vn-v3`) và app, không cần card đồ họa.
+AWS EC2, Amazon Linux 2023, 2 vCPU Xeon (có AVX2), **1,9 GB RAM**, ổ đĩa 20 GB. Chạy [TOMOSIA v4](../models/tomosia-vn/v4-qwen3-0.6b/README.md) (G4 seed 2026, Q4_K_M, tên Ollama `tomosia-vn-v4`) và app, không cần card đồ họa.
 
-Số đo trên máy đó:
+Số đo trên máy đó trước khi chuyển sang v4:
 - RAM đang dùng: **799 MB**, còn trống 959 MB, swap chưa phải dùng. Ollama báo mô hình chiếm 539 MB (giảm từ 894 MB nhờ `num_ctx 1024`).
 - Mỗi câu hỏi 2,0 đến 4,8 giây. **Câu đầu tiên 8,7 giây** vì phải nạp mô hình vào bộ nhớ, sau đó mô hình ở lại trong bộ nhớ.
 - Một mô hình thì đủ. Hai mô hình cùng lúc thì nên nâng lên 4 GB RAM.
@@ -30,7 +30,7 @@ Script build từ thư mục hiện tại, thay bản đang chạy, rồi khởi
 3. Sửa `OLLAMA_MODEL=tomosia-vn-v2` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`.
 4. Giữ mô hình cũ trong Ollama và ghi lại giá trị `OLLAMA_MODEL` cũ để quay lại.
 
-Đang chạy: `tomosia-vn-v3` (seed 2026, đổi ngày 2026-12-16, chạy thử POC, chưa qua cổng phát hành). **v2 đã bị xóa khỏi máy chủ** theo yêu cầu (file `.gguf` v2 vẫn còn trên Hugging Face, tải lại theo `models/tomosia-vn/v2-qwen3-0.6b/README.md` rồi `ollama create tomosia-vn-v2`). Mô hình cũ `llm-rnd-tomosia-q4km` (v1) vẫn nạp trong Ollama. Quay lại v1: đặt `OLLAMA_MODEL=llm-rnd-tomosia-q4km` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`. Bản sao file cấu hình trước khi đổi sang v3: `/etc/llm-app.env.bak-v2`; trước khi đổi sang v2: `/etc/llm-app.env.bak-v1`.
+Ngày 2026-12-18, app dùng commit `8de6647` và model `tomosia-vn-v4`. Để quay về v3, đặt `OLLAMA_MODEL=tomosia-vn-v3` trong `/etc/llm-app.env` rồi chạy `sudo systemctl restart llm-app`. Bản sao cấu hình trước khi đổi sang v4 nằm ở `/etc/llm-app.env.bak-before-g4-v4-8de6647`. V1 cũng vẫn có trong Ollama. Tệp v2 có thể tải lại theo [README của v2](../models/tomosia-vn/v2-qwen3-0.6b/README.md).
 
 ## Máy chủ được cài đặt thế nào
 Phần cài một lần (swap, Node, Ollama, dịch vụ, HTTPS) đã làm xong nên không còn script trong repo. Muốn dựng máy mới thì lấy lại từ lịch sử git: `git show 68c8ab0:deploy/setup-vps.sh`, `setup-https.sh` và `llm-app.service` cùng thư mục. Các thiết lập quan trọng:
