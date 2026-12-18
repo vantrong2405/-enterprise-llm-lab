@@ -1,12 +1,12 @@
 """Synthetic training groups for the TOMOSIA multipart experiment, each with a held-out test set.
 
-  python experiments/tomosia-vn/multipart/synth.py --out scratch/kaggle        # writes ctrl/ and syn/ dataset folders
+  python experiments/tomosia-vn/multipart/synth.py --out scratch/tomosia-vn/multipart/synthetic/kaggle-baselines        # writes ctrl/ and syn/ dataset folders
 
 ctrl/ = the current training file only (control).  syn/ = the same + the synthetic groups below.
 Both get the SAME exam.jsonl: the normal exam + the held-out rows of every group (qtype "syn-<group>"), so any difference
 between the two runs comes from the synthetic training rows alone.
 
-Groups (hypotheses in bao-cao-de-hieu.html):
+Groups (hypotheses in docs/bao-cao-de-hieu.html):
   parts    H1  a question with k topics -> "Các ý: 1) ...; 2) ..." (train k=2..6, test k=2..6 on new combinations and k=8,10)
   calc     H2  "N người" -> "[TÍNH unit*N]" (train N up to 3 digits, test N with 1 to 7 digits)
   premise  H3  "...<number>, đúng không?" -> "Không đúng." / "Đúng." (test on facts never trained)

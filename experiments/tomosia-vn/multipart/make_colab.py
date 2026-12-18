@@ -1,5 +1,5 @@
 """Make a self-contained Colab notebook that trains on one dataset folder (train.jsonl, exam.jsonl, system.txt) with train/train.py.
-   python experiments/tomosia-vn/multipart/make_colab.py scratch/kaggle/abl1 scratch/colab/mp-abl1.ipynb
+   python experiments/tomosia-vn/multipart/make_colab.py scratch/tomosia-vn/multipart/synthetic/kaggle-baselines/abl1 scratch/tomosia-vn/multipart/synthetic/colab/mp-abl1.ipynb
 The data is embedded (gzip+base64) so nothing has to be uploaded by hand; the notebook ends by printing the answers compressed."""
 import base64, gzip, json, os, sys
 d, out = sys.argv[1], sys.argv[2]

@@ -9,7 +9,7 @@ Thử nghiệm: trả lời đúng câu hỏi **có số lượng** ("team build
 | `answers-v3-seed3407-ollama.json`, `answers-v3-seed11-ollama.json`, `answers-v3-seed2026-ollama.json` | (lượt thử F, trước đây gọi là v3) Câu trả lời Q4 qua Ollama để chấm ba seed trên cùng bộ thi. |
 | `ui-testset-v3-50.json`, `answers-v3-ui-50.json` | (lượt thử F) 50 câu và câu trả lời đã kiểm tra đầy đủ trên giao diện web local. |
 | `answers-v3-app-target.json`, `answers-v3-app-regression.json` | (lượt thử F) Kết quả app mục tiêu 33 câu và mẫu hồi quy 117 câu. |
-| `bao-cao-de-hieu.html` | Bảng câu trả lời thực tế của v2 và v3 trên Chrome local, kèm đoạn nguồn đã mở và trích dẫn nghiên cứu cho từng nhóm giải pháp. |
+| [Báo cáo HTML](../../../docs/bao-cao-de-hieu.html) | Bảng câu trả lời thực tế của v2 và v3 trên Chrome local, kèm đoạn nguồn đã mở và trích dẫn nghiên cứu cho từng nhóm giải pháp. |
 | [`kiem-tra-nghiem-thu.md`](kiem-tra-nghiem-thu.md) | Các câu hỏi cụ thể trong goal và hành vi cần kiểm trên giao diện trước khi bàn giao. |
 | `synth.py`, `score_synth.py`, `make_colab.py`, `ask_ollama.py`, `count-train.py` | Tạo/chấm dữ liệu tổng hợp, chuẩn bị notebook Colab, đo Ollama và thống kê dữ liệu train. |
 | [`prototype/`](prototype/README.md) | Mã lưu lại từ thử nghiệm tách câu hỏi bằng từ vựng chính sách. |

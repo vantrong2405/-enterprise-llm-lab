@@ -18,7 +18,7 @@ Thí nghiệm: sửa hai điểm yếu còn lại của v3 bằng dữ liệu tr
 | `g2-parts` | 300 dòng nhiều ý mới ("Các ý: 1) …; 2) …"), không trùng bộ thi và dữ liệu cũ | 4.065 | Kaggle `llm-rnd-tomosia-v3b-g2-parts-seed-2026` |
 | `g3-both` | cả hai | 4.245 | Colab, notebook đã tạo nhưng **chưa chạy được**: Colab báo hết hạn mức GPU miễn phí |
 
-Dữ liệu và notebook nằm trong `scratch/tomosia-v3/` (không đưa vào git). Tạo bằng `synth.py` của `tomosia-multipart` (mẫu nhiều ý với seed khác) và danh sách chủ đề ở trên; bộ thi giữ nguyên 971 câu.
+Dữ liệu và notebook nằm trong `scratch/tomosia-vn/refuse-parts/` (không đưa vào git). Tạo bằng `synth.py` của [thử nghiệm nhiều ý](../multipart/README.md) (mẫu nhiều ý với seed khác) và danh sách chủ đề ở trên; bộ thi giữ nguyên 971 câu.
 
 ## Cách đọc kết quả
 So với v3 seed 2026 (đáp án Kaggle ở epoch 24: đúng 313/365, từ chối đúng 14/44): lượt tốt khi từ chối đúng tăng rõ mà số câu đúng không giảm. Chọn lượt thắng rồi chạy thêm ít nhất một seed khác và đo Q4 qua Ollama; chênh vài câu trong cùng một seed có thể chỉ là may rủi (ba seed cùng dữ liệu đã lệch 15 câu: 313, 314, 328).

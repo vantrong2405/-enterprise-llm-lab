@@ -1,12 +1,13 @@
 """Score the Kaggle answers of the multipart experiment.
 
-  .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-ctrl-train -p scratch/kaggle/out-ctrl --file-pattern 'answers-e8.json'
-  .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-syn-train  -p scratch/kaggle/out-syn  --file-pattern 'answers-e8.json'
-  python experiments/tomosia-vn/multipart/score_synth.py scratch/kaggle/out-ctrl/answers-e8.json scratch/kaggle/out-syn/answers-e8.json
+  .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-ctrl-train -p scratch/tomosia-vn/multipart/synthetic/kaggle-baselines/out-ctrl --file-pattern 'answers-e8.json'
+  .venv/bin/kaggle kernels output trongdn2405/llm-rnd-mp-syn-train  -p scratch/tomosia-vn/multipart/synthetic/kaggle-baselines/out-syn  --file-pattern 'answers-e8.json'
+  python experiments/tomosia-vn/multipart/score_synth.py scratch/tomosia-vn/multipart/synthetic/kaggle-baselines/out-ctrl/answers-e8.json scratch/tomosia-vn/multipart/synthetic/kaggle-baselines/out-syn/answers-e8.json
 
 One column per file. Held-out groups are the "syn-*" rows (never in training); the "normal exam" rows measure that nothing else got worse.
 These are Kaggle (unquantized) answers, good for comparing runs; the winner must be measured again on the Q4 file through Ollama."""
 import json, re, sys, unicodedata
+from pathlib import Path
 
 CITE = re.compile(r"\[(?:md|pdf|tbl|db):[^\]]+\]")
 NUM = re.compile(r"\d[\d.,]*\d|\d")
@@ -77,14 +78,27 @@ def score(rows):
     return S
 
 
-EXAM = "scratch/kaggle3/C1/exam.jsonl"  # the answers do not carry k / digits / style / right; they are joined back from the exam file by qa_id
+SYNTHETIC = Path("scratch/tomosia-vn/multipart/synthetic")
+EXAM_A = SYNTHETIC / "kaggle-ab/A/exam.jsonl"
+EXAM_C = SYNTHETIC / "kaggle-c/C1/exam.jsonl"
+EXAM_F = SYNTHETIC / "kaggle-f/F/exam.jsonl"
 
-
-EXAMS = {"out-f": "scratch/kaggle4/F/exam.jsonl", "out-c3": "scratch/kaggle3/C1/exam.jsonl", "kaggle2": "scratch/kaggle2/A/exam.jsonl", "colab": "scratch/kaggle2/A/exam.jsonl", "kaggle3": "scratch/kaggle3/C1/exam.jsonl", "q4": "scratch/kaggle3/C1/exam.jsonl", "kaggle4": "scratch/kaggle4/F/exam.jsonl", "out-f24": "scratch/kaggle4/F/exam.jsonl"}  # each run is joined to the exam file it was asked
+# The exam restores the metadata omitted from saved answers, joined by qa_id.
+EXAMS = {
+    "out-f": EXAM_F,
+    "out-f2": EXAM_F,
+    "out-f24": EXAM_F,
+    "out-fs23": EXAM_F,
+    "out-c3": EXAM_C,
+    "kaggle-ab": EXAM_A,
+    "colab": EXAM_A,
+    "kaggle-f": EXAM_F,
+}
 
 
 def load(f):
-    exam = next((v for k, v in EXAMS.items() if k in f), EXAM)
+    folders = Path(f).parent.parts
+    exam = next((exam for folder, exam in EXAMS.items() if folder in folders), EXAM_C)
     extra = {json.loads(l)["qa_id"]: json.loads(l) for l in open(exam, encoding="utf-8")}
     return [{**extra.get(r["qa_id"], {}), **r} for r in json.load(open(f, encoding="utf-8"))]
 

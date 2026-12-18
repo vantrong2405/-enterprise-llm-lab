@@ -1,7 +1,7 @@
 """Ask the running app the questions in testset.json and score the answers.
 
-  python experiments/tomosia-vn/multipart/run.py --ask --host ec2-user@<IP> --key <khóa.pem> --out scratch/multipart-v2.jsonl
-  python experiments/tomosia-vn/multipart/run.py --score scratch/multipart-v2.jsonl
+  python experiments/tomosia-vn/multipart/run.py --ask --host ec2-user@<IP> --key <khóa.pem> --out scratch/tomosia-vn/multipart/app/multipart-v2.jsonl
+  python experiments/tomosia-vn/multipart/run.py --score scratch/tomosia-vn/multipart/app/multipart-v2.jsonl
 
 --ask sends the questions through the app API on the server (read only, one question at a time); the host and key are arguments,
 never stored here. --score needs no network. Leakage check: python run.py --leak customers/tomosia-vn/build/train.jsonl
@@ -11,12 +11,10 @@ import argparse, json, os, subprocess, sys, tempfile, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 SET = json.load(open(os.path.join(HERE, "testset.json"), encoding="utf-8"))
 ASK = r'''
-U=$(sudo grep ^BASIC_AUTH /etc/llm-app.env | cut -d= -f2-)
-python3 - "$U" <<'P'
-import json,sys,urllib.request,base64
-u=sys.argv[1]
+python3 - <<'P'
+import json,urllib.request
 for q in json.load(open("/tmp/mp-questions.json")):
-    r=urllib.request.Request("http://127.0.0.1:3101/api/chat",data=json.dumps({"question":q["q"]}).encode(),headers={"Content-Type":"application/json","Authorization":"Basic "+base64.b64encode(u.encode()).decode()})
+    r=urllib.request.Request("http://127.0.0.1:3101/api/chat",data=json.dumps({"question":q["q"]}).encode(),headers={"Content-Type":"application/json"})
     d=json.load(urllib.request.urlopen(r,timeout=200))
     print(json.dumps({"q":q["q"],"set":q["set"],"idx":q["idx"],"refused":d["refused"],"guarded":d.get("guarded",False),"cites":[c["cite"] for c in d.get("cites",[])],"calc":(d.get("calc") or {}).get("total"),"ms":d.get("ms"),"raw":d["raw"]},ensure_ascii=False),flush=True)
 P

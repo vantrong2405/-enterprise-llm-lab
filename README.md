@@ -67,7 +67,6 @@ Chat app (`app/.env.local`):
 |---|---|
 | `DATA_DIR` | Customer folder, e.g. `../customers/vn-softco` |
 | `OLLAMA_URL` / `OLLAMA_MODEL` | Where the model is served and its name |
-| `BASIC_AUTH` | `user:password`; enables a login. Use it behind HTTPS |
 | `NEXT_DIST_DIR` | Build folder, to run several copies side by side |
 | `NEXT_OUTPUT=standalone` | Compact build for deployment |
 
@@ -85,13 +84,14 @@ Per company: `customers/<name>/company.json` (name and wording used for training
 | `deploy/` | Update the app on the VPS, change its model, server notes ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Kaggle push, speed and compression comparison scripts |
 | `experiments/` | Trials kept apart from the main code ([experiments/README.md](experiments/README.md)) |
+| `docs/` | Project reports and app evaluation examples ([docs/README.md](docs/README.md)) |
 | `tests/` | Pipeline tests |
 | `assets/` | Pictures used by this README |
 | `tomosia-vn-demo-slides.html` | Ten-slide Vietnamese walkthrough of Qwen3 fine-tuning with LoRA: training data, answer-only loss, run settings, evaluation and Q4 export; use arrow keys to present and F for fullscreen |
 
 ## Deployment
 
-The app and the model run on a small VPS (tested on 2 vCPU and 2 GB RAM, no GPU) behind a login and HTTPS. `deploy/push-app.sh` updates the running app in one step. Steps and measured figures: [deploy/README.md](deploy/README.md).
+The app and the model run on a small VPS (tested on 2 vCPU and 2 GB RAM, no GPU) over HTTPS. `deploy/push-app.sh` updates the running app in one step. Steps and measured figures: [deploy/README.md](deploy/README.md).
 
 ## Adding a company or a new model version
 
@@ -99,4 +99,4 @@ Follow the step-by-step process in [PLAYBOOK.md](PLAYBOOK.md) (Vietnamese): prep
 
 ## Results and limitations
 
-Measured accuracy, speed and known weaknesses are kept out of this page on purpose: see [REPORT.md](REPORT.md). In short, a 0.6B model can be taught a company's facts, but it can still invent answers outside its documents, which is why the app checks sources before showing text.
+See the [project report](docs/report.md) for measured accuracy, speed and known weaknesses. A 0.6B model can be taught a company's facts, but it can still invent answers outside its documents, which is why the app checks sources before showing text.

@@ -41,7 +41,7 @@ The Kaggle kernel names say "v4" because they were created before this candidate
 
 | Path | What it is |
 |---|---|
-| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored. Seed 2026 is uploaded to Hugging Face and deployed (SHA256 checked on the VPS); seed 3407 exists only locally under `scratch/tomosia-v3/` |
+| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored. Seed 2026 is uploaded to Hugging Face and deployed (SHA256 checked on the VPS); seed 3407 exists only locally under `scratch/tomosia-vn/multipart/f-plus-paraphrase/seed-3407/evaluation/` |
 | `README.md` | Version status and results |
 | `tune-run.md` | Training plan, data checks, gate and decision record |
 

@@ -1,4 +1,4 @@
-/* PROTOTYPE, not wired into the app. Topic-dictionary question splitter and "vague topic" check (see ../bao-cao-de-hieu.md, row K).
+/* PROTOTYPE, not wired into the app. Topic-dictionary question splitter and "vague topic" check (see ../../../../docs/bao-cao-de-hieu.html).
  * Measured on the 365 single-fact exam questions of TOMOSIA: 29 (8%) were split wrongly, 58 (16%) flagged vague, and the run-on examples
  * ("ăn trưa intern bảo hiểm sức khỏe làm từ xa mấy ngày") were not split. Not safe to ship; kept to continue from. */
 /** Splitting a question that asks about several things, and asking back when a topic is too vague.

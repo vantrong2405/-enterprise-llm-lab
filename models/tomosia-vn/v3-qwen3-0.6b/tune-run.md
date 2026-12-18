@@ -57,7 +57,7 @@ The Colab seed 11 run (same settings, no Q4 export, raw answers only) finished: 
 
 ## Measured on the file that ships
 
-Machine: same local machine and local Ollama; temperature 0. Date: 2026-12-16. The Q4 file was loaded as `tomosia-vn-v4-seed<seed>-audit` (Ollama shows quantization Q4_K_M). Raw files are in `scratch/tomosia-v3/v4-results-seed-<seed>/` (not in git): `answers-existing-q4-ollama.json`, `answers-fresh-q4-ollama.json`, `score-*.json`, `q4.sha256`.
+Machine: same local machine and local Ollama; temperature 0. Date: 2026-12-16. The Q4 file was loaded as `tomosia-vn-v4-seed<seed>-audit` (Ollama shows quantization Q4_K_M). Raw files are in `scratch/tomosia-vn/multipart/f-plus-paraphrase/seed-<seed>/evaluation/` (not in git): `answers-existing-q4-ollama.json`, `answers-fresh-q4-ollama.json`, `score-*.json`, `q4.sha256`.
 
 The 32 questions and expected answers in the original paraphrase set match the earlier v2 evaluation exactly. Re-scoring the saved v2 answers returned the same 14/28 and 20/28 baselines.
 

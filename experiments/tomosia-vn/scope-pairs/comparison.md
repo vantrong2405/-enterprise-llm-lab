@@ -26,7 +26,7 @@ Câu trả lời và số đo nằm trong [`scratch/tomosia-vn/scope-pairs/`](..
 
 G4 seed 2026 nhận diện đúng 9/19 câu thiếu căn cứ khi rà theo phạm vi. Câu số nhân viên văn phòng Hà Nội vẫn sai vì model trả hạn mức laptop và màn hình. Câu tiền ăn hằng ngày khi công tác Hà Nội đúng 380.000 đồng/ngày và đúng dòng bảng. Kết quả này dẫn tới [phép thử G5](../entity-attribute/README.md), tập trung vào đổi đúng đối tượng và thuộc tính trong câu hỏi khi huấn luyện.
 
-Trên cùng bộ câu diễn đạt lại qua Ollama, G4 seed 2026 sửa ba lỗi quan sát được ở v3 seed 2026. Các tệp câu trả lời nằm trong hai thư mục đo `scratch/tomosia-v3/v4-results-seed-2026/` và `scratch/tomosia-vn/scope-pairs/`.
+Trên cùng bộ câu diễn đạt lại qua Ollama, G4 seed 2026 sửa ba lỗi quan sát được ở v3 seed 2026. Các tệp câu trả lời nằm trong hai thư mục đo `scratch/tomosia-vn/multipart/f-plus-paraphrase/seed-2026/evaluation/` và `scratch/tomosia-vn/scope-pairs/`.
 
 | Câu hỏi | V3 Q4 | G4 Q4 |
 |---|---|---|

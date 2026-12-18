@@ -2,8 +2,7 @@
 # Build the chat app from this checkout and replace the running copy on the VPS.
 # Usage: sh deploy/push-app.sh <customer> <ssh-key.pem> <user@host>
 # e.g.   sh deploy/push-app.sh tomosia-vn ~/Downloads/key.pem ec2-user@1.2.3.4
-# The VPS keeps the previous build in /opt/llm-rnd/app.old (one step back). The login and model settings
-# live in /etc/llm-app.env on the VPS and are not touched.
+# The VPS keeps the previous build in /opt/llm-rnd/app.old (one step back).
 set -eu
 CUSTOMER=${1:?customer folder name under customers/}; KEY=${2:?ssh key}; HOST=${3:?user@host}
 ROOT=$(cd "$(dirname "$0")/.." && pwd)

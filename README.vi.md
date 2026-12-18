@@ -67,7 +67,6 @@ File mô hình (GGUF Q4_K_M, 378 MB mỗi file) không nằm trong git. Chúng �
 |---|---|
 | `DATA_DIR` | Thư mục công ty, ví dụ `../customers/vn-softco` |
 | `OLLAMA_URL` / `OLLAMA_MODEL` | Nơi chạy mô hình và tên mô hình |
-| `BASIC_AUTH` | `user:password`; bật đăng nhập. Nên dùng sau HTTPS |
 | `NEXT_DIST_DIR` | Thư mục build, để chạy nhiều bản cạnh nhau |
 | `NEXT_OUTPUT=standalone` | Bản build gọn để triển khai |
 
@@ -85,13 +84,14 @@ Mỗi công ty: `customers/<tên>/company.json` (tên và cách diễn đạt d�
 | `deploy/` | Cập nhật app trên VPS, đổi mô hình, ghi chú máy chủ ([deploy/README.md](deploy/README.md)) |
 | `tools/` | Đẩy job lên Kaggle, đo tốc độ, so sánh các mức nén |
 | `experiments/` | Thử nghiệm tách khỏi code chính ([experiments/README.md](experiments/README.md)) |
+| `docs/` | Báo cáo dự án và ví dụ kiểm thử ứng dụng ([docs/README.md](docs/README.md)) |
 | `tests/` | Kiểm thử pipeline |
 | `assets/` | Ảnh dùng trong README |
 | `tomosia-vn-demo-slides.html` | Bộ 10 slide tiếng Việt về fine-tuning Qwen3 bằng LoRA: dữ liệu train, loss chỉ trên answer, cấu hình train, đánh giá và xuất Q4; dùng phím mũi tên để trình chiếu, F để bật toàn màn hình |
 
 ## Triển khai
 
-Ứng dụng và mô hình chạy trên một VPS nhỏ (đã thử với 2 vCPU, 2 GB RAM, không GPU), có đăng nhập và HTTPS. `deploy/push-app.sh` cập nhật bản đang chạy chỉ bằng một lệnh. Các bước và số đo thực tế: [deploy/README.md](deploy/README.md).
+Ứng dụng và mô hình chạy qua HTTPS trên một VPS nhỏ (đã thử với 2 vCPU, 2 GB RAM, không GPU). `deploy/push-app.sh` cập nhật bản đang chạy chỉ bằng một lệnh. Các bước và số đo thực tế: [deploy/README.md](deploy/README.md).
 
 ## Thêm công ty hoặc phiên bản mô hình mới
 
@@ -99,4 +99,4 @@ Làm theo quy trình từng bước trong [PLAYBOOK.md](PLAYBOOK.md): chuẩn b�
 
 ## Kết quả và hạn chế
 
-Độ chính xác, tốc độ và điểm yếu đã biết được tách ra khỏi trang này: xem [REPORT.md](REPORT.md). Tóm lại, mô hình 0,6B dạy được các sự thật của một công ty, nhưng vẫn có thể bịa khi câu hỏi nằm ngoài tài liệu, nên ứng dụng kiểm tra nguồn trước khi hiện chữ.
+Xem độ chính xác, tốc độ và các điểm yếu đã biết trong [báo cáo dự án](docs/report.md). Mô hình 0,6B học được dữ kiện của một công ty, nhưng vẫn có thể bịa khi câu hỏi nằm ngoài tài liệu, nên ứng dụng kiểm tra nguồn trước khi hiện chữ.

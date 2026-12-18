@@ -21,7 +21,7 @@ Số đo trên máy đó:
 ```sh
 sh deploy/push-app.sh <khách> <khóa.pem> <user@host>
 ```
-Script build từ thư mục hiện tại, thay bản đang chạy, rồi khởi động lại dịch vụ. Đăng nhập và tên mô hình nằm trong `/etc/llm-app.env` trên máy chủ, script không đụng tới. Muốn lùi một bước: đổi `app.old` về `app` rồi `sudo systemctl restart llm-app`.
+Script build từ thư mục hiện tại, thay bản đang chạy, rồi khởi động lại dịch vụ. Tên mô hình được cấu hình trong `/etc/llm-app.env` trên máy chủ. Muốn lùi một bước, đổi `app.old` về `app` rồi chạy `sudo systemctl restart llm-app`.
 
 ## Đổi mô hình
 1. Tải file `.gguf` từ HuggingFace theo README của phiên bản trong `models/`, chép lên máy chủ.
@@ -36,7 +36,7 @@ Script build từ thư mục hiện tại, thay bản đang chạy, rồi khởi
 Phần cài một lần (swap, Node, Ollama, dịch vụ, HTTPS) đã làm xong nên không còn script trong repo. Muốn dựng máy mới thì lấy lại từ lịch sử git: `git show 68c8ab0:deploy/setup-vps.sh`, `setup-https.sh` và `llm-app.service` cùng thư mục. Các thiết lập quan trọng:
 - Swap 2 GB, `vm.swappiness=20`.
 - Ollama chỉ nghe `127.0.0.1:11434`, `OLLAMA_KEEP_ALIVE=-1`, `OLLAMA_NUM_PARALLEL=1`, `OLLAMA_MAX_LOADED_MODELS=1`.
-- App là dịch vụ systemd `llm-app`, chạy `node server.js` ở `127.0.0.1:3101`, giới hạn `MemoryMax=700M`, cấu hình ở `/etc/llm-app.env` (`DATA_DIR`, `OLLAMA_URL`, `OLLAMA_MODEL`, `BASIC_AUTH`), chỉ root đọc.
+- App là dịch vụ systemd `llm-app`, chạy `node server.js` ở `127.0.0.1:3101`, giới hạn `MemoryMax=700M`. Cấu hình `DATA_DIR`, `OLLAMA_URL` và `OLLAMA_MODEL` nằm trong `/etc/llm-app.env`, chỉ root đọc.
 - Tệp trên máy chủ nằm trong `/opt/llm-rnd/`: `app/`, `customers/<khách>/` (không cần `results`, `qa_src`), `model.gguf`.
 
 ## Cho người khác vào
@@ -44,12 +44,9 @@ Chọn một cách:
 - **Chỉ mình bạn:** `ssh -i <khóa.pem> -L 8080:127.0.0.1:3101 ec2-user@<IP>` rồi mở http://localhost:8080.
 - **Đường hầm Cloudflare (HTTPS, không cần mở cổng):** `cloudflared tunnel --url http://127.0.0.1:3101` trên máy chủ, ra địa chỉ `https://….trycloudflare.com` (đổi mỗi lần chạy, không bảo đảm thời gian hoạt động).
 - **Tên miền riêng + HTTPS (đang dùng cho bản demo TOMOSIA):** thêm bản ghi DNS `A` trỏ `llm-tms.<tên-miền>` về IP máy chủ, mở TCP 80 và 443 trên Security Group (giữ 22, không mở 11434), rồi cài Caddy làm reverse proxy vào `127.0.0.1:3101` với `flush_interval -1` để các sự kiện tiến độ không bị giữ lại. Caddy tự lấy và gia hạn chứng chỉ Let's Encrypt.
-- Đã kiểm tra ngày 2026-12-13: không đăng nhập thì 401, http chuyển 308 sang https, cổng 11434 đóng với bên ngoài, một câu hỏi thật trả lời trong vài giây.
-
-Đổi tài khoản đăng nhập: sửa `BASIC_AUTH=user:mật-khẩu` trong `/etc/llm-app.env`, rồi `sudo systemctl restart llm-app`.
+- Ngày 2026-12-13 đã kiểm tra chuyển hướng HTTP sang HTTPS với mã 308, cổng 11434 đóng với bên ngoài và app trả lời một câu hỏi thật trong vài giây.
 
 ## Bảo mật
-- App có đăng nhập (`BASIC_AUTH`) vì nó không tự có. **Nên dùng qua HTTPS.**
 - Ollama (cổng 11434) chỉ nghe ở localhost, đừng mở ra ngoài.
 - Khóa `.pem`, mật khẩu, địa chỉ máy chủ không nằm trong repo.
 - Máy loại `t3` tính CPU theo "tín dụng". Chạy nặng liên tục có thể bị tính thêm phí, demo thưa thớt thì không đáng kể.
