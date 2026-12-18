@@ -7,10 +7,11 @@ G5 thử dạy model phân biệt đối tượng và thông tin mà nhân viên
 | `training-contrasts.json` | 24 mẫu bổ sung, gồm 12 câu có nguồn và 12 câu thiếu đúng chi tiết được hỏi |
 | `heldout-contrasts.json` | 5 cặp giữ lại, mỗi cặp có một câu có nguồn và một câu thiếu căn cứ |
 | `employee-regression.json` | Các câu v3 còn vướng trong lần thử Chrome local, kèm tiêu chí kiểm bằng Ollama và app |
+| [`comparison.md`](comparison.md) | Kết quả G4 và G5 trên cùng câu hỏi qua Ollama |
 
 Thêm 24 mẫu ở cuối 4.113 dòng G4. Giữ nguyên từng byte của phần G4, đề Kaggle 971 câu, cấu hình huấn luyện và tham số sinh khi so qua Ollama. Chạy seed 2026 để đối chiếu với G4 cùng seed và seed 3407 để kiểm tra độ ổn định. Đầu vào và đầu ra Kaggle dùng thư mục `scratch/tomosia-vn/entity-attribute/`.
 
-Ngày 17/12/2026, Kaggle báo cả hai seed đang chạy. Mỗi lượt có monitor riêng để lấy log, adapter và Q4. Đã kiểm tra toàn bộ dữ liệu JSONL và không có câu hỏi trùng nguyên văn sau chuẩn hóa với các bộ đề dùng trong phép so.
+Kaggle đã hoàn tất 24 epoch và xuất Q4_K_M cho cả hai seed. Đã kiểm tra toàn bộ dữ liệu JSONL và không có câu hỏi trùng nguyên văn sau chuẩn hóa với các bộ đề dùng trong phép so.
 
 Chấm trực tiếp bản Q4_K_M qua Ollama, với nguyên câu hỏi. Một cặp giữ lại chỉ đạt khi model trả đúng dữ kiện kèm đoạn nguồn cho câu có đáp án và nói rõ chi tiết còn thiếu cho câu còn lại. Giữ riêng điểm hai nhóm và kiểm tra bộ thường, câu diễn đạt lại, từ chối nhầm và trò chuyện. Các câu G4 đã sai dùng để kiểm hồi quy. Nghiệm thu qua app sau khi đạt yêu cầu ở model.
 
