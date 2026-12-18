@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOMOSIA | Báo cáo đánh giá trợ lý hỏi đáp V2–V3</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #fbfcfa;
+      --text: #202923;
+      --muted: #4d5b52;
+      --line: #d8dfda;
+      --surface: #eff3ef;
+      --accent: #235b47;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171d19;
+        --text: #edf2ed;
+        --muted: #bac8be;
+        --line: #3e4d44;
+        --surface: #222d25;
+        --accent: #a0dbc1;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--text); background: var(--bg); font: 1rem/1.6 system-ui, sans-serif; }
+    main { max-width: 76rem; padding: clamp(1rem, 4vw, 4rem); margin: auto; }
+    h1, h2, h3 { line-height: 1.25; text-wrap: balance; }
+    h1 { font-size: clamp(1.9rem, 4.5vw, 3.1rem); margin: 0 0 0.75rem; }
+    h2 { font-size: clamp(1.3rem, 3vw, 1.85rem); margin: 0 0 1rem; }
+    h3 { font-size: 1.13rem; margin: 0 0 0.9rem; }
+    p { margin: 0 0 0.75rem; }
+    a { color: var(--accent); text-underline-offset: 0.18em; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .results-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+    .results-summary > div { background: var(--surface); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.75rem 1rem; }
+    .results-summary dd { margin-bottom: 0; }
+    .results-summary strong { color: var(--accent); }
+    main > section { margin-top: 2.75rem; scroll-margin-top: 1rem; }
+    dl { margin: 0 0 0.9rem; }
+    dt { font-weight: 700; }
+    dd { margin: 0.2rem 0 0.75rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; overflow-wrap: anywhere; }
+    th, td { padding: 0.65rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--surface); }
+    tbody th { font-weight: 650; }
+    .issues th:first-child { width: 16%; }
+    .issues th:nth-child(2) { width: 20%; }
+    .issues th:last-child { width: 12%; }
+    .detail-link { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 0.16em; cursor: pointer; }
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog { width: min(42rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 0.65rem; color: var(--text); background: var(--bg); }
+    dialog[open] { display: flex; flex-direction: column; }
+    dialog::backdrop { background: rgb(15 24 18 / 58%); }
+    .dialog-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1rem 1.2rem; border-bottom: 1px solid var(--line); }
+    .dialog-header h3 { margin: 0; }
+    .dialog-header button { padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 0.3rem; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+    .dialog-body { overflow: auto; overscroll-behavior: contain; padding: 1rem 1.2rem 0.4rem; }
+    .dialog-body dl { margin-bottom: 0; }
+    .dialog-body ul { margin: 0.3rem 0 0.75rem; padding-inline-start: 1.25rem; }
+    .dialog-body ol { margin: 0.3rem 0 0.45rem; padding-inline-start: 1.25rem; }
+    .dialog-body li + li { margin-top: 0.25rem; }
+    @media (max-width: 42rem) {
+      .results-summary { grid-template-columns: 1fr; }
+      .table-wrap table { min-width: 54rem; }
+    }
+    @media print {
+      main { max-width: none; padding: 0; }
+      .dialog-header form { display: none; }
+      dialog { display: block; position: static; width: auto; max-width: none; max-height: none; margin: 0.75rem 0; }
+      .dialog-body { overflow: visible; }
+      h2, h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Đánh giá trợ lý hỏi đáp TOMOSIA V2–V3</h1>
+    <p><strong>Kết quả R&amp;D.</strong> V3 xử lý tốt hơn V2 trên bộ 33 câu mục tiêu, rõ nhất ở câu tính theo số người và câu hỏi nhiều ý.</p>
+    <dl class="results-summary">
+      <div><dt>Tính theo số người</dt><dd>V2 5/12 → <strong>V3 12/12</strong></dd></div>
+      <div><dt>Trả lời đủ ý</dt><dd>V2 1/16 → <strong>V3 7/16</strong></dd></div>
+      <div><dt>Chính sách mới nhất</dt><dd>V2 3/5 → <strong>V3 4/5</strong></dd></div>
+    </dl>
+  </header>
+
+  <section id="tong-quan">
+    <h2>1. Tình huống trên V2 và giải pháp</h2>
+    <p>Bấm vào cột Giải pháp để xem cách sửa, điều kiện kiểm tra và tài liệu tham khảo.</p>
+    <div class="table-wrap" role="region" aria-label="Tình huống trên V2 và giải pháp" tabindex="0">
+      <table class="issues">
+        <thead><tr><th scope="col">Vấn đề</th><th scope="col">Ví dụ</th><th scope="col">V2</th><th scope="col">Việc cần làm</th><th scope="col">Giải pháp</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">1. Hỏi nhiều ý trong một lượt</th>
+            <td><q>Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?</q></td>
+            <td>Trả đủ hai ý ở câu ăn trưa và bảo hiểm. Câu hỏi ngân sách team building bị từ chối ở ý đầu.</td><td>Tách câu, giữ điều kiện chung và kiểm nguồn từng ý.</td>
+            <td><button type="button" class="detail-link" data-dialog="nhieu-y" aria-haspopup="dialog" aria-controls="nhieu-y" aria-label="Xem giải pháp cho mục 1">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">2. Câu dài viết liền</th>
+            <td><q>Phụ cấp ăn trưa thực tập sinh bao nhiêu quà sinh nhật bao nhiêu […] hạn hoàn ứng sau chuyến công tác Nhật là bao lâu công ty có mấy văn phòng?</q></td>
+            <td>Chưa có kết quả đối chứng cho hai câu 10 ý.</td><td>Kiểm độ phủ câu gốc và lưu danh sách ý chưa xử lý.</td>
+            <td><button type="button" class="detail-link" data-dialog="viet-lien" aria-haspopup="dialog" aria-controls="viet-lien" aria-label="Xem giải pháp cho mục 2">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">3. Tính tổng theo số người</th>
+            <td><q>Team building cho 6 người hết bao nhiêu tiền một năm?</q></td>
+            <td>Từ chối hai câu tính ngân sách team building và tiền khám sức khỏe.</td><td>Kiểm dữ liệu đầu vào rồi thực thi phép tính ở máy chủ.</td>
+            <td><button type="button" class="detail-link" data-dialog="so-luong" aria-haspopup="dialog" aria-controls="so-luong" aria-label="Xem giải pháp cho mục 3">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">4. Hỏi mức mới nhất hoặc theo ngày</th>
+            <td><q>Ngày 01/12/2026, ngân sách team building mỗi người là bao nhiêu?</q></td>
+            <td>Từ chối câu hỏi mức phạt giao trễ. Trả đúng mức team building tại ngày 01/12/2026 sau khi ứng dụng xử lý ngày.</td><td>Đối chiếu ngày hỏi với ngày hiệu lực trong đoạn nguồn.</td>
+            <td><button type="button" class="detail-link" data-dialog="hieu-luc" aria-haspopup="dialog" aria-controls="hieu-luc" aria-label="Xem giải pháp cho mục 4">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">5. Viết tắt, bỏ dấu và diễn đạt khác</th>
+            <td><q>pc an trua intern bn v</q></td>
+            <td>Từ chối câu phụ cấp ăn trưa viết tắt. Nhầm quy định nghỉ 1–3 ngày sang nhóm nghỉ dài ngày.</td><td>Tạo biến thể theo cùng dữ kiện và chấm trên cách gõ giữ lại.</td>
+            <td><button type="button" class="detail-link" data-dialog="viet-tat" aria-haspopup="dialog" aria-controls="viet-tat" aria-label="Xem giải pháp cho mục 5">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">6. Hỏi chi tiết không có căn cứ</th>
+            <td><q>Văn phòng Hà Nội có bao nhiêu nhân viên?</q></td>
+            <td>Báo thiếu căn cứ về giờ làm tại Nhật, nhưng trả địa chỉ khi được hỏi số nhân viên Hà Nội.</td><td>Kiểm đoạn nguồn có chứa đúng chi tiết được hỏi.</td>
+            <td><button type="button" class="detail-link" data-dialog="thieu-nguon" aria-haspopup="dialog" aria-controls="thieu-nguon" aria-label="Xem giải pháp cho mục 6">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">7. Câu hỏi thiếu dữ kiện từ người hỏi</th>
+            <td><q>Phụ cấp bao nhiêu?</q></td>
+            <td>Hỏi lại cấp bậc khi người dùng hỏi “Phụ cấp bao nhiêu?”.</td><td>Nhận diện trường còn thiếu trước khi chọn một dòng bảng.</td>
+            <td><button type="button" class="detail-link" data-dialog="hoi-lai" aria-haspopup="dialog" aria-controls="hoi-lai" aria-label="Xem giải pháp cho mục 7">Xem giải pháp</button></td>
+          </tr>
+          <tr>
+            <th scope="row">8. Từ chối câu có đáp án</th>
+            <td><q>Chào bạn, cho mình hỏi công ty có mấy văn phòng?</q></td>
+            <td>Báo thiếu căn cứ khi hỏi số văn phòng. Trả đúng hạn hoàn ứng sau công tác Nhật.</td><td>Tách lỗi model từ chối và lỗi app chặn ở bước kiểm nguồn.</td>
+            <td><button type="button" class="detail-link" data-dialog="tu-choi-nham" aria-haspopup="dialog" aria-controls="tu-choi-nham" aria-label="Xem giải pháp cho mục 8">Xem giải pháp</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <dialog id="nhieu-y" aria-labelledby="nhieu-y-tieu-de">
+      <header class="dialog-header">
+        <h3 id="nhieu-y-tieu-de">1. Hỏi nhiều ý trong một lượt</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi nguyên văn câu <q>Ngân sách team building và giá trị quà sinh nhật mỗi người là bao nhiêu?</q> lên máy chủ trong một yêu cầu.</li>
+            <li><strong>Máy chủ (backend)</strong> dùng quy tắc khớp mẫu <q>A và B mỗi người là bao nhiêu?</q> để chia ở chữ <q>và</q>. Máy chủ giữ <q>mỗi người</q> ở vế sau, thêm cụm đó vào vế đầu và đặt <q>là bao nhiêu?</q> ở cuối cả hai câu.
+              <ol>
+                <li><q>Ngân sách team building mỗi người là bao nhiêu?</q></li>
+                <li><q>giá trị quà sinh nhật mỗi người là bao nhiêu?</q></li>
+              </ol>
+              <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/plan.ts#L52-L60" target="_blank" rel="noopener noreferrer">Xem quy tắc tách câu trên GitHub</a>
+            </li>
+            <li><strong>Mô hình</strong> nhận lần lượt từng câu con và cùng một bộ chỉ dẫn, qua hai lượt gọi Ollama. Mỗi lượt tự sinh câu trả lời và mã trích dẫn từ kiến thức đã học. Đoạn tài liệu được mở sau đó ở bước kiểm nguồn. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L12-L22" target="_blank" rel="noopener noreferrer">Xem dữ liệu gửi cho mô hình trên GitHub</a></li>
+            <li><strong>Máy chủ kiểm nguồn sau khi mô hình trả lời.</strong> Với mỗi mã mà mô hình nêu, máy chủ mở đoạn tài liệu tương ứng và đối chiếu số liệu. Sau đó máy chủ gửi hai kết quả để trình duyệt hiển thị theo thứ tự. Nếu một ý không qua bước kiểm, giao diện báo thiếu căn cứ ở ý đó và vẫn hiện ý còn lại. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L118-L144" target="_blank" rel="noopener noreferrer">Xem bước kiểm nguồn trên GitHub</a> · <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L158-L191" target="_blank" rel="noopener noreferrer">Xem hai lượt gọi và bước ghép kết quả trên GitHub</a></li>
+          </ul></dd>
+          <dt>Mô hình học hai dữ kiện này từ đâu?</dt>
+          <dd><p>Mỗi câu con ở trên hỏi về một dữ kiện đã có trong bộ huấn luyện của mô hình đang chạy. Đây là hai mẫu hỏi đáp tương ứng.</p><ul>
+            <li><q>Ngân sách team building cho mỗi người là bao nhiêu?</q> → <strong>1.650.000 đồng mỗi người mỗi năm</strong>, kèm nguồn thông báo ngân sách team building. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/thong-bao-noi-bo.json#L52" target="_blank" rel="noopener noreferrer">Xem mẫu hỏi đáp về team building</a></li>
+            <li><q>Quà sinh nhật của công ty trị giá bao nhiêu?</q> → <strong>450.000 đồng</strong> vào tháng sinh nhật, kèm nguồn quy định phúc lợi. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/phuc-loi.json#L82-L90" target="_blank" rel="noopener noreferrer">Xem mẫu hỏi đáp về quà sinh nhật</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Câu hỏi ngân sách và quà sinh nhật phải có đúng hai đáp án và hai nguồn. Nếu thiếu nguồn một ý, vẫn hiện ý còn lại.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">decomposes complex queries into simpler sub-questions</q> Dạy mô hình tách câu phức tạp thành câu con. <a href="https://arxiv.org/abs/2504.04915">Collab-RAG</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="viet-lien" aria-labelledby="viet-lien-tieu-de">
+      <header class="dialog-header">
+        <h3 id="viet-lien-tieu-de">2. Câu dài viết liền</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi cả câu viết liền trong một yêu cầu. Câu đã thử là <q>Phụ cấp ăn trưa thực tập sinh bao nhiêu quà sinh nhật bao nhiêu ngân sách team building mỗi người bao nhiêu người chính thức làm từ xa tối đa mấy ngày mỗi tuần hỗ trợ internet bao nhiêu hạn gửi biên bản họp khách Nhật là bao lâu xác nhận cảnh báo on-call trong bao lâu báo nghỉ ốm trước mấy giờ hạn hoàn ứng sau chuyến công tác Nhật là bao lâu công ty có mấy văn phòng?</q></li>
+            <li><strong>Máy chủ (backend)</strong> thử tách theo dấu câu. Với câu viết liền, máy chủ gửi nguyên câu cho mô hình và đọc danh sách ý mà mô hình tạo. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L205-L216" target="_blank" rel="noopener noreferrer">Xem cách máy chủ chọn đường tách câu</a></li>
+            <li><strong>Mô hình</strong> làm hai việc theo thứ tự. Lượt đầu nhận diện các ý, sau đó nhận lại từng câu con để trả lời và nêu mã nguồn.</li>
+            <li><strong>Máy chủ</strong> gọi tối đa tám lượt trả lời câu con, kiểm nguồn của từng câu rồi gửi kết quả về trình duyệt. Với câu 10 ý đã thử, giao diện hiện tám ý đầu và báo còn hai ý. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L166-L186" target="_blank" rel="noopener noreferrer">Xem giới hạn tám ý và thông báo phần còn lại</a></li>
+          </ul></dd>
+          <dt>Mô hình học cách nhận diện nhiều ý từ đâu?</dt>
+          <dd><ul>
+            <li>Dữ liệu huấn luyện có mẫu hỏi nhiều nội dung và câu trả lời là danh sách ý. Ví dụ <q>quy định giới hạn làm thêm giờ còn ngân sách tình nguyện</q> được tách thành <q>quy định giới hạn làm thêm giờ</q> và <q>ngân sách tình nguyện</q>. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/experiments/tomosia-vn/multipart/synth.py#L95-L113" target="_blank" rel="noopener noreferrer">Xem cách tạo mẫu tách ý</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Với câu 10 ý, đối chiếu thứ tự các ý đã trả lời và kiểm tra thông báo còn hai ý. Ca đã thử còn thiếu hạn hoàn ứng và số văn phòng.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">decomposes complex queries into simpler sub-questions</q> Đối chiếu danh sách câu con với các ý trong câu hỏi gốc. <a href="https://arxiv.org/abs/2504.04915">Collab-RAG</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="so-luong" aria-labelledby="so-luong-tieu-de">
+      <header class="dialog-header">
+        <h3 id="so-luong-tieu-de">3. Tính tổng theo số người</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi nguyên câu <q>Team building cho 6 người hết bao nhiêu tiền một năm?</q>.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi câu hỏi cho mô hình. Trong ca đã thử, mô hình trả về đơn giá <strong>1.650.000 đồng mỗi người mỗi năm</strong> và mã trích dẫn của thông báo ngân sách.</li>
+            <li><strong>Máy chủ</strong> lấy <strong>6 người</strong> từ câu hỏi, đối chiếu đơn giá với thông báo được dẫn, rồi tính <strong>6 × 1.650.000 = 9.900.000 đồng/năm</strong>. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/quantity.ts#L51-L68" target="_blank" rel="noopener noreferrer">Xem bước kiểm đơn giá và tính tổng</a></li>
+            <li><strong>Trình duyệt</strong> hiện phép tính và nguồn mà máy chủ trả về. Nếu mô hình đề nghị một phép nhân như một tool call, máy chủ cũng kiểm đơn giá trong nguồn và số người trong câu hỏi trước khi thực hiện. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/plan.ts#L83-L99" target="_blank" rel="noopener noreferrer">Xem cách nhận phép tính từ mô hình</a></li>
+          </ul></dd>
+          <dt>Mô hình học đơn giá và cách đề nghị tính từ đâu?</dt>
+          <dd><ul>
+            <li>Trong bộ huấn luyện, câu <q>team building cho 6 người hết bao nhiêu?</q> có đáp án nêu đơn giá <strong>1.650.000 đồng/người/năm</strong>, dẫn thông báo ngân sách và đề nghị máy chủ nhân đơn giá với sáu người. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/experiments/tomosia-vn/multipart/synth.py#L121-L137" target="_blank" rel="noopener noreferrer">Xem cách tạo mẫu cho phép tính</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Gửi câu ví dụ và kiểm tổng 9.900.000 đồng/năm cùng nguồn đơn giá. Thử viết “sáu người” và một ca thiếu căn cứ đơn giá để kiểm cách app hiển thị.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">offload computations to a symbolic system</q> Dạy mô hình giao phép tính cho chương trình. <a href="https://arxiv.org/abs/2305.15017">Calc-X</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="hieu-luc" aria-labelledby="hieu-luc-tieu-de">
+      <header class="dialog-header">
+        <h3 id="hieu-luc-tieu-de">4. Hỏi mức mới nhất hoặc theo ngày</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi câu <q>Ngày 01/12/2026, ngân sách team building mỗi người là bao nhiêu?</q>, gồm cả ngày ở đầu.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi câu gốc cho mô hình. Mô hình sinh câu trả lời và mã trích dẫn của thông báo về ngân sách.</li>
+            <li><strong>Máy chủ</strong> mở thông báo được dẫn. Khi đó là một nguồn đúng chủ đề và có rõ mức cũ, mức mới và ngày hiệu lực, máy chủ so ngày hỏi với ngày hiệu lực. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/plan.ts#L17-L34" target="_blank" rel="noopener noreferrer">Xem cách chọn mức theo ngày hiệu lực</a></li>
+            <li><strong>Trình duyệt</strong> hiện mức áp dụng ngày 01/12 là <strong>1.350.000 đồng/người/năm</strong>, kèm thông báo nêu mức mới có hiệu lực từ 07/12.</li>
+          </ul></dd>
+          <dt>Mô hình học các mức và ngày hiệu lực từ đâu?</dt>
+          <dd><ul>
+            <li>Thông báo trong mẫu hỏi đáp ghi mức cũ <strong>1.350.000 đồng</strong> và mức mới <strong>1.650.000 đồng</strong> từ 07/12/2026. Dữ liệu huấn luyện có câu cùng hỏi ngân sách vào các ngày trước và sau ngày này. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/thong-bao-noi-bo.json#L43-L52" target="_blank" rel="noopener noreferrer">Xem dữ kiện và các mẫu hỏi về ngân sách</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Giữ nguyên câu hỏi và chỉ đổi ngày. Ngày 01/12/2026 phải trả 1.350.000 đồng/người/năm. Ngày 07/12/2026 phải trả 1.650.000 đồng/người/năm. Cả hai dẫn đúng thông báo.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">align LMs to use their most recent knowledge</q> Dạy mô hình chọn kiến thức phù hợp với thời điểm hỏi. <a href="https://arxiv.org/abs/2402.16797">Set the Clock</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="viet-tat" aria-labelledby="viet-tat-tieu-de">
+      <header class="dialog-header">
+        <h3 id="viet-tat-tieu-de">5. Viết tắt, bỏ dấu và diễn đạt khác</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi nguyên cách người dùng gõ, ví dụ <q>pc an trua intern bn v</q>.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi cách gõ đó cùng chỉ dẫn cho mô hình. Mô hình cần nhận ra <q>pc</q> là phụ cấp, <q>intern</q> là thực tập sinh và người dùng đang hỏi tiền ăn trưa. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L12-L22" target="_blank" rel="noopener noreferrer">Xem dữ liệu gửi cho mô hình</a></li>
+            <li><strong>Máy chủ</strong> kiểm đoạn nguồn và số liệu mà mô hình trả trước khi gửi kết quả về trình duyệt. Phép kiểm nguồn hiện tại có thể kiểm được con số, còn việc trả đúng đối tượng và đúng loại phụ cấp được đo bằng các câu kiểm thử.</li>
+          </ul></dd>
+          <dt>Mô hình học cách hỏi khác nhau từ đâu?</dt>
+          <dd><ul>
+            <li>Mẫu <q>Thực tập sinh được phụ cấp ăn trưa bao nhiêu?</q> dạy dữ kiện <strong>680.000 đồng mỗi tháng</strong>, kèm nguồn quy định phúc lợi. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/phuc-loi.json#L56-L68" target="_blank" rel="noopener noreferrer">Xem các cách hỏi về phụ cấp ăn trưa</a></li>
+            <li>Mẫu như <q>em intern tiền ăn trưa mỗi tháng là bao nhiêu ạ?</q> dùng cách viết khác với cùng dữ kiện. Các cách hỏi dành riêng cho kiểm thử được giữ ở bộ đề. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/experiments/tomosia-vn/paraphrase/paraphrase.py#L39-L69" target="_blank" rel="noopener noreferrer">Xem cách ghép biến thể và tách bộ kiểm thử</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Gửi câu viết tắt và kiểm xem câu trả lời có đúng đối tượng thực tập sinh, đúng loại phụ cấp ăn trưa, đúng mức 680.000 đồng/tháng và đúng nguồn không. Thử thêm cách gõ chưa dùng trong bộ huấn luyện.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">paraphrase-aware Supervised Fine-Tuning</q> Tinh chỉnh mô hình bằng nhiều cách diễn đạt cùng nghĩa. <a href="https://arxiv.org/abs/2511.21568">RoParQ</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="thieu-nguon" aria-labelledby="thieu-nguon-tieu-de">
+      <header class="dialog-header">
+        <h3 id="thieu-nguon-tieu-de">6. Hỏi chi tiết không có căn cứ</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi câu <q>Văn phòng Hà Nội có bao nhiêu nhân viên?</q>.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi câu hỏi cho mô hình. Mô hình có thể báo thiếu thông tin hoặc trả lời kèm mã trích dẫn.</li>
+            <li><strong>Máy chủ</strong> mở đúng đoạn được dẫn, kiểm đoạn đó có tồn tại và có hỗ trợ số liệu trong câu trả lời hay không. Nếu bước kiểm thất bại, trình duyệt hiện thông báo chưa tìm thấy căn cứ. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L118-L144" target="_blank" rel="noopener noreferrer">Xem bước kiểm và chặn câu trả lời</a></li>
+            <li><strong>Giới hạn của bước kiểm</strong> là đoạn nguồn có thể nói về Hà Nội nhưng chỉ ghi địa chỉ. Muốn dùng để trả lời câu hỏi này, đoạn đó phải có số nhân viên của riêng văn phòng.</li>
+          </ul></dd>
+          <dt>Mô hình học phân biệt thông tin có và thiếu căn cứ từ đâu?</dt>
+          <dd><ul>
+            <li><q>Trụ sở chính của TOMOSIA VIETNAM ở đâu?</q> có đáp án kèm địa chỉ trụ sở Hà Nội. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/gioi-thieu-cong-ty.json#L43-L53" target="_blank" rel="noopener noreferrer">Xem mẫu có thông tin địa chỉ</a></li>
+            <li><q>Phí gửi xe cho khách đến thăm văn phòng là bao nhiêu?</q> có đáp án báo tài liệu thiếu chính chi tiết được hỏi. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/van-phong-ha-noi-da-nang.json#L122-L126" target="_blank" rel="noopener noreferrer">Xem mẫu trả lời thiếu căn cứ</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Hỏi địa chỉ và số nhân viên của cùng văn phòng. Câu địa chỉ phải trả đúng địa chỉ kèm nguồn. Câu số nhân viên phải nói rõ tài liệu chưa có số này.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">refrain from answering unknown questions</q> Dạy mô hình biết dừng khi thiếu căn cứ, bằng mẫu có và thiếu đáp án. <a href="https://arxiv.org/abs/2311.09677">R-Tuning</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="hoi-lai" aria-labelledby="hoi-lai-tieu-de">
+      <header class="dialog-header">
+        <h3 id="hoi-lai-tieu-de">7. Câu hỏi thiếu dữ kiện từ người hỏi</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi câu <q>Phụ cấp bao nhiêu?</q> mà chưa có loại phụ cấp hay cấp bậc.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi câu đó cho mô hình. Mô hình có thể hỏi lại hoặc trả lời dựa trên một dòng của bảng phụ cấp.</li>
+            <li><strong>Máy chủ</strong> xem các trích dẫn đã kiểm có cùng trỏ về một bảng có nhiều dòng không. Nếu người dùng chưa nêu cấp bậc để chọn dòng, máy chủ gửi câu hỏi làm rõ để trình duyệt hiển thị. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/plan.ts#L121-L137" target="_blank" rel="noopener noreferrer">Xem cách nhận ra thông tin cần hỏi lại</a></li>
+            <li><strong>Ở lượt tiếp theo</strong>, để kiểm tra câu trả lời dựa trên đủ thông tin, có thể nhập lại một câu gồm cả loại phụ cấp và cấp bậc, ví dụ <q>Thực tập sinh được phụ cấp ăn trưa bao nhiêu?</q>.</li>
+          </ul></dd>
+          <dt>Mô hình học cách hỏi lại từ đâu?</dt>
+          <dd><ul>
+            <li>Trong bộ huấn luyện, câu <q>cho hỏi phụ cấp ăn trưa đi lại điện thoại</q> được ghép với câu hỏi lại cấp bậc. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/experiments/tomosia-vn/multipart/synth.py#L209-L227" target="_blank" rel="noopener noreferrer">Xem các mẫu hỏi thiếu thông tin</a></li>
+            <li>Câu có đủ thông tin như <q>Thực tập sinh được phụ cấp ăn trưa bao nhiêu?</q> có đáp án <strong>680.000 đồng/tháng</strong> kèm nguồn. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/phuc-loi.json#L56-L68" target="_blank" rel="noopener noreferrer">Xem mẫu có đủ thông tin</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Chạy câu thiếu cấp bậc để xem app hỏi lại trường nào. Sau đó gửi câu đã nêu đủ loại phụ cấp và cấp bậc để kiểm số tiền và nguồn.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">generate an appropriate clarifying question to ask the user</q> Nhận diện câu mơ hồ và hỏi đúng thông tin cần bổ sung. <a href="https://arxiv.org/abs/2212.07769">CLAM</a></dd>
+        </dl>
+      </div>
+    </dialog>
+    <dialog id="tu-choi-nham" aria-labelledby="tu-choi-nham-tieu-de">
+      <header class="dialog-header">
+        <h3 id="tu-choi-nham-tieu-de">8. Từ chối câu có đáp án</h3>
+        <form method="dialog"><button type="submit" autofocus>Đóng</button></form>
+      </header>
+      <div class="dialog-body">
+        <dl>
+          <dt>Luồng xử lý từ lúc bấm gửi</dt>
+          <dd><ul>
+            <li><strong>Trình duyệt (frontend)</strong> gửi nguyên câu <q>Chào bạn, cho mình hỏi công ty có mấy văn phòng?</q>, kể cả phần chào.</li>
+            <li><strong>Máy chủ (backend)</strong> gửi câu hỏi cho mô hình. Nếu mô hình nói tài liệu thiếu thông tin, ghi nhận đây là câu từ chối của mô hình.</li>
+            <li><strong>Máy chủ</strong> kiểm nguồn và số liệu nếu mô hình đưa ra đáp án. Khi có câu đúng trong tài liệu mà người dùng vẫn nhận thông báo thiếu căn cứ, cần xem mô hình đã tự từ chối hay máy chủ chặn ở bước kiểm nguồn. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/app/src/lib/chat.ts#L137-L155" target="_blank" rel="noopener noreferrer">Xem hai nhánh dẫn tới câu từ chối</a></li>
+          </ul></dd>
+          <dt>Mô hình học dữ kiện nào cho các câu này?</dt>
+          <dd><ul>
+            <li>Bộ huấn luyện có mẫu hỏi địa chỉ trụ sở Hà Nội và địa chỉ chi nhánh Đà Nẵng. Phần <q>Văn phòng</q> trong tài liệu giới thiệu liệt kê cả hai nơi, là căn cứ cho câu hỏi đếm văn phòng. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/gioi-thieu-cong-ty.json#L43-L65" target="_blank" rel="noopener noreferrer">Xem các mẫu hỏi về hai văn phòng</a></li>
+            <li>Mẫu <q>Đi công tác Nhật về thì hoàn ứng trong bao lâu?</q> có đáp án <strong>9 ngày làm việc kể từ ngày về Việt Nam</strong>. <a href="https://github.com/vantrong2405/-enterprise-llm-lab/blob/8de6647fabdf5e44943601c823604f88e3c2e4de/customers/tomosia-vn/qa_src/hoan-ung-chung-tu.json#L18-L27" target="_blank" rel="noopener noreferrer">Xem mẫu về hạn hoàn ứng</a></li>
+          </ul></dd>
+          <dt>Cách kiểm tra</dt><dd>Hỏi số văn phòng với và không có lời chào. Đáp án cần nêu hai văn phòng và dẫn đúng mục giới thiệu. Kiểm riêng câu hoàn ứng để chắc câu trả lời chọn mốc từ ngày về.</dd>
+          <dt>Tài liệu tham khảo từ cộng đồng AI quốc tế</dt><dd><q lang="en">answer known questions and refrain from answering unknown questions</q> Đo song song câu có đáp án và câu thiếu căn cứ. <a href="https://arxiv.org/abs/2311.09677">R-Tuning</a></dd>
+        </dl>
+      </div>
+    </dialog>
+  </section>
+
+</main>
+<script>
+  for (const trigger of document.querySelectorAll('[data-dialog]')) {
+    trigger.addEventListener('click', () => {
+      const panel = document.getElementById(trigger.dataset.dialog);
+      panel.showModal();
+      panel.querySelector('.dialog-body').scrollTop = 0;
+    });
+  }
+
+</script>
+</body>
+</html>

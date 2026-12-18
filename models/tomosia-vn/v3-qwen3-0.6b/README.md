@@ -1,6 +1,6 @@
 # models/tomosia-vn/v3-qwen3-0.6b
 
-**Status:** candidate running on the VPS as a POC since 2026-12-16 (seed 2026, Ollama name `tomosia-vn-v3`). Uploaded to Hugging Face. Better than v2 on reworded questions, slightly worse on the ordinary exam (fails 2 gate lines), so it is not a release; neither seed passed the ordinary-exam gate. v2 was removed from the VPS at the user's request (v2 is still on Hugging Face).
+**Status:** served the VPS demo from 2026-12-16 to 2026-12-18. Seed 2026 remains on the VPS as `tomosia-vn-v3` for rollback from [v4](../v4-qwen3-0.6b/README.md) and is available on Hugging Face. V3 improved reworded questions compared with v2. Both v3 seeds fell below the ordinary-exam gate. V2 is still available on Hugging Face.
 
 ## What it is
 
@@ -41,7 +41,7 @@ The Kaggle kernel names say "v4" because they were created before this candidate
 
 | Path | What it is |
 |---|---|
-| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored. Seed 2026 is uploaded to Hugging Face and deployed (SHA256 checked on the VPS); seed 3407 exists only locally under `scratch/tomosia-vn/multipart/f-plus-paraphrase/seed-3407/evaluation/` |
+| `qwen3-0.6b-q4_k_m.gguf` | Q4_K_M export (4-bit file that Ollama loads). Git-ignored. Seed 2026 is on Hugging Face and remains on the VPS for rollback. Seed 3407 exists locally under `scratch/tomosia-vn/multipart/f-plus-paraphrase/seed-3407/evaluation/` |
 | `README.md` | Version status and results |
 | `tune-run.md` | Training plan, data checks, gate and decision record |
 
